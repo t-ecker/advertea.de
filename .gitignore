@@ -1,0 +1,50 @@
+# Next.js / Node
+node_modules/
+.next/
+out/
+.vercel/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Roh-Renders der Flasche (nur fertige WebPs unter public/bottle/ ins Repo)
+renders/
+
+# impeccable-ignore-start
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/server.json
+**/.impeccable/live/sessions/
+**/.impeccable/live/previews/
+**/.impeccable/live/annotations/
+**/.impeccable/live/cache/
+**/.impeccable/live/manual-edit-apply-transaction.json
+**/.impeccable/live/manual-edit-events.jsonl
+**/.impeccable/live/manual-edit-evidence/
+**/.impeccable/live/pending-manual-edits.json
+**/.impeccable/live/deferred-svelte-component-accepts.json
+**/.impeccable/live/*.png
+# impeccable-ignore-end
+
+# Next.js-Standard
+/coverage
+/build
+.pnp
+.pnp.*
+.yarn/*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.env
+*.pem
+
+# Platzhalter-Frames, die das Skript lokal erzeugt (turn-ad liegt im Repo)
+/public/bottle/turn-nutrition/
+/public/bottle/zoom-seal/
+/public/bottle/flavor-*/

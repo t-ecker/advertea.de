@@ -1,0 +1,7 @@
+.next/
+out/
+node_modules/
+public/
+package-lock.json
+.claude/
+next-env.d.ts

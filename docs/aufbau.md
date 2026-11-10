@@ -1,0 +1,150 @@
+# Aufbau der Website
+
+Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zielgruppen in `docs/marke.md`. Bei Änderungen am Aufbau diese Datei anpassen und kurz in `docs/entscheidungen/` begründen.
+
+**Status-Werte:** `offen` · `in Arbeit` · `Review` · `fertig`
+**Owner:** Name der Person, die den Bereich gerade baut. Fremde Bereiche nicht anfassen.
+
+## Seiten
+
+| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner | Status |
+| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ----- | ------ |
+| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | –     | offen  |
+| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –     | offen  |
+| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –     | offen  |
+| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –     | offen  |
+| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –     | offen  |
+| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –     | offen  |
+| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –     | offen  |
+| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –     | offen  |
+| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –     | offen  |
+| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –     | offen  |
+| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –     | offen  |
+| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –     | offen  |
+| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –     | offen  |
+
+**Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
+
+Optionale Funktion: **Kampagnen-Check** auf `/werbekunden` (siehe unten).
+
+Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Designphase (siehe `docs/design.md`) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
+
+**Keine 360°-Drehung per Drag**, nirgends (weder Shop, Produktseite noch Buchungstool). Die Flasche bewegt sich nur auf der Startseite, gesteuert durch den Scroll.
+
+## Global
+
+### Navigation
+
+- **Mobil (aus Mockup):** Schwebende Pille unten mit „Shop“, „Werben“, „Menü“ und Warenkorb-Button mit Anzahl-Badge. „Werben“ führt zu `/werbekunden`.
+- **Menü mobil:** Bottom-Sheet mit Griff oben. Inhalt: Shop, Warum Werbung, Über uns. Darunter Block „Für Werbekunden“ mit Formate & Preise, Design-Leitfaden, Referenzen. Ganz unten Button „Kampagne anfragen“ → `/werbekunden/buchen`. Sheet-Verhalten nach apple-design (Drag zum Schließen, Velocity-Übergabe, Rubber-Banding).
+- Optionale Seiten erscheinen im Menü erst, wenn sie existieren.
+- **Desktop:** noch offen (siehe Offene Punkte).
+- Logo „ADVERTEA“ oben links, führt zur Startseite.
+
+### Footer
+
+Navigation, Social Media, Rechtliches (Impressum, Datenschutz). Auf allen Seiten gleich.
+
+### Mini-Game (nur Startseite)
+
+Unter dem Footer als Easter Egg: fallende Flaschen fangen, falsche Flaschen ausweichen. Canvas 2D, erst laden, wenn der Footer sichtbar wird. Steuerung per Maus, Touch und Pfeiltasten. Highscore im localStorage.
+
+### SEO
+
+Seitentitel und Beschreibungen pro Route in `src/content/`. FAQ der Startseite zusätzlich als strukturierte Daten (JSON-LD `FAQPage`).
+
+## Startseite
+
+Sieben Sektionen. Desktop: links Text, rechts die Flasche. Die Flasche bleibt rechts fixiert und wandert beim Scrollen mit. Ihre Ansicht ändert sich pro Sektion (Sequenzen siehe `docs/flasche.md`).
+
+| #   | Sektion        | Links: Inhalt                                                                                                 | Rechts: Flasche                                                                    | Sequenz                              |
+| --- | -------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
+| 1   | Hero           | Headline „Werbung zahlt mit. Du trinkst.“ und Nutzenversprechen                                               | Etikett vorne                                                                      | Standbild `front`                    |
+| 2   | Warum Werbung  | Kurze Erklärung des Werbemodells, Link zu `/warum-werbung`, Link zu `/werbekunden/buchen` bzw. `/werbekunden` | Wandert aus dem Hero mit und dreht sich einmal, bis die Werbefläche vorne ist      | `turn-ad`                            |
+| 3   | Sortiment      | Horizontaler Scroll durch die Sorten                                                                          | Dreht zurück zum Etikett; bei jeder Sorte wechselt das Etikett zur passenden Sorte | `turn-ad` rückwärts, dann `flavor-*` |
+| 4   | Zutaten        | Zutaten und Nährwerte                                                                                         | Dreht sich zur Nährwerttabelle                                                     | `turn-nutrition`                     |
+| 5   | Nachhaltigkeit | Infos zu Bio-Anbau und Verpackung                                                                             | Kamera zoomt auf das Bio-Siegel auf dem Etikett                                    | `zoom-seal`                          |
+| 6   | FAQ            | Häufige Fragen zu Produkt und Werbemodell (Akkordeon)                                                         | keine Flasche                                                                      | –                                    |
+| 7   | Footer         | siehe Global                                                                                                  | keine Flasche                                                                      | –                                    |
+
+Zwischen Sektion 5 und 6 verlässt die Flasche den Bildschirm. Wie genau (wegfahren, ausblenden, kleiner werden), entscheidet die Designphase.
+
+### Mobil (Vorschlag, noch nicht entschieden)
+
+In den Notizen als Schwierigkeit markiert: Was passiert mit „links Text, rechts Flasche“ auf dem Handy? Das Mockup zeigt im Hero die Flasche oben und die Headline darunter. Vorschlag für die Sektionen 2–5: Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt darunter durch. Sektion 3 scrollt horizontal per Wisch. Vor dem Bauen mit dem Team bestätigen.
+
+## Shop (`/shop`)
+
+- Übersicht aller Geschmacksrichtungen. Jede Sorte führt zur Produktseite.
+- Pro Sorte: Standbild der Flasche, Name, Preis, Schnell-„In den Warenkorb“.
+- **Partner-Store-Finder:** Bereich „Auch im Laden“ mit Liste der Verkaufsstellen (Name, Stadt, Adresse) und Suche nach Stadt oder PLZ. Daten in `src/content/stores.ts`. Karte optional.
+
+## Produktseite (`/shop/[sorte]`)
+
+- Links die große Flasche als Standbild (`front-<sorte>`). Keine Drehung.
+- Rechts der Kaufbereich als Card: Sorte, Preis, Menge (330 ml), „In den Warenkorb“.
+- **Partner-Stores:** kompakter Hinweis „In diesen Läden erhältlich“ mit den Stores, die diese Sorte führen.
+
+## Warenkorb und Checkout
+
+- Warenkorb im Zustand-Store, persistiert im localStorage. Badge in der Navigation zeigt die Anzahl.
+- Der Bestellablauf läuft bis zur Zahlungsauswahl. Danach bricht er mit einem Hinweis ab, dass es sich um ein Hochschulprojekt handelt.
+- Keine Bestellbestätigung, keine Zahlung, keine Daten werden gesendet oder gespeichert.
+
+## Warum Werbung (`/warum-werbung`)
+
+Erklärt ausführlich, wie die Werbung auf der Flasche den Preis senkt. Ziel des Links aus Sektion 2 der Startseite.
+
+## Werbekunden
+
+### Infos (`/werbekunden`)
+
+Werbeformate, Reichweite, Preise. CTA zum Buchungstool.
+
+**Optional – Kampagnen-Check:** nur, wenn am Ende noch Zeit ist. Kurzes Formular (max. 5 Felder, z. B. Branche, Region, Zeitraum, Budgetrahmen, Kampagnenziel), das sofort eine Schätzung anzeigt (Flaschen, Kontakte). Demo, nichts wird gesendet.
+
+### Kampagne buchen (`/werbekunden/buchen`) – Buchungstool
+
+Anfrage oder Buchung als Demo. Wie der Checkout endet sie ohne Abschluss, mit Hinweis auf das Hochschulprojekt. Vorgeschlagener Ablauf (mit Team bestätigen):
+
+1. Format wählen
+2. Sorte(n) und Auflage wählen
+3. Zeitraum wählen
+4. Motiv hochladen (Vorschau siehe Offene Punkte)
+5. Zusammenfassung mit berechnetem Preis
+6. „Kampagne anfragen“ → Hinweis Hochschulprojekt
+
+Ein hochgeladenes Motiv bleibt im Browser (Object-URL). Es wird nie hochgeladen oder gespeichert.
+
+### Design-Leitfaden (optional)
+
+Anleitung für Werbemotive, die gut auf die Flasche passen.
+
+### Referenzen (optional)
+
+Bisherige Kampagnen und Partner.
+
+## Über uns / Mission (`/ueber-uns`)
+
+Team, Mission und Werte aus Lab #1 (siehe `docs/marke.md`).
+
+## Impressum und Datenschutz
+
+Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerklärung muss zu dem passen, was die Seite tatsächlich tut (Vercel-Hosting, Schriften lokal über `next/font`, localStorage, keine Analytics, keine Datenbank).
+
+## Offene Punkte
+
+Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt annehmen.
+
+- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone)
+- [ ] Desktop-Navigation
+- [ ] Mobiles Layout der Startseite bestätigen (Vorschlag oben)
+- [ ] Wortlaut des Disclaimers aus Folie 139
+- [ ] Werbeformate, Reichweite, Preise
+- [ ] Zahlen für „Warum Werbung“ (Preis mit und ohne Werbung)
+- [ ] Ablauf des Buchungstools bestätigen; Motiv-Vorschau auf einem Flaschen-Standbild oder ganz ohne?
+- [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen
+- [ ] Position und Maße der Werbefläche auf der Flasche
+- [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du)
+- [ ] Texte für alle Sektionen (bis dahin Platzhalter in `src/content/`, als `TODO` markiert)
+- [ ] Render-Modell: Dateiformat und Programm (siehe `docs/flasche.md`)

@@ -1,0 +1,150 @@
+#!/usr/bin/env node
+/**
+ * Erzeugt Platzhalter-Frames, solange es keine echten Renders gibt (docs/flasche.md):
+ * graue Flaschen-Silhouette mit Frame-Nummer, transparenter Hintergrund.
+ * Echte Frames ersetzen später nur die Dateien (npm run frames:convert).
+ *
+ * Nutzung:  npm run frames:placeholder              # turn-ad + Standbilder (liegen im Repo)
+ *           npm run frames:placeholder -- --all     # alle Sequenzen (nur lokal, gitignored)
+ *           npm run frames:placeholder -- zoom-seal # bestimmte Sequenzen
+ */
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import os from "node:os";
+import sharp from "sharp";
+import { flavors } from "../../src/content/flavors.ts";
+import {
+  ASPECT,
+  BOTTLE_DIR,
+  TIERS,
+  WEBP,
+  frameName,
+  pool,
+  resetDir,
+  writeManifest,
+} from "./shared.mjs";
+
+/** Frame-Anzahl pro Sequenz (Richtwerte aus docs/flasche.md) */
+const SEQUENCES = {
+  "turn-ad": 90,
+  "turn-nutrition": 75,
+  "zoom-seal": 90,
+  ...Object.fromEntries(flavors.map((f) => [`flavor-${f.slug}`, 36])),
+};
+
+// Platzhalter-Farben (nur für generierte Testbilder, nicht Teil des Designs)
+const GLASS = "#9a968f";
+const LABEL = "#c9c5bd";
+const AD = "#6f6b64";
+const INK = "#2b2925";
+
+const W = 400;
+const H = Math.round(W / ASPECT);
+
+/**
+ * Silhouette als SVG in 400 × 500. `turn` 0–1 = Drehung (Etikett → Rückseite),
+ * `zoom` 0–1 = Kamerafahrt auf das Siegel.
+ */
+function bottleSvg({ label, frame, total, turn = 0, zoom = 0, adFront = false }) {
+  const cx = W / 2;
+  const bodyW = 150;
+  // Band verschiebt sich mit der Drehung, damit man die Bewegung sieht
+  const bandOffset = Math.sin(turn * Math.PI) * bodyW * 0.45;
+  const bandColor = adFront || turn > 0.5 ? AD : LABEL;
+  const bandText = adFront || turn > 0.5 ? "WERBUNG" : "ETIKETT";
+  const scale = 1 + zoom * 1.6;
+  const origin = `${cx} ${H * 0.6}`;
+  const counter = total ? `${String(frame + 1).padStart(3, "0")} / ${total}` : "";
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs><clipPath id="body"><rect x="${cx - bodyW / 2}" y="150" width="${bodyW}" height="300" rx="34"/></clipPath></defs>
+  <g transform="translate(${origin.replace(" ", ",")}) scale(${scale}) translate(${-cx},${-H * 0.6})">
+    <ellipse cx="${cx}" cy="462" rx="${bodyW * 0.55}" ry="12" fill="${INK}" fill-opacity="0.18"/>
+    <rect x="${cx - 22}" y="40" width="44" height="26" rx="6" fill="${INK}" fill-opacity="0.75"/>
+    <path d="M${cx - 20} 66 L${cx + 20} 66 L${cx + 22} 110 Q${cx + bodyW / 2} 128 ${cx + bodyW / 2} 175 L${cx - bodyW / 2} 175 Q${cx - bodyW / 2} 128 ${cx - 22} 110 Z" fill="${GLASS}"/>
+    <rect x="${cx - bodyW / 2}" y="150" width="${bodyW}" height="300" rx="34" fill="${GLASS}"/>
+    <g clip-path="url(#body)">
+      <rect x="${cx - bodyW / 2 + bandOffset}" y="230" width="${bodyW}" height="130" fill="${bandColor}"/>
+      <text x="${cx + bandOffset}" y="302" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="${INK}">${bandText}</text>
+      <circle cx="${cx + bandOffset + 44}" cy="335" r="12" fill="${INK}" fill-opacity="0.5"/>
+    </g>
+  </g>
+  <text x="${cx}" y="${H - 14}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="${INK}">${label} ${counter}</text>
+</svg>`;
+}
+
+function frameParams(id, frame, total) {
+  const t = total > 1 ? frame / (total - 1) : 0;
+  if (id === "turn-ad") return { turn: t };
+  if (id === "turn-nutrition") return { turn: t * 0.5 };
+  if (id === "zoom-seal") return { zoom: t };
+  return { turn: Math.sin(t * Math.PI) * 0.45 }; // flavor-*: Halbdrehung hin und zurück
+}
+
+const render = (svg, width, file) =>
+  sharp(Buffer.from(svg), { density: (72 * width) / W })
+    .resize({ width })
+    .webp(WEBP)
+    .toFile(file);
+
+async function writeSequence(id, total) {
+  const outDir = path.join(BOTTLE_DIR, id);
+  await resetDir(outDir);
+  const counts = {};
+  for (const width of TIERS) {
+    const tierDir = path.join(outDir, String(width));
+    await mkdir(tierDir, { recursive: true });
+    const frames = Array.from({ length: total }, (_, i) => i);
+    await pool(frames, os.availableParallelism(), (frame) =>
+      render(
+        bottleSvg({ label: id, frame, total, ...frameParams(id, frame, total) }),
+        width,
+        path.join(tierDir, frameName(frame)),
+      ),
+    );
+    counts[width] = total;
+  }
+  await writeManifest(outDir, counts);
+  console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px`);
+}
+
+async function writeStills() {
+  const outDir = path.join(BOTTLE_DIR, "stills");
+  await mkdir(outDir, { recursive: true });
+  const width = Math.max(...TIERS);
+  for (const { slug } of flavors) {
+    await render(
+      bottleSvg({ label: `front-${slug}`, frame: 0, total: 0 }),
+      width,
+      path.join(outDir, `front-${slug}.webp`),
+    );
+    await render(
+      bottleSvg({ label: `ad-${slug}`, frame: 0, total: 0, adFront: true }),
+      width,
+      path.join(outDir, `ad-${slug}.webp`),
+    );
+  }
+  console.log(`✓ stills: ${flavors.length * 2} Bilder`);
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const all = args.includes("--all");
+  const requested = args.filter((a) => !a.startsWith("--"));
+  const ids = all ? Object.keys(SEQUENCES) : requested.length > 0 ? requested : ["turn-ad"];
+
+  for (const id of ids) {
+    const total = SEQUENCES[id];
+    if (!total) {
+      console.error(`Unbekannte Sequenz: ${id}. Bekannt: ${Object.keys(SEQUENCES).join(", ")}`);
+      process.exit(1);
+    }
+    await writeSequence(id, total);
+  }
+  if (all || requested.length === 0) await writeStills();
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
