@@ -109,6 +109,13 @@
   --stage-recede-scale: 0.86;
   --stage-recede-opacity: 0.28;
 
+  /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
+  --stage-hero-tilt: -9;
+  --stage-hero-shift-mobile: 22;
+
+  /* Intro: Hand stellt die Flasche hin */
+  --dur-intro: 1800ms;
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -120,5 +127,6 @@
     --stagger: 0ms;
     --press-scale: 1;
     --stage-recede-scale: 1;
+    --stage-hero-tilt: 0;
   }
 }

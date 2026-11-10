@@ -12,10 +12,10 @@ export type ImageSlot = {
 };
 
 export const images = {
-  homeHero: {
-    alt: "Straßencafé in der Abendsonne, Menschen unscharf im Hintergrund",
+  homeHeroAd: {
+    alt: "Anzeigenmotiv einer Partnermarke: Espresso-Tasse auf dem Tresen eines Fahrrad-Cafés",
     brief:
-      "Querformat, Vollbild. Warmes Abendlicht, Straßencafé oder WG-Balkon in Stuttgart, Menschen unscharf. Die untere linke Hälfte ist ruhig und eher dunkel, dort steht die Headline in Hell. Keine Flasche im Bild, die Flasche kommt als Render davor.",
+      "Querformat, Anzeigenmotiv einer Partnermarke wie auf dem Etikett-Entwurf (z. B. Café mit Radwerkstatt oder Kletterhalle). Kräftig, aber ruhig in der linken Hälfte, dort steht die Headline in Hell. Als Beispiel gekennzeichnet, solange es keinen echten Partner gibt.",
     ratio: 16 / 9,
   },
   homeWhyAds: {
@@ -24,10 +24,10 @@ export const images = {
       "Hochformat. Gläserner Kühlschrank in einem Café, eine Reihe Advertea-Flaschen mit der Werbefläche nach vorne. Verschiedene Anzeigen nebeneinander, Tageslicht, leicht von unten.",
     ratio: 4 / 5,
   },
-  homeIngredients: {
-    alt: "Aufgeschnittene Zitrone, lose Grünteeblätter und ein Glas Tee mit Eis auf hellem Papier",
+  homeColdBrew: {
+    alt: "Glaskaraffe mit Grünteeblättern, die in kaltem Wasser ziehen, daneben eine aufgeschnittene Zitrone",
     brief:
-      "Draufsicht, Querformat. Aufgeschnittene Zitrone, eine Handvoll loser Grünteeblätter, ein Glas Cold Brew mit Eis. Heller Papieruntergrund, weiches Tageslicht, harte kleine Schatten.",
+      "Querformat. Glaskaraffe, in der lose Grünteeblätter in kaltem Wasser ziehen, Kondenswasser am Glas, daneben eine aufgeschnittene Zitrone. Heller Papieruntergrund, weiches Tageslicht.",
     ratio: 3 / 2,
   },
   homeSustainability: {

@@ -7,18 +7,20 @@ import { images } from "./images";
 export const home = {
   hero: {
     headline: ["Werbung zahlt mit.", "Du trinkst."],
+    adLabel: "Anzeige",
+    adNote: "Diese Fläche bucht eine Marke. Ihr Geld macht deinen Tee billiger.",
     lead: "Bio-Cold-Brew-Tee in der Glasflasche. Den Preis drücken Marken, die auf der Flasche werben. Die suchen wir uns genau aus.",
     price: "unter 1 €",
     priceNote: "pro Flasche",
     primary: { label: "Zum Shop", href: "/shop" },
     secondary: { label: "Wie geht das?", href: "#warum-werbung" },
-    image: images.homeHero,
+    adImage: images.homeHeroAd,
   },
   whyAds: {
     id: "warum-werbung",
     heading: "Die Werbung zahlt. Nicht du.",
     body: "Auf jeder Flasche gibt es eine Fläche für Anzeigen. Marken buchen sie, und genau dieses Geld fehlt dann auf deinem Kassenzettel. Wie viel die Werbung spart, steht auf jeder Flasche.",
-    steps: ["Eine Marke bucht die Fläche", "Ihr Geld senkt den Preis", "Du zahlst unter 1 €"],
+    steps: ["Marke bucht die Fläche", "ihr Geld senkt den Preis", "du zahlst unter 1 €"],
     links: [
       { label: "So funktioniert das Modell", href: "/warum-werbung" },
       { label: "Selbst auf die Flasche", href: "/werbekunden" },
@@ -28,33 +30,28 @@ export const home = {
   flavors: {
     id: "sorten",
     heading: "Such dir eine aus.",
-    intro: "Kalt aufgegossen, ehrlich gesüßt, jede Sorte mit eigener Farbe.",
-    linkLabel: "Ansehen",
-    allLabel: "Alle Sorten im Shop",
+    linkLabel: "Zur Sorte",
   },
-  ingredients: {
-    id: "zutaten",
-    heading: "Vier Zutaten. Keine Ausreden.",
-    body: "Grüntee, kalt aufgegossen, Zitronensaft und ein bisschen Agave. Mehr kommt nicht in die Flasche.",
-    ingredientsLabel: "Zutaten",
-    ingredients: ["Wasser", "Zitronensaft (4 %)", "Agavendicksaft", "Grüntee (0,6 %)"],
-    perBottleLabel: "Pro Flasche (330 ml)",
-    perBottle: [
-      { label: "Energie", value: "46 kcal" },
-      { label: "Koffein", value: "50 mg" },
-      { label: "Zucker", value: "12 g" },
+  coldBrew: {
+    id: "cold-brew",
+    heading: "Kalt aufgegossen. Offen beschriftet.",
+    body: "Statt heiß aufzubrühen, lassen wir den Tee lange in kaltem Wasser ziehen. So wird er mild statt bitter und braucht nur wenig Süße.",
+    points: [
+      {
+        title: "Kurze Zutatenliste",
+        text: "Tee, Wasser, Frucht, ein bisschen Agave. Was genau drin ist, steht auf jeder Flasche.",
+      },
+      {
+        title: "Nährwerte je Sorte",
+        text: "Jede Sorte hat ihre eigenen Werte. Du findest sie auf der Rückseite und auf der Produktseite.",
+      },
+      {
+        title: "Ersparnis inklusive",
+        text: "Auf jeder Flasche steht, wie viel die Werbung den Preis senkt.",
+      },
     ],
-    tableLabel: "Nährwerte pro 100 ml",
-    table: [
-      { label: "Energie", value: "61 kJ / 14 kcal" },
-      { label: "Fett", value: "0 g" },
-      { label: "davon gesättigte Fettsäuren", value: "0 g", indent: true },
-      { label: "Kohlenhydrate", value: "3,6 g" },
-      { label: "davon Zucker", value: "3,5 g", indent: true },
-      { label: "Eiweiß", value: "0 g" },
-      { label: "Salz", value: "0 g" },
-    ],
-    image: images.homeIngredients,
+    link: { label: "Nährwerte im Shop ansehen", href: "/shop" },
+    image: images.homeColdBrew,
   },
   sustainability: {
     id: "nachhaltigkeit",

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Heading } from "@/components/ui/Heading";
 import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
 
@@ -8,8 +7,9 @@ const { flavors: content } = home;
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 
 /**
- * Sektion 3. Desktop: Sektion ist mehrere Bildschirme hoch, die Sorten fahren horizontal durch
- * (gesteuert in HomeScroll). Mobil: Wisch mit Scroll-Snap. Reduced Motion: normale Liste.
+ * Sektion 3. Jede Sorte ist ein Panel in voller Breite. Desktop: Die Sektion hält an und die
+ * Panels fahren horizontal durch (HomeScroll). Mobil: Wisch mit Scroll-Snap.
+ * Reduced Motion: Panels untereinander.
  */
 export function Flavors() {
   return (
@@ -17,56 +17,50 @@ export function Flavors() {
       id={content.id}
       data-scene="flavors"
       style={{ "--flavor-count": flavors.length } as CSSProperties}
-      className="relative motion-safe:md:h-[calc((var(--flavor-count)+1)*100dvh)]"
+      className="relative z-0 motion-safe:md:h-[calc(var(--flavor-count)*100dvh)]"
     >
-      <div className="flex flex-col gap-stack py-section motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:justify-center motion-safe:md:overflow-hidden motion-safe:md:py-0">
-        <div data-overlap className="flex flex-col gap-4 px-gutter md:w-1/2">
-          <Heading level={2}>{content.heading}</Heading>
-          <p className="max-w-prose text-lead text-text-muted">{content.intro}</p>
-        </div>
+      <div className="relative motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:overflow-hidden">
+        <h2 className="absolute top-0 left-0 z-10 px-gutter pt-8 text-h3 font-bold">
+          {content.heading}
+        </h2>
 
-        <div className="md:w-1/2 md:overflow-visible">
-          <ul
-            data-flavor-track
-            className="flex snap-x snap-mandatory scroll-px-gutter [scrollbar-width:none] gap-4 overflow-x-auto px-gutter pb-4 motion-reduce:flex-col motion-reduce:overflow-visible md:snap-none md:overflow-visible"
-          >
-            {flavors.map((flavor) => (
-              <li
-                key={flavor.slug}
-                data-flavor={flavor.slug}
-                className="w-[78%] shrink-0 snap-start motion-reduce:w-full md:w-[55%]"
-              >
-                <Link
-                  href={`/shop/${flavor.slug}`}
+        <ul
+          data-flavor-track
+          className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto motion-reduce:flex-col motion-reduce:overflow-visible md:snap-none md:overflow-visible"
+        >
+          {flavors.map((flavor) => (
+            <li
+              key={flavor.slug}
+              data-flavor={flavor.slug}
+              className="grid h-dvh w-full shrink-0 snap-start grid-rows-[45dvh_1fr] md:grid-cols-2 md:grid-rows-1"
+            >
+              <div className="p-gutter pt-20 md:order-2 md:pt-gutter">
+                <div
+                  className="size-full rounded-lg"
                   style={{ backgroundColor: `var(${flavor.colorToken})` }}
-                  className="flex aspect-[4/5] flex-col justify-between rounded-lg p-6 text-on-flavor transition-[scale] duration-(--dur-fast) ease-out active:scale-(--press-scale) motion-reduce:aspect-auto motion-reduce:gap-8"
-                >
-                  <span className="text-small font-medium">{flavor.taste}</span>
-                  <span className="flex flex-col gap-2">
-                    <span className="text-h2 font-bold text-balance">{flavor.name}</span>
-                    <span className="flex items-baseline justify-between gap-4 text-body">
-                      <span>
-                        {price.format(flavor.price)} · {flavor.volume} ml
-                      </span>
-                      <span className="font-medium underline underline-offset-4">
-                        {content.linkLabel}
-                      </span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+                />
+              </div>
 
-        <div className="px-gutter">
-          <Link
-            href="/shop"
-            className="text-body font-medium underline decoration-border underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
-          >
-            {content.allLabel}
-          </Link>
-        </div>
+              <div className="flex flex-col justify-center gap-5 px-gutter pb-16 md:order-1 md:pb-0">
+                <p className="text-small font-medium text-text-muted">{flavor.taste}</p>
+                <h3 className="font-display text-h1 font-bold text-balance">{flavor.name}</h3>
+                <p className="max-w-prose text-lead text-text-muted">{flavor.description}</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/shop/${flavor.slug}`}
+                    style={{ backgroundColor: `var(${flavor.colorToken})` }}
+                    className="inline-flex min-h-12 items-center rounded-pill px-6 text-body font-medium text-on-flavor transition-[scale,opacity] duration-(--dur-fast) ease-out hover:opacity-85 active:scale-(--press-scale)"
+                  >
+                    {content.linkLabel}
+                  </Link>
+                  <span className="text-body tabular-nums">
+                    {price.format(flavor.price)} · {flavor.volume} ml
+                  </span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

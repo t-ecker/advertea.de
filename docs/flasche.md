@@ -45,12 +45,15 @@ public/bottle/
 
 ## Sequenzen (nur Startseite)
 
-| ID               | Wofür            | Inhalt                                                                                                                   | Frames (Richtwert) |
-| ---------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| `turn-ad`        | Startseite 1 → 2 | Dreht von Etikett zur Werbefläche. Rückwärts abgespielt für 2 → 3                                                        | 90                 |
-| `flavor-<sorte>` | Startseite 3     | Kurze Halbdrehung, in der das Etikett zur nächsten Sorte wechselt; alternativ Überblendung zwischen `front`-Standbildern | 30–45 pro Wechsel  |
-| `turn-nutrition` | Startseite 3 → 4 | Dreht zur Nährwerttabelle                                                                                                | 60–90              |
-| `zoom-seal`      | Startseite 4 → 5 | Kamerafahrt auf das Bio-Siegel, mit echter Tiefenunschärfe                                                               | 90                 |
+| ID               | Wofür                  | Inhalt                                                                                                                                                                                                        | Frames (Richtwert) |
+| ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `intro-place`    | Startseite, beim Laden | Eine Hand bringt die Flasche von unten ins Bild, lässt sie los und zieht sich zurück. Kamera wie bei allen Sequenzen, Flasche aufrecht (die Neigung im Hero kommt per CSS). Letztes Frame = Standbild `front` | 45–60              |
+| `turn-ad`        | Startseite 1 → 2       | Dreht von Etikett zur Werbefläche. Rückwärts abgespielt für 2 → 3                                                                                                                                             | 90                 |
+| `flavor-<sorte>` | Startseite 3           | Kurze Halbdrehung, in der das Etikett zur nächsten Sorte wechselt; alternativ Überblendung zwischen `front`-Standbildern                                                                                      | 30–45 pro Wechsel  |
+| `turn-nutrition` | Startseite 3 → 4       | Dreht zur Nährwerttabelle                                                                                                                                                                                     | 60–90              |
+| `zoom-seal`      | Startseite 4 → 5       | Kamerafahrt auf das Bio-Siegel, mit echter Tiefenunschärfe                                                                                                                                                    | 90                 |
+
+**Intro:** `intro-place` läuft zeitgesteuert (nicht per Scroll), einmal beim Laden. Die Hand kann ein 3D-Modell in Blender sein oder eine gefilmte Hand vor Greenscreen, freigestellt mit Alpha. Wichtig ist nur, dass das letzte Frame exakt dem Standbild entspricht.
 
 **Reihenfolge:** Erst `turn-ad` komplett durch die Pipeline schicken und im Browser testen. Erst wenn das gut aussieht, die übrigen Sequenzen rendern.
 

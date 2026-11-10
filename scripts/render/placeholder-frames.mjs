@@ -26,6 +26,7 @@ import {
 
 /** Frame-Anzahl pro Sequenz (Richtwerte aus docs/flasche.md) */
 const SEQUENCES = {
+  "intro-place": 54,
   "turn-ad": 90,
   "turn-nutrition": 75,
   "zoom-seal": 90,
@@ -45,7 +46,17 @@ const H = Math.round(W / ASPECT);
  * Silhouette als SVG in 400 × 500. `turn` 0–1 = Drehung (Etikett → Rückseite),
  * `zoom` 0–1 = Kamerafahrt auf das Siegel.
  */
-function bottleSvg({ label, frame, total, turn = 0, zoom = 0, adFront = false }) {
+function bottleSvg({
+  label,
+  frame,
+  total,
+  turn = 0,
+  zoom = 0,
+  adFront = false,
+  bottleY = 0,
+  handY = null,
+  handX = 0,
+}) {
   const cx = W / 2;
   const bodyW = 150;
   // Band verschiebt sich mit der Drehung, damit man die Bewegung sieht
@@ -58,7 +69,7 @@ function bottleSvg({ label, frame, total, turn = 0, zoom = 0, adFront = false })
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs><clipPath id="body"><rect x="${cx - bodyW / 2}" y="150" width="${bodyW}" height="300" rx="34"/></clipPath></defs>
-  <g transform="translate(${origin.replace(" ", ",")}) scale(${scale}) translate(${-cx},${-H * 0.6})">
+  <g transform="translate(0,${bottleY}) translate(${origin.replace(" ", ",")}) scale(${scale}) translate(${-cx},${-H * 0.6})">
     <ellipse cx="${cx}" cy="462" rx="${bodyW * 0.55}" ry="12" fill="${INK}" fill-opacity="0.18"/>
     <rect x="${cx - 22}" y="40" width="44" height="26" rx="6" fill="${INK}" fill-opacity="0.75"/>
     <path d="M${cx - 20} 66 L${cx + 20} 66 L${cx + 22} 110 Q${cx + bodyW / 2} 128 ${cx + bodyW / 2} 175 L${cx - bodyW / 2} 175 Q${cx - bodyW / 2} 128 ${cx - 22} 110 Z" fill="${GLASS}"/>
@@ -69,12 +80,37 @@ function bottleSvg({ label, frame, total, turn = 0, zoom = 0, adFront = false })
       <circle cx="${cx + bandOffset + 44}" cy="335" r="12" fill="${INK}" fill-opacity="0.5"/>
     </g>
   </g>
+ ${handY === null ? "" : handSvg(cx + handX, handY)}
   <text x="${cx}" y="${H - 14}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="${INK}">${label} ${counter}</text>
 </svg>`;
 }
 
+/** Grobe Hand-Silhouette, die die Flasche von unten hält */
+function handSvg(x, y) {
+  const fingers = [-48, -24, 0, 24]
+    .map(
+      (dx) =>
+        `<rect x="${x + dx - 2}" y="${y - 70}" width="22" height="80" rx="11" fill="${INK}" fill-opacity="0.55"/>`,
+    )
+    .join("");
+  return `<g>${fingers}<rect x="${x - 60}" y="${y}" width="120" height="${H}" rx="40" fill="${INK}" fill-opacity="0.55"/></g>`;
+}
+
+const easeOut = (t) => 1 - (1 - t) ** 3;
+
 function frameParams(id, frame, total) {
   const t = total > 1 ? frame / (total - 1) : 0;
+  if (id === "intro-place") {
+    // 0–65 %: Hand bringt die Flasche von unten, danach zieht sie sich nach rechts unten zurück
+    const place = Math.min(t / 0.65, 1);
+    const leave = Math.max((t - 0.65) / 0.35, 0);
+    const bottleY = (1 - easeOut(place)) * H;
+    return {
+      bottleY,
+      handY: 360 + bottleY + easeOut(leave) * H * 0.9,
+      handX: easeOut(leave) * 120,
+    };
+  }
   if (id === "turn-ad") return { turn: t };
   if (id === "turn-nutrition") return { turn: t * 0.5 };
   if (id === "zoom-seal") return { zoom: t };
