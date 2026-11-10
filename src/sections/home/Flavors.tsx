@@ -17,7 +17,7 @@ export function Flavors() {
       id={content.id}
       data-scene="flavors"
       style={{ "--flavor-count": flavors.length } as CSSProperties}
-      className="relative z-0 motion-safe:md:h-[calc(var(--flavor-count)*100dvh)]"
+      className="relative z-0 motion-safe:md:h-[calc((var(--flavor-count)+var(--flavor-hold))*100dvh)]"
     >
       <div className="relative motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:overflow-hidden">
         <h2 className="absolute top-0 left-0 z-10 px-gutter pt-8 text-h3 font-bold">

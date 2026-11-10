@@ -252,6 +252,23 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         });
       };
 
+      // Desktop: Sorte aus dem Scroll. Hinter der letzten Sorte liegt eine Haltestrecke.
+      // Vorwärts wechselt die Sorte nach einer halben Strecke, rückwärts schon früher.
+      const hold = readNumberToken("--flavor-hold", 0);
+      const backThreshold = readNumberToken("--flavor-back-threshold", 0.5);
+      const flavorFromScroll = () => {
+        const p = flavorRun.progress * (lastIndex + hold);
+        let t = flavor.target;
+        if (flavorRun.direction >= 0) {
+          while (t < lastIndex && p > t + 0.5) t++;
+        } else {
+          while (t > 0 && p < t - backThreshold) t--;
+        }
+        // Sprünge (z. B. Anker-Link) ohne passende Richtung: auf die nächste Sorte setzen
+        if (Math.abs(p - t) > 1) t = Math.min(Math.max(Math.round(p), 0), lastIndex);
+        return t;
+      };
+
       const inFlavors = () =>
         toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
@@ -276,7 +293,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else if (toNutrition.progress > 0) {
           show({ sequence: "turn-nutrition", progress: toNutrition.progress });
         } else if (inFlavors()) {
-          if (desktop) chooseFlavor(Math.round(flavorRun.progress * lastIndex));
+          if (desktop) chooseFlavor(flavorFromScroll());
           showFlavor();
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });

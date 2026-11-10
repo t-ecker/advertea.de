@@ -134,6 +134,11 @@
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;
 
+  /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
+     wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
+  --flavor-hold: 0.8;
+  --flavor-back-threshold: 0.25;
+
   /* Sortenwechsel: Panel springt in --dur-flavor, Flasche fährt in --dur-flavor-out raus und in
      --dur-flavor-in wieder rein, also kurz nach dem Farbwechsel wieder an ihrem Platz */
   --dur-flavor-out: 220ms;
