@@ -13,6 +13,8 @@ export type StageSource = { still: string } | { sequence: SequenceId; progress: 
 export type BottleStageHandle = {
   /** Zeigt `a`, bei `mix` > 0 überblendet mit `b` (0 = nur a, 1 = nur b). */
   show: (a: StageSource, b?: StageSource, mix?: number) => void;
+  /** Horizontale Bewegungsunschärfe in CSS-Pixeln (0 = aus) */
+  setMotionBlur: (px: number) => void;
 };
 
 type BottleStageProps = {
@@ -44,7 +46,15 @@ export function BottleStage({
     a: { still: fallbackStill },
     mix: 0,
   });
-  const last = useRef({ a: null as Img | null, b: null as Img | null, mix: -1, w: 0, h: 0 });
+  const blur = useRef(0);
+  const last = useRef({
+    a: null as Img | null,
+    b: null as Img | null,
+    mix: -1,
+    blur: 0,
+    w: 0,
+    h: 0,
+  });
 
   const resolve = useCallback(
     (source: StageSource | undefined): Img | null => {
@@ -69,6 +79,7 @@ export function BottleStage({
       imgA === prev.a &&
       imgB === prev.b &&
       mix === prev.mix &&
+      blur.current === prev.blur &&
       canvas.width === prev.w &&
       canvas.height === prev.h
     ) {
@@ -76,9 +87,17 @@ export function BottleStage({
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (imgA) drawContain(ctx, imgA, imgB ? 1 - mix : 1);
-    if (imgB) drawContain(ctx, imgB, mix);
-    last.current = { a: imgA, b: imgB, mix, w: canvas.width, h: canvas.height };
+    const blurPx = blur.current * Math.min(window.devicePixelRatio, 2);
+    if (imgA) drawContain(ctx, imgA, imgB ? 1 - mix : 1, blurPx);
+    if (imgB) drawContain(ctx, imgB, mix, blurPx);
+    last.current = {
+      a: imgA,
+      b: imgB,
+      mix,
+      blur: blur.current,
+      w: canvas.width,
+      h: canvas.height,
+    };
   }, [resolve]);
 
   useImperativeHandle(
@@ -86,6 +105,10 @@ export function BottleStage({
     () => ({
       show: (a, b, mix = 0) => {
         state.current = { a, b, mix: Math.min(Math.max(mix, 0), 1) };
+        draw();
+      },
+      setMotionBlur: (px) => {
+        blur.current = Math.max(0, Math.round(px));
         draw();
       },
     }),

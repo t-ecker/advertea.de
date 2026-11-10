@@ -184,8 +184,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const flavor = { pos: 0, target: 0, label: 0 };
       let flavorTween: gsap.core.Tween | null = null;
       let spin: gsap.core.Timeline | null = null;
-      const spinTurns = readNumberToken("--stage-flavor-spin", 0);
-      const spinShift = readNumberToken("--stage-flavor-shift", 0);
+      const shift = readNumberToken("--stage-flavor-shift", 0);
+      const blurFactor = readNumberToken("--stage-motion-blur", 0);
       const easeIn = easeFromToken("--ease-in");
 
       const segment = (trigger: HTMLElement, start: string, end: string) => {
@@ -211,30 +211,28 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       const showFlavor = () => show({ still: FLAVOR_STILLS[flavor.label] ?? FRONT });
 
-      // Sortenwechsel: Flasche dreht sich schnell, fährt rechts raus, wechselt dort das Etikett
-      // und kommt wieder rein
+      // Sortenwechsel: Flasche fährt rechts raus, wechselt dort das Etikett und kommt wieder rein.
+      // Die Unschärfe folgt der Geschwindigkeit (Strecke pro Frame).
+      let lastX = 0;
+      const motionBlur = () => {
+        const x = ((Number(gsap.getProperty(spinEl, "xPercent")) || 0) / 100) * spinEl.offsetWidth;
+        stage.current?.setMotionBlur(Math.abs(x - lastX) * blurFactor);
+        lastX = x;
+      };
       const spinTo = (target: number) => {
         spin?.kill();
         const half = flavorDuration / 2;
         spin = gsap
-          .timeline()
-          .to(spinEl, {
-            xPercent: spinShift,
-            rotationY: (spinTurns * 360) / 2,
-            duration: half,
-            ease: easeIn,
+          .timeline({
+            onUpdate: motionBlur,
+            onComplete: () => stage.current?.setMotionBlur(0),
           })
+          .to(spinEl, { xPercent: shift, duration: half, ease: easeIn })
           .add(() => {
             flavor.label = target;
             if (inFlavors()) showFlavor();
           })
-          .to(spinEl, {
-            xPercent: 0,
-            rotationY: spinTurns * 360,
-            duration: half,
-            ease: flavorEase,
-          })
-          .set(spinEl, { rotationY: 0 });
+          .to(spinEl, { xPercent: 0, duration: half, ease: flavorEase });
       };
 
       const chooseFlavor = (target: number) => {
@@ -333,6 +331,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         ScrollTrigger.removeEventListener("scrollEnd", leanBack);
         flavorTween?.kill();
         spin?.kill();
+        stage.current?.setMotionBlur(0);
         floatTween.kill();
         cleanup();
       };
@@ -445,7 +444,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         >
           <div ref={poseBox} className="size-full">
             <div ref={leanBox} className="size-full">
-              <div ref={floatBox} className="size-full perspective-(--stage-perspective)">
+              <div ref={floatBox} className="size-full">
                 <div ref={spinBox} className="size-full">
                   <BottleStage
                     ref={stage}

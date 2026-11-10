@@ -134,10 +134,10 @@
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;
 
-  /* Sortenwechsel: Flasche dreht sich (Umdrehungen) und fährt rechts raus (Prozent der Bühne) */
-  --stage-flavor-spin: 2;
+  /* Sortenwechsel: Flasche fährt rechts raus (Prozent der Bühne) und wieder rein.
+     Bewegungsunschärfe: Faktor auf die Strecke pro Frame (0 = aus) */
   --stage-flavor-shift: 120;
-  --stage-perspective: 1600px;
+  --stage-motion-blur: 1.2;
 
   /* Flasche: Schwung beim Scrollen (Grad) und Schweben im Stand (Prozent / Grad) */
   --stage-lean-max: 6;
@@ -161,5 +161,6 @@
     --stage-lean-max: 0;
     --stage-float-y: 0;
     --stage-float-rotation: 0;
+    --stage-motion-blur: 0;
   }
 }
