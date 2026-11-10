@@ -2,12 +2,14 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "accent";
+type Variant = "primary" | "secondary" | "accent" | "onPhoto" | "light";
 
 const variantClass: Record<Variant, string> = {
   primary: "bg-text text-bg",
   secondary: "border border-border bg-surface text-text",
   accent: "bg-accent text-on-accent",
+  onPhoto: "border border-on-photo/40 text-on-photo",
+  light: "bg-on-photo text-text",
 };
 
 // Animiert werden nur scale (Transform) und opacity. Feedback schon beim Drücken (active).

@@ -39,7 +39,7 @@
 
   /* Schriftgrößen: große Stufen enger und mit kleinerer Zeilenhöhe */
   --text-*: initial;
-  --text-display: clamp(3rem, 2rem + 6vw, 8rem);
+  --text-display: clamp(3rem, 2rem + 4.5vw, 6rem);
   --text-display--line-height: 0.92;
   --text-display--letter-spacing: -0.045em;
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
@@ -119,5 +119,6 @@
     --dur-slow: var(--dur-reduced);
     --stagger: 0ms;
     --press-scale: 1;
+    --stage-recede-scale: 1;
   }
 }

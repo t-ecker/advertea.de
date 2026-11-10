@@ -1,3 +1,4 @@
+export { BottleStage, type BottleStageHandle, type StageSource } from "./BottleStage";
 export { SequenceCanvas, type SequenceCanvasHandle } from "./SequenceCanvas";
 export {
   useFrameSequence,

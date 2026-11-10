@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/content/ui";
+import { drawContain, observeCanvasSize } from "./draw";
 import type { FrameSequence } from "./useFrameSequence";
 
 export type SequenceCanvasHandle = {
@@ -42,12 +43,7 @@ export function SequenceCanvas({ sequence, progress = 0, ref, className }: Seque
     if (img === last.img && width === last.w && height === last.h) return;
 
     ctx.clearRect(0, 0, width, height);
-    if (img) {
-      const scale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
-      const w = img.naturalWidth * scale;
-      const h = img.naturalHeight * scale;
-      ctx.drawImage(img, (width - w) / 2, (height - h) / 2, w, h);
-    }
+    if (img) drawContain(ctx, img);
     lastDrawn.current = { img, w: width, h: height };
   }, [sequence]);
 
@@ -74,19 +70,7 @@ export function SequenceCanvas({ sequence, progress = 0, ref, className }: Seque
   // Canvas-Auflösung an Größe und Pixeldichte anpassen
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const dpr = Math.min(window.devicePixelRatio, 2);
-      const box = entry.contentBoxSize[0];
-      const cssW = box?.inlineSize ?? entry.contentRect.width;
-      const cssH = box?.blockSize ?? entry.contentRect.height;
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
-      draw();
-    });
-    observer.observe(canvas);
-    return () => observer.disconnect();
+    return canvas ? observeCanvasSize(canvas, draw) : undefined;
   }, [draw]);
 
   return (

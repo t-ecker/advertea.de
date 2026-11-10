@@ -13,7 +13,8 @@ export const pages = {
   home: {
     path: "/",
     title: "Advertea – Werbung zahlt mit. Du trinkst.",
-    description: "TODO: Beschreibung Startseite",
+    description:
+      "Bio-Cold-Brew-Tee in der Glasflasche für unter 1 €. Möglich machen das Marken, die auf der Flasche werben.",
     heading: "Werbung zahlt mit. Du trinkst.",
     intro: "TODO: Nutzenversprechen",
   },

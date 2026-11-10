@@ -62,9 +62,15 @@ export const home = {
     body: "Nachhaltig trinken soll nicht am Geldbeutel scheitern. Deshalb sparen wir am Preis, nicht an der Qualität.",
     points: [
       { title: "Bio", text: "Tee und Zitronen aus kontrolliert biologischem Anbau." },
-      { title: "Fairtrade", text: "Fair gehandelter Grüntee. Wer pflückt, soll davon leben können." },
+      {
+        title: "Fairtrade",
+        text: "Fair gehandelter Grüntee. Wer pflückt, soll davon leben können.",
+      },
       { title: "Glas, Mehrweg", text: "Die Flasche geht zurück in den Laden. 0,15 € Pfand." },
-      { title: "Klimaneutral bis 2030", text: "Das ist unser Ziel. Wir zeigen offen, wie weit wir sind." },
+      {
+        title: "Klimaneutral bis 2030",
+        text: "Das ist unser Ziel. Wir zeigen offen, wie weit wir sind.",
+      },
     ],
     image: images.homeSustainability,
   },
