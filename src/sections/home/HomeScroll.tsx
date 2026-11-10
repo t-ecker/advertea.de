@@ -407,20 +407,25 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         <style>{"[data-intro-overlay]{display:none}"}</style>
       </noscript>
 
+      {/* Eigene Ebene so hoch wie die Sektionen 1–5: Die Bühne klebt darin und endet mit ihr */}
       <div
-        ref={stageBox}
         data-intro={overlay ? "" : undefined}
-        className="pointer-events-none sticky top-0 z-10 -mb-[45dvh] h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-intro:z-40 data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:-mb-[100dvh] md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
+        className="pointer-events-none absolute inset-0 z-10 data-intro:z-40"
       >
-        <div ref={poseBox} className="size-full">
-          <div ref={leanBox} className="size-full">
-            <div ref={floatBox} className="size-full">
-              <BottleStage
-                ref={stage}
-                sequences={sequences}
-                stills={STILLS}
-                fallbackStill={FRONT}
-              />
+        <div
+          ref={stageBox}
+          className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
+        >
+          <div ref={poseBox} className="size-full">
+            <div ref={leanBox} className="size-full">
+              <div ref={floatBox} className="size-full">
+                <BottleStage
+                  ref={stage}
+                  sequences={sequences}
+                  stills={STILLS}
+                  fallbackStill={FRONT}
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -86,7 +86,10 @@ function bottleSvg({
 </svg>`;
 }
 
-/** Grobe Hand-Silhouette, die die Flasche von unten hält */
+/**
+ * Grobe Hand-Silhouette, die die Flasche hält. Der Arm zeigt in Richtung 4 Uhr
+ * (30° unter der Waagerechten nach rechts), die Finger greifen von dort um die Flasche.
+ */
 function handSvg(x, y) {
   const fingers = [-48, -24, 0, 24]
     .map(
@@ -94,7 +97,9 @@ function handSvg(x, y) {
         `<rect x="${x + dx - 2}" y="${y - 70}" width="22" height="80" rx="11" fill="${INK}" fill-opacity="0.55"/>`,
     )
     .join("");
-  return `<g>${fingers}<rect x="${x - 60}" y="${y}" width="120" height="${H}" rx="40" fill="${INK}" fill-opacity="0.55"/></g>`;
+  const arm = `<rect x="${x - 60}" y="${y}" width="120" height="${H * 1.5}" rx="40" fill="${INK}" fill-opacity="0.55"/>`;
+  // Arm zeigt ohne Drehung nach unten (6 Uhr). -60° dreht ihn auf 4 Uhr.
+  return `<g transform="rotate(-60 ${x} ${y})">${fingers}${arm}</g>`;
 }
 
 const easeOut = (t) => 1 - (1 - t) ** 3;
