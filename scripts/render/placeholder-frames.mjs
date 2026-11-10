@@ -53,6 +53,7 @@ function bottleSvg({
   turn = 0,
   zoom = 0,
   adFront = false,
+  bottleX = 0,
   bottleY = 0,
   handY = null,
   handX = 0,
@@ -69,7 +70,7 @@ function bottleSvg({
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs><clipPath id="body"><rect x="${cx - bodyW / 2}" y="150" width="${bodyW}" height="300" rx="34"/></clipPath></defs>
-  <g transform="translate(0,${bottleY}) translate(${origin.replace(" ", ",")}) scale(${scale}) translate(${-cx},${-H * 0.6})">
+  <g transform="translate(${bottleX},${bottleY}) translate(${origin.replace(" ", ",")}) scale(${scale}) translate(${-cx},${-H * 0.6})">
     <ellipse cx="${cx}" cy="462" rx="${bodyW * 0.55}" ry="12" fill="${INK}" fill-opacity="0.18"/>
     <rect x="${cx - 22}" y="40" width="44" height="26" rx="6" fill="${INK}" fill-opacity="0.75"/>
     <path d="M${cx - 20} 66 L${cx + 20} 66 L${cx + 22} 110 Q${cx + bodyW / 2} 128 ${cx + bodyW / 2} 175 L${cx - bodyW / 2} 175 Q${cx - bodyW / 2} 128 ${cx - 22} 110 Z" fill="${GLASS}"/>
@@ -101,14 +102,19 @@ const easeOut = (t) => 1 - (1 - t) ** 3;
 function frameParams(id, frame, total) {
   const t = total > 1 ? frame / (total - 1) : 0;
   if (id === "intro-place") {
-    // 0–65 %: Hand bringt die Flasche von unten, danach zieht sie sich nach rechts unten zurück
-    const place = Math.min(t / 0.65, 1);
-    const leave = Math.max((t - 0.65) / 0.35, 0);
-    const bottleY = (1 - easeOut(place)) * H;
+    // Hand kommt aus Richtung 4 Uhr (rechts unten), stellt die Flasche ab und zieht sich
+    // in dieselbe Richtung zurück. 0–65 %: bringen, 65–100 %: zurückziehen.
+    const dir = { x: Math.cos(Math.PI / 6), y: Math.sin(Math.PI / 6) };
+    const distance = H * 1.1;
+    const place = 1 - easeOut(Math.min(t / 0.65, 1));
+    const leave = easeOut(Math.max((t - 0.65) / 0.35, 0));
+    const bottleX = dir.x * distance * place;
+    const bottleY = dir.y * distance * place;
     return {
+      bottleX,
       bottleY,
-      handY: 360 + bottleY + easeOut(leave) * H * 0.9,
-      handX: easeOut(leave) * 120,
+      handX: bottleX + dir.x * distance * leave,
+      handY: 360 + bottleY + dir.y * distance * leave,
     };
   }
   if (id === "turn-ad") return { turn: t };
