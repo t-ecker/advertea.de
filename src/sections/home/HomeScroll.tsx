@@ -185,6 +185,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       let flavorTween: gsap.core.Tween | null = null;
       let spin: gsap.core.Timeline | null = null;
       const shift = readNumberToken("--stage-flavor-shift", 0);
+      // Flasche ist kurz nach dem Farbwechsel wieder an ihrem Platz, nur minimal versetzt
+      const outDuration = readDurationToken("--dur-flavor-out", 0.22);
+      const inDuration = readDurationToken("--dur-flavor-in", 0.26);
       const blurFactor = readNumberToken("--stage-motion-blur", 0);
       const easeIn = easeFromToken("--ease-in");
 
@@ -221,18 +224,17 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       };
       const spinTo = (target: number) => {
         spin?.kill();
-        const half = flavorDuration / 2;
         spin = gsap
           .timeline({
             onUpdate: motionBlur,
             onComplete: () => stage.current?.setMotionBlur(0),
           })
-          .to(spinEl, { xPercent: shift, duration: half, ease: easeIn })
+          .to(spinEl, { xPercent: shift, duration: outDuration, ease: easeIn })
           .add(() => {
             flavor.label = target;
             if (inFlavors()) showFlavor();
           })
-          .to(spinEl, { xPercent: 0, duration: half, ease: flavorEase });
+          .to(spinEl, { xPercent: 0, duration: inDuration, ease: flavorEase });
       };
 
       const chooseFlavor = (target: number) => {

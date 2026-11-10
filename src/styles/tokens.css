@@ -134,7 +134,12 @@
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;
 
-  /* Sortenwechsel: Flasche fährt rechts raus (Prozent der Bühne) und wieder rein.
+  /* Sortenwechsel: Panel springt in --dur-flavor, Flasche fährt in --dur-flavor-out raus und in
+     --dur-flavor-in wieder rein, also kurz nach dem Farbwechsel wieder an ihrem Platz */
+  --dur-flavor-out: 220ms;
+  --dur-flavor-in: 260ms;
+
+  /* Flasche fährt rechts raus (Prozent der Bühne) und wieder rein.
      Bewegungsunschärfe: Faktor auf die Strecke pro Frame (0 = aus) */
   --stage-flavor-shift: 120;
   --stage-motion-blur: 1.2;
