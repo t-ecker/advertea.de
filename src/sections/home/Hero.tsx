@@ -6,17 +6,14 @@ const { hero } = home;
 
 /**
  * Sektion 1, aufgebaut wie die Flasche: oben eine Anzeigenfläche, unten „Du trinkst.“
- * Die geneigte Flasche steht auf der Bühne (HomeScroll) vor der Kante zwischen beiden.
+ * Die Anzeige nimmt fast die ganze Höhe ein; die geneigte Flasche (HomeScroll) liegt darüber.
  */
 export function Hero() {
   return (
-    <section
-      data-scene="hero"
-      className="relative z-0 flex min-h-dvh flex-col gap-4 p-gutter md:h-dvh md:min-h-0"
-    >
+    <section data-scene="hero" className="relative z-0 flex min-h-dvh flex-col gap-4 p-gutter">
       <h1 className="sr-only">{hero.headline.join(" ")}</h1>
 
-      <div className="relative h-[40dvh] shrink-0 overflow-hidden rounded-lg md:h-auto md:flex-[1.35]">
+      <div className="relative h-[88dvh] shrink-0 overflow-hidden rounded-lg">
         <Photo image={hero.adImage} fill priority sizes="100vw" className="absolute inset-0" />
         <div className="relative flex h-full flex-col justify-between gap-4 p-5 text-on-photo md:p-8">
           <span className="self-start rounded-sm bg-on-photo px-2 py-1 text-small font-bold tracking-wide text-text uppercase">
