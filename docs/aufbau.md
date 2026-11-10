@@ -7,21 +7,21 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 ## Seiten
 
-| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner | Status |
-| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ----- | ------ |
-| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | –     | offen  |
-| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –     | offen  |
-| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –     | offen  |
-| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –     | offen  |
-| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –     | offen  |
-| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –     | offen  |
-| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –     | offen  |
-| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –     | offen  |
-| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –     | offen  |
-| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –     | offen  |
-| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –     | offen  |
-| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –     | offen  |
-| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –     | offen  |
+| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
+| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
+| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
+| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –       | offen     |
+| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –       | offen     |
+| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –       | offen     |
+| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –       | offen     |
+| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –       | offen     |
+| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –       | offen     |
+| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –       | offen     |
+| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
+| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
+| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –       | offen     |
+| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –       | offen     |
+| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –       | offen     |
 
 **Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
 
@@ -69,9 +69,9 @@ Sieben Sektionen. Desktop: links Text, rechts die Flasche. Die Flasche bleibt re
 
 Zwischen Sektion 5 und 6 verlässt die Flasche den Bildschirm. Wie genau (wegfahren, ausblenden, kleiner werden), entscheidet die Designphase.
 
-### Mobil (Vorschlag, noch nicht entschieden)
+### Mobil (entschieden, 10.11.2026)
 
-In den Notizen als Schwierigkeit markiert: Was passiert mit „links Text, rechts Flasche“ auf dem Handy? Das Mockup zeigt im Hero die Flasche oben und die Headline darunter. Vorschlag für die Sektionen 2–5: Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt darunter durch. Sektion 3 scrollt horizontal per Wisch. Vor dem Bauen mit dem Team bestätigen.
+Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt beim Scrollen darüber. Sobald Text die Flasche überlappt, tritt die Flasche zurück (kleiner, blasser), damit der Text lesbar bleibt. Sektion 3 scrollt horizontal per Wisch.
 
 ## Shop (`/shop`)
 
@@ -136,9 +136,9 @@ Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerkl
 
 Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt annehmen.
 
-- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone)
+- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Bis dahin arbeiten wir mit Platzhalter-Sorten.
 - [ ] Desktop-Navigation
-- [ ] Mobiles Layout der Startseite bestätigen (Vorschlag oben)
+- [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [ ] Wortlaut des Disclaimers aus Folie 139
 - [ ] Werbeformate, Reichweite, Preise
 - [ ] Zahlen für „Warum Werbung“ (Preis mit und ohne Werbung)
@@ -146,5 +146,5 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen
 - [ ] Position und Maße der Werbefläche auf der Flasche
 - [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du)
-- [ ] Texte für alle Sektionen (bis dahin Platzhalter in `src/content/`, als `TODO` markiert)
+- [ ] Texte für alle Sektionen: Claude Code schreibt Entwürfe im Ton aus `docs/marke.md` (keine leeren Platzhalter, keine erfundenen Zahlen). Das Team überarbeitet sie später in `src/content/`.
 - [ ] Render-Modell: Dateiformat und Programm (siehe `docs/flasche.md`)
