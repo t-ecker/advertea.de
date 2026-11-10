@@ -16,6 +16,17 @@
   --color-border: oklch(0.86 0.008 75);
   --color-transparent: transparent;
 
+  /* Fotos: Text auf dunklen Bildflächen, Platzhalter-Fläche */
+  --color-on-photo: oklch(0.975 0.006 85);
+  --color-on-photo-muted: oklch(0.85 0.01 80);
+  --color-photo-placeholder: oklch(0.32 0.012 70);
+
+  /* Sortenfarben: die einzige Sättigung der Seite (Farbe kommt aus dem Produkt) */
+  --color-flavor-zitrone: oklch(0.88 0.18 95);
+  --color-flavor-2: oklch(0.66 0.19 18); /* TODO: Platzhalter-Sorte */
+  --color-flavor-3: oklch(0.78 0.16 60); /* TODO: Platzhalter-Sorte */
+  --color-on-flavor: oklch(0.2 0.008 70);
+
   /* Schriften (Variablen setzt next/font in layout.tsx) */
   --font-*: initial;
   --font-display: var(--font-geist), ui-sans-serif, sans-serif;
@@ -93,6 +104,10 @@
 
   /* Press-Feedback */
   --press-scale: 0.97;
+
+  /* Flaschen-Bühne mobil: Flasche tritt zurück, wenn Text darüber scrollt */
+  --stage-recede-scale: 0.86;
+  --stage-recede-opacity: 0.28;
 
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
