@@ -1,0 +1,104 @@
+/*
+ * Design-Tokens – Phase 1 (Rohbau), siehe docs/design.md.
+ * Alle Werte im Code kommen von hier. Themes in ./themes/ überschreiben sie.
+ * Die Tailwind-Standardwerte sind bewusst gelöscht (`initial`), damit nur Tokens nutzbar sind.
+ */
+
+@theme {
+  /* Farben */
+  --color-*: initial;
+  --color-bg: oklch(0.955 0.006 80);
+  --color-surface: oklch(0.985 0.004 80);
+  --color-text: oklch(0.2 0.008 70);
+  --color-text-muted: oklch(0.46 0.01 70);
+  --color-accent: oklch(0.89 0.16 98);
+  --color-on-accent: oklch(0.2 0.008 70);
+  --color-border: oklch(0.86 0.008 75);
+  --color-transparent: transparent;
+
+  /* Schriften (Variablen setzt next/font in layout.tsx) */
+  --font-*: initial;
+  --font-display: var(--font-geist), ui-sans-serif, sans-serif;
+  --font-body: var(--font-geist), ui-sans-serif, sans-serif;
+
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Schriftgrößen: große Stufen enger und mit kleinerer Zeilenhöhe */
+  --text-*: initial;
+  --text-display: clamp(3rem, 2rem + 6vw, 8rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.005em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-body--letter-spacing: 0em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-small--letter-spacing: 0.005em;
+
+  /* Abstände: Basis-Skala (p-4 = 1rem) plus Sektions- und Rand-Abstände */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
+  --spacing-stack: clamp(1.5rem, 1rem + 2vw, 3rem);
+
+  /* Breiten */
+  --container-*: initial;
+  --container-prose: 40rem;
+  --container-content: 80rem;
+
+  /* Radien */
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Schatten */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px oklch(0.2 0.008 70 / 0.06), 0 2px 8px oklch(0.2 0.008 70 / 0.05);
+  --shadow-md: 0 4px 12px oklch(0.2 0.008 70 / 0.08), 0 16px 40px oklch(0.2 0.008 70 / 0.08);
+
+  /* Motion: Easings */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Motion-Werte, die Tailwind nicht als Namespace kennt. Nutzung: duration-(--dur-fast) */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 400ms;
+  --dur-slow: 900ms;
+  --dur-reduced: 200ms;
+  --stagger: 60ms;
+
+  /* Press-Feedback */
+  --press-scale: 0.97;
+
+  /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
+  --scroll-lerp: 0.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-base: var(--dur-reduced);
+    --dur-slow: var(--dur-reduced);
+    --stagger: 0ms;
+    --press-scale: 1;
+  }
+}
