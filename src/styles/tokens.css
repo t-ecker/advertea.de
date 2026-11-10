@@ -88,6 +88,16 @@
   --ease-*: initial;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Animationen */
+  --animate-*: initial;
+  --animate-spinner: spinner var(--dur-spinner) linear infinite;
+
+  @keyframes spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 /* Motion-Werte, die Tailwind nicht als Namespace kennt. Nutzung: duration-(--dur-fast) */
@@ -115,6 +125,10 @@
 
   /* Intro: Hand stellt die Flasche hin */
   --dur-intro: 1800ms;
+
+  /* Lade-Spinner im Intro. Failsafe: Overlay verschwindet spätestens nach dieser Zeit */
+  --dur-spinner: 900ms;
+  --dur-intro-failsafe: 6000ms;
 
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;

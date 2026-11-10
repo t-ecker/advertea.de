@@ -5,7 +5,14 @@
  */
 export type Pose = { x: number; y: number; scale: number; rotation: number; opacity: number };
 
-export const POSE_KEYS = ["hero", "why", "flavors", "coldBrew", "sustainability", "exit"] as const;
+export const POSE_KEYS = [
+  "hero",
+  "why",
+  "flavors",
+  "coldBrew",
+  "sustainability",
+  "settle",
+] as const;
 export type PoseKey = (typeof POSE_KEYS)[number];
 
 export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
@@ -15,7 +22,8 @@ export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
     flavors: { x: 0, y: desktop ? 2 : 4, scale: desktop ? 1.14 : 1, rotation: 0, opacity: 1 },
     coldBrew: { x: desktop ? 6 : 0, y: 0, scale: 1.02, rotation: 6, opacity: 1 },
     sustainability: { x: desktop ? -4 : 0, y: 0, scale: 1.08, rotation: -2, opacity: 1 },
-    exit: { x: desktop ? -4 : 0, y: -8, scale: 0.9, rotation: -2, opacity: 0 },
+    /** Ende von Sektion 5: zurück auf Normalgröße, danach scrollt die Flasche mit der Seite weg */
+    settle: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
   } satisfies Record<PoseKey, Pose>;
 }
 

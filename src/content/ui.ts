@@ -3,6 +3,7 @@ export const ui = {
   placeholderNote: "TODO: Diese Seite ist noch ein Platzhalter.",
   backHome: "Zur Startseite",
   photoPlaceholder: "Foto folgt:",
+  loader: "Flasche kommt",
   notFound: {
     title: "Seite nicht gefunden",
     heading: "Hier ist nichts.",

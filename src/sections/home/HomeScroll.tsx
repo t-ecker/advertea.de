@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLenis } from "@/components/providers/SmoothScroll";
 import {
   BottleStage,
   stillUrl,
@@ -11,6 +12,8 @@ import {
   type StageSource,
 } from "@/components/bottle";
 import { flavors } from "@/content/flavors";
+import { ui } from "@/content/ui";
+import { cn } from "@/lib/cn";
 import { easeFromToken } from "@/lib/ease";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -30,10 +33,17 @@ const LEAN_VELOCITY = 2500;
 
 type IntroState = "pending" | "playing" | "done";
 
+/** Intro nur beim echten Laden der Seite, nicht nach Navigation innerhalb der Seite */
+let introPlayed = false;
+
+/** Tasten, die scrollen würden */
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+
 /**
  * Bühne und Scroll-Choreografie der Startseite (docs/aufbau.md, docs/flasche.md).
  * Desktop: Flasche rechts fixiert. Mobil: Flasche klebt oben, Text scrollt darüber und die
- * Flasche tritt zurück. Beim Laden stellt eine Hand die Flasche in den Hero (intro-place).
+ * Flasche tritt zurück. Beim Laden stellt eine Hand die Flasche an ihre aktuelle Position
+ * (intro-place), der Rest der Seite liegt so lange unter einem hellen Overlay.
  * Reduced Motion: kein Intro, Standbilder mit kurzer Überblendung.
  */
 export function HomeScroll({ children }: { children: ReactNode }) {
@@ -43,7 +53,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const leanBox = useRef<HTMLDivElement>(null);
   const floatBox = useRef<HTMLDivElement>(null);
   const stage = useRef<BottleStageHandle>(null);
-  const intro = useRef<IntroState>("pending");
+  const intro = useRef<IntroState>(introPlayed ? "done" : "pending");
+  const [overlay, setOverlay] = useState(() => !introPlayed);
+  const lenis = useLenis();
   const renderRef = useRef<() => void>(() => {});
   const reduced = useReducedMotion();
   const [loadRest, setLoadRest] = useState(false);
@@ -181,8 +193,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
       const toNutrition = segment(coldBrew, "top bottom", arrive);
       const toSeal = segment(sustainability, "top bottom", arrive);
-      // Sektion 5 hält 50 dvh an. In der zweiten Hälfte verlässt die Flasche die Bühne, vor dem FAQ.
-      const exit = segment(sustainability, "top -25%", "top -50%");
+      // Sektion 5 hält 50 dvh an. In der zweiten Hälfte schrumpft die Flasche auf Normalgröße.
+      const settle = segment(sustainability, "top -25%", "top -50%");
 
       const placeTrack = () => {
         if (!desktop) return;
@@ -218,8 +230,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
       function render() {
-        if (exit.progress > 0) {
-          applyPose(mixPose(P.sustainability, P.exit, exit.progress));
+        if (settle.progress > 0) {
+          applyPose(mixPose(P.sustainability, P.settle, settle.progress));
         } else if (toSeal.progress > 0) {
           applyPose(mixPose(P.coldBrew, P.sustainability, toSeal.progress));
         } else if (toNutrition.progress > 0) {
@@ -229,6 +241,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else {
           applyPose(mixPose(P.hero, P.why, toAd.progress));
         }
+
+        // Während des Intros zeichnet das Intro selbst, die Pose gilt trotzdem
+        if (intro.current !== "done") return;
 
         if (toSeal.progress > 0) {
           show({ sequence: "zoom-seal", progress: toSeal.progress });
@@ -240,13 +255,11 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
         } else if (toAd.progress > 0) {
-          intro.current = "done";
           setLoadRest(true);
           show({ sequence: "turn-ad", progress: toAd.progress });
-        } else if (intro.current === "done") {
+        } else {
           show({ still: FRONT });
         }
-        // Sonst läuft gerade das Intro und zeichnet selbst
       }
 
       // Schwung: Flasche lehnt sich in die Scrollrichtung und federt zurück
@@ -266,8 +279,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           },
         }),
       );
-      const settle = () => leanTo(0);
-      ScrollTrigger.addEventListener("scrollEnd", settle);
+      const leanBack = () => leanTo(0);
+      ScrollTrigger.addEventListener("scrollEnd", leanBack);
 
       // Schweben im Stand
       const floatTween = gsap.to(floatEl, {
@@ -286,14 +299,12 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       };
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
 
-      // Mitten auf der Seite geladen: kein Intro
-      if (window.scrollY > 0) intro.current = "done";
       renderRef.current = render;
       render();
 
       return () => {
         track.removeEventListener("scroll", onSwipe);
-        ScrollTrigger.removeEventListener("scrollEnd", settle);
+        ScrollTrigger.removeEventListener("scrollEnd", leanBack);
         flavorTween?.kill();
         floatTween.kill();
         cleanup();
@@ -306,19 +317,26 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     };
   }, [reduced]);
 
-  // Intro: Hand stellt die Flasche in den Hero. Zeitgesteuert, einmal pro Seitenaufruf.
+  // Intro: Hand stellt die Flasche an ihre Position. Zeitgesteuert, einmal pro Seitenaufruf.
   useEffect(() => {
     if (reduced) {
+      // Overlay ist per CSS (motion-reduce) ausgeblendet
       intro.current = "done";
+      introPlayed = true;
       return;
     }
     if (intro.current !== "pending") return;
 
+    const finish = () => {
+      intro.current = "done";
+      introPlayed = true;
+      renderRef.current();
+      setOverlay(false);
+    };
+
     if (!introSeq.ready) {
       const timeout = window.setTimeout(() => {
-        if (intro.current !== "pending") return;
-        intro.current = "done";
-        renderRef.current();
+        if (intro.current === "pending") finish();
       }, INTRO_TIMEOUT_MS);
       return () => window.clearTimeout(timeout);
     }
@@ -333,10 +351,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         if (intro.current !== "playing") return;
         stage.current?.show({ sequence: "intro-place", progress: progress.value });
       },
-      onComplete: () => {
-        if (intro.current === "playing") intro.current = "done";
-        renderRef.current();
-      },
+      onComplete: finish,
     });
     return () => {
       tween.kill();
@@ -345,11 +360,57 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     };
   }, [reduced, introSeq.ready]);
 
+  // Während des Intros nicht scrollen
+  useEffect(() => {
+    if (!overlay || reduced) return;
+    lenis?.stop();
+    const block = (event: Event) => {
+      if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return;
+      event.preventDefault();
+    };
+    const options = { passive: false } as const;
+    window.addEventListener("wheel", block, options);
+    window.addEventListener("touchmove", block, options);
+    window.addEventListener("keydown", block);
+    return () => {
+      lenis?.start();
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", block);
+    };
+  }, [overlay, reduced, lenis]);
+
   return (
     <div ref={root} className="relative isolate">
       <div
+        data-intro-overlay
+        aria-hidden={!overlay}
+        className={cn(
+          "fixed inset-0 z-30 flex items-end justify-center bg-surface pb-12 transition-opacity duration-(--dur-slow) ease-out motion-reduce:hidden",
+          overlay ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+      >
+        <p role="status" className="flex items-center gap-3 text-small text-text-muted">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5 animate-spinner"
+            aria-hidden="true"
+            fill="none"
+          >
+            <circle cx="12" cy="12" r="9" className="stroke-border" strokeWidth="2" />
+            <path d="M21 12a9 9 0 0 0-9-9" className="stroke-text" strokeWidth="2" />
+          </svg>
+          {overlay && ui.loader}
+        </p>
+      </div>
+      <noscript>
+        <style>{"[data-intro-overlay]{display:none}"}</style>
+      </noscript>
+
+      <div
         ref={stageBox}
-        className="pointer-events-none sticky top-0 z-10 -mb-[45dvh] h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:-mb-[100dvh] md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
+        data-intro={overlay ? "" : undefined}
+        className="pointer-events-none sticky top-0 z-10 -mb-[45dvh] h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-intro:z-40 data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:-mb-[100dvh] md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
       >
         <div ref={poseBox} className="size-full">
           <div ref={leanBox} className="size-full">
