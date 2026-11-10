@@ -116,6 +116,16 @@
   /* Intro: Hand stellt die Flasche hin */
   --dur-intro: 1800ms;
 
+  /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
+  --dur-flavor: 650ms;
+
+  /* Flasche: Schwung beim Scrollen (Grad) und Schweben im Stand (Prozent / Grad) */
+  --stage-lean-max: 6;
+  --stage-float-y: 1.6;
+  --stage-float-rotation: 1.4;
+  --dur-float: 3200ms;
+  --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -128,5 +138,8 @@
     --press-scale: 1;
     --stage-recede-scale: 1;
     --stage-hero-tilt: 0;
+    --stage-lean-max: 0;
+    --stage-float-y: 0;
+    --stage-float-rotation: 0;
   }
 }

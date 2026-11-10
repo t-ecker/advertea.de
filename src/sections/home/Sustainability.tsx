@@ -7,7 +7,7 @@ const { sustainability: content } = home;
 /** Sektion 5. Kamera fährt auf das Bio-Siegel (zoom-seal). */
 export function Sustainability() {
   return (
-    <SceneText id={content.id} scene="sustainability" image={content.image}>
+    <SceneText id={content.id} scene="sustainability" image={content.image} hold>
       <Heading level={2}>{content.heading}</Heading>
       <p className="text-lead text-text-muted">{content.body}</p>
       <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">

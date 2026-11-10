@@ -11,8 +11,10 @@ import {
   type StageSource,
 } from "@/components/bottle";
 import { flavors } from "@/content/flavors";
+import { easeFromToken } from "@/lib/ease";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { mixPose, poses, type Pose } from "./poses";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,8 +25,8 @@ const STILLS = [FRONT, AD, ...FLAVOR_STILLS];
 const DESKTOP = "(min-width: 48rem)";
 /** Ohne Intro-Frames nach dieser Zeit direkt das Standbild zeigen */
 const INTRO_TIMEOUT_MS = 1200;
-/** Anteil der Drehung zur Werbefläche, in dem sich die Flasche aufrichtet */
-const STRAIGHTEN_SHARE = 0.4;
+/** Scrollgeschwindigkeit (px/s), bei der die Flasche voll in den Schwung kippt */
+const LEAN_VELOCITY = 2500;
 
 type IntroState = "pending" | "playing" | "done";
 
@@ -37,7 +39,9 @@ type IntroState = "pending" | "playing" | "done";
 export function HomeScroll({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const stageBox = useRef<HTMLDivElement>(null);
-  const tiltBox = useRef<HTMLDivElement>(null);
+  const poseBox = useRef<HTMLDivElement>(null);
+  const leanBox = useRef<HTMLDivElement>(null);
+  const floatBox = useRef<HTMLDivElement>(null);
   const stage = useRef<BottleStageHandle>(null);
   const intro = useRef<IntroState>("pending");
   const renderRef = useRef<() => void>(() => {});
@@ -68,8 +72,11 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const coldBrew = scene("cold-brew");
     const sustainability = scene("sustainability");
     const track = el.querySelector<HTMLElement>("[data-flavor-track]");
-    const tilt = tiltBox.current;
-    if (!why || !flavorScene || !coldBrew || !sustainability || !track || !tilt) return;
+    const poseEl = poseBox.current;
+    const leanEl = leanBox.current;
+    const floatEl = floatBox.current;
+    if (!why || !flavorScene || !coldBrew || !sustainability || !track) return;
+    if (!poseEl || !leanEl || !floatEl) return;
 
     const show = (a: StageSource, b?: StageSource, mix?: number) => stage.current?.show(a, b, mix);
     const mm = gsap.matchMedia();
@@ -81,10 +88,15 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const heroShift = desktop ? 0 : readNumberToken("--stage-hero-shift-mobile", 0);
       const triggers: ScrollTrigger[] = [];
 
-      const pose = (straighten: number) => {
-        const k = 1 - Math.min(Math.max(straighten, 0), 1);
-        gsap.set(tilt, { rotation: heroTilt * k, xPercent: heroShift * k });
-      };
+      const P = poses(desktop, heroTilt, heroShift);
+      const applyPose = (pose: Pose) =>
+        gsap.set(poseEl, {
+          xPercent: pose.x,
+          yPercent: pose.y,
+          scale: pose.scale,
+          rotation: pose.rotation,
+          opacity: pose.opacity,
+        });
 
       // Mobil: Flasche tritt zurück, solange Text darüber liegt
       if (!desktop) {
@@ -105,7 +117,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       }
 
       const cleanup = () => {
-        gsap.set([track, tilt], { clearProps: "transform" });
+        gsap.set([track, poseEl, leanEl, floatEl], { clearProps: "transform,opacity" });
         stageBox.current?.removeAttribute("data-receded");
         triggers.forEach((trigger) => trigger.kill());
       };
@@ -145,14 +157,18 @@ export function HomeScroll({ children }: { children: ReactNode }) {
             }),
           );
         });
-        pose(0);
+        applyPose({ ...P.why, x: 0, scale: 1 });
         show({ still: FRONT });
         renderRef.current = () => {};
         return cleanup;
       }
 
       const lastIndex = Math.max(FLAVOR_STILLS.length - 1, 0);
-      let flavorPos = 0;
+      const flavorEase = easeFromToken("--ease-out");
+      const flavorDuration = readDurationToken("--dur-flavor", 0.65);
+      // Angezeigte Sorten-Position (Kommazahl) und Ziel (ganze Sorte)
+      const flavor = { pos: 0, target: 0 };
+      let flavorTween: gsap.core.Tween | null = null;
 
       const segment = (trigger: HTMLElement, start: string, end: string) => {
         const st = ScrollTrigger.create({ trigger, start, end, onUpdate: render });
@@ -165,25 +181,62 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
       const toNutrition = segment(coldBrew, "top bottom", arrive);
       const toSeal = segment(sustainability, "top bottom", arrive);
+      // Sektion 5 hält 50 dvh an. In der zweiten Hälfte verlässt die Flasche die Bühne, vor dem FAQ.
+      const exit = segment(sustainability, "top -25%", "top -50%");
+
+      const placeTrack = () => {
+        if (!desktop) return;
+        const parent = track.parentElement;
+        const distance = parent ? Math.max(track.scrollWidth - parent.clientWidth, 0) : 0;
+        gsap.set(track, { x: lastIndex > 0 ? -(flavor.pos / lastIndex) * distance : 0 });
+      };
+
+      const showFlavor = () => {
+        const index = Math.min(Math.floor(flavor.pos), lastIndex);
+        const a = FLAVOR_STILLS[index] ?? FRONT;
+        const b = FLAVOR_STILLS[index + 1] ?? a;
+        show({ still: a }, { still: b }, flavor.pos - index);
+      };
+
+      // Desktop: Scroll wählt die Sorte, der Wechsel selbst ist ein kurzer, gezielter Sprung
+      const goToFlavor = (target: number) => {
+        if (target === flavor.target) return;
+        flavor.target = target;
+        flavorTween?.kill();
+        flavorTween = gsap.to(flavor, {
+          pos: target,
+          duration: flavorDuration,
+          ease: flavorEase,
+          onUpdate: () => {
+            placeTrack();
+            if (inFlavors()) showFlavor();
+          },
+        });
+      };
+
+      const inFlavors = () =>
+        toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
       function render() {
-        pose(toAd.progress / STRAIGHTEN_SHARE + (backFromAd.progress > 0 ? 1 : 0));
+        if (exit.progress > 0) {
+          applyPose(mixPose(P.sustainability, P.exit, exit.progress));
+        } else if (toSeal.progress > 0) {
+          applyPose(mixPose(P.coldBrew, P.sustainability, toSeal.progress));
+        } else if (toNutrition.progress > 0) {
+          applyPose(mixPose(P.flavors, P.coldBrew, toNutrition.progress));
+        } else if (backFromAd.progress > 0) {
+          applyPose(mixPose(P.why, P.flavors, backFromAd.progress));
+        } else {
+          applyPose(mixPose(P.hero, P.why, toAd.progress));
+        }
 
         if (toSeal.progress > 0) {
           show({ sequence: "zoom-seal", progress: toSeal.progress });
         } else if (toNutrition.progress > 0) {
           show({ sequence: "turn-nutrition", progress: toNutrition.progress });
-        } else if (flavorRun.progress > 0 || backFromAd.progress >= 1) {
-          if (desktop) {
-            flavorPos = flavorRun.progress * lastIndex;
-            const parent = track?.parentElement;
-            const distance = parent ? Math.max(track.scrollWidth - parent.clientWidth, 0) : 0;
-            gsap.set(track, { x: -flavorRun.progress * distance });
-          }
-          const index = Math.min(Math.floor(flavorPos), lastIndex);
-          const a = FLAVOR_STILLS[index] ?? FRONT;
-          const b = FLAVOR_STILLS[index + 1] ?? a;
-          show({ still: a }, { still: b }, flavorPos - index);
+        } else if (inFlavors()) {
+          if (desktop) goToFlavor(Math.round(flavorRun.progress * lastIndex));
+          showFlavor();
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
         } else if (toAd.progress > 0) {
@@ -196,9 +249,39 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         // Sonst läuft gerade das Intro und zeichnet selbst
       }
 
+      // Schwung: Flasche lehnt sich in die Scrollrichtung und federt zurück
+      const leanMax = readNumberToken("--stage-lean-max", 0);
+      const leanTo = gsap.quickTo(leanEl, "rotation", {
+        duration: readDurationToken("--dur-slow", 0.9),
+        ease: easeFromToken("--ease-out"),
+      });
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const v = Math.max(Math.min(self.getVelocity() / LEAN_VELOCITY, 1), -1);
+            leanTo(v * leanMax);
+          },
+        }),
+      );
+      const settle = () => leanTo(0);
+      ScrollTrigger.addEventListener("scrollEnd", settle);
+
+      // Schweben im Stand
+      const floatTween = gsap.to(floatEl, {
+        yPercent: -readNumberToken("--stage-float-y", 0),
+        rotation: readNumberToken("--stage-float-rotation", 0),
+        duration: readDurationToken("--dur-float", 3.2),
+        ease: easeFromToken("--ease-float"),
+        yoyo: true,
+        repeat: -1,
+      });
+
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;
-        flavorPos = max > 0 ? (track.scrollLeft / max) * lastIndex : 0;
+        flavor.pos = max > 0 ? (track.scrollLeft / max) * lastIndex : 0;
         render();
       };
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
@@ -210,6 +293,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       return () => {
         track.removeEventListener("scroll", onSwipe);
+        ScrollTrigger.removeEventListener("scrollEnd", settle);
+        flavorTween?.kill();
+        floatTween.kill();
         cleanup();
       };
     });
@@ -265,8 +351,17 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         ref={stageBox}
         className="pointer-events-none sticky top-0 z-10 -mb-[45dvh] h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:-mb-[100dvh] md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
       >
-        <div ref={tiltBox} className="size-full">
-          <BottleStage ref={stage} sequences={sequences} stills={STILLS} fallbackStill={FRONT} />
+        <div ref={poseBox} className="size-full">
+          <div ref={leanBox} className="size-full">
+            <div ref={floatBox} className="size-full">
+              <BottleStage
+                ref={stage}
+                sequences={sequences}
+                stills={STILLS}
+                fallbackStill={FRONT}
+              />
+            </div>
+          </div>
         </div>
       </div>
       {children}
