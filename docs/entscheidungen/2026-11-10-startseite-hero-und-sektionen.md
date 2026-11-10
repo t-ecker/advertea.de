@@ -13,9 +13,11 @@
 - **Bühnen-Technik:** Die Bühne liegt in einer absoluten Ebene so hoch wie die Sektionen 1–5 und klebt darin (`sticky`). Nicht mit negativem `margin-bottom` lösen: Sticky begrenzt über die Margin-Box, die Flasche bliebe dann eine Bildschirmhöhe zu lang stehen (Fehler über dem FAQ). Hero und Sortiment liegen immer unter der Flasche.
 
 - **Bewegung der Flasche:** drei Ebenen übereinander. Pose pro Sektion (`src/sections/home/poses.ts`, an Scroll gekoppelt), Schwung je nach Scrollgeschwindigkeit (`--stage-lean-max`) und Schweben im Stand (`--stage-float-*`, `--dur-float`). Bei Reduced Motion keine davon.
-- **Sortenwechsel:** Der Scroll wählt die Sorte, der Wechsel ist ein kurzer Sprung (`--dur-flavor`, `--ease-out`). Kein ScrollTrigger-Snap, weil er mit Lenis kollidiert.
+- **Sortenwechsel:** Der Scroll (Desktop) bzw. der Wisch (mobil) wählt die Sorte. Beim Wechsel dreht sich die Flasche sehr schnell (`--stage-flavor-spin` Umdrehungen), fährt rechts raus (`--stage-flavor-shift`), wechselt außerhalb des Bildes das Etikett und kommt wieder rein. Desktop: Das Panel springt gleichzeitig zur nächsten Sorte (`--dur-flavor`). Kein ScrollTrigger-Snap, weil er mit Lenis kollidiert.
 - **Ende der Flasche:** Sektion 5 hält 50 dvh an. In der zweiten Hälfte schrumpft die Flasche auf Normalgröße, danach scrollt sie mit der Sektion aus dem Bild. Sie blendet nicht aus.
 - **Easings in GSAP:** `easeFromToken()` (`src/lib/ease.ts`) baut aus den cubic-bezier-Tokens eine CustomEase. So nutzen CSS und GSAP dieselben Kurven.
+
+- **Intro-Platzhalter:** `intro-place` nutzt schon das echte Standbild (gleiches Format, letztes Frame = Standbild). Nur die Hand ist Platzhalter.
 
 ## Grund
 

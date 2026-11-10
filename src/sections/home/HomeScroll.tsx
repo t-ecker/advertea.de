@@ -52,6 +52,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const poseBox = useRef<HTMLDivElement>(null);
   const leanBox = useRef<HTMLDivElement>(null);
   const floatBox = useRef<HTMLDivElement>(null);
+  const spinBox = useRef<HTMLDivElement>(null);
   const stage = useRef<BottleStageHandle>(null);
   const intro = useRef<IntroState>(introPlayed ? "done" : "pending");
   const [overlay, setOverlay] = useState(() => !introPlayed);
@@ -87,8 +88,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const poseEl = poseBox.current;
     const leanEl = leanBox.current;
     const floatEl = floatBox.current;
+    const spinEl = spinBox.current;
     if (!why || !flavorScene || !coldBrew || !sustainability || !track) return;
-    if (!poseEl || !leanEl || !floatEl) return;
+    if (!poseEl || !leanEl || !floatEl || !spinEl) return;
 
     const show = (a: StageSource, b?: StageSource, mix?: number) => stage.current?.show(a, b, mix);
     const mm = gsap.matchMedia();
@@ -129,7 +131,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       }
 
       const cleanup = () => {
-        gsap.set([track, poseEl, leanEl, floatEl], { clearProps: "transform,opacity" });
+        gsap.set([track, poseEl, leanEl, floatEl, spinEl], { clearProps: "transform,opacity" });
         stageBox.current?.removeAttribute("data-receded");
         triggers.forEach((trigger) => trigger.kill());
       };
@@ -178,9 +180,13 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const lastIndex = Math.max(FLAVOR_STILLS.length - 1, 0);
       const flavorEase = easeFromToken("--ease-out");
       const flavorDuration = readDurationToken("--dur-flavor", 0.65);
-      // Angezeigte Sorten-Position (Kommazahl) und Ziel (ganze Sorte)
-      const flavor = { pos: 0, target: 0 };
+      // pos: Position des Panel-Tracks (Kommazahl), target: gewählte Sorte, label: gezeigtes Etikett
+      const flavor = { pos: 0, target: 0, label: 0 };
       let flavorTween: gsap.core.Tween | null = null;
+      let spin: gsap.core.Timeline | null = null;
+      const spinTurns = readNumberToken("--stage-flavor-spin", 0);
+      const spinShift = readNumberToken("--stage-flavor-shift", 0);
+      const easeIn = easeFromToken("--ease-in");
 
       const segment = (trigger: HTMLElement, start: string, end: string) => {
         const st = ScrollTrigger.create({ trigger, start, end, onUpdate: render });
@@ -203,26 +209,46 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         gsap.set(track, { x: lastIndex > 0 ? -(flavor.pos / lastIndex) * distance : 0 });
       };
 
-      const showFlavor = () => {
-        const index = Math.min(Math.floor(flavor.pos), lastIndex);
-        const a = FLAVOR_STILLS[index] ?? FRONT;
-        const b = FLAVOR_STILLS[index + 1] ?? a;
-        show({ still: a }, { still: b }, flavor.pos - index);
+      const showFlavor = () => show({ still: FLAVOR_STILLS[flavor.label] ?? FRONT });
+
+      // Sortenwechsel: Flasche dreht sich schnell, fährt rechts raus, wechselt dort das Etikett
+      // und kommt wieder rein
+      const spinTo = (target: number) => {
+        spin?.kill();
+        const half = flavorDuration / 2;
+        spin = gsap
+          .timeline()
+          .to(spinEl, {
+            xPercent: spinShift,
+            rotationY: (spinTurns * 360) / 2,
+            duration: half,
+            ease: easeIn,
+          })
+          .add(() => {
+            flavor.label = target;
+            if (inFlavors()) showFlavor();
+          })
+          .to(spinEl, {
+            xPercent: 0,
+            rotationY: spinTurns * 360,
+            duration: half,
+            ease: flavorEase,
+          })
+          .set(spinEl, { rotationY: 0 });
       };
 
-      // Desktop: Scroll wählt die Sorte, der Wechsel selbst ist ein kurzer, gezielter Sprung
-      const goToFlavor = (target: number) => {
+      const chooseFlavor = (target: number) => {
         if (target === flavor.target) return;
         flavor.target = target;
+        spinTo(target);
+        if (!desktop) return;
+        // Desktop: Scroll wählt die Sorte, das Panel springt kurz und gezielt
         flavorTween?.kill();
         flavorTween = gsap.to(flavor, {
           pos: target,
           duration: flavorDuration,
           ease: flavorEase,
-          onUpdate: () => {
-            placeTrack();
-            if (inFlavors()) showFlavor();
-          },
+          onUpdate: placeTrack,
         });
       };
 
@@ -250,7 +276,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else if (toNutrition.progress > 0) {
           show({ sequence: "turn-nutrition", progress: toNutrition.progress });
         } else if (inFlavors()) {
-          if (desktop) goToFlavor(Math.round(flavorRun.progress * lastIndex));
+          if (desktop) chooseFlavor(Math.round(flavorRun.progress * lastIndex));
           showFlavor();
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
@@ -295,7 +321,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;
         flavor.pos = max > 0 ? (track.scrollLeft / max) * lastIndex : 0;
-        render();
+        chooseFlavor(Math.round(flavor.pos));
       };
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
 
@@ -306,6 +332,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         track.removeEventListener("scroll", onSwipe);
         ScrollTrigger.removeEventListener("scrollEnd", leanBack);
         flavorTween?.kill();
+        spin?.kill();
         floatTween.kill();
         cleanup();
       };
@@ -381,7 +408,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   }, [overlay, reduced, lenis]);
 
   return (
-    <div ref={root} className="relative isolate">
+    <div ref={root} className="relative isolate overflow-x-clip">
       <div
         data-intro-overlay
         aria-hidden={!overlay}
@@ -418,13 +445,15 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         >
           <div ref={poseBox} className="size-full">
             <div ref={leanBox} className="size-full">
-              <div ref={floatBox} className="size-full">
-                <BottleStage
-                  ref={stage}
-                  sequences={sequences}
-                  stills={STILLS}
-                  fallbackStill={FRONT}
-                />
+              <div ref={floatBox} className="size-full perspective-(--stage-perspective)">
+                <div ref={spinBox} className="size-full">
+                  <BottleStage
+                    ref={stage}
+                    sequences={sequences}
+                    stills={STILLS}
+                    fallbackStill={FRONT}
+                  />
+                </div>
               </div>
             </div>
           </div>

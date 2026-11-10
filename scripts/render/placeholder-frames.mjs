@@ -174,6 +174,55 @@ async function writeStills() {
   console.log(`✓ stills: ${flavors.length * 2} Bilder`);
 }
 
+/**
+ * Intro mit dem echten Standbild der Flasche statt der Silhouette. Gleiches Bildformat wie das
+ * Standbild, letztes Frame = Standbild. Nur die Hand ist Platzhalter.
+ */
+async function writeIntro(id, total) {
+  const stillFile = path.join(BOTTLE_DIR, "stills", `front-${flavors[0].slug}.webp`);
+  const still = await sharp(stillFile).png().toBuffer();
+  const meta = await sharp(still).metadata();
+  const href = `data:image/png;base64,${still.toString("base64")}`;
+  // Koordinaten in 400er-Breite, Höhe nach Seitenverhältnis des Standbilds
+  const w = 400;
+  const h = (w * meta.height) / meta.width;
+  // Griffpunkt der Hand am unteren Flaschenkörper (rechts unten), relativ zum Standbild
+  const grip = { x: w * 0.57, y: h * 0.72 };
+  const dir = { x: Math.cos(Math.PI / 6), y: Math.sin(Math.PI / 6) };
+  const distance = h * 1.1;
+
+  const outDir = path.join(BOTTLE_DIR, id);
+  await resetDir(outDir);
+  const counts = {};
+  for (const width of TIERS) {
+    const tierDir = path.join(outDir, String(width));
+    await mkdir(tierDir, { recursive: true });
+    const frames = Array.from({ length: total }, (_, i) => i);
+    await pool(frames, os.availableParallelism(), (frame) => {
+      const t = total > 1 ? frame / (total - 1) : 0;
+      const place = 1 - easeOut(Math.min(t / 0.65, 1));
+      const leave = easeOut(Math.max((t - 0.65) / 0.35, 0));
+      const bx = dir.x * distance * place;
+      const by = dir.y * distance * place;
+      const hand =
+        leave >= 1
+          ? ""
+          : handSvg(grip.x + bx + dir.x * distance * leave, grip.y + by + dir.y * distance * leave);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <image x="${bx}" y="${by}" width="${w}" height="${h}" href="${href}" xlink:href="${href}"/>
+  ${hand}
+</svg>`;
+      return sharp(Buffer.from(svg), { density: (72 * width) / w })
+        .resize({ width })
+        .webp(WEBP)
+        .toFile(path.join(tierDir, frameName(frame)));
+    });
+    counts[width] = total;
+  }
+  await writeManifest(outDir, counts);
+  console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px (mit echtem Standbild)`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all");
@@ -186,7 +235,8 @@ async function main() {
       console.error(`Unbekannte Sequenz: ${id}. Bekannt: ${Object.keys(SEQUENCES).join(", ")}`);
       process.exit(1);
     }
-    await writeSequence(id, total);
+    if (id === "intro-place") await writeIntro(id, total);
+    else await writeSequence(id, total);
   }
   if (all || requested.length === 0) await writeStills();
 }
