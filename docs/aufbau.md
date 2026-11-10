@@ -23,6 +23,8 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 | `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –     | offen  |
 | `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –     | offen  |
 
+**Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
+
 Optionale Funktion: **Kampagnen-Check** auf `/werbekunden` (siehe unten).
 
 Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Designphase (siehe `docs/design.md`) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.

@@ -87,6 +87,10 @@
   --dur-reduced: 200ms;
   --stagger: 60ms;
 
+  /* Fokus-Ring */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
   /* Press-Feedback */
   --press-scale: 0.97;
 
