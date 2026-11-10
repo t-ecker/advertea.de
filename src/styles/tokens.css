@@ -123,6 +123,8 @@
   /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
   --stage-hero-tilt: -9;
   --stage-hero-shift-mobile: 22;
+  /* Hero: Abstand der Anzeige zum unteren Rand, damit die Flasche unten übersteht */
+  --hero-bottle-overhang: 8dvh;
 
   /* Intro: Hand stellt die Flasche hin */
   --dur-intro: 1800ms;
