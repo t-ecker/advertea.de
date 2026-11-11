@@ -1,5 +1,6 @@
 import { home } from "@/content/home";
 import { HeroBottle } from "./HeroBottle";
+import { HeroBottleSize } from "./HeroBottleSize";
 
 const { hero } = home;
 
@@ -14,17 +15,18 @@ export function Hero() {
   return (
     <section
       data-scene="hero"
-      className="relative z-0 flex min-h-dvh flex-col items-center justify-center pt-16"
+      className="relative z-0 flex min-h-dvh flex-col items-center justify-center py-24"
     >
+      <HeroBottleSize />
       <h1 className="sr-only">{hero.headline.join(" ")}</h1>
       <div className="w-(--hero-bottle-width) font-display text-hero font-bold">
-        <p aria-hidden="true" className="mb-(--hero-gap-top) pl-(--hero-word-start)">
+        <p aria-hidden="true" className="mb-(--hero-gap) pl-(--hero-word-start)">
           {hero.headline[0]}
         </p>
         <HeroBottle />
         <p
           aria-hidden="true"
-          className="mt-(--hero-gap-bottom) pr-[calc(100%-var(--hero-word-end))] text-right"
+          className="mt-(--hero-gap) pr-[calc(100%-var(--hero-word-end))] text-right"
         >
           {hero.headline[1]}
         </p>

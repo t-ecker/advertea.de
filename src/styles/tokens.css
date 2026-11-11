@@ -120,13 +120,24 @@
   /* Press-Feedback */
   --press-scale: 0.97;
 
-  /* Hero: liegende Flasche (hero-liegend.png). Der Schriftzug „ADVERTEA“ reicht im Bild von
-     --hero-word-start bis --hero-word-end der Bildbreite, daran richten sich die Zeilen aus. */
-  --hero-bottle-width: 89vw;
-  --hero-word-start: 14.2%;
-  --hero-word-end: 67%;
-  --hero-gap-top: 2.5rem;
-  --hero-gap-bottom: 0rem;
+  /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804). Der Schriftzug „ADVERTEA“ reicht im
+     Bild von --hero-word-start bis --hero-word-end der Bildbreite, daran richten sich die Zeilen
+     aus. Breite in Previews per ?bottle=0.6 überschreibbar (HeroBottleSize). */
+  --hero-bottle-width: min(66vw, 1100px);
+  --hero-word-start: 10.7%;
+  --hero-word-end: 69.7%;
+  --hero-gap: clamp(2.5rem, 1rem + 4vw, 5.5rem);
+
+  /* Schatten unter der Hero-Flasche: Breite als Anteil der Flaschenbreite,
+     Seitenverhältnis = Breite / Höhe (80 % × 4 % bzw. 90 % × 10 %) */
+  --hero-shadow-contact-width: 80%;
+  --hero-shadow-contact-ratio: 20;
+  --hero-shadow-contact-opacity: 0.35;
+  --hero-shadow-contact-blur: 0.6vw;
+  --hero-shadow-ambient-width: 90%;
+  --hero-shadow-ambient-ratio: 9;
+  --hero-shadow-ambient-opacity: 0.15;
+  --hero-shadow-ambient-blur: 1.6vw;
 
   /* Cursor-Kreis „Zum Shop“ über der Hero-Flasche. Feder ohne Nachschwingen (apple-design:
      Move/Reposition, Damping 1.0), Dauer in Sekunden */

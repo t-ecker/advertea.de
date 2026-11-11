@@ -67,13 +67,23 @@ export function HeroBottle() {
         onPointerDown={() => setPressed(true)}
         onPointerUp={() => setPressed(false)}
       >
+        {/* Schatten hinter dem Bild: Umgebung (breit, sehr weich) und Kontakt (schmal, dunkler),
+            Mitte jeweils an der Unterkante der Flasche */}
+        <span
+          aria-hidden="true"
+          className="absolute top-full left-1/2 aspect-(--hero-shadow-ambient-ratio) w-(--hero-shadow-ambient-width) -translate-1/2 bg-[radial-gradient(closest-side,var(--color-text),transparent)] opacity-(--hero-shadow-ambient-opacity) blur-(--hero-shadow-ambient-blur)"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute top-full left-1/2 aspect-(--hero-shadow-contact-ratio) w-(--hero-shadow-contact-width) -translate-1/2 bg-[radial-gradient(closest-side,var(--color-text),transparent)] opacity-(--hero-shadow-contact-opacity) blur-(--hero-shadow-contact-blur)"
+        />
         <Image
           src={bottle}
           alt=""
           preload
           fetchPriority="high"
           sizes="89vw"
-          className="h-auto w-full select-none"
+          className="relative h-auto w-full select-none"
           draggable={false}
         />
         {fine && (
