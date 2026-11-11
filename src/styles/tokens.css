@@ -121,12 +121,16 @@
   --press-scale: 0.97;
 
   /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804, eng zugeschnitten: Bildkante links =
-     Flaschenboden, rechts = Deckelende). Sie reicht von 18 % bis 92 % der Breite, Zeile 1 ist
-     genau so breit (FitText), Zeile 2 beginnt an derselben Kante. */
-  --hero-bottle-left: 18%;
-  --hero-bottle-span: 74%;
+     Flaschenboden, rechts = Deckelende). Sie reicht von 6,6 % bis 93,8 % der Breite.
+     Schrift und Abstände in cqw = Anteil der Flaschenbreite (der Block ist der Container).
+     Zeile 1 beginnt an der linken Kante von „ADVERTEA“, Zeile 2 endet kurz vor dem Deckel. */
+  --hero-bottle-left: 6.6%;
+  --hero-bottle-span: 87.2%;
   --hero-bottle-ratio: 2400 / 804;
-  --hero-gap: 3vw;
+  --hero-type: 5.35cqw;
+  --hero-gap: 2.4cqw;
+  --hero-line1-start: 9.8%;
+  --hero-line2-end: 89.8%;
 
   /* Schatten unter der Hero-Flasche: Breite als Anteil der Flaschenbreite,
      Seitenverhältnis = Breite / Höhe (80 % × 4 % bzw. 90 % × 10 %) */

@@ -82,7 +82,7 @@ export function HeroBottle({ className }: { className?: string }) {
           alt=""
           preload
           fetchPriority="high"
-          sizes="74vw"
+          sizes="88vw"
           className="relative h-auto w-full select-none"
           draggable={false}
         />

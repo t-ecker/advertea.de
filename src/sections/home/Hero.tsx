@@ -1,15 +1,15 @@
-import { FitText } from "@/components/ui/FitText";
 import { home } from "@/content/home";
 import { HeroBottle } from "./HeroBottle";
 
 const { hero } = home;
 
 /**
- * Sektion 1 (Variante „E7“). Die liegende Flasche reicht von --hero-bottle-left bis 92 % der
- * Breite. Zeile 1 steht darüber und ist genau so breit wie die Flasche (FitText), Zeile 2 steht
- * darunter, gleiche Größe, linksbündig. Die h1 enthält beide Zeilen als echten Text; dazwischen
- * hält ein leerer Platz in Flaschenhöhe die Fläche frei, über der die Flasche (Link) liegt.
- * Ihr Abstand nach oben ist eine Zeilenhöhe (line-height 1) plus --hero-gap.
+ * Sektion 1 (Variante „E7“). Die liegende Flasche reicht über fast die ganze Breite, links etwas
+ * mehr Luft. Zeile 1 steht darüber und beginnt an der linken Kante von „ADVERTEA“, Zeile 2 steht
+ * darunter und endet kurz vor dem Deckel. Schriftgröße und Abstände hängen in cqw an der
+ * Flaschenbreite, deshalb bleibt die Komposition bei jeder Fensterbreite gleich.
+ * Die h1 enthält beide Zeilen als echten Text; dazwischen hält ein leerer Platz in Flaschenhöhe
+ * die Fläche frei, über der die Flasche (Link) liegt.
  */
 export function Hero() {
   return (
@@ -17,16 +17,16 @@ export function Hero() {
       data-scene="hero"
       className="relative z-0 flex min-h-dvh flex-col justify-center py-24"
     >
-      <FitText className="relative ml-(--hero-bottle-left) w-(--hero-bottle-span) [--fit-size:var(--text-hero)]">
-        <h1 className="font-display text-(length:--fit-size) leading-(--text-hero--line-height) font-bold tracking-(--text-hero--letter-spacing)">
-          <span data-fit-text className="block w-max whitespace-nowrap">
-            {hero.headline[0]}
-          </span>
+      <div className="@container relative ml-(--hero-bottle-left) w-(--hero-bottle-span)">
+        <h1 className="font-display text-(length:--hero-type) leading-(--text-hero--line-height) font-bold tracking-(--text-hero--letter-spacing)">
+          <span className="block pl-(--hero-line1-start)">{hero.headline[0]}</span>
           <span aria-hidden="true" className="my-(--hero-gap) block aspect-(--hero-bottle-ratio)" />
-          <span className="block">{hero.headline[1]}</span>
+          <span className="block pr-[calc(100%-var(--hero-line2-end))] text-right">
+            {hero.headline[1]}
+          </span>
         </h1>
-        <HeroBottle className="absolute inset-x-0 top-[calc(var(--fit-size)*var(--text-hero--line-height)+var(--hero-gap))]" />
-      </FitText>
+        <HeroBottle className="absolute inset-x-0 top-[calc(var(--hero-type)*var(--text-hero--line-height)+var(--hero-gap))]" />
+      </div>
     </section>
   );
 }

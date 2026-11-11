@@ -7,7 +7,7 @@ import { images } from "./images";
 export const home = {
   hero: {
     // Zeile 1 steht über der Flasche, Zeile 2 darunter. Zusammen die h1.
-    headline: ["Bio-Qualität für unter 1 €.", "Dank Werbung."],
+    headline: ["Bio unter 1 €.", "Möglich dank Werbung."],
     // Die ganze Flasche ist der Link in den Shop
     bottle: { label: "Zum Shop", href: "/shop" },
   },
