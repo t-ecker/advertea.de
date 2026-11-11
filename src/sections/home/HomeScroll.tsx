@@ -305,46 +305,47 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       // Beide als Quadrat der Sequenz in Viewport-Pixeln, pro Frame neu gemessen.
       const recedeOpacity = readNumberToken("--hero-text-recede-opacity", 0.15);
       const recedeScale = readNumberToken("--hero-text-recede-scale", 0.96);
-      const flightFrom = () => {
+      // Gemessen nur beim Start und bei Refresh, nicht pro Frame (kein Layout-Lesen beim Scrollen).
+      // Start in Dokument-Koordinaten (scrollt mit), Ziel im Viewport (Bühne klebt oben).
+      type Box = { x: number; y: number; size: number };
+      let from: Box = { x: 0, y: 0, size: 1 };
+      let to: Box = { x: 0, y: 0, size: 1 };
+      let flightBase = 1;
+      const measureFlight = () => {
         const r = heroImage.getBoundingClientRect();
         const unit = r.width / RISE.length;
-        return {
+        from = {
           x: r.left + r.width / 2 - RISE.center.x * unit,
-          y: r.top + r.height / 2 - RISE.center.y * unit,
+          y: r.top + window.scrollY + r.height / 2 - RISE.center.y * unit,
           size: RISE.size * unit,
         };
-      };
-      const flightTo = () => {
         const box = stageBox.current;
         const rect = box?.getBoundingClientRect();
         const style = box ? getComputedStyle(box) : null;
         const w = poseEl.offsetWidth;
         const h = poseEl.offsetHeight;
         const cx = (rect?.left ?? 0) + parseFloat(style?.paddingLeft ?? "0") + w / 2;
-        const cy = (rect?.top ?? 0) + parseFloat(style?.paddingTop ?? "0") + h / 2;
+        const cy = parseFloat(style?.paddingTop ?? "0") + h / 2;
         // Das Standbild ist so hoch wie das Quadrat der Sequenz und liegt mittig darin
         const size = (Math.min(w, h * STILL_ASPECT) / STILL_ASPECT) * P.why.scale;
-        return {
+        to = {
           x: cx + (P.why.x / 100) * w - size / 2,
           y: cy + (P.why.y / 100) * h - size / 2,
           size,
         };
-      };
-      // Feste Grundgröße fürs Canvas (Auflösung), skaliert wird per Transform
-      let flightBase = 1;
-      const sizeFlight = () => {
-        flightBase = Math.max(flightFrom().size, flightTo().size);
+        // Feste Grundgröße fürs Canvas (Auflösung), skaliert wird per Transform
+        flightBase = Math.max(from.size, to.size);
         gsap.set(flightEl, { width: flightBase, height: flightBase });
       };
-      sizeFlight();
+      measureFlight();
 
       const renderFlight = () => {
         const p = flight.progress;
         const k = p * p * (3 - 2 * p);
         const flying = p > 0 && p < 1;
         if (flying) {
-          const a = flightFrom();
-          const b = flightTo();
+          const a = { ...from, y: from.y - window.scrollY };
+          const b = to;
           const size = a.size + (b.size - a.size) * k;
           gsap.set(flightEl, {
             x: a.x + (b.x - a.x) * k,
@@ -443,7 +444,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       if (desktop) setActive(flavor.target);
       const onRefresh = () => {
-        sizeFlight();
+        measureFlight();
         render();
       };
       ScrollTrigger.addEventListener("refresh", onRefresh);

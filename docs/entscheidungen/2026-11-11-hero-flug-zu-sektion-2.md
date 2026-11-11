@@ -12,3 +12,5 @@
 - Hero-Text tritt dabei zurück (`--hero-text-recede-opacity`, `--hero-text-recede-scale`), die Code-Schatten blenden im ersten Fünftel aus.
 - Reduced Motion: kein Flug, die Bühnen-Flasche blendet zu Sektion 2 ein.
 - Platzhalter-Frames entstehen aus `hero-liegend.png` und `front` (nur gedreht, keine Flüssigkeit) und sind gitignored. Ohne Frames zeigt der Flug das Standbild `front`.
+- Geometrie (Start- und Zielrechteck) wird nur beim Start und bei ScrollTrigger-Refresh gemessen, nicht pro Frame, damit beim Scrollen kein Layout gelesen wird.
+- Später mit echten Renders: Das Etikett dreht sich schon während des Aufrichtens Richtung Werbefläche. Dann endet `hero-rise` in einem Zwischenstand von `turn-ad`, und `turn-ad` startet im Code bei diesem Fortschritt statt bei 0.
