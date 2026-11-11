@@ -27,6 +27,7 @@ import {
 /** Frame-Anzahl pro Sequenz (Richtwerte aus docs/flasche.md) */
 const SEQUENCES = {
   "intro-place": 54,
+  "hero-rise": 60,
   "turn-ad": 90,
   "turn-nutrition": 75,
   "zoom-seal": 90,
@@ -223,6 +224,52 @@ async function writeIntro(id, total) {
   console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px (mit echtem Standbild)`);
 }
 
+/**
+ * Hero → Sektion 2: Die liegende Hero-Flasche richtet sich auf. Quadratisches Bild (1920 × 1920
+ * Einheiten): erstes Frame = hero-liegend.png, letztes Frame = Standbild front (mittig, links und
+ * rechts 240 Einheiten Rand), Flasche in gleichem Maßstab und gleicher Mitte. Platzhalter: das
+ * liegende Bild wird nur gedreht (keine Flüssigkeit), am Ende Überblendung aufs Standbild.
+ */
+async function writeHeroRise(id, total) {
+  const toHref = async (file) =>
+    `data:image/png;base64,${(await sharp(file).png().toBuffer()).toString("base64")}`;
+  const lying = await toHref(path.join(BOTTLE_DIR, "stills", "hero-liegend.png"));
+  const still = await toHref(path.join(BOTTLE_DIR, "stills", `front-${flavors[0].slug}.webp`));
+  const S = 1920;
+  // Flasche im Standbild: Länge 1458, Mitte (720, 975) im 1440er Bild → (960, 975) im Quadrat
+  const center = { x: 960, y: 975 };
+  const length = 1458;
+  const thickness = (length * 804) / 2400;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+
+  const outDir = path.join(BOTTLE_DIR, id);
+  await resetDir(outDir);
+  const counts = {};
+  for (const width of TIERS) {
+    const tierDir = path.join(outDir, String(width));
+    await mkdir(tierDir, { recursive: true });
+    const frames = Array.from({ length: total }, (_, i) => i);
+    await pool(frames, os.availableParallelism(), (frame) => {
+      const t = total > 1 ? frame / (total - 1) : 0;
+      const angle = -90 * easeInOut(Math.min(t / 0.85, 1));
+      const fade = Math.max((t - 0.8) / 0.2, 0);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
+  <g transform="rotate(${angle} ${center.x} ${center.y})" opacity="${1 - fade}">
+    <image x="${center.x - length / 2}" y="${center.y - thickness / 2}" width="${length}" height="${thickness}" href="${lying}" xlink:href="${lying}"/>
+  </g>
+  <image x="240" y="0" width="1440" height="1920" opacity="${fade}" href="${still}" xlink:href="${still}"/>
+</svg>`;
+      return sharp(Buffer.from(svg), { density: (72 * width) / S })
+        .resize({ width })
+        .webp(WEBP)
+        .toFile(path.join(tierDir, frameName(frame)));
+    });
+    counts[width] = total;
+  }
+  await writeManifest(outDir, counts);
+  console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px (quadratisch, aus Hero-Bild)`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all");
@@ -236,6 +283,7 @@ async function main() {
       process.exit(1);
     }
     if (id === "intro-place") await writeIntro(id, total);
+    else if (id === "hero-rise") await writeHeroRise(id, total);
     else await writeSequence(id, total);
   }
   if (all || requested.length === 0) await writeStills();

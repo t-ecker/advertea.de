@@ -132,6 +132,10 @@
   --hero-line1-start: 9.8%;
   --hero-line2-end: 89.8%;
 
+  /* Hero-Text tritt zurück, während die Flasche zu Sektion 2 fliegt */
+  --hero-text-recede-opacity: 0.15;
+  --hero-text-recede-scale: 0.96;
+
   /* Schatten unter der Hero-Flasche: Breite als Anteil der Flaschenbreite,
      Seitenverhältnis = Breite / Höhe (80 % × 4 % bzw. 90 % × 10 %) */
   --hero-shadow-contact-width: 80%;

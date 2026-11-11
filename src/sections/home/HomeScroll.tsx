@@ -25,9 +25,17 @@ const FRONT = stillUrl("front", flavors[0]?.slug ?? "");
 const AD = stillUrl("ad", flavors[0]?.slug ?? "");
 const FLAVOR_STILLS = flavors.map((flavor) => stillUrl("front", flavor.slug));
 const STILLS = [FRONT, AD, ...FLAVOR_STILLS];
+const FLIGHT_STILLS = [FRONT];
 const DESKTOP = "(min-width: 48rem)";
 /** Ohne Intro-Frames nach dieser Zeit direkt das Standbild zeigen */
 const INTRO_TIMEOUT_MS = 1200;
+/**
+ * Geometrie der Sequenz hero-rise (quadratisch, 1920 Einheiten): Flaschenlänge und -mitte.
+ * Muss zu scripts/render/placeholder-frames.mjs (writeHeroRise) und dem echten Render passen.
+ */
+const RISE = { size: 1920, length: 1458, center: { x: 960, y: 975 } };
+/** Bühnen-Standbild: Seitenverhältnis Breite / Höhe */
+const STILL_ASPECT = 1440 / 1920;
 /** Scrollgeschwindigkeit (px/s), bei der die Flasche voll in den Schwung kippt */
 const LEAN_VELOCITY = 2500;
 
@@ -60,6 +68,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const floatBox = useRef<HTMLDivElement>(null);
   const spinBox = useRef<HTMLDivElement>(null);
   const stage = useRef<BottleStageHandle>(null);
+  const flightBox = useRef<HTMLDivElement>(null);
+  const flightStage = useRef<BottleStageHandle>(null);
   const intro = useRef<IntroState>(introPlayed ? "done" : "pending");
   const [overlay, setOverlay] = useState(() => !introPlayed);
   const lenis = useLenis();
@@ -69,6 +79,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
   const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
   const turnAd = useFrameSequence("turn-ad", { stillOnly: reduced });
+  const heroRise = useFrameSequence("hero-rise", { enabled: !reduced });
+  const flightSequences = useMemo(() => ({ "hero-rise": heroRise }), [heroRise]);
   const nutrition = useFrameSequence("turn-nutrition", { enabled: loadRest, stillOnly: reduced });
   const seal = useFrameSequence("zoom-seal", { enabled: loadRest, stillOnly: reduced });
   const sequences = useMemo(
@@ -95,6 +107,12 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const leanEl = leanBox.current;
     const floatEl = floatBox.current;
     const spinEl = spinBox.current;
+    const heroImage = el.querySelector<HTMLElement>("[data-hero-image]");
+    const heroShadows = el.querySelector<HTMLElement>("[data-hero-shadows]");
+    const heroLink = el.querySelector<HTMLElement>("[data-hero-bottle] a");
+    const heroText = el.querySelector<HTMLElement>('[data-scene="hero"] h1');
+    const flightEl = flightBox.current;
+    if (!heroImage || !heroShadows || !heroLink || !heroText || !flightEl) return;
     if (!why || !flavorScene || !coldBrew || !sustainability || !track) return;
     if (!poseEl || !leanEl || !floatEl || !spinEl) return;
 
@@ -137,7 +155,12 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       }
 
       const cleanup = () => {
-        gsap.set([track, poseEl, leanEl, floatEl, spinEl], { clearProps: "transform,opacity" });
+        gsap.set([track, poseEl, leanEl, floatEl, spinEl, heroText, flightEl], {
+          clearProps: "transform,opacity,visibility",
+        });
+        gsap.set([heroImage, heroShadows, heroLink], {
+          clearProps: "opacity,visibility,pointerEvents",
+        });
         stageBox.current?.removeAttribute("data-receded");
         triggers.forEach((trigger) => trigger.kill());
       };
@@ -211,7 +234,11 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         return st;
       };
 
-      const toAd = segment(why, "top bottom", arrive);
+      // Hero → Sektion 2: erst fliegt die Hero-Flasche an ihren Platz und richtet sich auf
+      // (hero-rise), danach dreht die Bühnen-Flasche zur Werbefläche (turn-ad).
+      const flightEnd = desktop ? "top 40%" : "top 67%";
+      const flight = segment(why, "top bottom", flightEnd);
+      const toAd = segment(why, flightEnd, arrive);
       const backFromAd = segment(flavorScene, "top bottom", "top top");
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
       const toNutrition = segment(coldBrew, "top bottom", arrive);
@@ -274,6 +301,72 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         return t;
       };
 
+      // Flug: Start = liegendes Hero-Bild (scrollt mit), Ziel = Bühnen-Flasche in Pose „why“.
+      // Beide als Quadrat der Sequenz in Viewport-Pixeln, pro Frame neu gemessen.
+      const recedeOpacity = readNumberToken("--hero-text-recede-opacity", 0.15);
+      const recedeScale = readNumberToken("--hero-text-recede-scale", 0.96);
+      const flightFrom = () => {
+        const r = heroImage.getBoundingClientRect();
+        const unit = r.width / RISE.length;
+        return {
+          x: r.left + r.width / 2 - RISE.center.x * unit,
+          y: r.top + r.height / 2 - RISE.center.y * unit,
+          size: RISE.size * unit,
+        };
+      };
+      const flightTo = () => {
+        const box = stageBox.current;
+        const rect = box?.getBoundingClientRect();
+        const style = box ? getComputedStyle(box) : null;
+        const w = poseEl.offsetWidth;
+        const h = poseEl.offsetHeight;
+        const cx = (rect?.left ?? 0) + parseFloat(style?.paddingLeft ?? "0") + w / 2;
+        const cy = (rect?.top ?? 0) + parseFloat(style?.paddingTop ?? "0") + h / 2;
+        // Das Standbild ist so hoch wie das Quadrat der Sequenz und liegt mittig darin
+        const size = (Math.min(w, h * STILL_ASPECT) / STILL_ASPECT) * P.why.scale;
+        return {
+          x: cx + (P.why.x / 100) * w - size / 2,
+          y: cy + (P.why.y / 100) * h - size / 2,
+          size,
+        };
+      };
+      // Feste Grundgröße fürs Canvas (Auflösung), skaliert wird per Transform
+      let flightBase = 1;
+      const sizeFlight = () => {
+        flightBase = Math.max(flightFrom().size, flightTo().size);
+        gsap.set(flightEl, { width: flightBase, height: flightBase });
+      };
+      sizeFlight();
+
+      const renderFlight = () => {
+        const p = flight.progress;
+        const k = p * p * (3 - 2 * p);
+        const flying = p > 0 && p < 1;
+        if (flying) {
+          const a = flightFrom();
+          const b = flightTo();
+          const size = a.size + (b.size - a.size) * k;
+          gsap.set(flightEl, {
+            x: a.x + (b.x - a.x) * k,
+            y: a.y + (b.y - a.y) * k,
+            scale: size / flightBase,
+            transformOrigin: "0 0",
+            autoAlpha: 1,
+          });
+          flightStage.current?.show({ sequence: "hero-rise", progress: p });
+        } else {
+          gsap.set(flightEl, { autoAlpha: 0 });
+        }
+        gsap.set(heroImage, { autoAlpha: p > 0 ? 0 : 1 });
+        gsap.set(heroShadows, { opacity: 1 - Math.min(p / 0.2, 1) });
+        gsap.set(heroLink, { pointerEvents: p > 0 ? "none" : "auto" });
+        gsap.set(heroText, {
+          opacity: 1 - (1 - recedeOpacity) * k,
+          scale: 1 - (1 - recedeScale) * k,
+          transformOrigin: "0% 50%",
+        });
+      };
+
       const inFlavors = () =>
         toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
@@ -287,8 +380,10 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else if (backFromAd.progress > 0) {
           applyPose(mixPose(P.why, P.flavors, backFromAd.progress));
         } else {
-          applyPose(mixPose(P.hero, P.why, toAd.progress));
+          // Bühnen-Flasche erst nach dem Flug sichtbar
+          applyPose({ ...P.why, opacity: flight.progress >= 1 ? 1 : 0 });
         }
+        renderFlight();
 
         // Während des Intros zeichnet das Intro selbst, die Pose gilt trotzdem
         if (intro.current !== "done") return;
@@ -303,9 +398,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
         } else if (toAd.progress > 0) {
-          setLoadRest(true);
           show({ sequence: "turn-ad", progress: toAd.progress });
         } else {
+          if (flight.progress > 0) setLoadRest(true);
           show({ still: FRONT });
         }
       }
@@ -347,12 +442,18 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
 
       if (desktop) setActive(flavor.target);
+      const onRefresh = () => {
+        sizeFlight();
+        render();
+      };
+      ScrollTrigger.addEventListener("refresh", onRefresh);
       renderRef.current = render;
       render();
 
       return () => {
         track.removeEventListener("scroll", onSwipe);
         ScrollTrigger.removeEventListener("scrollEnd", leanBack);
+        ScrollTrigger.removeEventListener("refresh", onRefresh);
         spin?.kill();
         stage.current?.setMotionBlur(0);
         floatTween.kill();
@@ -480,6 +581,19 @@ export function HomeScroll({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
+      </div>
+      {/* Flug der Hero-Flasche zu Sektion 2 (hero-rise). Fest im Viewport, Lage per Transform */}
+      <div
+        ref={flightBox}
+        aria-hidden="true"
+        className="pointer-events-none invisible fixed top-0 left-0 z-10"
+      >
+        <BottleStage
+          ref={flightStage}
+          sequences={flightSequences}
+          stills={FLIGHT_STILLS}
+          fallbackStill={FRONT}
+        />
       </div>
       {children}
     </div>

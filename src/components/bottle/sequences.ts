@@ -1,6 +1,6 @@
 /** Sequenz-IDs der Startseite (siehe docs/flasche.md). */
 export type SequenceId =
-  "intro-place" | "turn-ad" | "turn-nutrition" | "zoom-seal" | `flavor-${string}`;
+  "intro-place" | "hero-rise" | "turn-ad" | "turn-nutrition" | "zoom-seal" | `flavor-${string}`;
 
 /** Inhalt von public/bottle/<id>/manifest.json */
 export type SequenceManifest = {
