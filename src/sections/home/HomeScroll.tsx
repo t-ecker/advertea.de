@@ -1,0 +1,602 @@
+"use client";
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLenis } from "@/components/providers/SmoothScroll";
+import {
+  BottleStage,
+  stillUrl,
+  useFrameSequence,
+  type BottleStageHandle,
+  type StageSource,
+} from "@/components/bottle";
+import { flavors } from "@/content/flavors";
+import { ui } from "@/content/ui";
+import { cn } from "@/lib/cn";
+import { easeFromToken } from "@/lib/ease";
+import { readDurationToken, readNumberToken } from "@/lib/tokens";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { mixPose, poses, type Pose } from "./poses";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const FRONT = stillUrl("front", flavors[0]?.slug ?? "");
+const AD = stillUrl("ad", flavors[0]?.slug ?? "");
+const FLAVOR_STILLS = flavors.map((flavor) => stillUrl("front", flavor.slug));
+const STILLS = [FRONT, AD, ...FLAVOR_STILLS];
+const FLIGHT_STILLS = [FRONT];
+const DESKTOP = "(min-width: 48rem)";
+/** Ohne Intro-Frames nach dieser Zeit direkt das Standbild zeigen */
+const INTRO_TIMEOUT_MS = 1200;
+/**
+ * Geometrie der Sequenz hero-rise (quadratisch, 1920 Einheiten): Flaschenlänge und -mitte.
+ * Muss zu scripts/render/placeholder-frames.mjs (writeHeroRise) und dem echten Render passen.
+ */
+const RISE = { size: 1920, length: 1458, center: { x: 960, y: 975 } };
+/** Bühnen-Standbild: Seitenverhältnis Breite / Höhe */
+const STILL_ASPECT = 1440 / 1920;
+/** Scrollgeschwindigkeit (px/s), bei der die Flasche voll in den Schwung kippt */
+const LEAN_VELOCITY = 2500;
+
+type IntroState = "pending" | "playing" | "done";
+
+/**
+ * Hand-Intro vorerst aus: Es legt die Bühnen-Flasche hin, im Hero liegt aber jetzt die eigene
+ * Flasche (HeroBottle). Wieder an, wenn der Übergang Hero → Sektion 2 gebaut ist.
+ */
+const INTRO_ENABLED = false;
+
+/** Intro nur beim echten Laden der Seite, nicht nach Navigation innerhalb der Seite */
+let introPlayed = !INTRO_ENABLED;
+
+/** Tasten, die scrollen würden */
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+
+/**
+ * Bühne und Scroll-Choreografie der Startseite (docs/aufbau.md, docs/flasche.md).
+ * Desktop: Flasche rechts fixiert. Mobil: Flasche klebt oben, Text scrollt darüber und die
+ * Flasche tritt zurück. Beim Laden stellt eine Hand die Flasche an ihre aktuelle Position
+ * (intro-place), der Rest der Seite liegt so lange unter einem hellen Overlay.
+ * Reduced Motion: kein Intro, Standbilder mit kurzer Überblendung.
+ */
+export function HomeScroll({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const stageBox = useRef<HTMLDivElement>(null);
+  const poseBox = useRef<HTMLDivElement>(null);
+  const leanBox = useRef<HTMLDivElement>(null);
+  const floatBox = useRef<HTMLDivElement>(null);
+  const spinBox = useRef<HTMLDivElement>(null);
+  const stage = useRef<BottleStageHandle>(null);
+  const flightBox = useRef<HTMLDivElement>(null);
+  const flightStage = useRef<BottleStageHandle>(null);
+  const intro = useRef<IntroState>(introPlayed ? "done" : "pending");
+  const [overlay, setOverlay] = useState(() => !introPlayed);
+  const lenis = useLenis();
+  const renderRef = useRef<() => void>(() => {});
+  const reduced = useReducedMotion();
+  const [loadRest, setLoadRest] = useState(false);
+
+  const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
+  const turnAd = useFrameSequence("turn-ad", { stillOnly: reduced });
+  const heroRise = useFrameSequence("hero-rise", { enabled: !reduced });
+  const flightSequences = useMemo(() => ({ "hero-rise": heroRise }), [heroRise]);
+  const nutrition = useFrameSequence("turn-nutrition", { enabled: loadRest, stillOnly: reduced });
+  const seal = useFrameSequence("zoom-seal", { enabled: loadRest, stillOnly: reduced });
+  const sequences = useMemo(
+    () => ({
+      "intro-place": introSeq,
+      "turn-ad": turnAd,
+      "turn-nutrition": nutrition,
+      "zoom-seal": seal,
+    }),
+    [introSeq, turnAd, nutrition, seal],
+  );
+
+  // Scroll-Choreografie
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const scene = (name: string) => el.querySelector<HTMLElement>(`[data-scene="${name}"]`);
+    const why = scene("why");
+    const flavorScene = scene("flavors");
+    const coldBrew = scene("cold-brew");
+    const sustainability = scene("sustainability");
+    const track = el.querySelector<HTMLElement>("[data-flavor-track]");
+    const poseEl = poseBox.current;
+    const leanEl = leanBox.current;
+    const floatEl = floatBox.current;
+    const spinEl = spinBox.current;
+    const heroImage = el.querySelector<HTMLElement>("[data-hero-image]");
+    const heroShadows = el.querySelector<HTMLElement>("[data-hero-shadows]");
+    const heroLink = el.querySelector<HTMLElement>("[data-hero-bottle] a");
+    const heroText = el.querySelector<HTMLElement>('[data-scene="hero"] h1');
+    const flightEl = flightBox.current;
+    if (!heroImage || !heroShadows || !heroLink || !heroText || !flightEl) return;
+    if (!why || !flavorScene || !coldBrew || !sustainability || !track) return;
+    if (!poseEl || !leanEl || !floatEl || !spinEl) return;
+
+    const show = (a: StageSource, b?: StageSource, mix?: number) => stage.current?.show(a, b, mix);
+    const mm = gsap.matchMedia();
+
+    mm.add({ desktop: DESKTOP, mobile: `not all and ${DESKTOP}` }, (context) => {
+      const desktop = Boolean(context.conditions?.desktop);
+      const arrive = desktop ? "top top" : "top 45%";
+      const heroTilt = readNumberToken("--stage-hero-tilt", 0);
+      const heroShift = desktop ? 0 : readNumberToken("--stage-hero-shift-mobile", 0);
+      const triggers: ScrollTrigger[] = [];
+
+      const P = poses(desktop, heroTilt, heroShift);
+      const applyPose = (pose: Pose) =>
+        gsap.set(poseEl, {
+          xPercent: pose.x,
+          yPercent: pose.y,
+          scale: pose.scale,
+          rotation: pose.rotation,
+          opacity: pose.opacity,
+        });
+
+      // Mobil: Flasche tritt zurück, solange Text darüber liegt
+      if (!desktop) {
+        let overlapping = 0;
+        el.querySelectorAll<HTMLElement>("[data-overlap]").forEach((block) => {
+          triggers.push(
+            ScrollTrigger.create({
+              trigger: block,
+              start: "top 45%",
+              end: "bottom top",
+              onToggle: (self) => {
+                overlapping += self.isActive ? 1 : -1;
+                stageBox.current?.toggleAttribute("data-receded", overlapping > 0);
+              },
+            }),
+          );
+        });
+      }
+
+      const cleanup = () => {
+        gsap.set([track, poseEl, leanEl, floatEl, spinEl, heroText, flightEl], {
+          clearProps: "transform,opacity,visibility",
+        });
+        gsap.set([heroImage, heroShadows, heroLink], {
+          clearProps: "opacity,visibility,pointerEvents",
+        });
+        stageBox.current?.removeAttribute("data-receded");
+        triggers.forEach((trigger) => trigger.kill());
+      };
+
+      if (reduced) {
+        intro.current = "done";
+        const duration = readDurationToken("--dur-reduced", 0.2);
+        let current: StageSource = { still: FRONT };
+        const fadeTo = (next: StageSource) => {
+          const from = current;
+          current = next;
+          const mix = { value: 0 };
+          gsap.to(mix, {
+            value: 1,
+            duration,
+            ease: "none",
+            onUpdate: () => show(from, next, mix.value),
+          });
+        };
+        const scenes: [HTMLElement, StageSource][] = [
+          [why, { still: AD }],
+          [flavorScene, { still: FRONT }],
+          [coldBrew, { sequence: "turn-nutrition", progress: 1 }],
+          [sustainability, { sequence: "zoom-seal", progress: 1 }],
+        ];
+        const states: StageSource[] = [{ still: FRONT }, ...scenes.map(([, source]) => source)];
+        scenes.forEach(([trigger], index) => {
+          triggers.push(
+            ScrollTrigger.create({
+              trigger,
+              start: "top center",
+              onEnter: () => {
+                setLoadRest(true);
+                fadeTo(states[index + 1] ?? { still: FRONT });
+              },
+              onLeaveBack: () => fadeTo(states[index] ?? { still: FRONT }),
+            }),
+          );
+        });
+        applyPose({ ...P.why, x: 0, scale: 1, opacity: 0 });
+        // Im Hero liegt die eigene Flasche, die Bühne erscheint erst ab Sektion 2
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: why,
+            start: "top center",
+            end: "max",
+            onEnter: () => gsap.set(poseEl, { opacity: 1 }),
+            onLeaveBack: () => gsap.set(poseEl, { opacity: 0 }),
+          }),
+        );
+        show({ still: FRONT });
+        renderRef.current = () => {};
+        return cleanup;
+      }
+
+      const lastIndex = Math.max(FLAVOR_STILLS.length - 1, 0);
+      const flavorEase = easeFromToken("--ease-out");
+      // target: gewählte Sorte, label: gezeigtes Etikett
+      const flavor = { target: 0, label: 0 };
+      let spin: gsap.core.Timeline | null = null;
+      const shift = readNumberToken("--stage-flavor-shift", 0);
+      // Flasche ist kurz nach dem Farbwechsel wieder an ihrem Platz, nur minimal versetzt
+      const outDuration = readDurationToken("--dur-flavor-out", 0.22);
+      const inDuration = readDurationToken("--dur-flavor-in", 0.26);
+      const blurFactor = readNumberToken("--stage-motion-blur", 0);
+      const easeIn = easeFromToken("--ease-in");
+
+      const segment = (trigger: HTMLElement, start: string, end: string) => {
+        const st = ScrollTrigger.create({ trigger, start, end, onUpdate: render });
+        triggers.push(st);
+        return st;
+      };
+
+      // Hero → Sektion 2: erst fliegt die Hero-Flasche an ihren Platz und richtet sich auf
+      // (hero-rise), danach dreht die Bühnen-Flasche zur Werbefläche (turn-ad).
+      const flightEnd = desktop ? "top 40%" : "top 67%";
+      const flight = segment(why, "top bottom", flightEnd);
+      const toAd = segment(why, flightEnd, arrive);
+      const backFromAd = segment(flavorScene, "top bottom", "top top");
+      const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
+      const toNutrition = segment(coldBrew, "top bottom", arrive);
+      const toSeal = segment(sustainability, "top bottom", arrive);
+      // Sektion 5 hält 50 dvh an. In der zweiten Hälfte schrumpft die Flasche auf Normalgröße.
+      const settle = segment(sustainability, "top -25%", "top -50%");
+
+      // Desktop: Panels liegen übereinander. Das aktive zeigt seinen Text sofort,
+      // seine Farbfläche blendet über die vorige (CSS in Flavors.tsx).
+      const panels = Array.from(track.querySelectorAll<HTMLElement>("[data-flavor]"));
+      const setActive = (target: number) =>
+        panels.forEach((panel, index) => panel.toggleAttribute("data-active", index === target));
+
+      const showFlavor = () => show({ still: FLAVOR_STILLS[flavor.label] ?? FRONT });
+
+      // Sortenwechsel: Flasche fährt rechts raus, wechselt dort das Etikett und kommt wieder rein.
+      // Die Unschärfe folgt der Geschwindigkeit (Strecke pro Frame).
+      let lastX = 0;
+      const motionBlur = () => {
+        const x = ((Number(gsap.getProperty(spinEl, "xPercent")) || 0) / 100) * spinEl.offsetWidth;
+        stage.current?.setMotionBlur(Math.abs(x - lastX) * blurFactor);
+        lastX = x;
+      };
+      const spinTo = (target: number) => {
+        spin?.kill();
+        spin = gsap
+          .timeline({
+            onUpdate: motionBlur,
+            onComplete: () => stage.current?.setMotionBlur(0),
+          })
+          .to(spinEl, { xPercent: shift, duration: outDuration, ease: easeIn })
+          .add(() => {
+            flavor.label = target;
+            if (inFlavors()) showFlavor();
+          })
+          .to(spinEl, { xPercent: 0, duration: inDuration, ease: flavorEase });
+      };
+
+      const chooseFlavor = (target: number) => {
+        if (target === flavor.target) return;
+        flavor.target = target;
+        spinTo(target);
+        if (desktop) setActive(target);
+      };
+
+      // Desktop: Sorte aus dem Scroll. Hinter der letzten Sorte liegt eine Haltestrecke.
+      // Vorwärts wechselt die Sorte nach einer halben Strecke, rückwärts schon früher.
+      const hold = readNumberToken("--flavor-hold", 0);
+      const backThreshold = readNumberToken("--flavor-back-threshold", 0.5);
+      const flavorFromScroll = () => {
+        const p = flavorRun.progress * (lastIndex + hold);
+        let t = flavor.target;
+        if (flavorRun.direction >= 0) {
+          while (t < lastIndex && p > t + 0.5) t++;
+        } else {
+          while (t > 0 && p < t - backThreshold) t--;
+        }
+        // Sprünge (z. B. Anker-Link) ohne passende Richtung: auf die nächste Sorte setzen
+        if (Math.abs(p - t) > 1) t = Math.min(Math.max(Math.round(p), 0), lastIndex);
+        return t;
+      };
+
+      // Flug: Start = liegendes Hero-Bild (scrollt mit), Ziel = Bühnen-Flasche in Pose „why“.
+      // Beide als Quadrat der Sequenz in Viewport-Pixeln, pro Frame neu gemessen.
+      const recedeOpacity = readNumberToken("--hero-text-recede-opacity", 0.15);
+      const recedeScale = readNumberToken("--hero-text-recede-scale", 0.96);
+      // Gemessen nur beim Start und bei Refresh, nicht pro Frame (kein Layout-Lesen beim Scrollen).
+      // Start in Dokument-Koordinaten (scrollt mit), Ziel im Viewport (Bühne klebt oben).
+      type Box = { x: number; y: number; size: number };
+      let from: Box = { x: 0, y: 0, size: 1 };
+      let to: Box = { x: 0, y: 0, size: 1 };
+      let flightBase = 1;
+      const measureFlight = () => {
+        const r = heroImage.getBoundingClientRect();
+        const unit = r.width / RISE.length;
+        from = {
+          x: r.left + r.width / 2 - RISE.center.x * unit,
+          y: r.top + window.scrollY + r.height / 2 - RISE.center.y * unit,
+          size: RISE.size * unit,
+        };
+        const box = stageBox.current;
+        const rect = box?.getBoundingClientRect();
+        const style = box ? getComputedStyle(box) : null;
+        const w = poseEl.offsetWidth;
+        const h = poseEl.offsetHeight;
+        const cx = (rect?.left ?? 0) + parseFloat(style?.paddingLeft ?? "0") + w / 2;
+        const cy = parseFloat(style?.paddingTop ?? "0") + h / 2;
+        // Das Standbild ist so hoch wie das Quadrat der Sequenz und liegt mittig darin
+        const size = (Math.min(w, h * STILL_ASPECT) / STILL_ASPECT) * P.why.scale;
+        to = {
+          x: cx + (P.why.x / 100) * w - size / 2,
+          y: cy + (P.why.y / 100) * h - size / 2,
+          size,
+        };
+        // Feste Grundgröße fürs Canvas (Auflösung), skaliert wird per Transform
+        flightBase = Math.max(from.size, to.size);
+        gsap.set(flightEl, { width: flightBase, height: flightBase });
+      };
+      measureFlight();
+
+      const renderFlight = () => {
+        const p = flight.progress;
+        const k = p * p * (3 - 2 * p);
+        const flying = p > 0 && p < 1;
+        if (flying) {
+          const a = { ...from, y: from.y - window.scrollY };
+          const b = to;
+          const size = a.size + (b.size - a.size) * k;
+          gsap.set(flightEl, {
+            x: a.x + (b.x - a.x) * k,
+            y: a.y + (b.y - a.y) * k,
+            scale: size / flightBase,
+            transformOrigin: "0 0",
+            autoAlpha: 1,
+          });
+          flightStage.current?.show({ sequence: "hero-rise", progress: p });
+        } else {
+          gsap.set(flightEl, { autoAlpha: 0 });
+        }
+        gsap.set(heroImage, { autoAlpha: p > 0 ? 0 : 1 });
+        gsap.set(heroShadows, { opacity: 1 - Math.min(p / 0.2, 1) });
+        gsap.set(heroLink, { pointerEvents: p > 0 ? "none" : "auto" });
+        gsap.set(heroText, {
+          opacity: 1 - (1 - recedeOpacity) * k,
+          scale: 1 - (1 - recedeScale) * k,
+          transformOrigin: "0% 50%",
+        });
+      };
+
+      const inFlavors = () =>
+        toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
+
+      function render() {
+        if (settle.progress > 0) {
+          applyPose(mixPose(P.sustainability, P.settle, settle.progress));
+        } else if (toSeal.progress > 0) {
+          applyPose(mixPose(P.coldBrew, P.sustainability, toSeal.progress));
+        } else if (toNutrition.progress > 0) {
+          applyPose(mixPose(P.flavors, P.coldBrew, toNutrition.progress));
+        } else if (backFromAd.progress > 0) {
+          applyPose(mixPose(P.why, P.flavors, backFromAd.progress));
+        } else {
+          // Bühnen-Flasche erst nach dem Flug sichtbar
+          applyPose({ ...P.why, opacity: flight.progress >= 1 ? 1 : 0 });
+        }
+        renderFlight();
+
+        // Während des Intros zeichnet das Intro selbst, die Pose gilt trotzdem
+        if (intro.current !== "done") return;
+
+        if (toSeal.progress > 0) {
+          show({ sequence: "zoom-seal", progress: toSeal.progress });
+        } else if (toNutrition.progress > 0) {
+          show({ sequence: "turn-nutrition", progress: toNutrition.progress });
+        } else if (inFlavors()) {
+          if (desktop) chooseFlavor(flavorFromScroll());
+          showFlavor();
+        } else if (backFromAd.progress > 0) {
+          show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
+        } else if (toAd.progress > 0) {
+          show({ sequence: "turn-ad", progress: toAd.progress });
+        } else {
+          if (flight.progress > 0) setLoadRest(true);
+          show({ still: FRONT });
+        }
+      }
+
+      // Schwung: Flasche lehnt sich in die Scrollrichtung und federt zurück
+      const leanMax = readNumberToken("--stage-lean-max", 0);
+      const leanTo = gsap.quickTo(leanEl, "rotation", {
+        duration: readDurationToken("--dur-slow", 0.9),
+        ease: easeFromToken("--ease-out"),
+      });
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const v = Math.max(Math.min(self.getVelocity() / LEAN_VELOCITY, 1), -1);
+            leanTo(v * leanMax);
+          },
+        }),
+      );
+      const leanBack = () => leanTo(0);
+      ScrollTrigger.addEventListener("scrollEnd", leanBack);
+
+      // Schweben im Stand
+      const floatTween = gsap.to(floatEl, {
+        yPercent: -readNumberToken("--stage-float-y", 0),
+        rotation: readNumberToken("--stage-float-rotation", 0),
+        duration: readDurationToken("--dur-float", 3.2),
+        ease: easeFromToken("--ease-float"),
+        yoyo: true,
+        repeat: -1,
+      });
+
+      const onSwipe = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        chooseFlavor(Math.round(max > 0 ? (track.scrollLeft / max) * lastIndex : 0));
+      };
+      if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
+
+      if (desktop) setActive(flavor.target);
+      const onRefresh = () => {
+        measureFlight();
+        render();
+      };
+      ScrollTrigger.addEventListener("refresh", onRefresh);
+      renderRef.current = render;
+      render();
+
+      return () => {
+        track.removeEventListener("scroll", onSwipe);
+        ScrollTrigger.removeEventListener("scrollEnd", leanBack);
+        ScrollTrigger.removeEventListener("refresh", onRefresh);
+        spin?.kill();
+        stage.current?.setMotionBlur(0);
+        floatTween.kill();
+        cleanup();
+      };
+    });
+
+    return () => {
+      mm.revert();
+      renderRef.current = () => {};
+    };
+  }, [reduced]);
+
+  // Intro: Hand stellt die Flasche an ihre Position. Zeitgesteuert, einmal pro Seitenaufruf.
+  useEffect(() => {
+    if (reduced) {
+      // Overlay ist per CSS (motion-reduce) ausgeblendet
+      intro.current = "done";
+      introPlayed = true;
+      return;
+    }
+    if (intro.current !== "pending") return;
+
+    const finish = () => {
+      intro.current = "done";
+      introPlayed = true;
+      renderRef.current();
+      setOverlay(false);
+    };
+
+    if (!introSeq.ready) {
+      const timeout = window.setTimeout(() => {
+        if (intro.current === "pending") finish();
+      }, INTRO_TIMEOUT_MS);
+      return () => window.clearTimeout(timeout);
+    }
+
+    intro.current = "playing";
+    const progress = { value: 0 };
+    const tween = gsap.to(progress, {
+      value: 1,
+      duration: readDurationToken("--dur-intro", 1.8),
+      ease: "none",
+      onUpdate: () => {
+        if (intro.current !== "playing") return;
+        stage.current?.show({ sequence: "intro-place", progress: progress.value });
+      },
+      onComplete: finish,
+    });
+    return () => {
+      tween.kill();
+      // Effekt läuft erneut (z. B. Strict Mode): Intro darf neu starten
+      if (intro.current === "playing") intro.current = "pending";
+    };
+  }, [reduced, introSeq.ready]);
+
+  // Während des Intros nicht scrollen
+  useEffect(() => {
+    if (!overlay || reduced) return;
+    lenis?.stop();
+    const block = (event: Event) => {
+      if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return;
+      event.preventDefault();
+    };
+    const options = { passive: false } as const;
+    window.addEventListener("wheel", block, options);
+    window.addEventListener("touchmove", block, options);
+    window.addEventListener("keydown", block);
+    return () => {
+      lenis?.start();
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", block);
+    };
+  }, [overlay, reduced, lenis]);
+
+  return (
+    <div ref={root} className="relative isolate overflow-x-clip">
+      <div
+        data-intro-overlay
+        aria-hidden={!overlay}
+        className={cn(
+          "fixed inset-0 z-30 flex items-end justify-center bg-surface pb-12 transition-opacity duration-(--dur-slow) ease-out motion-reduce:hidden",
+          overlay ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+      >
+        <p role="status" className="flex items-center gap-3 text-small text-text-muted">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5 animate-spinner"
+            aria-hidden="true"
+            fill="none"
+          >
+            <circle cx="12" cy="12" r="9" className="stroke-border" strokeWidth="2" />
+            <path d="M21 12a9 9 0 0 0-9-9" className="stroke-text" strokeWidth="2" />
+          </svg>
+          {overlay && ui.loader}
+        </p>
+      </div>
+      <noscript>
+        <style>{"[data-intro-overlay]{display:none}"}</style>
+      </noscript>
+
+      {/* Eigene Ebene so hoch wie die Sektionen 1–5: Die Bühne klebt darin und endet mit ihr */}
+      <div
+        data-intro={overlay ? "" : undefined}
+        className="pointer-events-none absolute inset-0 z-10 data-intro:z-40"
+      >
+        <div
+          ref={stageBox}
+          className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
+        >
+          <div ref={poseBox} className="size-full">
+            <div ref={leanBox} className="size-full">
+              <div ref={floatBox} className="size-full">
+                <div ref={spinBox} className="size-full">
+                  <BottleStage
+                    ref={stage}
+                    sequences={sequences}
+                    stills={STILLS}
+                    fallbackStill={FRONT}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Flug der Hero-Flasche zu Sektion 2 (hero-rise). Fest im Viewport, Lage per Transform */}
+      <div
+        ref={flightBox}
+        aria-hidden="true"
+        className="pointer-events-none invisible fixed top-0 left-0 z-10"
+      >
+        <BottleStage
+          ref={flightStage}
+          sequences={flightSequences}
+          stills={FLIGHT_STILLS}
+          fallbackStill={FRONT}
+        />
+      </div>
+      {children}
+    </div>
+  );
+}

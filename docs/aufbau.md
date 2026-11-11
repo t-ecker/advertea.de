@@ -7,21 +7,21 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 ## Seiten
 
-| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner | Status |
-| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ----- | ------ |
-| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | –     | offen  |
-| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –     | offen  |
-| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –     | offen  |
-| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –     | offen  |
-| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –     | offen  |
-| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –     | offen  |
-| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –     | offen  |
-| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –     | offen  |
-| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –     | offen  |
-| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –     | offen  |
-| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –     | offen  |
-| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –     | offen  |
-| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –     | offen  |
+| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
+| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
+| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
+| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –       | offen     |
+| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –       | offen     |
+| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –       | offen     |
+| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –       | offen     |
+| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –       | offen     |
+| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –       | offen     |
+| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –       | offen     |
+| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
+| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
+| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –       | offen     |
+| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –       | offen     |
+| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –       | offen     |
 
 **Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
 
@@ -35,15 +35,19 @@ Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Desig
 
 ### Navigation
 
-- **Mobil (aus Mockup):** Schwebende Pille unten mit „Shop“, „Werben“, „Menü“ und Warenkorb-Button mit Anzahl-Badge. „Werben“ führt zu `/werbekunden`.
-- **Menü mobil:** Bottom-Sheet mit Griff oben. Inhalt: Shop, Warum Werbung, Über uns. Darunter Block „Für Werbekunden“ mit Formate & Preise, Design-Leitfaden, Referenzen. Ganz unten Button „Kampagne anfragen“ → `/werbekunden/buchen`. Sheet-Verhalten nach apple-design (Drag zum Schließen, Velocity-Übergabe, Rubber-Banding).
-- Optionale Seiten erscheinen im Menü erst, wenn sie existieren.
-- **Desktop:** noch offen (siehe Offene Punkte).
-- Logo „ADVERTEA“ oben links, führt zur Startseite.
+Eine Navigation für alle Seiten (`src/components/layout/SiteNav.tsx`), Texte in `src/content/ui.ts`.
+
+- **Punkte:** „Werben“ → `/werbekunden`, „Über uns“ → `/ueber-uns`, „Shop“ → `/shop`. „Shop“ ist immer hervorgehoben (gefüllte Pille, `--color-text` / `--color-bg`), die anderen sind Textlinks. Kein „Menü“, kein Menü-Sheet.
+- **Desktop (ab 768 px):** oben rechts, rechte Kante am Seitenrand (`--spacing-gutter`), bündig mit dem Flaschenende im Hero.
+- **Mobil (unter 768 px):** schwebende Pille unten mittig mit denselben Punkten. Passt bei 375 px in eine Zeile.
+- **Warenkorb:** runder Icon-Button mit Anzahl-Badge rechts neben „Shop“, nur ab 1 Artikel im DOM. Blendet kurz ein (Reduced Motion: nur Opacity).
+- **Logo:** kleiner Schriftzug „ADVERTEA“ oben links als Link zur Startseite, auf allen Seiten außer der Startseite. Dort übernimmt die Flasche diese Rolle.
+- **Aktive Seite:** `aria-current="page"` und Unterstrich, außer bei „Shop“.
+- Seiten ohne Navigationspunkt (Warum Werbung, Impressum, Datenschutz) sind über den Footer erreichbar.
 
 ### Footer
 
-Navigation, Social Media, Rechtliches (Impressum, Datenschutz). Auf allen Seiten gleich.
+Auf allen Seiten gleich (`src/components/layout/SiteFooter.tsx`). Links: Warum Werbung, Über uns, Für Werbekunden, Impressum, Datenschutz, dazu der Hinweis auf das Hochschulprojekt. Social Media folgt, sobald es Accounts gibt.
 
 ### Mini-Game (nur Startseite)
 
@@ -55,23 +59,24 @@ Seitentitel und Beschreibungen pro Route in `src/content/`. FAQ der Startseite z
 
 ## Startseite
 
-Sieben Sektionen. Desktop: links Text, rechts die Flasche. Die Flasche bleibt rechts fixiert und wandert beim Scrollen mit. Ihre Ansicht ändert sich pro Sektion (Sequenzen siehe `docs/flasche.md`).
+Acht Sektionen, jede ungefähr eine Bildschirmhöhe (Sortiment: ein Bildschirm pro Sorte). Desktop: links Text, rechts die Flasche. Die Flasche bleibt rechts fixiert und wandert beim Scrollen mit. Ihre Ansicht ändert sich pro Sektion (Sequenzen siehe `docs/flasche.md`).
 
-| #   | Sektion        | Links: Inhalt                                                                                                 | Rechts: Flasche                                                                    | Sequenz                              |
-| --- | -------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
-| 1   | Hero           | Headline „Werbung zahlt mit. Du trinkst.“ und Nutzenversprechen                                               | Etikett vorne                                                                      | Standbild `front`                    |
-| 2   | Warum Werbung  | Kurze Erklärung des Werbemodells, Link zu `/warum-werbung`, Link zu `/werbekunden/buchen` bzw. `/werbekunden` | Wandert aus dem Hero mit und dreht sich einmal, bis die Werbefläche vorne ist      | `turn-ad`                            |
-| 3   | Sortiment      | Horizontaler Scroll durch die Sorten                                                                          | Dreht zurück zum Etikett; bei jeder Sorte wechselt das Etikett zur passenden Sorte | `turn-ad` rückwärts, dann `flavor-*` |
-| 4   | Zutaten        | Zutaten und Nährwerte                                                                                         | Dreht sich zur Nährwerttabelle                                                     | `turn-nutrition`                     |
-| 5   | Nachhaltigkeit | Infos zu Bio-Anbau und Verpackung                                                                             | Kamera zoomt auf das Bio-Siegel auf dem Etikett                                    | `zoom-seal`                          |
-| 6   | FAQ            | Häufige Fragen zu Produkt und Werbemodell (Akkordeon)                                                         | keine Flasche                                                                      | –                                    |
-| 7   | Footer         | siehe Global                                                                                                  | keine Flasche                                                                      | –                                    |
+| #   | Sektion        | Links: Inhalt                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Rechts: Flasche                                                                                                                                                                                        | Sequenz                                                        |
+| --- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| 1   | Hero           | Variante „E7“: hell (`--color-bg`), liegende Flasche (`hero-liegend.png`, fast über die ganze Breite, links mehr Luft, Schatten im Code) mit „ADVERTEA“ als visueller Headline. Darüber „Bio unter 1 €.“ (beginnt an der linken Kante des Schriftzugs), darunter „Möglich dank Werbung.“ (endet kurz vor dem Deckel), Schrift relativ zur Flaschenbreite. Kein Button, kein Fließtext. Die Flasche ist der CTA: Link zu `/shop`, mit Maus Cursor-Kreis „Zum Shop“ | Eigene liegende Flasche (`HeroBottle`). Beim Scrollen zu Sektion 2 fliegt sie an den Platz der Bühnen-Flasche und richtet sich auf (`hero-rise`), der Hero-Text tritt zurück. Hand-Intro bis dahin aus | Standbild `hero-liegend.png`                                   |
+| 2   | Warum Werbung  | Kurze Erklärung des Werbemodells, Link zu `/warum-werbung`, Link zu `/werbekunden/buchen` bzw. `/werbekunden`                                                                                                                                                                                                                                                                                                                                                     | Wandert aus dem Hero mit und dreht sich einmal, bis die Werbefläche vorne ist                                                                                                                          | `turn-ad`                                                      |
+| 3   | Sortiment      | Jede Sorte ist ein Panel in voller Breite (neutral, Sortenfarbe als Fläche hinter der Flasche). Desktop: Sektion hält an, Panels wechseln horizontal per Scroll. Mobil: Wisch                                                                                                                                                                                                                                                                                     | Dreht zurück zum Etikett; bei jeder Sorte wechselt das Etikett zur passenden Sorte                                                                                                                     | `turn-ad` rückwärts, dann Überblendung der `front`-Standbilder |
+| 4   | Cold Brew      | Was Cold Brew ist, dazu: Zutaten, Nährwerte und Ersparnis stehen auf jeder Flasche. Keine Nährwerte auf der Startseite, weil sie je Sorte anders sind; Link zur Produktseite                                                                                                                                                                                                                                                                                      | Dreht sich zur Rückseite mit dem Etikett                                                                                                                                                               | `turn-nutrition`                                               |
+| 5   | Nachhaltigkeit | Infos zu Bio-Anbau und Verpackung                                                                                                                                                                                                                                                                                                                                                                                                                                 | Kamera zoomt auf das Bio-Siegel auf dem Etikett                                                                                                                                                        | `zoom-seal`                                                    |
+| 6   | Community      | Große Zeile „Euer Alltag, unsere Flasche.“ (Social Proof: Begeisterung der Kundschaft), die Sektion hält an, vier Posts im Instagram-Rahmen fahren nacheinander von unten darüber (Collage, leicht gedreht). Posts sind erfunden (Semesterprojekt), Bilder kommen als AI-Bilder, Beschreibungen in `src/content/images.ts`. Reduced Motion: Raster ohne Anhalten                                                                                                  | keine Flasche                                                                                                                                                                                          | –                                                              |
+| 7   | FAQ            | Häufige Fragen zu Produkt und Werbemodell (Akkordeon)                                                                                                                                                                                                                                                                                                                                                                                                             | keine Flasche                                                                                                                                                                                          | –                                                              |
+| 8   | Footer         | siehe Global                                                                                                                                                                                                                                                                                                                                                                                                                                                      | keine Flasche                                                                                                                                                                                          | –                                                              |
 
 Zwischen Sektion 5 und 6 verlässt die Flasche den Bildschirm. Wie genau (wegfahren, ausblenden, kleiner werden), entscheidet die Designphase.
 
-### Mobil (Vorschlag, noch nicht entschieden)
+### Mobil (entschieden, 10.11.2026)
 
-In den Notizen als Schwierigkeit markiert: Was passiert mit „links Text, rechts Flasche“ auf dem Handy? Das Mockup zeigt im Hero die Flasche oben und die Headline darunter. Vorschlag für die Sektionen 2–5: Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt darunter durch. Sektion 3 scrollt horizontal per Wisch. Vor dem Bauen mit dem Team bestätigen.
+Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt beim Scrollen darüber. Sobald Text die Flasche überlappt, tritt die Flasche zurück (kleiner, blasser), damit der Text lesbar bleibt. Sektion 3 scrollt horizontal per Wisch.
 
 ## Shop (`/shop`)
 
@@ -136,9 +141,10 @@ Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerkl
 
 Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt annehmen.
 
-- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone)
-- [ ] Desktop-Navigation
-- [ ] Mobiles Layout der Startseite bestätigen (Vorschlag oben)
+- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Bis dahin arbeiten wir mit Platzhalter-Sorten.
+- [x] Desktop-Navigation → siehe „Navigation“ oben
+- [ ] Hero mobil: liegende Flasche ist im Hochformat zu klein. Variante A (diagonal, an den Ecken angeschnitten) oder B (waagerecht, größer, Deckel und Boden seitlich angeschnitten, Ausrichtung am Schriftzug bleibt; Empfehlung). Bis zur Entscheidung zeigt Mobil die verkleinerte Desktop-Variante.
+- [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [ ] Wortlaut des Disclaimers aus Folie 139
 - [ ] Werbeformate, Reichweite, Preise
 - [ ] Zahlen für „Warum Werbung“ (Preis mit und ohne Werbung)
@@ -146,5 +152,5 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen
 - [ ] Position und Maße der Werbefläche auf der Flasche
 - [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du)
-- [ ] Texte für alle Sektionen (bis dahin Platzhalter in `src/content/`, als `TODO` markiert)
+- [ ] Texte für alle Sektionen: Claude Code schreibt Entwürfe im Ton aus `docs/marke.md` (keine leeren Platzhalter, keine erfundenen Zahlen). Das Team überarbeitet sie später in `src/content/`.
 - [ ] Render-Modell: Dateiformat und Programm (siehe `docs/flasche.md`)

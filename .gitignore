@@ -48,3 +48,5 @@ yarn-error.log*
 /public/bottle/turn-nutrition/
 /public/bottle/zoom-seal/
 /public/bottle/flavor-*/
+/public/bottle/intro-place/
+/public/bottle/hero-rise/

@@ -16,6 +16,17 @@
   --color-border: oklch(0.86 0.008 75);
   --color-transparent: transparent;
 
+  /* Fotos: Text auf dunklen Bildflächen, Platzhalter-Fläche */
+  --color-on-photo: oklch(0.975 0.006 85);
+  --color-on-photo-muted: oklch(0.85 0.01 80);
+  --color-photo-placeholder: oklch(0.32 0.012 70);
+
+  /* Sortenfarben: die einzige Sättigung der Seite (Farbe kommt aus dem Produkt) */
+  --color-flavor-zitrone: oklch(0.88 0.18 95);
+  --color-flavor-2: oklch(0.66 0.19 18); /* TODO: Platzhalter-Sorte */
+  --color-flavor-3: oklch(0.78 0.16 60); /* TODO: Platzhalter-Sorte */
+  --color-on-flavor: oklch(0.2 0.008 70);
+
   /* Schriften (Variablen setzt next/font in layout.tsx) */
   --font-*: initial;
   --font-display: var(--font-geist), ui-sans-serif, sans-serif;
@@ -28,9 +39,13 @@
 
   /* Schriftgrößen: große Stufen enger und mit kleinerer Zeilenhöhe */
   --text-*: initial;
-  --text-display: clamp(3rem, 2rem + 6vw, 8rem);
+  --text-display: clamp(3rem, 2rem + 4.5vw, 6rem);
   --text-display--line-height: 0.92;
   --text-display--letter-spacing: -0.045em;
+  /* Hero-Headline: ca. 60 px bei 1440 */
+  --text-hero: clamp(2.5rem, 0.6rem + 3.5vw, 4.5rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.035em;
@@ -76,7 +91,18 @@
   /* Motion: Easings */
   --ease-*: initial;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Animationen */
+  --animate-*: initial;
+  --animate-spinner: spinner var(--dur-spinner) linear infinite;
+
+  @keyframes spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 /* Motion-Werte, die Tailwind nicht als Namespace kennt. Nutzung: duration-(--dur-fast) */
@@ -94,8 +120,113 @@
   /* Press-Feedback */
   --press-scale: 0.97;
 
+  /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804, eng zugeschnitten: Bildkante links =
+     Flaschenboden, rechts = Deckelende). Sie ist --hero-bottle-span breit und endet rechts am
+     Seitenrand (--spacing-gutter), bündig mit der Navigation.
+     Schrift und Abstände in cqw = Anteil der Flaschenbreite (der Block ist der Container).
+     Zeile 1 beginnt an der linken Kante von „ADVERTEA“, Zeile 2 endet kurz vor dem Deckel. */
+  --hero-bottle-span: 87.2%;
+  --hero-bottle-ratio: 2400 / 804;
+  --hero-type: 5.35cqw;
+  --hero-gap: 2.4cqw;
+  --hero-line1-start: 9.8%;
+  --hero-line2-end: 89.8%;
+
+  /* Hero-Text tritt zurück, während die Flasche zu Sektion 2 fliegt */
+  --hero-text-recede-opacity: 0.15;
+  --hero-text-recede-scale: 0.96;
+
+  /* Schatten unter der Hero-Flasche: Breite als Anteil der Flaschenbreite,
+     Seitenverhältnis = Breite / Höhe (80 % × 4 % bzw. 90 % × 10 %) */
+  --hero-shadow-contact-width: 80%;
+  --hero-shadow-contact-ratio: 20;
+  --hero-shadow-contact-opacity: 0.35;
+  --hero-shadow-contact-blur: 0.6vw;
+  --hero-shadow-ambient-width: 90%;
+  --hero-shadow-ambient-ratio: 9;
+  --hero-shadow-ambient-opacity: 0.15;
+  --hero-shadow-ambient-blur: 1.6vw;
+
+  /* Cursor-Kreis „Zum Shop“ über der Hero-Flasche. Feder ohne Nachschwingen (apple-design:
+     Move/Reposition, Damping 1.0), Dauer in Sekunden */
+  --cursor-label-size: 7.75rem;
+  --cursor-press-scale: 0.95;
+  --spring-follow-duration: 0.35;
+  --spring-bounce: 0;
+  --spring-ui-duration: 0.3;
+
+  /* Flaschen-Bühne mobil: Flasche tritt zurück, wenn Text darüber scrollt */
+  --stage-recede-scale: 0.86;
+  --stage-recede-opacity: 0.28;
+
+  /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
+  --stage-hero-tilt: -9;
+  --stage-hero-shift-mobile: 22;
+
+  /* Intro: Hand stellt die Flasche hin */
+  --dur-intro: 1800ms;
+
+  /* Lade-Spinner im Intro. Failsafe: Overlay verschwindet spätestens nach dieser Zeit */
+  --dur-spinner: 900ms;
+  --dur-intro-failsafe: 6000ms;
+
+  /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
+  --dur-flavor: 650ms;
+
+  /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
+     wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
+  --flavor-hold: 0.8;
+  --flavor-back-threshold: 0.25;
+
+  /* Sortenwechsel: Panel springt in --dur-flavor, Flasche fährt in --dur-flavor-out raus und in
+     --dur-flavor-in wieder rein, also kurz nach dem Farbwechsel wieder an ihrem Platz */
+  --dur-flavor-out: 220ms;
+  --dur-flavor-in: 260ms;
+
+  /* Flasche fährt rechts raus (Prozent der Bühne) und wieder rein.
+     Bewegungsunschärfe: Faktor auf die Strecke pro Frame (0 = aus) */
+  --stage-flavor-shift: 120;
+  --stage-motion-blur: 1.2;
+
+  /* Flasche: Schwung beim Scrollen (Grad) und Schweben im Stand (Prozent / Grad) */
+  --stage-lean-max: 6;
+  --stage-float-y: 1.6;
+  --stage-float-rotation: 1.4;
+  --dur-float: 3200ms;
+  --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
+
+  /* Community: Schrift im Hintergrund und Scrollstrecke (Bildschirmhöhen, in denen die vier
+     Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
+  --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);
+  --text-community--line-height: 0.92;
+  --community-scroll: 4;
+  --community-post-overlap: 0.35;
+
+  /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
+     steht in Community.tsx als Vielfaches der Postbreite W. Ein Post ist 1,25 W + 1,75rem hoch.
+     Mobil 2 × 2 versetzt: 1,84 W breit, 2,71 W + 1,75rem hoch. W ist so groß wie möglich,
+     begrenzt durch Breite und Höhe (Reserve für Navigation und Drehung). */
+  --community-post-width: min(
+    calc((100vw - 2 * var(--spacing-gutter)) / 1.95),
+    calc((100svh - 11.75rem) / 2.71)
+  );
+  --community-collage-width: calc(var(--community-post-width) * 1.84);
+  --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
+}
+
+/* Community-Collage ab md: vier Posts nebeneinander, 3,4 W breit, 1,41 W + 1,75rem hoch */
+@media (width >= 48rem) {
+  :root {
+    --community-post-width: min(
+      calc((100vw - 2 * var(--spacing-gutter)) / 3.5),
+      calc((100svh - 10.75rem) / 1.41)
+    );
+    --community-collage-width: calc(var(--community-post-width) * 3.4);
+    --community-collage-height: calc(var(--community-post-width) * 1.41 + 1.75rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,5 +235,12 @@
     --dur-slow: var(--dur-reduced);
     --stagger: 0ms;
     --press-scale: 1;
+    --cursor-press-scale: 1;
+    --stage-recede-scale: 1;
+    --stage-hero-tilt: 0;
+    --stage-lean-max: 0;
+    --stage-float-y: 0;
+    --stage-float-rotation: 0;
+    --stage-motion-blur: 0;
   }
 }

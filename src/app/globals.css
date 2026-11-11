@@ -28,3 +28,17 @@
     outline-offset: var(--focus-offset);
   }
 }
+
+/* Intro-Overlay der Startseite: blendet sich spätestens nach --dur-intro-failsafe selbst aus,
+   falls JavaScript hängt. Normalerweise blendet HomeScroll es nach dem Intro aus. */
+[data-intro-overlay] {
+  animation: intro-failsafe 1ms linear var(--dur-intro-failsafe) forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/PagePlaceholder";
 import { pages } from "@/content/pages";
+import { ColdBrew } from "@/sections/home/ColdBrew";
+import { Community } from "@/sections/home/Community";
+import { Faq } from "@/sections/home/Faq";
+import { Flavors } from "@/sections/home/Flavors";
+import { Hero } from "@/sections/home/Hero";
+import { HomeScroll } from "@/sections/home/HomeScroll";
+import { Sustainability } from "@/sections/home/Sustainability";
+import { WhyAds } from "@/sections/home/WhyAds";
 
 export const metadata: Metadata = {
   title: { absolute: pages.home.title },
@@ -8,5 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <PagePlaceholder heading={pages.home.heading} intro={pages.home.intro} />;
+  return (
+    <>
+      <HomeScroll>
+        <Hero />
+        <WhyAds />
+        <Flavors />
+        <ColdBrew />
+        <Sustainability />
+      </HomeScroll>
+      <Community />
+      <Faq />
+    </>
+  );
 }
