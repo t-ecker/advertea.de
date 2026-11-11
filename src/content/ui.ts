@@ -9,6 +9,15 @@ export const ui = {
     heading: "Hier ist nichts.",
     intro: "TODO: Text für die 404-Seite",
   },
+  nav: {
+    label: "Hauptnavigation",
+    links: [
+      { label: "Shop", href: "/shop" },
+      { label: "Werben", href: "/werbekunden" },
+    ],
+    menu: "Menü",
+    cart: { href: "/warenkorb", label: (count: number) => `Warenkorb, ${count} Artikel` },
+  },
   bottle: {
     sequenceLabel: "Advertea-Flasche",
   },

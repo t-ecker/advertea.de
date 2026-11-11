@@ -38,8 +38,7 @@ Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Desig
 - **Mobil (aus Mockup):** Schwebende Pille unten mit „Shop“, „Werben“, „Menü“ und Warenkorb-Button mit Anzahl-Badge. „Werben“ führt zu `/werbekunden`.
 - **Menü mobil:** Bottom-Sheet mit Griff oben. Inhalt: Shop, Warum Werbung, Über uns. Darunter Block „Für Werbekunden“ mit Formate & Preise, Design-Leitfaden, Referenzen. Ganz unten Button „Kampagne anfragen“ → `/werbekunden/buchen`. Sheet-Verhalten nach apple-design (Drag zum Schließen, Velocity-Übergabe, Rubber-Banding).
 - Optionale Seiten erscheinen im Menü erst, wenn sie existieren.
-- **Desktop:** noch offen (siehe Offene Punkte).
-- Logo „ADVERTEA“ oben links, führt zur Startseite.
+- **Desktop:** oben rechts „Shop“, „Werben“, „Menü“, kein Logo. Warenkorb-Button (Kreis mit Icon und Anzahl-Badge) nur, wenn der Warenkorb Artikel enthält. „Menü“ öffnet später das Menü (eigene Aufgabe).
 
 ### Footer
 
@@ -59,7 +58,7 @@ Sieben Sektionen, jede ungefähr eine Bildschirmhöhe (Sortiment: ein Bildschirm
 
 | #   | Sektion        | Links: Inhalt                                                                                                                                                                 | Rechts: Flasche                                                                                                 | Sequenz                                                        |
 | --- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 1   | Hero           | Anzeige-Hero, aufgebaut wie die Flasche: oben eine Fläche „Anzeige“ mit Partnermotiv und „Werbung zahlt mit.“, unten „Du trinkst.“, Preis „unter 1 €“, Buttons                | Leicht nach links geneigt, steht vor der Kante zwischen beiden Hälften. Beim Laden stellt eine Hand sie dorthin | `intro-place`, dann Standbild `front`                          |
+| 1   | Hero           | Variante „E7“: hell (`--color-bg`), liegende Flasche (`hero-liegend.png`, 89vw) mit „ADVERTEA“ als visueller Headline. Darüber „Bio-Qualität für unter 1 €.“ (bündig mit dem Schriftzug links), darunter „Dank Werbung.“ (bündig rechts). Kein Button, kein Fließtext. Die Flasche ist der CTA: Link zu `/shop`, mit Maus Cursor-Kreis „Zum Shop“ | Eigene liegende Flasche (`HeroBottle`). Die Bühnen-Flasche blendet erst zu Sektion 2 ein. Später: Flasche richtet sich beim Scrollen auf. Hand-Intro bis dahin aus | Standbild `hero-liegend.png` |
 | 2   | Warum Werbung  | Kurze Erklärung des Werbemodells, Link zu `/warum-werbung`, Link zu `/werbekunden/buchen` bzw. `/werbekunden`                                                                 | Wandert aus dem Hero mit und dreht sich einmal, bis die Werbefläche vorne ist                                   | `turn-ad`                                                      |
 | 3   | Sortiment      | Jede Sorte ist ein Panel in voller Breite (neutral, Sortenfarbe als Fläche hinter der Flasche). Desktop: Sektion hält an, Panels wechseln horizontal per Scroll. Mobil: Wisch | Dreht zurück zum Etikett; bei jeder Sorte wechselt das Etikett zur passenden Sorte                              | `turn-ad` rückwärts, dann Überblendung der `front`-Standbilder |
 | 4   | Cold Brew      | Was Cold Brew ist, dazu: Zutaten, Nährwerte und Ersparnis stehen auf jeder Flasche. Keine Nährwerte auf der Startseite, weil sie je Sorte anders sind; Link zur Produktseite  | Dreht sich zur Rückseite mit dem Etikett                                                                        | `turn-nutrition`                                               |
@@ -137,7 +136,8 @@ Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerkl
 Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt annehmen.
 
 - [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Bis dahin arbeiten wir mit Platzhalter-Sorten.
-- [ ] Desktop-Navigation
+- [x] Desktop-Navigation → siehe „Navigation“ oben
+- [ ] Hero mobil: liegende Flasche ist im Hochformat zu klein. Variante A (diagonal, an den Ecken angeschnitten) oder B (waagerecht, größer, Deckel und Boden seitlich angeschnitten, Ausrichtung am Schriftzug bleibt; Empfehlung). Bis zur Entscheidung zeigt Mobil die verkleinerte Desktop-Variante.
 - [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [ ] Wortlaut des Disclaimers aus Folie 139
 - [ ] Werbeformate, Reichweite, Preise

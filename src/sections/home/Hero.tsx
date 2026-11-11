@@ -1,30 +1,33 @@
-import { Photo } from "@/components/ui/Photo";
 import { home } from "@/content/home";
+import { HeroBottle } from "./HeroBottle";
 
 const { hero } = home;
 
 /**
- * Sektion 1: eine Anzeigenfläche über die ganze Höhe.
- * Die geneigte Flasche (HomeScroll) liegt darüber.
+ * Sektion 1 (Variante „E7“). Die liegende Flasche ist die Bühne, „ADVERTEA“ auf dem Etikett die
+ * visuelle Headline. Zeile 1 beginnt an der linken Kante des Schriftzugs, Zeile 2 endet an
+ * seiner rechten. Die Kanten kommen als Anteil der Bildbreite aus Tokens, deshalb hat der Block
+ * genau die Breite der Flasche. Die h1 enthält beide Zeilen; die sichtbaren Zeilen sind
+ * aria-hidden, damit die Flasche (Link) dazwischen liegen kann.
  */
 export function Hero() {
   return (
-    <section data-scene="hero" className="relative z-0 flex h-dvh flex-col p-gutter">
+    <section
+      data-scene="hero"
+      className="relative z-0 flex min-h-dvh flex-col items-center justify-center pt-16"
+    >
       <h1 className="sr-only">{hero.headline.join(" ")}</h1>
-
-      <div className="relative flex-1 overflow-hidden rounded-lg md:mb-(--hero-bottle-overhang)">
-        <Photo image={hero.adImage} fill priority sizes="100vw" className="absolute inset-0" />
-        <div className="relative flex h-full flex-col justify-between gap-4 p-5 text-on-photo md:p-8">
-          <span className="self-start rounded-sm bg-on-photo px-2 py-1 text-small font-bold tracking-wide text-text uppercase">
-            {hero.adLabel}
-          </span>
-          <div className="flex flex-col gap-3">
-            <p aria-hidden="true" className="max-w-[9ch] font-display text-display font-bold">
-              {hero.headline[0]}
-            </p>
-            <p className="max-w-[32ch] text-small text-on-photo-muted">{hero.adNote}</p>
-          </div>
-        </div>
+      <div className="w-(--hero-bottle-width) font-display text-hero font-bold">
+        <p aria-hidden="true" className="mb-(--hero-gap-top) pl-(--hero-word-start)">
+          {hero.headline[0]}
+        </p>
+        <HeroBottle />
+        <p
+          aria-hidden="true"
+          className="mt-(--hero-gap-bottom) pr-[calc(100%-var(--hero-word-end))] text-right"
+        >
+          {hero.headline[1]}
+        </p>
       </div>
     </section>
   );

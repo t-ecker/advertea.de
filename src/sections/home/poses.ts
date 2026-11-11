@@ -17,7 +17,9 @@ export type PoseKey = (typeof POSE_KEYS)[number];
 
 export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
   return {
-    hero: { x: heroShift, y: 0, scale: 1, rotation: heroTilt, opacity: 1 },
+    // Im Hero liegt die eigene Flasche (HeroBottle). Die Bühnen-Flasche blendet erst zu
+    // Sektion 2 ein, bis der Scroll-Übergang gebaut ist.
+    hero: { x: heroShift, y: 0, scale: 1, rotation: heroTilt, opacity: 0 },
     why: { x: desktop ? -8 : 0, y: 0, scale: 1.06, rotation: 0, opacity: 1 },
     flavors: { x: 0, y: desktop ? 2 : 4, scale: desktop ? 1.14 : 1, rotation: 0, opacity: 1 },
     coldBrew: { x: desktop ? 6 : 0, y: 0, scale: 1.02, rotation: 6, opacity: 1 },

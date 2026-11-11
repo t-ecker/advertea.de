@@ -12,12 +12,6 @@ export type ImageSlot = {
 };
 
 export const images = {
-  homeHeroAd: {
-    alt: "Anzeigenmotiv einer Partnermarke: Espresso-Tasse auf dem Tresen eines Fahrrad-Cafés",
-    brief:
-      "Querformat, Anzeigenmotiv einer Partnermarke wie auf dem Etikett-Entwurf (z. B. Café mit Radwerkstatt oder Kletterhalle). Kräftig, aber ruhig in der linken Hälfte, dort steht die Headline in Hell. Als Beispiel gekennzeichnet, solange es keinen echten Partner gibt.",
-    ratio: 16 / 9,
-  },
   homeWhyAds: {
     alt: "Kühlschrank in einem Café mit einer Reihe Advertea-Flaschen, die Werbeflächen zeigen nach vorne",
     brief:

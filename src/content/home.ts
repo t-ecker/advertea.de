@@ -6,15 +6,10 @@ import { images } from "./images";
 
 export const home = {
   hero: {
-    headline: ["Werbung zahlt mit.", "Du trinkst."],
-    adLabel: "Anzeige",
-    adNote: "Diese Fläche bucht eine Marke. Ihr Geld macht deinen Tee billiger.",
-    lead: "Bio-Cold-Brew-Tee in der Glasflasche. Den Preis drücken Marken, die auf der Flasche werben. Die suchen wir uns genau aus.",
-    price: "unter 1 €",
-    priceNote: "pro Flasche",
-    primary: { label: "Zum Shop", href: "/shop" },
-    secondary: { label: "Wie geht das?", href: "#warum-werbung" },
-    adImage: images.homeHeroAd,
+    // Zeile 1 steht über der Flasche, Zeile 2 darunter. Zusammen die h1.
+    headline: ["Bio-Qualität für unter 1 €.", "Dank Werbung."],
+    // Die ganze Flasche ist der Link in den Shop
+    bottle: { label: "Zum Shop", href: "/shop" },
   },
   whyAds: {
     id: "warum-werbung",

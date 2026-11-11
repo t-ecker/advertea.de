@@ -42,6 +42,10 @@
   --text-display: clamp(3rem, 2rem + 4.5vw, 6rem);
   --text-display--line-height: 0.92;
   --text-display--letter-spacing: -0.045em;
+  /* Hero-Headline: ca. 60 px bei 1440 */
+  --text-hero: clamp(2.5rem, 0.6rem + 3.5vw, 4.5rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.035em;
@@ -116,6 +120,22 @@
   /* Press-Feedback */
   --press-scale: 0.97;
 
+  /* Hero: liegende Flasche (hero-liegend.png). Der Schriftzug „ADVERTEA“ reicht im Bild von
+     --hero-word-start bis --hero-word-end der Bildbreite, daran richten sich die Zeilen aus. */
+  --hero-bottle-width: 89vw;
+  --hero-word-start: 14.2%;
+  --hero-word-end: 67%;
+  --hero-gap-top: 2.5rem;
+  --hero-gap-bottom: 0rem;
+
+  /* Cursor-Kreis „Zum Shop“ über der Hero-Flasche. Feder ohne Nachschwingen (apple-design:
+     Move/Reposition, Damping 1.0), Dauer in Sekunden */
+  --cursor-label-size: 7.75rem;
+  --cursor-press-scale: 0.95;
+  --spring-follow-duration: 0.35;
+  --spring-bounce: 0;
+  --spring-ui-duration: 0.3;
+
   /* Flaschen-Bühne mobil: Flasche tritt zurück, wenn Text darüber scrollt */
   --stage-recede-scale: 0.86;
   --stage-recede-opacity: 0.28;
@@ -168,6 +188,7 @@
     --dur-slow: var(--dur-reduced);
     --stagger: 0ms;
     --press-scale: 1;
+    --cursor-press-scale: 1;
     --stage-recede-scale: 1;
     --stage-hero-tilt: 0;
     --stage-lean-max: 0;

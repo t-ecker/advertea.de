@@ -33,8 +33,14 @@ const LEAN_VELOCITY = 2500;
 
 type IntroState = "pending" | "playing" | "done";
 
+/**
+ * Hand-Intro vorerst aus: Es legt die Bühnen-Flasche hin, im Hero liegt aber jetzt die eigene
+ * Flasche (HeroBottle). Wieder an, wenn der Übergang Hero → Sektion 2 gebaut ist.
+ */
+const INTRO_ENABLED = false;
+
 /** Intro nur beim echten Laden der Seite, nicht nach Navigation innerhalb der Seite */
-let introPlayed = false;
+let introPlayed = !INTRO_ENABLED;
 
 /** Tasten, die scrollen würden */
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
@@ -61,7 +67,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const [loadRest, setLoadRest] = useState(false);
 
-  const introSeq = useFrameSequence("intro-place", { enabled: !reduced });
+  const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
   const turnAd = useFrameSequence("turn-ad", { stillOnly: reduced });
   const nutrition = useFrameSequence("turn-nutrition", { enabled: loadRest, stillOnly: reduced });
   const seal = useFrameSequence("zoom-seal", { enabled: loadRest, stillOnly: reduced });
@@ -171,7 +177,17 @@ export function HomeScroll({ children }: { children: ReactNode }) {
             }),
           );
         });
-        applyPose({ ...P.why, x: 0, scale: 1 });
+        applyPose({ ...P.why, x: 0, scale: 1, opacity: 0 });
+        // Im Hero liegt die eigene Flasche, die Bühne erscheint erst ab Sektion 2
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: why,
+            start: "top center",
+            end: "max",
+            onEnter: () => gsap.set(poseEl, { opacity: 1 }),
+            onLeaveBack: () => gsap.set(poseEl, { opacity: 0 }),
+          }),
+        );
         show({ still: FRONT });
         renderRef.current = () => {};
         return cleanup;
