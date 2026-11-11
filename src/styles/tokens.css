@@ -121,10 +121,10 @@
   --press-scale: 0.97;
 
   /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804, eng zugeschnitten: Bildkante links =
-     Flaschenboden, rechts = Deckelende). Sie reicht von 6,6 % bis 93,8 % der Breite.
+     Flaschenboden, rechts = Deckelende). Sie ist --hero-bottle-span breit und endet rechts am
+     Seitenrand (--spacing-gutter), bündig mit der Navigation.
      Schrift und Abstände in cqw = Anteil der Flaschenbreite (der Block ist der Container).
      Zeile 1 beginnt an der linken Kante von „ADVERTEA“, Zeile 2 endet kurz vor dem Deckel. */
-  --hero-bottle-left: 6.6%;
   --hero-bottle-span: 87.2%;
   --hero-bottle-ratio: 2400 / 804;
   --hero-type: 5.35cqw;

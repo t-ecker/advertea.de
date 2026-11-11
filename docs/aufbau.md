@@ -35,14 +35,19 @@ Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Desig
 
 ### Navigation
 
-- **Mobil (aus Mockup):** Schwebende Pille unten mit „Shop“, „Werben“, „Menü“ und Warenkorb-Button mit Anzahl-Badge. „Werben“ führt zu `/werbekunden`.
-- **Menü mobil:** Bottom-Sheet mit Griff oben. Inhalt: Shop, Warum Werbung, Über uns. Darunter Block „Für Werbekunden“ mit Formate & Preise, Design-Leitfaden, Referenzen. Ganz unten Button „Kampagne anfragen“ → `/werbekunden/buchen`. Sheet-Verhalten nach apple-design (Drag zum Schließen, Velocity-Übergabe, Rubber-Banding).
-- Optionale Seiten erscheinen im Menü erst, wenn sie existieren.
-- **Desktop:** oben rechts „Shop“, „Werben“, „Menü“, kein Logo. Warenkorb-Button (Kreis mit Icon und Anzahl-Badge) nur, wenn der Warenkorb Artikel enthält. „Menü“ öffnet später das Menü (eigene Aufgabe).
+Eine Navigation für alle Seiten (`src/components/layout/SiteNav.tsx`), Texte in `src/content/ui.ts`.
+
+- **Punkte:** „Werben“ → `/werbekunden`, „Über uns“ → `/ueber-uns`, „Shop“ → `/shop`. „Shop“ ist immer hervorgehoben (gefüllte Pille, `--color-text` / `--color-bg`), die anderen sind Textlinks. Kein „Menü“, kein Menü-Sheet.
+- **Desktop (ab 768 px):** oben rechts, rechte Kante am Seitenrand (`--spacing-gutter`), bündig mit dem Flaschenende im Hero.
+- **Mobil (unter 768 px):** schwebende Pille unten mittig mit denselben Punkten. Passt bei 375 px in eine Zeile.
+- **Warenkorb:** runder Icon-Button mit Anzahl-Badge rechts neben „Shop“, nur ab 1 Artikel im DOM. Blendet kurz ein (Reduced Motion: nur Opacity).
+- **Logo:** kleiner Schriftzug „ADVERTEA“ oben links als Link zur Startseite, auf allen Seiten außer der Startseite. Dort übernimmt die Flasche diese Rolle.
+- **Aktive Seite:** `aria-current="page"` und Unterstrich, außer bei „Shop“.
+- Seiten ohne Navigationspunkt (Warum Werbung, Impressum, Datenschutz) sind über den Footer erreichbar.
 
 ### Footer
 
-Navigation, Social Media, Rechtliches (Impressum, Datenschutz). Auf allen Seiten gleich.
+Auf allen Seiten gleich (`src/components/layout/SiteFooter.tsx`). Links: Warum Werbung, Über uns, Für Werbekunden, Impressum, Datenschutz, dazu der Hinweis auf das Hochschulprojekt. Social Media folgt, sobald es Accounts gibt.
 
 ### Mini-Game (nur Startseite)
 

@@ -4,8 +4,8 @@ import { HeroBottle } from "./HeroBottle";
 const { hero } = home;
 
 /**
- * Sektion 1 (Variante „E7“). Die liegende Flasche reicht über fast die ganze Breite, links etwas
- * mehr Luft. Zeile 1 steht darüber und beginnt an der linken Kante von „ADVERTEA“, Zeile 2 steht
+ * Sektion 1 (Variante „E7“). Die liegende Flasche reicht über fast die ganze Breite und endet
+ * rechts am Seitenrand (--spacing-gutter), bündig mit der Navigation. Links bleibt mehr Luft. Zeile 1 steht darüber und beginnt an der linken Kante von „ADVERTEA“, Zeile 2 steht
  * darunter und endet kurz vor dem Deckel. Schriftgröße und Abstände hängen in cqw an der
  * Flaschenbreite, deshalb bleibt die Komposition bei jeder Fensterbreite gleich.
  * Die h1 enthält beide Zeilen als echten Text; dazwischen hält ein leerer Platz in Flaschenhöhe
@@ -17,7 +17,7 @@ export function Hero() {
       data-scene="hero"
       className="relative z-0 flex min-h-dvh flex-col justify-center py-24"
     >
-      <div className="@container relative ml-(--hero-bottle-left) w-(--hero-bottle-span)">
+      <div className="@container relative mr-gutter ml-auto w-(--hero-bottle-span)">
         <h1 className="font-display text-(length:--hero-type) leading-(--text-hero--line-height) font-bold tracking-(--text-hero--letter-spacing)">
           <span className="block pl-(--hero-line1-start)">{hero.headline[0]}</span>
           <span aria-hidden="true" className="my-(--hero-gap) block aspect-(--hero-bottle-ratio)" />
