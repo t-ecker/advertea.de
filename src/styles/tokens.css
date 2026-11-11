@@ -195,8 +195,38 @@
   --dur-float: 3200ms;
   --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
 
+  /* Community: Schrift im Hintergrund und Scrollstrecke (Bildschirmhöhen, in denen die vier
+     Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
+  --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);
+  --text-community--line-height: 0.92;
+  --community-scroll: 4;
+  --community-post-overlap: 0.35;
+
+  /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
+     steht in Community.tsx als Vielfaches der Postbreite W. Ein Post ist 1,25 W + 1,75rem hoch.
+     Mobil 2 × 2 versetzt: 1,84 W breit, 2,71 W + 1,75rem hoch. W ist so groß wie möglich,
+     begrenzt durch Breite und Höhe (Reserve für Navigation und Drehung). */
+  --community-post-width: min(
+    calc((100vw - 2 * var(--spacing-gutter)) / 1.95),
+    calc((100svh - 11.75rem) / 2.71)
+  );
+  --community-collage-width: calc(var(--community-post-width) * 1.84);
+  --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
+}
+
+/* Community-Collage ab md: vier Posts nebeneinander, 3,4 W breit, 1,41 W + 1,75rem hoch */
+@media (width >= 48rem) {
+  :root {
+    --community-post-width: min(
+      calc((100vw - 2 * var(--spacing-gutter)) / 3.5),
+      calc((100svh - 10.75rem) / 1.41)
+    );
+    --community-collage-width: calc(var(--community-post-width) * 3.4);
+    --community-collage-height: calc(var(--community-post-width) * 1.41 + 1.75rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

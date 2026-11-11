@@ -66,6 +66,34 @@ export const home = {
     ],
     image: images.homeSustainability,
   },
+  community: {
+    id: "community",
+    headline: ["Euer Alltag,", "unsere Flasche."],
+    posts: [
+      {
+        user: "lena.martens",
+        likes: "1.284",
+        image: images.communityBike,
+      },
+      {
+        user: "jonas.reidt",
+        likes: "862",
+        image: images.communityPicnic,
+      },
+      {
+        user: "mia_kessler",
+        likes: "2.037",
+        image: images.communityDesk,
+      },
+      {
+        user: "paul.winkler",
+        likes: "541",
+        image: images.communityFridge,
+      },
+    ],
+    likesLabel: "Likes",
+    platform: "Instagram",
+  },
   faq: {
     id: "faq",
     heading: "Noch Fragen?",
