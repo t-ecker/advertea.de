@@ -19,7 +19,7 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine)";
  * folgt ihm mit einer Feder ohne Nachschwingen. Touch: kein Kreis. Reduced Motion: Kreis folgt
  * direkt, ohne Feder und ohne Skalieren.
  */
-export function HeroBottle() {
+export function HeroBottle({ className }: { className?: string }) {
   const fine = useMediaQuery(FINE_POINTER);
   const reduced = useReducedMotion();
   const [spring] = useState(readSprings);
@@ -47,7 +47,7 @@ export function HeroBottle() {
   const scale = showCursor ? (pressed ? spring.press : 1) : 0;
 
   return (
-    <div data-hero-bottle>
+    <div data-hero-bottle className={className}>
       <Link
         href={hero.bottle.href}
         aria-label={hero.bottle.label}
@@ -82,7 +82,7 @@ export function HeroBottle() {
           alt=""
           preload
           fetchPriority="high"
-          sizes="89vw"
+          sizes="74vw"
           className="relative h-auto w-full select-none"
           draggable={false}
         />

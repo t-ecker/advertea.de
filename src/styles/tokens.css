@@ -120,13 +120,13 @@
   /* Press-Feedback */
   --press-scale: 0.97;
 
-  /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804). Der Schriftzug „ADVERTEA“ reicht im
-     Bild von --hero-word-start bis --hero-word-end der Bildbreite, daran richten sich die Zeilen
-     aus. Breite in Previews per ?bottle=0.6 überschreibbar (HeroBottleSize). */
-  --hero-bottle-width: min(66vw, 1100px);
-  --hero-word-start: 10.7%;
-  --hero-word-end: 69.7%;
-  --hero-gap: clamp(2.5rem, 1rem + 4vw, 5.5rem);
+  /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804, eng zugeschnitten: Bildkante links =
+     Flaschenboden, rechts = Deckelende). Sie reicht von 18 % bis 92 % der Breite, Zeile 1 ist
+     genau so breit (FitText), Zeile 2 beginnt an derselben Kante. */
+  --hero-bottle-left: 18%;
+  --hero-bottle-span: 74%;
+  --hero-bottle-ratio: 2400 / 804;
+  --hero-gap: 3vw;
 
   /* Schatten unter der Hero-Flasche: Breite als Anteil der Flaschenbreite,
      Seitenverhältnis = Breite / Höhe (80 % × 4 % bzw. 90 % × 10 %) */
@@ -154,8 +154,6 @@
   /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
   --stage-hero-tilt: -9;
   --stage-hero-shift-mobile: 22;
-  /* Hero: Abstand der Anzeige zum unteren Rand, damit die Flasche unten übersteht */
-  --hero-bottle-overhang: 16dvh;
 
   /* Intro: Hand stellt die Flasche hin */
   --dur-intro: 1800ms;
