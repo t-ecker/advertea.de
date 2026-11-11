@@ -179,10 +179,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       const lastIndex = Math.max(FLAVOR_STILLS.length - 1, 0);
       const flavorEase = easeFromToken("--ease-out");
-      const flavorDuration = readDurationToken("--dur-flavor", 0.65);
-      // pos: Position des Panel-Tracks (Kommazahl), target: gewählte Sorte, label: gezeigtes Etikett
-      const flavor = { pos: 0, target: 0, label: 0 };
-      let flavorTween: gsap.core.Tween | null = null;
+      // target: gewählte Sorte, label: gezeigtes Etikett
+      const flavor = { target: 0, label: 0 };
       let spin: gsap.core.Timeline | null = null;
       const shift = readNumberToken("--stage-flavor-shift", 0);
       // Flasche ist kurz nach dem Farbwechsel wieder an ihrem Platz, nur minimal versetzt
@@ -205,12 +203,11 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       // Sektion 5 hält 50 dvh an. In der zweiten Hälfte schrumpft die Flasche auf Normalgröße.
       const settle = segment(sustainability, "top -25%", "top -50%");
 
-      const placeTrack = () => {
-        if (!desktop) return;
-        const parent = track.parentElement;
-        const distance = parent ? Math.max(track.scrollWidth - parent.clientWidth, 0) : 0;
-        gsap.set(track, { x: lastIndex > 0 ? -(flavor.pos / lastIndex) * distance : 0 });
-      };
+      // Desktop: Panels liegen übereinander. Das aktive zeigt seinen Text sofort,
+      // seine Farbfläche blendet über die vorige (CSS in Flavors.tsx).
+      const panels = Array.from(track.querySelectorAll<HTMLElement>("[data-flavor]"));
+      const setActive = (target: number) =>
+        panels.forEach((panel, index) => panel.toggleAttribute("data-active", index === target));
 
       const showFlavor = () => show({ still: FLAVOR_STILLS[flavor.label] ?? FRONT });
 
@@ -241,15 +238,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         if (target === flavor.target) return;
         flavor.target = target;
         spinTo(target);
-        if (!desktop) return;
-        // Desktop: Scroll wählt die Sorte, das Panel springt kurz und gezielt
-        flavorTween?.kill();
-        flavorTween = gsap.to(flavor, {
-          pos: target,
-          duration: flavorDuration,
-          ease: flavorEase,
-          onUpdate: placeTrack,
-        });
+        if (desktop) setActive(target);
       };
 
       // Desktop: Sorte aus dem Scroll. Hinter der letzten Sorte liegt eine Haltestrecke.
@@ -337,18 +326,17 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;
-        flavor.pos = max > 0 ? (track.scrollLeft / max) * lastIndex : 0;
-        chooseFlavor(Math.round(flavor.pos));
+        chooseFlavor(Math.round(max > 0 ? (track.scrollLeft / max) * lastIndex : 0));
       };
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
 
+      if (desktop) setActive(flavor.target);
       renderRef.current = render;
       render();
 
       return () => {
         track.removeEventListener("scroll", onSwipe);
         ScrollTrigger.removeEventListener("scrollEnd", leanBack);
-        flavorTween?.kill();
         spin?.kill();
         stage.current?.setMotionBlur(0);
         floatTween.kill();
