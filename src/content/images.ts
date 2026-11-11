@@ -23,43 +23,39 @@ export type VideoSlot = {
   brief: string;
 };
 
-export const videos = {} as const satisfies Record<string, VideoSlot>;
+export const videos = {
+  homeSustainability: {
+    src: "/videos/nachhaltigkeit.mp4",
+    poster: "/videos/nachhaltigkeit.webp",
+    brief:
+      "Querformat 16:9, Loop ca. 10 s. Landwirt geht durch ein grünes Feld, Kamera auf Höhe der Pflanzen, Morgenlicht.",
+  },
+} as const satisfies Record<string, VideoSlot>;
 
 export const images = {
-  homeColdBrew: {
-    alt: "Glaskaraffe mit Grünteeblättern, die in kaltem Wasser ziehen, daneben eine aufgeschnittene Zitrone",
-    brief:
-      "Querformat. Glaskaraffe, in der lose Grünteeblätter in kaltem Wasser ziehen, Kondenswasser am Glas, daneben eine aufgeschnittene Zitrone. Heller Papieruntergrund, weiches Tageslicht.",
-    ratio: 3 / 2,
-  },
-  homeSustainability: {
-    alt: "Mehrweg-Kiste mit leeren Advertea-Glasflaschen auf einem Holzboden",
-    brief:
-      "Querformat. Mehrweg-Kiste mit leeren Glasflaschen ohne Etikett auf Holzboden, Tageslicht von der Seite. Ruhig, viel Luft, keine grünen Blätter-Klischees.",
-    ratio: 3 / 2,
-  },
   communityBike: {
-    alt: "Junge Frau auf dem Fahrrad, eine Advertea-Flasche im Getränkehalter am Lenker",
-    brief:
-      "Hochformat 4:5, Handy-Look. Junge Frau (Anfang 20) radelt durch eine Stadtstraße im Sommer, Advertea-Flasche im Halter am Lenker, Etikett sichtbar. Warmes Abendlicht, leicht verwackelt, wie selbst fotografiert.",
+    src: "/images/community/fahrrad.webp",
+    alt: "Junge Frau auf dem Fahrrad an einer Ampel hält lachend eine Advertea-Flasche in die Kamera",
+    brief: "Hochformat 4:5, Handy-Look. Junge Frau auf dem Fahrrad in der Stadt, Abendsonne.",
     ratio: 4 / 5,
   },
   communityPicnic: {
-    alt: "Picknickdecke im Park mit mehreren Advertea-Flaschen und Freunden, die anstoßen",
-    brief:
-      "Hochformat 4:5, Handy-Look von oben. Picknickdecke im Park, Snacks, drei bis vier Hände stoßen mit Advertea-Flaschen an. Sonnig, Schatten von Blättern, entspannte Stimmung.",
+    src: "/images/community/picknick.webp",
+    alt: "Vier Freunde auf einer Picknickdecke im Park stoßen mit Advertea-Flaschen an",
+    brief: "Hochformat 4:5, Handy-Look von oben. Picknickdecke im Park, vier Flaschen stoßen an.",
     ratio: 4 / 5,
   },
   communityDesk: {
-    alt: "Schreibtisch in der Uni-Bibliothek mit Laptop, Notizen und einer Advertea-Flasche",
-    brief:
-      "Hochformat 4:5, Handy-Look. Schreibtisch in einer Uni-Bibliothek: aufgeklappter Laptop, Karteikarten, Textmarker, eine halb volle Advertea-Flasche im Vordergrund. Tageslicht vom Fenster, etwas chaotisch.",
-    ratio: 4 / 5,
+    src: "/images/community/bibliothek-quer.webp",
+    alt: "Student lacht am Tisch in der Uni-Bibliothek, vor ihm eine offene Advertea-Flasche und eine Brezel",
+    brief: "Querformat 4:3, Handy-Look. Lernplatz in der Uni-Bibliothek, Flasche im Vordergrund.",
+    // Ganzes Bild (Bibliothek und Laptop sichtbar), daher als einziger Post im Querformat
+    ratio: 4 / 3,
   },
-  communityFridge: {
-    alt: "Hand greift eine Advertea-Flasche aus dem Kühlregal eines Supermarkts, die Werbefläche zeigt nach vorne",
-    brief:
-      "Hochformat 4:5, Handy-Look. Hand greift eine Advertea-Flasche aus einem Supermarkt-Kühlregal, daneben weitere Flaschen mit Werbeflächen nach vorne. Kaltes Kühlschranklicht, Kondenswasser an der Flasche.",
+  communityKiosk: {
+    src: "/images/community/kiosk.webp",
+    alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",
+    brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
     ratio: 4 / 5,
   },
 } as const satisfies Record<string, ImageSlot>;

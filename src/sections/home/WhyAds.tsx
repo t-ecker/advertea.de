@@ -123,18 +123,17 @@ export function WhyAds() {
 
           <div className="flex flex-col items-start gap-stack">
             <p className="max-w-prose text-lead text-text-muted">
-              <Link
-                href={text.link.href}
-                className="font-medium text-text underline decoration-text-muted underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
-              >
-                {text.link.label}
-              </Link>
-              {text.afterLink}
               {text.lines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
+              <Link
+                href={text.link.href}
+                className="mt-2 inline-block font-medium text-text underline decoration-text-muted underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
+              >
+                {text.link.label}
+              </Link>
             </p>
             <Button href={cta.href}>
               {cta.label}

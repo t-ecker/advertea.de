@@ -5,14 +5,7 @@
  */
 export type Pose = { x: number; y: number; scale: number; rotation: number; opacity: number };
 
-export const POSE_KEYS = [
-  "hero",
-  "why",
-  "flavors",
-  "coldBrew",
-  "sustainability",
-  "settle",
-] as const;
+export const POSE_KEYS = ["hero", "why", "flavors", "sustainability"] as const;
 export type PoseKey = (typeof POSE_KEYS)[number];
 
 export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
@@ -22,11 +15,23 @@ export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
     hero: { x: heroShift, y: 0, scale: 1, rotation: heroTilt, opacity: 0 },
     // Desktop: groß und rechts, Werbefläche fast in Bildschirmhöhe (Vorlage Sektion 2)
     why: { x: desktop ? 8 : 0, y: 0, scale: desktop ? 1.4 : 1.06, rotation: 0, opacity: 1 },
-    flavors: { x: 0, y: desktop ? 2 : 4, scale: desktop ? 1.14 : 1, rotation: 0, opacity: 1 },
-    coldBrew: { x: desktop ? 6 : 0, y: 0, scale: 1.02, rotation: 6, opacity: 1 },
-    sustainability: { x: desktop ? -4 : 0, y: 0, scale: 1.08, rotation: -2, opacity: 1 },
-    /** Ende von Sektion 5: zurück auf Normalgröße, danach scrollt die Flasche mit der Seite weg */
-    settle: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
+    // Desktop: etwas kleiner und links von der Mitte, Platz für die Form hinter der Flasche
+    flavors: {
+      x: desktop ? -12 : 0,
+      y: desktop ? 3 : 4,
+      scale: desktop ? 0.86 : 1,
+      rotation: 0,
+      opacity: 1,
+    },
+    // Rückseite nah (Standbild back-*): groß, rechts, oben angeschnitten. Desktop: y rechnet
+    // HomeScroll so, dass der Glasboden mit dem Text links abschließt. Mobil wie gehabt
+    sustainability: {
+      x: 0,
+      y: desktop ? -1 : 0,
+      scale: desktop ? 1.3 : 1,
+      rotation: 0,
+      opacity: 1,
+    },
   } satisfies Record<PoseKey, Pose>;
 }
 

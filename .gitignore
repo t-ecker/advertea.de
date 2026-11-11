@@ -45,8 +45,7 @@ yarn-error.log*
 *.pem
 
 # Platzhalter-Frames, die das Skript lokal erzeugt (turn-ad liegt im Repo)
-/public/bottle/turn-nutrition/
-/public/bottle/zoom-seal/
+/public/bottle/turn-back/
 /public/bottle/flavor-*/
 /public/bottle/intro-place/
 /public/bottle/hero-rise/

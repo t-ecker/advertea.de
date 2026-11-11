@@ -173,6 +173,19 @@
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;
 
+  /* Sektion 3: Einzug der Textspalte (Desktop), Sortenname, flüssige Form hinter der Flasche:
+     Größe relativ zur Flasche (1 = wie im Prototyp), Heilzeit eines Schnitts, Neigung der
+     Flasche zum Cursor (px) */
+  --flavor-inset: calc(var(--spacing-gutter) * 2.5);
+  --text-flavor-name: clamp(3.5rem, 1.5rem + 5.5vw, 6.5rem);
+  --text-flavor-name--line-height: 0.95;
+  --text-flavor-name--letter-spacing: -0.05em;
+  --flavor-shape-scale: 0.6;
+  --flavor-cut-heal: 1000ms;
+  --flavor-lean-max: 9;
+  /* Brocken, die sich aus der Form lösen: im Schnitt alle --flavor-chunk-every einer */
+  --flavor-chunk-every: 1200ms;
+
   /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
      wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
   --flavor-hold: 0.8;
@@ -221,11 +234,17 @@
   /* Hintergrundvideos: Deckkraft (Schwarz-Weiß, hinter den Inhalten) */
   --backdrop-opacity: 0.14;
 
+  /* Sektion 4 (Nachhaltigkeit): Breite der Textspalte, Seitenverhältnis der Videokarte,
+     wie weit der Glasboden unter der Textunterkante steht (Anteil der Bildschirmhöhe) */
+  --sustain-width: 32.5rem;
+  --sustain-bottle-drop: 0.08;
+  --sustain-video-ratio: 13 / 6;
+
   /* Community: Schrift im Hintergrund und Scrollstrecke (Bildschirmhöhen, in denen die vier
      Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
   --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);
   --text-community--line-height: 0.92;
-  --community-scroll: 4;
+  --community-scroll: 2.5;
   --community-post-overlap: 0.35;
 
   /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
@@ -238,6 +257,8 @@
   );
   --community-collage-width: calc(var(--community-post-width) * 1.84);
   --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
+  /* Mobil: Collage nach oben versetzt, damit Aktionstext und Button darunter Platz haben */
+  --community-collage-lift: 5rem;
 
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
@@ -252,6 +273,9 @@
     );
     --community-collage-width: calc(var(--community-post-width) * 3.4);
     --community-collage-height: calc(var(--community-post-width) * 1.41 + 1.75rem);
+    --community-collage-lift: 0rem;
+    /* Sorten-Form: Desktop größer (mobil passt sie in die Bühne oben) */
+    --flavor-shape-scale: 0.72;
   }
 }
 

@@ -1,30 +1,36 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Button } from "@/components/ui/Button";
 import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
+import { FlavorShape } from "./FlavorShape";
 
 const { flavors: content } = home;
-const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 
 /**
- * Sektion 3. Jede Sorte ist ein Panel in voller Breite. Desktop: Die Sektion hält an, die Panels
- * liegen übereinander. HomeScroll setzt data-active: Der Text wechselt sofort, die Farbfläche
- * blendet über die vorige (die alte verschwindet erst danach). Mobil: Wisch mit Scroll-Snap.
- * Reduced Motion: Panels untereinander.
+ * Sektion 3. Links „Such dir einen Geschmack aus.“, Sortenname, Nährwerte Beschreibung und „Zur Sorte“. Rechts liegt
+ * eine flüssige Form in der Sortenfarbe (FlavorShape). Sie scrollt mit der Sektion, die
+ * Bühnen-Flasche landet beim Hereinscrollen in ihrem Kern.
+ * Desktop: Die Sektion hält an, die Panels liegen übereinander, HomeScroll setzt data-active.
+ * Der Text wechselt sofort, die Form blendet in Farbe und Charakter über.
+ * Mobil: Wisch mit Scroll-Snap, die Flasche klebt oben. Reduced Motion: Panels untereinander.
  */
 export function Flavors() {
   return (
     <section
       id={content.id}
       data-scene="flavors"
+      aria-labelledby="flavors-heading"
       style={{ "--flavor-count": flavors.length } as CSSProperties}
       className="relative z-0 motion-safe:md:h-[calc((var(--flavor-count)+var(--flavor-hold))*100dvh)]"
     >
+      <h2 id="flavors-heading" className="sr-only">
+        {content.heading}
+      </h2>
       <div className="relative motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:overflow-hidden">
-        <h2 className="absolute top-0 left-0 z-10 px-gutter pt-8 text-h3 font-bold">
-          {content.heading}
-        </h2>
-
+        {/* Flüssige Form: gehört zur Sektion, die Flasche (Bühne) landet beim Scrollen darauf */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <FlavorShape flavors={flavors} />
+        </div>
         <ul
           data-flavor-track
           className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto motion-reduce:flex-col motion-reduce:overflow-visible md:snap-none md:overflow-visible motion-safe:md:grid motion-safe:md:grid-cols-1"
@@ -34,31 +40,45 @@ export function Flavors() {
               key={flavor.slug}
               data-flavor={flavor.slug}
               data-active={index === 0 ? "" : undefined}
-              className="group grid h-dvh w-full shrink-0 snap-start grid-rows-[45dvh_1fr] md:grid-cols-2 md:grid-rows-1 motion-safe:md:col-start-1 motion-safe:md:row-start-1 motion-safe:md:data-active:z-1"
+              className="group flex h-dvh w-full shrink-0 snap-start flex-col pt-[45dvh] md:flex-row md:items-center md:justify-start md:pt-0 motion-safe:md:col-start-1 motion-safe:md:row-start-1 motion-safe:md:data-active:z-1"
             >
-              <div className="p-gutter pt-20 md:order-2 md:pt-gutter">
-                <div
-                  className="size-full rounded-lg motion-safe:md:opacity-0 motion-safe:md:transition-opacity motion-safe:md:delay-(--dur-flavor) motion-safe:md:duration-0 motion-safe:md:group-data-active:opacity-100 motion-safe:md:group-data-active:delay-0 motion-safe:md:group-data-active:duration-(--dur-flavor) motion-safe:md:group-data-active:ease-out"
-                  style={{ backgroundColor: `var(${flavor.colorToken})` }}
-                />
-              </div>
-
-              <div className="flex flex-col justify-center gap-5 px-gutter pb-16 md:order-1 md:pb-0 motion-safe:md:invisible motion-safe:md:group-data-active:visible">
-                <p className="text-small font-medium text-text-muted">{flavor.taste}</p>
-                <h3 className="font-display text-h1 font-bold text-balance">{flavor.name}</h3>
-                <p className="max-w-prose text-lead text-text-muted">{flavor.description}</p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href={`/shop/${flavor.slug}`}
-                    style={{ backgroundColor: `var(${flavor.colorToken})` }}
-                    className="inline-flex min-h-12 items-center rounded-pill px-6 text-body font-medium text-on-flavor transition-[scale,opacity] duration-(--dur-fast) ease-out hover:opacity-85 active:scale-(--press-scale)"
-                  >
-                    {content.linkLabel}
-                  </Link>
-                  <span className="text-body tabular-nums">
-                    {price.format(flavor.price)} · {flavor.volume} ml
-                  </span>
-                </div>
+              <div className="flex flex-col items-start gap-4 px-gutter pt-4 pb-24 md:w-1/2 md:gap-6 md:pt-0 md:pb-0 md:pl-(--flavor-inset) motion-safe:md:invisible motion-safe:md:group-data-active:visible">
+                <p aria-hidden="true" className="text-body font-bold md:text-h3">
+                  {content.heading}
+                </p>
+                <h3 className="font-display text-(length:--text-flavor-name) leading-(--text-flavor-name--line-height) font-bold tracking-(--text-flavor-name--letter-spacing) md:mt-[calc(var(--spacing-stack)*0.5)]">
+                  {flavor.name.split(" ").map((word) => (
+                    <span key={word} className="block">
+                      {word}
+                    </span>
+                  ))}
+                </h3>
+                <p className="max-w-prose text-body text-text-muted md:text-lead">
+                  {flavor.description}
+                </p>
+                <dl className="flex gap-7 border-t border-text pt-4">
+                  {(
+                    [
+                      ["kcal", flavor.nutrition.kcal, ""],
+                      ["sugar", flavor.nutrition.sugar, " g"],
+                      ["caffeine", flavor.nutrition.caffeine, " mg"],
+                    ] as const
+                  ).map(([key, value, unit]) => (
+                    <div key={key} className="flex flex-col-reverse">
+                      <dt className="text-small text-text-muted">{content.nutrition[key]}</dt>
+                      <dd className="text-body font-bold tabular-nums md:text-h3">
+                        {value}
+                        {unit}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <Button href={`/shop/${flavor.slug}`}>
+                  {content.linkLabel}
+                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">
+                    <path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </Button>
               </div>
             </li>
           ))}
