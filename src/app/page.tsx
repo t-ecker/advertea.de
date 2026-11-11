@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { pages } from "@/content/pages";
-import { ColdBrew } from "@/sections/home/ColdBrew";
 import { Community } from "@/sections/home/Community";
 import { Faq } from "@/sections/home/Faq";
 import { Flavors } from "@/sections/home/Flavors";
@@ -21,7 +20,6 @@ export default function HomePage() {
         <Hero />
         <WhyAds />
         <Flavors />
-        <ColdBrew />
         <Sustainability />
       </HomeScroll>
       <Community />

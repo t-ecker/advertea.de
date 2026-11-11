@@ -6,7 +6,7 @@
  *
  * Nutzung:  npm run frames:placeholder              # turn-ad + Standbilder (liegen im Repo)
  *           npm run frames:placeholder -- --all     # alle Sequenzen (nur lokal, gitignored)
- *           npm run frames:placeholder -- zoom-seal # bestimmte Sequenzen
+ *           npm run frames:placeholder -- turn-back # bestimmte Sequenzen
  */
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -29,8 +29,7 @@ const SEQUENCES = {
   "intro-place": 54,
   "hero-rise": 60,
   "turn-ad": 90,
-  "turn-nutrition": 75,
-  "zoom-seal": 90,
+  "turn-back": 75,
   ...Object.fromEntries(flavors.map((f) => [`flavor-${f.slug}`, 36])),
 };
 
@@ -124,8 +123,6 @@ function frameParams(id, frame, total) {
     };
   }
   if (id === "turn-ad") return { turn: t };
-  if (id === "turn-nutrition") return { turn: t * 0.5 };
-  if (id === "zoom-seal") return { zoom: t };
   return { turn: Math.sin(t * Math.PI) * 0.45 }; // flavor-*: Halbdrehung hin und zurück
 }
 
@@ -270,6 +267,172 @@ async function writeHeroRise(id, total) {
   console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px (quadratisch, aus Hero-Bild)`);
 }
 
+/**
+ * turn-back (Sorten → Nachhaltigkeit), Platzhalter aus den beiden Standbildern (1440 × 1920):
+ * 1. Das Etikett dreht sich um die Flaschenachse: Jede Bildspalte des Flaschenkörpers wird als
+ *    Zylinder zurückgerechnet. Die Vorderseite (front-*) läuft zur Seite weg, die Rückseite kommt
+ *    aus dem Render (back-*, auf die Größe von front zurückgerechnet) nach.
+ * 2. Gleichzeitig kippt und zoomt die Flasche in die Lage des Renders.
+ * 3. Am Ende Überblendung in das exakte Standbild: letztes Frame = stills/back-<sorte>.webp.
+ * Das echte Render ersetzt nur die Frames.
+ */
+async function writeTurnBack(id, total) {
+  const slug = flavors[0].slug;
+  const load = async (name) => {
+    const { data, info } = await sharp(path.join(BOTTLE_DIR, "stills", name))
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    // vormultipliziert, damit Kanten beim Interpolieren nicht dunkel werden
+    const px = new Float32Array(data.length);
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3] / 255;
+      px[i] = data[i] * a;
+      px[i + 1] = data[i + 1] * a;
+      px[i + 2] = data[i + 2] * a;
+      px[i + 3] = data[i + 3];
+    }
+    return { px, w: info.width, h: info.height };
+  };
+  const front = await load(`front-${slug}.webp`);
+  const back = await load(`back-${slug}.webp`);
+  const { w: W, h: H } = front;
+
+  // Gemessen an den Standbildern: Flaschenkörper in front (Achse x 719,5, Radius 235,5,
+  // zylindrisch von y 510 bis 1650). In back ist die Flasche 2,055-mal so groß, um 6° gekippt,
+  // das Körperende (Achse) liegt bei (772, 1490).
+  const AXIS = 719.5;
+  const R = 235.5;
+  const BODY = { top: 510, bottom: 1650 };
+  // Nur das Etikett dreht (Glas und Tee darüber und darunter sehen von allen Seiten gleich aus)
+  const LABEL = { top: 690, bottom: 1595 };
+  // Rückseite oberhalb der Nährwerte ist im Render nicht zu sehen: Etikettgelb mit Zylinderschatten
+  const FILL = [245, 208, 32];
+  const Z = 970 / 472;
+  const TILT = (-6 * Math.PI) / 180;
+  const CF = { x: AXIS, y: BODY.bottom };
+  const CB = { x: 772, y: 1490 };
+
+  const sample = (img, x, y, out) => {
+    // bilinear, außerhalb transparent
+    const x0 = Math.floor(x);
+    const y0 = Math.floor(y);
+    const fx = x - x0;
+    const fy = y - y0;
+    out[0] = out[1] = out[2] = out[3] = 0;
+    for (let j = 0; j < 2; j++) {
+      const yy = y0 + j;
+      if (yy < 0 || yy >= img.h) continue;
+      const wy = j ? fy : 1 - fy;
+      for (let i = 0; i < 2; i++) {
+        const xx = x0 + i;
+        if (xx < 0 || xx >= img.w) continue;
+        const wgt = (i ? fx : 1 - fx) * wy;
+        const k = (yy * img.w + xx) * 4;
+        out[0] += img.px[k] * wgt;
+        out[1] += img.px[k + 1] * wgt;
+        out[2] += img.px[k + 2] * wgt;
+        out[3] += img.px[k + 3] * wgt;
+      }
+    }
+  };
+  // Punkt im front-Bild → Punkt im back-Bild (Zoom, Kippung, Versatz)
+  const cosT = Math.cos(TILT);
+  const sinT = Math.sin(TILT);
+  const toBack = (x, y, out) => {
+    const dx = (x - CF.x) * Z;
+    const dy = (y - CF.y) * Z;
+    out[0] = CB.x + dx * cosT - dy * sinT;
+    out[1] = CB.y + dx * sinT + dy * cosT;
+  };
+
+  const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  const phase = (t, a, b) => easeInOut(Math.min(Math.max((t - a) / (b - a), 0), 1));
+  const smooth = (a, b, t) => {
+    const u = Math.min(Math.max((t - a) / (b - a), 0), 1);
+    return u * u * (3 - 2 * u);
+  };
+
+  const outDir = path.join(BOTTLE_DIR, id);
+  await resetDir(outDir);
+  for (const width of TIERS) await mkdir(path.join(outDir, String(width)), { recursive: true });
+
+  const a = new Float32Array(4);
+  const b = new Float32Array(4);
+  const pb = new Float32Array(2);
+  for (let frame = 0; frame < total; frame++) {
+    const t = total > 1 ? frame / (total - 1) : 0;
+    const theta = Math.PI * phase(t, 0, 0.6); // Drehung des Etiketts
+    const s = phase(t, 0.35, 1); // Kippen und Zoomen in die Endlage
+    const fade = smooth(0.85, 1, t); // Überblendung ins exakte Standbild
+    const z = 1 + (Z - 1) * s;
+    const ang = TILT * s;
+    const cx = CF.x + (CB.x - CF.x) * s;
+    const cy = CF.y + (CB.y - CF.y) * s;
+    const cosA = Math.cos(-ang);
+    const sinA = Math.sin(-ang);
+    const out = Buffer.alloc(W * H * 4);
+
+    for (let qy = 0; qy < H; qy++) {
+      for (let qx = 0; qx < W; qx++) {
+        // Ausgabepunkt → Punkt im front-Bild (inverse Kippung und Zoom um die Mitte)
+        const dx = (qx - cx) / z;
+        const dy = (qy - cy) / z;
+        const x = CF.x + dx * cosA - dy * sinA;
+        const y = CF.y + dx * sinA + dy * cosA;
+
+        const u = (x - AXIS) / R;
+        if (theta > 0 && y >= LABEL.top && y <= LABEL.bottom && u > -1 && u < 1) {
+          // Zylinder: sichtbarer Winkel φ, Materialwinkel ψ = φ − θ
+          const phi = Math.asin(u);
+          let psi = phi - theta;
+          if (psi < -Math.PI) psi += 2 * Math.PI;
+          // Material am Rand des Ausgangsbilds (Glanzkanten, Glas) nicht in die Mitte ziehen
+          let edge;
+          if (Math.cos(psi) >= 0) {
+            sample(front, AXIS + R * Math.sin(psi), y, a);
+            edge = Math.abs(psi);
+          } else {
+            const turned = psi > 0 ? psi - Math.PI : psi + Math.PI;
+            toBack(AXIS + R * Math.sin(turned), y, pb);
+            sample(back, pb[0], pb[1], a);
+            edge = Math.abs(turned);
+          }
+          // wo der Render nichts zeigt und an den Rändern: Etikettgelb, zum Rand hin dunkler
+          const keep = (a[3] / 255) * (1 - smooth(1.15, 1.45, edge));
+          const shade = 0.72 + 0.28 * Math.cos(phi);
+          for (let c = 0; c < 3; c++)
+            a[c] = a[c] * keep + (FILL[c] * shade * (1 - keep) * 255) / 255;
+          a[3] = a[3] * keep + 255 * (1 - keep);
+        } else {
+          sample(front, x, y, a);
+        }
+        if (fade > 0) {
+          sample(back, qx, qy, b);
+          for (let c = 0; c < 4; c++) a[c] = a[c] * (1 - fade) + b[c] * fade;
+        }
+        const k = (qy * W + qx) * 4;
+        const alpha = a[3];
+        const inv = alpha > 0 ? 255 / alpha : 0;
+        out[k] = Math.min(255, a[0] * inv);
+        out[k + 1] = Math.min(255, a[1] * inv);
+        out[k + 2] = Math.min(255, a[2] * inv);
+        out[k + 3] = Math.min(255, alpha);
+      }
+    }
+    const raw = sharp(out, { raw: { width: W, height: H, channels: 4 } });
+    for (const width of TIERS) {
+      await raw
+        .clone()
+        .resize({ width })
+        .webp(WEBP)
+        .toFile(path.join(outDir, String(width), frameName(frame)));
+    }
+  }
+  await writeManifest(outDir, Object.fromEntries(TIERS.map((width) => [width, total])));
+  console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px (Etikett dreht, Zoom in back)`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all");
@@ -284,6 +447,7 @@ async function main() {
     }
     if (id === "intro-place") await writeIntro(id, total);
     else if (id === "hero-rise") await writeHeroRise(id, total);
+    else if (id === "turn-back") await writeTurnBack(id, total);
     else await writeSequence(id, total);
   }
   if (all || requested.length === 0) await writeStills();

@@ -1,6 +1,5 @@
 /** Sequenz-IDs der Startseite (siehe docs/flasche.md). */
-export type SequenceId =
-  "intro-place" | "hero-rise" | "turn-ad" | "turn-nutrition" | "zoom-seal" | `flavor-${string}`;
+export type SequenceId = "intro-place" | "hero-rise" | "turn-ad" | "turn-back" | `flavor-${string}`;
 
 /** Inhalt von public/bottle/<id>/manifest.json */
 export type SequenceManifest = {
@@ -18,7 +17,7 @@ export function frameUrl(id: SequenceId, tier: string, index: number): string {
   return `${BOTTLE_BASE_PATH}/${id}/${tier}/f_${String(index + 1).padStart(3, "0")}.webp`;
 }
 
-export function stillUrl(kind: "front" | "ad", flavorSlug: string): string {
+export function stillUrl(kind: "front" | "ad" | "back", flavorSlug: string): string {
   return `${BOTTLE_BASE_PATH}/stills/${kind}-${flavorSlug}.webp`;
 }
 

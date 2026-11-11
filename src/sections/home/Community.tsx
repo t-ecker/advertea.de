@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { Button } from "@/components/ui/Button";
 import { InstaPost } from "@/components/ui/InstaPost";
 import { home } from "@/content/home";
 import { easeFromToken } from "@/lib/ease";
@@ -20,7 +21,8 @@ const { community } = home;
 const COLLAGE = [
   { x: 0, y: 0, xMd: 0, yMd: 0, rotation: -3 },
   { x: 0.8, y: 0.14, xMd: 0.8, yMd: 0.16, rotation: 2.5 },
-  { x: 0.06, y: 1.32, xMd: 1.6, yMd: 0.03, rotation: -1.5 },
+  // Post 3 ist quer (Bibliothek) und daher kürzer: ab md tiefer, damit er die Zeile verdeckt
+  { x: 0.06, y: 1.32, xMd: 1.6, yMd: 0.32, rotation: -1.5 },
   { x: 0.84, y: 1.46, xMd: 2.4, yMd: 0.12, rotation: 3 },
 ];
 
@@ -59,6 +61,13 @@ export function Community() {
           i * (1 - overlap),
         );
       });
+      // Button blendet nach dem letzten Post ein
+      tl.fromTo(
+        "[data-community-cta]",
+        { opacity: 0, y: () => window.innerHeight * 0.05 },
+        { opacity: 1, y: 0, ease: easeFromToken("--ease-out"), duration: 0.5 },
+        ">-0.2",
+      );
     });
 
     return () => mm.revert();
@@ -79,7 +88,7 @@ export function Community() {
 
         <ul
           data-collage
-          className="mx-auto mt-stack grid max-w-content gap-stack motion-safe:absolute motion-safe:top-[calc(50%-var(--community-collage-height)/2)] motion-safe:left-[calc(50%-var(--community-collage-width)/2)] motion-safe:m-0 motion-safe:block motion-safe:h-(--community-collage-height) motion-safe:w-(--community-collage-width) motion-safe:max-w-none sm:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto mt-stack grid max-w-content gap-stack motion-safe:absolute motion-safe:top-[calc(50%-var(--community-collage-height)/2-var(--community-collage-lift))] motion-safe:left-[calc(50%-var(--community-collage-width)/2)] motion-safe:m-0 motion-safe:block motion-safe:h-(--community-collage-height) motion-safe:w-(--community-collage-width) motion-safe:max-w-none sm:grid-cols-2 lg:grid-cols-4"
         >
           {community.posts.map((post, i) => {
             const spot = COLLAGE[i % COLLAGE.length];
@@ -109,6 +118,19 @@ export function Community() {
             );
           })}
         </ul>
+
+        <div
+          data-community-cta
+          className="mt-stack flex flex-col items-center gap-4 text-center motion-safe:absolute motion-safe:inset-x-gutter motion-safe:bottom-24 motion-safe:mt-0 md:flex-row md:justify-center md:gap-6 md:text-left motion-safe:md:bottom-gutter"
+        >
+          <p className="max-w-[34ch] text-body font-medium text-balance">{community.offer}</p>
+          <Button href={community.cta.href} target="_blank" rel="noopener noreferrer">
+            {community.cta.label}
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">
+              <path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </Button>
+        </div>
       </div>
     </section>
   );

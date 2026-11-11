@@ -17,14 +17,20 @@ import { cn } from "@/lib/cn";
 import { easeFromToken } from "@/lib/ease";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { FLAVOR_EVENT } from "./FlavorShape";
 import { mixPose, poses, type Pose } from "./poses";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FRONT = stillUrl("front", flavors[0]?.slug ?? "");
 const AD = stillUrl("ad", flavors[0]?.slug ?? "");
+// Standbilder 1440 × 1920. Im Standbild back-* liegt der Glasboden bei Zeile 1578
+const STILL_SIZE = { width: 1440, height: 1920 };
+const BACK_BASE = 1578;
+// Rückseite nah (Nachhaltigkeit): letztes Bild von turn-back
+const BACK = stillUrl("back", flavors[0]?.slug ?? "");
 const FLAVOR_STILLS = flavors.map((flavor) => stillUrl("front", flavor.slug));
-const STILLS = [FRONT, AD, ...FLAVOR_STILLS];
+const STILLS = [FRONT, AD, BACK, ...FLAVOR_STILLS];
 const FLIGHT_STILLS = [FRONT];
 const DESKTOP = "(min-width: 48rem)";
 /** Ohne Intro-Frames nach dieser Zeit direkt das Standbild zeigen */
@@ -81,16 +87,14 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const turnAd = useFrameSequence("turn-ad", { stillOnly: reduced });
   const heroRise = useFrameSequence("hero-rise", { enabled: !reduced });
   const flightSequences = useMemo(() => ({ "hero-rise": heroRise }), [heroRise]);
-  const nutrition = useFrameSequence("turn-nutrition", { enabled: loadRest, stillOnly: reduced });
-  const seal = useFrameSequence("zoom-seal", { enabled: loadRest, stillOnly: reduced });
+  const turnBack = useFrameSequence("turn-back", { enabled: loadRest, stillOnly: reduced });
   const sequences = useMemo(
     () => ({
       "intro-place": introSeq,
       "turn-ad": turnAd,
-      "turn-nutrition": nutrition,
-      "zoom-seal": seal,
+      "turn-back": turnBack,
     }),
-    [introSeq, turnAd, nutrition, seal],
+    [introSeq, turnAd, turnBack],
   );
 
   // Scroll-Choreografie
@@ -100,7 +104,6 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const scene = (name: string) => el.querySelector<HTMLElement>(`[data-scene="${name}"]`);
     const why = scene("why");
     const flavorScene = scene("flavors");
-    const coldBrew = scene("cold-brew");
     const sustainability = scene("sustainability");
     const track = el.querySelector<HTMLElement>("[data-flavor-track]");
     const poseEl = poseBox.current;
@@ -113,7 +116,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const heroText = el.querySelector<HTMLElement>('[data-scene="hero"] h1');
     const flightEl = flightBox.current;
     if (!heroImage || !heroShadows || !heroLink || !heroText || !flightEl) return;
-    if (!why || !flavorScene || !coldBrew || !sustainability || !track) return;
+    if (!why || !flavorScene || !sustainability || !track) return;
     if (!poseEl || !leanEl || !floatEl || !spinEl) return;
 
     const show = (a: StageSource, b?: StageSource, mix?: number) => stage.current?.show(a, b, mix);
@@ -183,8 +186,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         const scenes: [HTMLElement, StageSource][] = [
           [why, { still: AD }],
           [flavorScene, { still: FRONT }],
-          [coldBrew, { sequence: "turn-nutrition", progress: 1 }],
-          [sustainability, { sequence: "zoom-seal", progress: 1 }],
+          [sustainability, { still: BACK }],
         ];
         const states: StageSource[] = [{ still: FRONT }, ...scenes.map(([, source]) => source)];
         scenes.forEach(([trigger], index) => {
@@ -236,15 +238,16 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       // Hero → Sektion 2: erst fliegt die Hero-Flasche an ihren Platz und richtet sich auf
       // (hero-rise), danach dreht die Bühnen-Flasche zur Werbefläche (turn-ad).
-      const flightEnd = desktop ? "top 40%" : "top 67%";
+      // Desktop: Sektion 2 steht schon fest, wenn ihre Oberkante bei --why-stick liegt (WhyAds),
+      // dort ist auch die Drehung fertig
+      const whyArrive = desktop ? `top ${readNumberToken("--why-stick", 0)}%` : arrive;
+      const flightEnd = desktop ? "top 55%" : "top 67%";
       const flight = segment(why, "top bottom", flightEnd);
-      const toAd = segment(why, flightEnd, arrive);
+      const toAd = segment(why, flightEnd, whyArrive);
       const backFromAd = segment(flavorScene, "top bottom", "top top");
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
-      const toNutrition = segment(coldBrew, "top bottom", arrive);
-      const toSeal = segment(sustainability, "top bottom", arrive);
-      // Sektion 5 hält 50 dvh an. In der zweiten Hälfte schrumpft die Flasche auf Normalgröße.
-      const settle = segment(sustainability, "top -25%", "top -50%");
+      // Sorten → Nachhaltigkeit: Flasche dreht zur Rückseite und zoomt auf das Etikett
+      const toBack = segment(sustainability, "top bottom", arrive);
 
       // Desktop: Panels liegen übereinander. Das aktive zeigt seinen Text sofort,
       // seine Farbfläche blendet über die vorige (CSS in Flavors.tsx).
@@ -280,6 +283,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const chooseFlavor = (target: number) => {
         if (target === flavor.target) return;
         flavor.target = target;
+        // Form in Sektion 3 blendet in Farbe und Charakter über (FlavorShape)
+        window.dispatchEvent(new CustomEvent(FLAVOR_EVENT, { detail: target }));
         spinTo(target);
         if (desktop) setActive(target);
       };
@@ -362,22 +367,25 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         gsap.set(heroShadows, { opacity: 1 - Math.min(p / 0.2, 1) });
         gsap.set(heroLink, { pointerEvents: p > 0 ? "none" : "auto" });
         gsap.set(heroText, {
-          opacity: 1 - (1 - recedeOpacity) * k,
+          // Beim Drehen zur Werbefläche verschwindet der Hero-Text ganz (Sektion 2 steht früher fest)
+          opacity: (1 - (1 - recedeOpacity) * k) * (1 - toAd.progress),
           scale: 1 - (1 - recedeScale) * k,
           transformOrigin: "0% 50%",
         });
       };
 
       const inFlavors = () =>
-        toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
+        toBack.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
+
+      // Desktop, Sektion 2 nach der Drehung: Flasche steht still (kein Schweben, keine Neigung),
+      // damit Klammer und Linie aus WhyAds genau am Werbeblock sitzen
+      let steady = false;
+      let setSteady = (_next: boolean) => {};
 
       function render() {
-        if (settle.progress > 0) {
-          applyPose(mixPose(P.sustainability, P.settle, settle.progress));
-        } else if (toSeal.progress > 0) {
-          applyPose(mixPose(P.coldBrew, P.sustainability, toSeal.progress));
-        } else if (toNutrition.progress > 0) {
-          applyPose(mixPose(P.flavors, P.coldBrew, toNutrition.progress));
+        setSteady(desktop && toAd.progress >= 1 && backFromAd.progress === 0);
+        if (toBack.progress > 0) {
+          applyPose(mixPose(P.flavors, P.sustainability, toBack.progress));
         } else if (backFromAd.progress > 0) {
           applyPose(mixPose(P.why, P.flavors, backFromAd.progress));
         } else {
@@ -389,15 +397,18 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         // Während des Intros zeichnet das Intro selbst, die Pose gilt trotzdem
         if (intro.current !== "done") return;
 
-        if (toSeal.progress > 0) {
-          show({ sequence: "zoom-seal", progress: toSeal.progress });
-        } else if (toNutrition.progress > 0) {
-          show({ sequence: "turn-nutrition", progress: toNutrition.progress });
+        if (toBack.progress >= 1) {
+          show({ still: BACK });
+        } else if (toBack.progress > 0) {
+          show({ sequence: "turn-back", progress: toBack.progress });
         } else if (inFlavors()) {
           if (desktop) chooseFlavor(flavorFromScroll());
           showFlavor();
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
+        } else if (toAd.progress >= 1) {
+          // Drehung fertig: Standbild der Werbefläche (an ihm misst Sektion 2 die Klammer)
+          show({ still: AD });
         } else if (toAd.progress > 0) {
           show({ sequence: "turn-ad", progress: toAd.progress });
         } else {
@@ -418,6 +429,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           start: "top top",
           end: "bottom bottom",
           onUpdate: (self) => {
+            if (steady) return;
             const v = Math.max(Math.min(self.getVelocity() / LEAN_VELOCITY, 1), -1);
             leanTo(v * leanMax);
           },
@@ -435,6 +447,23 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         yoyo: true,
         repeat: -1,
       });
+      setSteady = (next) => {
+        if (next === steady) return;
+        steady = next;
+        if (next) {
+          floatTween.pause();
+          leanTo(0);
+          gsap.to(floatEl, {
+            yPercent: 0,
+            rotation: 0,
+            duration: readDurationToken("--dur-base", 0.4),
+            ease: easeFromToken("--ease-out"),
+          });
+        } else {
+          gsap.killTweensOf(floatEl);
+          floatTween.restart();
+        }
+      };
 
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;
@@ -443,8 +472,34 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       if (!desktop) track.addEventListener("scroll", onSwipe, { passive: true });
 
       if (desktop) setActive(flavor.target);
+      // Desktop: Flasche in Sektion 4 so tief, dass der Glasboden (Standbild back-*, Zeile
+      // BACK_BASE) mit der Unterkante des Texts links abschließt, bei jeder Fenstergröße
+      const alignSustain = () => {
+        const text = sustainability.querySelector<HTMLElement>("[data-sustain-text]");
+        const box = stageBox.current;
+        if (!desktop || !text || !box) return;
+        const sticky = text.parentElement ?? text;
+        const target =
+          text.getBoundingClientRect().bottom -
+          sticky.getBoundingClientRect().top +
+          readNumberToken("--sustain-bottle-drop", 0) * window.innerHeight;
+        const style = getComputedStyle(box);
+        const pt = Number.parseFloat(style.paddingTop);
+        const w =
+          box.clientWidth -
+          Number.parseFloat(style.paddingLeft) -
+          Number.parseFloat(style.paddingRight);
+        const h = box.clientHeight - pt - Number.parseFloat(style.paddingBottom);
+        const k = Math.min(w / STILL_SIZE.width, h / STILL_SIZE.height);
+        const base = (h - STILL_SIZE.height * k) / 2 + BACK_BASE * k;
+        const scale = P.sustainability.scale;
+        P.sustainability.y = ((target - pt - h / 2 - (base - h / 2) * scale) / h) * 100;
+      };
+      alignSustain();
+
       const onRefresh = () => {
         measureFlight();
+        alignSustain();
         render();
       };
       ScrollTrigger.addEventListener("refresh", onRefresh);
@@ -565,12 +620,13 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       >
         <div
           ref={stageBox}
+          data-stage-box
           className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
         >
           <div ref={poseBox} className="size-full">
             <div ref={leanBox} className="size-full">
               <div ref={floatBox} className="size-full">
-                <div ref={spinBox} className="size-full">
+                <div ref={spinBox} data-stage-spin className="size-full">
                   <BottleStage
                     ref={stage}
                     sequences={sequences}

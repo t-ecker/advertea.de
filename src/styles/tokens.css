@@ -173,6 +173,19 @@
   /* Sortenwechsel: kurzer, gezielter Sprung zum nächsten Panel */
   --dur-flavor: 650ms;
 
+  /* Sektion 3: Einzug der Textspalte (Desktop), Sortenname, flüssige Form hinter der Flasche:
+     Größe relativ zur Flasche (1 = wie im Prototyp), Heilzeit eines Schnitts, Neigung der
+     Flasche zum Cursor (px) */
+  --flavor-inset: calc(var(--spacing-gutter) * 2.5);
+  --text-flavor-name: clamp(3.5rem, 1.5rem + 5.5vw, 6.5rem);
+  --text-flavor-name--line-height: 0.95;
+  --text-flavor-name--letter-spacing: -0.05em;
+  --flavor-shape-scale: 0.6;
+  --flavor-cut-heal: 1000ms;
+  --flavor-lean-max: 9;
+  /* Brocken, die sich aus der Form lösen: im Schnitt alle --flavor-chunk-every einer */
+  --flavor-chunk-every: 1200ms;
+
   /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
      wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
   --flavor-hold: 0.8;
@@ -195,11 +208,43 @@
   --dur-float: 3200ms;
   --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
 
+  /* Sektion 2 (Warum Werbung): Höhe in Bildschirmhöhen (hält an), Breite der Textspalte, Breite
+     der Beschriftungen */
+  --why-hold: 1.1;
+  /* Desktop: Der Inhalt steht schon fest (und die Drehung ist fertig), wenn die Oberkante der
+     Sektion bei diesem Anteil der Fensterhöhe liegt (Prozent). Kleiner = später */
+  --why-stick: 25;
+  /* Linie und Klammer zeichnen sich in --dur-draw und ziehen sich beim Verlassen in --dur-erase
+     zurück; die Linie geht am Ende so weit hoch */
+  --dur-draw: 1200ms;
+  --dur-erase: 500ms;
+  --why-line-rise: 1.75rem;
+  --why-text-width: 62%;
+  --why-label-width: 11rem;
+  /* Preis an der Kasse: ca. 124 px bei 1440 */
+  --text-price: clamp(4rem, 1.5rem + 6.9vw, 8.5rem);
+  --text-price--letter-spacing: -0.04em;
+  /* Klammer und Linie: Strichstärke, Punkt am Linienende. Tiefe der Klammer und Abstand zur
+     Flasche in Prozent der Breite des Flaschen-Standbilds */
+  --rule-width: 2px;
+  --rule-dot-size: 0.5rem;
+  --why-bracket-depth: 2.6;
+  --why-bracket-gap: 1.6;
+
+  /* Hintergrundvideos: Deckkraft (Schwarz-Weiß, hinter den Inhalten) */
+  --backdrop-opacity: 0.14;
+
+  /* Sektion 4 (Nachhaltigkeit): Breite der Textspalte, Seitenverhältnis der Videokarte,
+     wie weit der Glasboden unter der Textunterkante steht (Anteil der Bildschirmhöhe) */
+  --sustain-width: 32.5rem;
+  --sustain-bottle-drop: 0.08;
+  --sustain-video-ratio: 13 / 6;
+
   /* Community: Schrift im Hintergrund und Scrollstrecke (Bildschirmhöhen, in denen die vier
      Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
   --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);
   --text-community--line-height: 0.92;
-  --community-scroll: 4;
+  --community-scroll: 2.5;
   --community-post-overlap: 0.35;
 
   /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
@@ -212,6 +257,8 @@
   );
   --community-collage-width: calc(var(--community-post-width) * 1.84);
   --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
+  /* Mobil: Collage nach oben versetzt, damit Aktionstext und Button darunter Platz haben */
+  --community-collage-lift: 5rem;
 
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
@@ -226,6 +273,9 @@
     );
     --community-collage-width: calc(var(--community-post-width) * 3.4);
     --community-collage-height: calc(var(--community-post-width) * 1.41 + 1.75rem);
+    --community-collage-lift: 0rem;
+    /* Sorten-Form: Desktop größer (mobil passt sie in die Bühne oben) */
+    --flavor-shape-scale: 0.72;
   }
 }
 
