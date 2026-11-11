@@ -20,7 +20,8 @@ export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
     // Im Hero liegt die eigene Flasche (HeroBottle). Die Bühnen-Flasche blendet erst zu
     // Sektion 2 ein, bis der Scroll-Übergang gebaut ist.
     hero: { x: heroShift, y: 0, scale: 1, rotation: heroTilt, opacity: 0 },
-    why: { x: desktop ? -8 : 0, y: 0, scale: 1.06, rotation: 0, opacity: 1 },
+    // Desktop: groß und rechts, Werbefläche fast in Bildschirmhöhe (Vorlage Sektion 2)
+    why: { x: desktop ? 8 : 0, y: 0, scale: desktop ? 1.4 : 1.06, rotation: 0, opacity: 1 },
     flavors: { x: 0, y: desktop ? 2 : 4, scale: desktop ? 1.14 : 1, rotation: 0, opacity: 1 },
     coldBrew: { x: desktop ? 6 : 0, y: 0, scale: 1.02, rotation: 6, opacity: 1 },
     sustainability: { x: desktop ? -4 : 0, y: 0, scale: 1.08, rotation: -2, opacity: 1 },

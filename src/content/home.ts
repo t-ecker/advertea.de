@@ -13,14 +13,24 @@ export const home = {
   },
   whyAds: {
     id: "warum-werbung",
-    heading: "Die Werbung zahlt. Nicht du.",
-    body: "Auf jeder Flasche gibt es eine Fläche für Anzeigen. Marken buchen sie, und genau dieses Geld fehlt dann auf deinem Kassenzettel. Wie viel die Werbung spart, steht auf jeder Flasche.",
-    steps: ["Marke bucht die Fläche", "ihr Geld senkt den Preis", "du zahlst unter 1 €"],
-    links: [
-      { label: "So funktioniert das Modell", href: "/warum-werbung" },
-      { label: "Selbst auf die Flasche", href: "/werbekunden" },
-    ],
-    image: images.homeWhyAds,
+    heading: ["Die Werbung", "zahlt mit."],
+    // Preise in Cent. Rechnung: full − ad = Preis an der Kasse (0,99 €).
+    // ad muss zum Etikett im Render passen („1,20 € weniger“)
+    price: { full: 219, ad: 120, currency: "€" },
+    priceLabels: {
+      full: "ohne Werbung",
+      ad: "zahlt die Marke, die auf deiner Flasche wirbt",
+      you: "zahlst du",
+      // Für Screenreader; {full}, {ad}, {you} werden ersetzt
+      summary:
+        "Ohne Werbung kostet die Flasche {full}. Die Marke, die auf deiner Flasche wirbt, zahlt {ad}. Du zahlst {you}.",
+    },
+    text: {
+      link: { label: "Wie das genau funktioniert", href: "/warum-werbung" },
+      afterLink: ", zeigen wir dir hier.",
+      lines: ["Und auch deine Marke kann auf die Flasche.", "Jeden Tag in vielen Händen."],
+    },
+    cta: { label: "Als Marke werben", href: "/werbekunden" },
   },
   flavors: {
     id: "sorten",

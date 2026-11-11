@@ -195,6 +195,32 @@
   --dur-float: 3200ms;
   --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
 
+  /* Sektion 2 (Warum Werbung): Höhe in Bildschirmhöhen (hält an), Breite der Textspalte, Breite
+     der Beschriftungen */
+  --why-hold: 1.1;
+  /* Desktop: Der Inhalt steht schon fest (und die Drehung ist fertig), wenn die Oberkante der
+     Sektion bei diesem Anteil der Fensterhöhe liegt (Prozent). Kleiner = später */
+  --why-stick: 25;
+  /* Linie und Klammer zeichnen sich in --dur-draw und ziehen sich beim Verlassen in --dur-erase
+     zurück; die Linie geht am Ende so weit hoch */
+  --dur-draw: 1200ms;
+  --dur-erase: 500ms;
+  --why-line-rise: 1.75rem;
+  --why-text-width: 62%;
+  --why-label-width: 11rem;
+  /* Preis an der Kasse: ca. 124 px bei 1440 */
+  --text-price: clamp(4rem, 1.5rem + 6.9vw, 8.5rem);
+  --text-price--letter-spacing: -0.04em;
+  /* Klammer und Linie: Strichstärke, Punkt am Linienende. Tiefe der Klammer und Abstand zur
+     Flasche in Prozent der Breite des Flaschen-Standbilds */
+  --rule-width: 2px;
+  --rule-dot-size: 0.5rem;
+  --why-bracket-depth: 2.6;
+  --why-bracket-gap: 1.6;
+
+  /* Hintergrundvideos: Deckkraft (Schwarz-Weiß, hinter den Inhalten) */
+  --backdrop-opacity: 0.14;
+
   /* Community: Schrift im Hintergrund und Scrollstrecke (Bildschirmhöhen, in denen die vier
      Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
   --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);

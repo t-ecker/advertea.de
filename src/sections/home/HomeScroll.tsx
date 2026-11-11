@@ -236,9 +236,12 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
       // Hero → Sektion 2: erst fliegt die Hero-Flasche an ihren Platz und richtet sich auf
       // (hero-rise), danach dreht die Bühnen-Flasche zur Werbefläche (turn-ad).
-      const flightEnd = desktop ? "top 40%" : "top 67%";
+      // Desktop: Sektion 2 steht schon fest, wenn ihre Oberkante bei --why-stick liegt (WhyAds),
+      // dort ist auch die Drehung fertig
+      const whyArrive = desktop ? `top ${readNumberToken("--why-stick", 0)}%` : arrive;
+      const flightEnd = desktop ? "top 55%" : "top 67%";
       const flight = segment(why, "top bottom", flightEnd);
-      const toAd = segment(why, flightEnd, arrive);
+      const toAd = segment(why, flightEnd, whyArrive);
       const backFromAd = segment(flavorScene, "top bottom", "top top");
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
       const toNutrition = segment(coldBrew, "top bottom", arrive);
@@ -362,7 +365,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         gsap.set(heroShadows, { opacity: 1 - Math.min(p / 0.2, 1) });
         gsap.set(heroLink, { pointerEvents: p > 0 ? "none" : "auto" });
         gsap.set(heroText, {
-          opacity: 1 - (1 - recedeOpacity) * k,
+          // Beim Drehen zur Werbefläche verschwindet der Hero-Text ganz (Sektion 2 steht früher fest)
+          opacity: (1 - (1 - recedeOpacity) * k) * (1 - toAd.progress),
           scale: 1 - (1 - recedeScale) * k,
           transformOrigin: "0% 50%",
         });
@@ -371,7 +375,13 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const inFlavors = () =>
         toNutrition.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
+      // Desktop, Sektion 2 nach der Drehung: Flasche steht still (kein Schweben, keine Neigung),
+      // damit Klammer und Linie aus WhyAds genau am Werbeblock sitzen
+      let steady = false;
+      let setSteady = (_next: boolean) => {};
+
       function render() {
+        setSteady(desktop && toAd.progress >= 1 && backFromAd.progress === 0);
         if (settle.progress > 0) {
           applyPose(mixPose(P.sustainability, P.settle, settle.progress));
         } else if (toSeal.progress > 0) {
@@ -398,6 +408,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           showFlavor();
         } else if (backFromAd.progress > 0) {
           show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
+        } else if (toAd.progress >= 1) {
+          // Drehung fertig: Standbild der Werbefläche (an ihm misst Sektion 2 die Klammer)
+          show({ still: AD });
         } else if (toAd.progress > 0) {
           show({ sequence: "turn-ad", progress: toAd.progress });
         } else {
@@ -418,6 +431,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           start: "top top",
           end: "bottom bottom",
           onUpdate: (self) => {
+            if (steady) return;
             const v = Math.max(Math.min(self.getVelocity() / LEAN_VELOCITY, 1), -1);
             leanTo(v * leanMax);
           },
@@ -435,6 +449,23 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         yoyo: true,
         repeat: -1,
       });
+      setSteady = (next) => {
+        if (next === steady) return;
+        steady = next;
+        if (next) {
+          floatTween.pause();
+          leanTo(0);
+          gsap.to(floatEl, {
+            yPercent: 0,
+            rotation: 0,
+            duration: readDurationToken("--dur-base", 0.4),
+            ease: easeFromToken("--ease-out"),
+          });
+        } else {
+          gsap.killTweensOf(floatEl);
+          floatTween.restart();
+        }
+      };
 
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;
@@ -565,6 +596,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       >
         <div
           ref={stageBox}
+          data-stage-box
           className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
         >
           <div ref={poseBox} className="size-full">

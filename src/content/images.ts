@@ -11,13 +11,21 @@ export type ImageSlot = {
   ratio: number;
 };
 
+/**
+ * Hintergrundvideos: laufen stumm, in Schwarz-Weiß und stark abgeblendet hinter den Inhalten.
+ * Solange `src` fehlt, zeigt die Seite einen Platzhalter mit `brief`.
+ * Fertige Videos als MP4 (H.264, ohne Ton, max. ca. 2 MB) nach public/videos/, Standbild als
+ * `poster` (WebP/AVIF) daneben.
+ */
+export type VideoSlot = {
+  src?: string;
+  poster?: string;
+  brief: string;
+};
+
+export const videos = {} as const satisfies Record<string, VideoSlot>;
+
 export const images = {
-  homeWhyAds: {
-    alt: "Kühlschrank in einem Café mit einer Reihe Advertea-Flaschen, die Werbeflächen zeigen nach vorne",
-    brief:
-      "Hochformat. Gläserner Kühlschrank in einem Café, eine Reihe Advertea-Flaschen mit der Werbefläche nach vorne. Verschiedene Anzeigen nebeneinander, Tageslicht, leicht von unten.",
-    ratio: 4 / 5,
-  },
   homeColdBrew: {
     alt: "Glaskaraffe mit Grünteeblättern, die in kaltem Wasser ziehen, daneben eine aufgeschnittene Zitrone",
     brief:
