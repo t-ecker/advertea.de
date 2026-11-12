@@ -33,6 +33,25 @@ export const videos = {
 } as const satisfies Record<string, VideoSlot>;
 
 export const images = {
+  // Mini-Game unter dem Footer: Gegner (zu süß oder zu teuer). Ohne Foto zeichnet das Spiel sie
+  gameSoda: {
+    alt: "Limo in der PET-Flasche",
+    brief:
+      "Freigestellt (transparenter Hintergrund, PNG oder WebP mit Alpha), ca. 800 px hoch, frontal, Studiolicht von links. 0,5-l-PET-Flasche mit knallroter Limo und neutralem Etikett ohne Marke oder Logo.",
+    ratio: 9.5 / 25,
+  },
+  gameEnergy: {
+    alt: "Energy-Drink-Dose",
+    brief:
+      "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Schlanke 250-ml-Dose in Neongrün mit dunklem Blitz-Muster, ohne Marke oder Logo.",
+    ratio: 7.5 / 19,
+  },
+  gameLatte: {
+    alt: "Eis-Latte im Becher mit Sahnehaube",
+    brief:
+      "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Durchsichtiger Kunststoffbecher mit Eis-Latte, hoher Sahnehaube und Strohhalm, ohne Marke oder Logo, wirkt teuer.",
+    ratio: 10 / 18,
+  },
   communityBike: {
     src: "/images/community/fahrrad.webp",
     alt: "Junge Frau auf dem Fahrrad an einer Ampel hält lachend eine Advertea-Flasche in die Kamera",
