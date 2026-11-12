@@ -49,6 +49,10 @@ Eine Navigation für alle Seiten (`src/components/layout/SiteNav.tsx`), Texte in
 
 Auf allen Seiten gleich (`src/components/layout/SiteFooter.tsx`). Oben der Schriftzug „ADVERTEA“ über die volle Breite (`FooterMark`, unten leicht angeschnitten): Die Buchstaben steigen beim Hereinkommen einmal nacheinander auf, mit Maus hebt sich ein Buchstabe und nimmt eine Sortenfarbe an (Reduced Motion: steht fertig). Darunter kompakt: „Deine Marke auf unserer Flasche?“ mit Button „Als Marke werben“ → `/werbekunden`, zwei Link-Gruppen Entdecken (Shop, Warum Werbung, Über uns) und Rechtliches (Impressum, Datenschutz), der Hinweis auf das Hochschulprojekt. Linie oben und unten, auf der Startseite folgt mit Abstand das Mini-Game. Social Media folgt, sobald es Accounts gibt.
 
+### Cursor
+
+Mit Maus folgt dem Zeiger ein Kreis mit kurzer Spur (`src/components/ui/Cursor.tsx`), der normale Zeiger bleibt. Er liegt hinter allen Inhalten und ist nur auf dem freien Seitenhintergrund zu sehen (Schrift, Bilder, Renders und die Sortenform liegen darüber). Farbe = Etikett, das gerade zu sehen ist: Startseite bis Sektion 3 Zitrone, in Sektion 3 die gewählte Sorte, ab der Drehung zu Sektion 4 Mate; Produktseite in ihrer Sorte, sonst Zitrone. Touch: kein Kreis. Reduced Motion: ohne Spur.
+
 ### Mini-Game (nur Startseite)
 
 Unter dem Footer als Easter Egg, **nur am Desktop** (Maus, ab 48rem; auf Handy und Touch kein Spiel). Pixelart in 240 × 120 Pixeln, ganzzahlig hochskaliert: Himmel, Wolken, Stadt. Die drei Sorten fallen, eine Figur mit Mehrweg-Kiste fängt sie (folgt der Maus, auch Pfeiltasten). Zähler für gefangene Flaschen. Die Flaschen sind die echten Renders. Fängt man einen Gegner (Seitenhieb auf andere Getränke, ohne Marken: Limo, Energy-Drink, Eis-Latte), ist sofort Game over mit „Nochmal“. Gegner-Fotos als Bildplätze in `src/content/images.ts` (`game*`), bis dahin gezeichnet. Es wird laufend schneller, der Anteil der Gegner steigt. Startet nur per Klick, pausiert außerhalb des Bildes. Rekord im localStorage. Code: `src/components/game/`, Texte `src/content/game.ts`, Farben `--game-*`. Status: Review

@@ -120,6 +120,8 @@
 
   /* Press-Feedback */
   --press-scale: 0.97;
+  /* Hover auf Buttons: Deckkraft des hellen Schleiers über dem Button */
+  --hover-veil: 0.15;
 
   /* Hero: liegende Flasche (hero-liegend.png, 2400 × 804, eng zugeschnitten: Bildkante links =
      Flaschenboden, rechts = Deckelende). Sie ist --hero-bottle-span breit und endet rechts am
@@ -274,6 +276,12 @@
   --text-footer-mark: calc((100vw - 2 * var(--spacing-gutter)) * 0.198);
   --text-footer-mark--line-height: 0.78;
   --text-footer-mark--letter-spacing: -0.045em;
+
+  /* Cursor-Kreis hinter den Inhalten: Größe, Farbe (setzt die Seite je nach Etikett) und wie
+     lange die Spur hinter ihm sichtbar bleibt */
+  --cursor-size: 1.75rem;
+  --cursor-color: var(--color-flavor-zitrone);
+  --cursor-trail: 140ms;
 
   /* Mini-Game unter dem Footer (Pixelart). Farben der Szene, der Figur und der fallenden Dinge */
   --game-sky-1: oklch(0.78 0.08 235);

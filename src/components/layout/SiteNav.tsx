@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { hoverVeil } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import { selectCartCount, useCart } from "@/lib/cart";
@@ -87,7 +88,10 @@ export function SiteNav() {
         <Link
           href={nav.shop.href}
           aria-current={isActive(pathname, nav.shop.href) ? "page" : undefined}
-          className="ml-1 inline-flex min-h-11 items-center rounded-pill bg-text px-5 text-body font-medium text-bg transition-[scale,opacity] duration-(--dur-fast) ease-out hover:opacity-85 active:scale-(--press-scale) md:ml-0 md:min-h-12 md:px-6"
+          className={cn(
+            hoverVeil,
+            "ml-1 inline-flex min-h-11 items-center rounded-pill bg-text px-5 text-body font-medium text-bg transition-[scale,opacity] duration-(--dur-fast) ease-out active:scale-(--press-scale) md:ml-0 md:min-h-12 md:px-6",
+          )}
         >
           {nav.shop.label}
         </Link>
