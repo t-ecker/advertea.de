@@ -35,7 +35,8 @@ export const flavors: readonly Flavor[] = [
     name: "Grüntee Zitrone",
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
-    description: "Kalt aufgegossener Grüntee mit Zitronensaft, leicht gesüßt mit Agave.",
+    description:
+      "Kalt gezogener Grüntee trifft auf spritzigen Zitronensaft. Ein Hauch Agave nimmt der Säure die Spitze.",
     taste: "Frisch, herb, sauer",
     colorToken: "--color-flavor-zitrone",
     isPlaceholder: false,
@@ -49,7 +50,8 @@ export const flavors: readonly Flavor[] = [
     name: "Kamille & Pfirsich",
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
-    description: "Kalt aufgegossener Kräutertee mit Kamillenblüten und Pfirsichsaft.",
+    description:
+      "Sanfte Kamillenblüten und saftiger Pfirsich, kalt aufgegossen. Weich, blumig und ganz ohne Koffein.",
     taste: "Mild, blumig, fruchtig",
     colorToken: "--color-flavor-kamille",
     isPlaceholder: false,
@@ -64,7 +66,8 @@ export const flavors: readonly Flavor[] = [
     name: "Mate & Blutorange",
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
-    description: "Kalt aufgegossener Mate mit Blutorangen- und Zitronensaft.",
+    description:
+      "Herber Mate macht wach, Blutorange bringt die Frucht und ein Spritzer Zitrone das Prickeln im Kopf.",
     taste: "Herb, fruchtig, wach",
     colorToken: "--color-flavor-mate",
     isPlaceholder: false,

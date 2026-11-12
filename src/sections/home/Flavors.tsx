@@ -47,11 +47,15 @@ export function Flavors() {
                   {content.heading}
                 </p>
                 <h3 className="font-display text-(length:--text-flavor-name) leading-(--text-flavor-name--line-height) font-bold tracking-(--text-flavor-name--letter-spacing) md:mt-[calc(var(--spacing-stack)*0.5)]">
-                  {flavor.name.split(" ").map((word) => (
-                    <span key={word} className="block">
-                      {word}
-                    </span>
-                  ))}
+                  {/* Eine Zeile pro Wort, das „&“ fällt weg: „Kamille & Pfirsich“ → Kamille / Pfirsich */}
+                  {flavor.name
+                    .split(" ")
+                    .filter((word) => word !== "&")
+                    .map((word) => (
+                      <span key={word} className="block">
+                        {word}
+                      </span>
+                    ))}
                 </h3>
                 <p className="max-w-prose text-body text-text-muted md:text-lead">
                   {flavor.description}

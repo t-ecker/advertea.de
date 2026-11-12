@@ -187,9 +187,13 @@
   /* Brocken, die sich aus der Form lösen: im Schnitt alle --flavor-chunk-every einer */
   --flavor-chunk-every: 1200ms;
 
+  /* Form hinter der Flasche: Anteil, mit dem die Sortenfarbe zum Seitenhintergrund gemischt wird
+     (0 = genau die Flaschenfarbe). Klein halten, die Renders spiegeln die reine Farbe im Glas */
+  --flavor-shape-soften: 0.15;
+
   /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
      wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
-  --flavor-hold: 0.8;
+  --flavor-hold: 0.3;
   --flavor-back-threshold: 0.25;
 
   /* Sortenwechsel: Panel springt in --dur-flavor, Flasche fährt in --dur-flavor-out raus und in

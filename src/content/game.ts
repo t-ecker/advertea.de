@@ -1,8 +1,8 @@
 // Mini-Game unter dem Footer (nur Startseite, nur Desktop). TODO: Texte final abstimmen
 export const game = {
   id: "spiel",
-  heading: "Fang die Flaschen",
-  intro: "Fang Advertea. Alles andere ist zu süß oder zu teuer.",
+  heading: "Fang die Advertea-Flaschen",
+  intro: "Und weich dem überzuckerten, überteuerten Rest aus.",
   canvasLabel:
     "Spielfeld: Flaschen fallen vom Himmel, eine Figur mit Mehrweg-Kiste fängt sie. Steuerung mit der Maus oder den Pfeiltasten.",
   start: "Spielen",

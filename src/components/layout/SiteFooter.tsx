@@ -21,7 +21,7 @@ export function SiteFooter() {
       <div className="grid gap-10 px-gutter pt-12 pb-10 md:grid-cols-12 md:items-start md:gap-x-gutter md:pt-16">
         <div className="flex flex-col items-start gap-4 md:col-span-6">
           <p className="text-body font-medium">{brands.text}</p>
-          <Button href={brands.cta.href} variant="accent">
+          <Button href={brands.cta.href}>
             {brands.cta.label}
             <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">
               <path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" />
