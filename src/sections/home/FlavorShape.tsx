@@ -84,7 +84,12 @@ export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
     const setLean = (x: number, y: number) => {
       if (spin) gsap.set(spin, { x, y });
     };
-    const colors = flavors.map((f) => tokenRgb(f.colorToken));
+    // Sortenfarbe leicht zum Seitenhintergrund gemischt, damit die Flasche nicht in der Form untergeht
+    const bg = tokenRgb("--color-bg");
+    const soften = readNumberToken("--flavor-shape-soften", 0);
+    const colors = flavors.map((f) =>
+      tokenRgb(f.colorToken).map((c, i) => Math.round(c + ((bg[i] ?? c) - c) * soften)),
+    );
     const field = createField();
 
     // Zustand (einmal angelegt, pro Frame überschrieben)

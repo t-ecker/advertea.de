@@ -13,7 +13,7 @@ export const home = {
   },
   whyAds: {
     id: "warum-werbung",
-    heading: ["Fast die Hälfte", "zahlt die Werbung."],
+    heading: ["Fast die Hälfte", "zahlt die Werbung"],
     // Werte und Winkel des Diagramms: src/content/priceChart.ts
     chart: {
       center: ["Preis ohne", "Werbung"],
@@ -25,7 +25,7 @@ export const home = {
     },
     text: {
       lead: "Klingt zu gut?",
-      link: { label: "So funktioniert Advertea.", href: "/warum-werbung" },
+      link: { label: "So funktioniert Advertea", href: "/warum-werbung" },
     },
     cta: { label: "Als Marke werben", href: "/werbekunden" },
   },
@@ -40,10 +40,10 @@ export const home = {
     id: "nachhaltigkeit",
     heading: ["Bio. Fair.", "Mehrweg."],
     points: [
-      { title: "Bio", text: "Alle Zutaten aus kontrolliert biologischem Anbau." },
-      { title: "Fairtrade", text: "Fair gehandelter Tee." },
-      { title: "Mehrweg-Glas", text: "Zurück in den Laden. 0,15 € Pfand." },
-      { title: "Klimaneutral bis 2030", text: "Unser Ziel, offen dokumentiert." },
+      { title: "Bio", text: "Alle Zutaten aus kontrolliert biologischem Anbau" },
+      { title: "Fairtrade", text: "Fair gehandelter Tee" },
+      { title: "Mehrweg-Glas", text: "Zurück in den Laden. 0,15 € Pfand" },
+      { title: "Klimaneutral bis 2030", text: "Unser Ziel, offen dokumentiert" },
     ],
     video: videos.homeSustainability,
   },

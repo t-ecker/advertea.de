@@ -1,5 +1,5 @@
 /**
- * Preis-Diagramm in Sektion 2 („Fast die Hälfte zahlt die Werbung.“). Alle Werte zentral hier.
+ * Preis-Diagramm in Sektion 2 („Fast die Hälfte zahlt die Werbung“). Alle Werte zentral hier.
  * Winkel in SVG-Konvention: 0° = 3 Uhr, im Uhrzeigersinn. Die Reihenfolge ist Absicht: Die gelbe
  * Werbefläche (symmetrisch um 3 Uhr) überdeckt fast den ganzen Handel und einen Teil der
  * Herstellung.

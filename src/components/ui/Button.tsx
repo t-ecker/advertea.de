@@ -13,10 +13,17 @@ const variantClass: Record<Variant, string> = {
 };
 
 // Animiert werden nur scale (Transform) und opacity. Feedback schon beim Drücken (active).
+// Hover: heller Schleier über dem Button (after), der Button selbst bleibt deckend. Sonst schiene
+// der Cursor-Kreis, der hinter den Inhalten liegt, durch den Button.
+export const hoverVeil =
+  "relative isolate after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] " +
+  "after:bg-bg after:opacity-0 after:transition-opacity after:duration-(--dur-fast) " +
+  "hover:after:opacity-(--hover-veil)";
+
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-6 text-body font-medium " +
   "select-none transition-[scale,opacity] duration-(--dur-fast) ease-out " +
-  "hover:opacity-85 active:scale-(--press-scale) " +
+  `${hoverVeil} active:scale-(--press-scale) ` +
   "disabled:pointer-events-none disabled:opacity-40";
 
 type CommonProps = {

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { FooterGame } from "@/components/game/FooterGame";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteNav } from "@/components/layout/SiteNav";
+import { Cursor } from "@/components/ui/Cursor";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { pages } from "@/content/pages";
 import { site } from "@/content/site";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         )}
       </head>
       <body>
+        <Cursor />
         <SmoothScroll>
           <SiteNav />
           <main>{children}</main>

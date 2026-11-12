@@ -12,6 +12,7 @@ import {
   type StageSource,
 } from "@/components/bottle";
 import { frameProgress, TURN_BACK_ANGLES } from "@/components/bottle/timing";
+import { setCursorColor } from "@/components/ui/Cursor";
 import { flavors } from "@/content/flavors";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
@@ -344,6 +345,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           .to(spinEl, { xPercent: shift, duration: outDuration, ease: easeIn })
           .add(() => {
             flavor.label = target;
+            updateCursor();
             if (inFlavors()) showFlavor();
           })
           .to(spinEl, { xPercent: 0, duration: inDuration, ease: flavorEase });
@@ -450,7 +452,19 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       let steady = false;
       let setSteady = (_next: boolean) => {};
 
+      // Cursor-Farbe = Etikett, das die Flasche gerade zeigt: bis Sektion 3 Zitrone, dort die
+      // gewählte Sorte, ab der Drehung zu Sektion 4 die letzte Sorte (turn-back)
+      let cursorIndex = -1;
+      function updateCursor() {
+        const index = toBack.progress > 0 ? lastIndex : inFlavors() ? flavor.label : 0;
+        if (index === cursorIndex) return;
+        cursorIndex = index;
+        const token = flavors[index]?.colorToken;
+        if (token) setCursorColor(token);
+      }
+
       function render() {
+        updateCursor();
         // Bis Sektion 2 steht die Flasche still (kein Schweben, keine Neigung): Sie übernimmt am Ende
         // des Flugs pixelgleich, und Klammer und Linie aus WhyAds sitzen am Werbeblock
         setSteady(backFromAd.progress === 0);

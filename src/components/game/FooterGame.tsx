@@ -46,9 +46,10 @@ export function FooterGame() {
       className="flex flex-col items-center gap-6 px-gutter pt-20 pb-16 md:pt-28"
     >
       <div ref={sentinel} className="flex flex-col items-center gap-1 text-center">
-        <h2 id="game-heading" className="text-body font-bold md:text-h3">
-          {game.heading}
+        <h2 id="game-heading" className="max-w-[20ch] font-display text-h2 font-bold text-balance">
+          {game.thanks}
         </h2>
+        <p className="mt-3 text-lead font-medium">{game.heading}</p>
         <p className="text-body text-text-muted">{game.intro}</p>
       </div>
       {near && <CatchGame />}
