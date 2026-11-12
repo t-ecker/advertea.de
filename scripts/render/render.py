@@ -580,6 +580,384 @@ def mode_render(test):
     log('full fertig')
 
 
+# ================================================================ Sorten (docs/render-auftrag-sorten.md)
+# Neue Modi, ändern nichts an Zitrone (eigene motion-turnback.json, calib-<sorte>.json, progress-sorten.txt):
+#   tb-bake       Winkel beta aus UV + Bewegung/Spiegel turn-back -> renders/motion-turnback.json
+#   sorten-step0  Zitrone-Front (Rig-Check), Kalibrierung je Sorte, Fronts auf Grau, Testframe -> renders/sorten-step0/
+#   sorten-test   Schlüsselframes turn-back + Standbilder in 25 % -> renders/sorten-test/
+#   sorten-full   Standbilder + alle turn-back-Frames (überspringt aktuelle Dateien)
+SRC = '/Users/tomecker/Desktop/advertea/flasche Render'
+FLAVORS = {
+    'kamille-pfirsich': dict(color=(247, 190, 148), label='label_kamille_pfirsich.png',
+                             absorption=(0.938, 0.834, 0.553), density=60.0, mat='Tee Kamille & Pfirsich'),
+    'mate-blutorange': dict(color=(228, 87, 46), label='label_mate_blutorange.png',
+                            absorption=(0.833, 0.609, 0.360), density=120.0, mat='Tee Mate & Blutorange'),  # Runde 3: noch dunkler
+}
+for _k, _f in FLAVORS.items():  # Absorption-Farbe per JSON überschreibbar (Freigabe-Runden)
+    if _k in OPT.get('absorption', {}):
+        _f['absorption'] = tuple(OPT['absorption'][_k])
+TB_RES = (1440, 1920)          # turn-back (Auftragsänderung: nicht mehr 2160)
+TB_HD = (2160, 2880)           # nur back-mate-blutorange
+TB_BASE = 2000                 # turn-back liegt in der Szene bei Frame 2001..
+SUF = ('-' + OPT['variant']) if OPT.get('variant') else ''   # Variante, z. B. bio: eigene Dateien, nichts wird überschrieben
+TB_MOTION = OUT + '/motion-turnback%s.json' % SUF
+LABEL_COL_NUTRI = float(OPT.get('col_x', 531.0))  # Ziel-Spalte (Pixel x von 3200): 531 = Mitte Nährwert-Spalte, 739,5 = Mitte Bio/Fairtrade-Logos
+
+
+def progress2(seq, frame, sec):
+    with open(OUT + '/progress-sorten.txt', 'a') as f:
+        f.write('%s %s %.1f %s\n' % (seq, frame, sec, time.strftime('%H:%M:%S')))
+
+
+def png_size(path):
+    with open(path, 'rb') as f:
+        h = f.read(24)
+    return (int.from_bytes(h[16:20], 'big'), int.from_bytes(h[20:24], 'big'))
+
+
+def fresh3(path, ref, size):
+    """wie fresh2, aber auch die Bildgröße muss stimmen (alte 2160er-Frames werden neu gerendert)"""
+    return fresh2(path, ref) and png_size(path) == tuple(size)
+
+
+def fresh2(path, ref):
+    return os.path.exists(path) and os.path.getsize(path) > 0 and (
+        not os.path.exists(ref) or os.path.getmtime(path) >= os.path.getmtime(ref))
+
+
+def render_to2(path, rx, ry, border=None, pct=100):
+    S.render.resolution_x = rx; S.render.resolution_y = ry
+    S.render.resolution_percentage = pct
+    if border:
+        S.render.use_border = True; S.render.use_crop_to_border = False
+        S.render.border_min_x, S.render.border_min_y, S.render.border_max_x, S.render.border_max_y = border
+    else:
+        S.render.use_border = False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path[:-4] + '.tmp.png'
+    S.render.filepath = tmp
+    t = time.time()
+    bpy.ops.render.render(write_still=True)
+    os.replace(tmp, path)
+    return time.time() - t
+
+
+def measure_beta(fl_front_mw):
+    """Spin, bei dem die Mitte der Nährwert-Spalte auf der Längsachse im Bild liegt. fl_front_mw = matrix_world der
+    Flasche bei Spin -360 (Front). Rechnet die Drehung selbst, damit keine Animation dazwischenfunkt."""
+    S.render.resolution_x, S.render.resolution_y = TURN_RES
+    cam = S.camera
+    u = LABEL_COL_NUTRI / 3200
+    th = math.radians(90 + 360 * u)          # UV: u = 0 bei 90°, steigend (am Etikett-Mesh gemessen)
+    r, z = 0.03325, 0.08
+    camloc = cam.matrix_world.translation
+    def dx(s):
+        R = Matrix.Rotation(math.radians(s + 360), 4, 'Z')
+        p = fl_front_mw @ R @ Vector((r * math.cos(th), r * math.sin(th), z))
+        a = fl_front_mw @ Vector((0, 0, z))
+        front = (p - camloc).length < (a - camloc).length
+        return world_to_camera_view(S, cam, p).x - world_to_camera_view(S, cam, a).x, front
+    best = None
+    s = -360.0
+    while s >= -720.0:
+        d, front = dx(s)
+        if front and (best is None or abs(d) < abs(best[1])):
+            best = (s, d)
+        s -= 0.5
+    lo, hi = best[0] - 0.5, best[0] + 0.5
+    dlo = dx(lo)[0]
+    for _ in range(50):
+        m = (lo + hi) / 2
+        dm = dx(m)[0]
+        if (dm > 0) == (dlo > 0):
+            lo, dlo = m, dm
+        else:
+            hi = m
+    sp = (lo + hi) / 2
+    return dict(spin_nutri=sp, beta=-360 - sp, beta_uv_analytic=(90 + 360 * u + 90) % 360,
+                u=u, theta_deg=math.degrees(th))
+
+
+def tb_poses(beta):
+    n = nframes(beta)
+    rows = []
+    for i in range(1, n + 1):
+        t = (i - 1) / (n - 1)
+        rows.append(dict(frame=i, scene_frame=TB_BASE + i, spin=-360.0 - beta * ramp(t), rise=0.0, tilt=tilt_curve(t)))
+    return rows
+
+
+def mode_tb_bake():
+    rig, liq, cube, zc, solver, calib, _ = scene_prepare(need_motion=False)
+    tee = D.objects['Tee']
+    S.view_layers[0].update()
+    vref, _, _ = mesh_volume_world(tee, evaluated=False)
+    set_pose(rig, dict(spin=-360.0, tilt=0, rise=0)); S.view_layers[0].update()
+    bm = measure_beta(rig[2].matrix_world.copy())
+    beta = bm['beta']
+    t0 = time.time()
+    rows = []
+    for p in tb_poses(beta):
+        set_pose(rig, p)
+        h, v, zmax = solve_level(liq, cube, vref)
+        area, dev, ndev = top_flatness(liq, h)
+        rows.append(dict(p, h=h, vol=v, vol_err=(v - vref) / vref, air_gap=zmax - h,
+                         top_area_cm2=area * 1e4, top_dev_mm=dev * 1000, top_tilt_deg=ndev))
+    pm = max(rows, key=lambda r: r['tilt'])
+    set_pose(rig, pm); S.view_layers[0].update()
+    fl = rig[2]
+    b = fl.matrix_world @ Vector((0, 0, 0)); t = fl.matrix_world @ Vector((0, 0, 0.199))
+    M = dict(sliver_filter=True, vref=vref, zc=zc, solver=solver, beta=beta, beta_info=bm, n=len(rows),
+             tilt_check=dict(bottom_y=b.y, top_y=t.y, bottom_closer=b.y < t.y),
+             bake_seconds=time.time() - t0, rows=rows)
+    json.dump(M, open(TB_MOTION, 'w'), indent=1)
+    log('tb-bake fertig: beta %.3f°, %d Frames' % (beta, len(rows)))
+
+
+def apply_keys_tb(rig, cube, rows):
+    rise, tilt, fl = rig
+    for p in rows:
+        f = p['scene_frame']
+        set_pose(rig, p)
+        cube.location = (0, 0, p['h'] - 0.5)
+        rise.keyframe_insert('rotation_euler', index=1, frame=f)
+        tilt.keyframe_insert('rotation_euler', index=0, frame=f)
+        fl.keyframe_insert('rotation_euler', index=2, frame=f)
+        cube.keyframe_insert('location', index=2, frame=f)
+    try:
+        for o in (rise, tilt, fl, cube):
+            for layer in o.animation_data.action.layers:
+                for strip in layer.strips:
+                    for cb in strip.channelbags:
+                        for fc in cb.fcurves:
+                            for kp in fc.keyframe_points:
+                                kp.interpolation = 'LINEAR'
+    except Exception:
+        pass
+
+
+def flavor_calib_path(key):
+    return OUT + '/calib-%s.json' % key
+
+
+def load_flavor_calib(key, calib):
+    p = flavor_calib_path(key)
+    if os.path.exists(p):
+        return json.load(open(p))
+    return dict(gray_lin=list(calib['gray_lin']), flavor_lin=[s2l(c) for c in FLAVORS[key]['color']], measured=None)
+
+
+FLAVOR_STATE = {}
+
+
+def use_flavor(key, liq, cube, fcal):
+    f = FLAVORS[key]
+    # Etikett: Material „Etikett“, Knoten „Bildtexturen“ – nur die Bilddatei tauschen
+    node = D.materials['Etikett'].node_tree.nodes['Bildtexturen']
+    old_cs = node.image.colorspace_settings.name if node.image else 'sRGB'
+    im = D.images.load(SRC + '/' + f['label'], check_existing=True)
+    im.colorspace_settings.name = old_cs
+    if node.image is not None:
+        im.alpha_mode = node.image.alpha_mode
+    node.image = im
+    # Tee: Kopie des Materials, nur Absorptionsfarbe
+    m = D.materials.get(f['mat'])
+    if m is None:
+        m = D.materials['Tee'].copy(); m.name = f['mat']
+        m.node_tree.nodes['Tee Absorption'].inputs['Color'].default_value = (*f['absorption'], 1.0)
+        m.node_tree.nodes['Tee Absorption'].inputs['Density'].default_value = f['density']
+    liq.data.materials[0] = m
+    cube.data.materials[0] = m
+    # Platte: zweite Farbe = Sortenfarbe
+    PLATE['mr'].inputs['From Max'].default_value = s2l(f['color'][2])
+    set_plate_colors(fcal['gray_lin'], fcal['flavor_lin'])
+    FLAVOR_STATE['key'] = key
+
+
+def calibrate_flavor(key, calib, d):
+    target = FLAVORS[key]['color']
+    plate = D.objects['Hintergrundplatte']
+    plate.visible_camera = True
+    hidden = []
+    for o in S.objects:
+        if o.parent and o.parent.name == 'Flasche' and not o.hide_render:
+            o.hide_render = True; hidden.append(o)
+    S.cycles.use_denoising = False
+    samples = S.cycles.samples; S.cycles.samples = 32
+    PLATE['mr'].inputs['From Max'].default_value = s2l(target[2])
+    g = list(calib['gray_lin']); y = [s2l(c) for c in target]
+    hist = []
+    for it in range(8):
+        set_plate_colors(g, y)
+        meas = {}
+        for name, fac, tgt in (('gray', 0.0, GRAY), ('flavor', 1.0, target)):
+            plate_const(fac)
+            p = '%s/calib_%s_%s_%d.png' % (d, key, name, it)
+            render_to2(p, 144, 192)
+            im = D.images.load(p); px = list(im.pixels); w, h = im.size
+            acc = [0, 0, 0]; n = 0
+            for yy in range(h // 2 - 4, h // 2 + 5):
+                for xx in range(w // 2 - 4, w // 2 + 5):
+                    i = (yy * w + xx) * 4
+                    for c in range(3):
+                        acc[c] += px[i + c]
+                    n += 1
+            meas[name] = [round(a / n * 255, 2) for a in acc]
+            D.images.remove(im)
+        dg_ = [meas['gray'][c] - GRAY[c] for c in range(3)]
+        dy_ = [meas['flavor'][c] - target[c] for c in range(3)]
+        hist.append(dict(gray_lin=list(g), flavor_lin=list(y), gray=meas['gray'], flavor=meas['flavor'], dgray=dg_, dflavor=dy_))
+        if max(map(abs, dg_ + dy_)) <= 0.6:
+            break
+        for c in range(3):
+            if meas['gray'][c] > 0:
+                g[c] *= s2l(GRAY[c]) / s2l(meas['gray'][c])
+            if meas['flavor'][c] > 0:
+                y[c] = min(y[c] * s2l(target[c]) / s2l(meas['flavor'][c]), 10)
+    best = min(hist, key=lambda r: max(map(abs, r['dgray'] + r['dflavor'])))
+    fc = dict(gray_lin=best['gray_lin'], flavor_lin=best['flavor_lin'], target=list(target), measured=best, iterations=hist)
+    json.dump(fc, open(flavor_calib_path(key), 'w'), indent=1)
+    plate.visible_camera = False
+    for o in hidden:
+        o.hide_render = False
+    S.cycles.use_denoising = True; S.cycles.samples = samples
+    return fc
+
+
+def tb_plate(i, n):
+    return '%s/turn-back/f_%03d.png' % (PLATES, round((i - 1) * 119 / (n - 1)) + 1)
+
+
+def render_tb_frame(i, n, path, pct=100):
+    S.frame_set(TB_BASE + i)
+    plate_tex(tb_plate(i, n))
+    return render_to2(path, *TB_RES, region(*TB_RES), pct)
+
+
+def render_still(key, kind, path, pct=100):
+    S.frame_set(TURN_BASE + N_TURN)   # Pose = letztes Frame von turn-front
+    plate_tex(PLATES + ('/grau.png' if kind == 'front' else '/flavor-%s.png' % key))
+    return render_to2(path, *TURN_RES, region(*TURN_RES), pct)
+
+
+def sorten_prepare():
+    rig, liq, cube, zc, solver, calib, motion = scene_prepare()
+    tb = json.load(open(TB_MOTION))
+    apply_keys_tb(rig, cube, tb['rows'])
+    return rig, liq, cube, calib, tb
+
+
+def mode_sorten_step0():
+    rig, liq, cube, calib, tb = sorten_prepare()
+    d = OUT + OPT.get('out', '/sorten-step0')
+    os.makedirs(d, exist_ok=True)
+    res = dict(beta=tb['beta'], beta_info=tb['beta_info'], n=tb['n'])
+    # 1. Rig-Check: Zitrone-Front mit Original-Etikett und -Tee
+    S.frame_set(TURN_BASE + N_TURN)
+    res['front_pose'] = dict(spin=math.degrees(rig[2].rotation_euler.z), tilt=math.degrees(rig[1].rotation_euler.x),
+                             rise=math.degrees(rig[0].rotation_euler.y), h=cube.location.z + 0.5)
+    plate_tex(PLATES + '/grau.png')
+    res['t_zitrone'] = render_to2(d + '/front-zitrone.png', *TURN_RES, region(*TURN_RES))
+    # 5. Kalibrierung je Sorte, 2./4. Front auf Grau mit neuem Etikett und Teefarbe
+    res['calib'] = {}
+    for key in FLAVORS:
+        fc = calibrate_flavor(key, calib, d) if not OPT.get('skip_calib') else load_flavor_calib(key, calib)
+        res['calib'][key] = fc.get('measured')
+        use_flavor(key, liq, cube, fc)
+        res['t_front_' + key] = render_still(key, 'front', '%s/front-%s.png' % (d, key))
+        res['absorption_' + key] = list(FLAVORS[key]['absorption']) + [FLAVORS[key]['density']]
+    # 6. Testframe: Mitte von turn-back, 2160x2880 (Mate)
+    if not OPT.get('skip_tb'):
+        n = tb['n']; mid = (n + 1) // 2
+        res['tb_mid'] = mid
+        res['t_tb_mid'] = render_tb_frame(mid, n, d + '/turn-back_mid.png')
+    json.dump(res, open(d + '/result.json', 'w'), indent=1)
+    log('sorten-step0 fertig')
+
+
+def mode_sorten_render(test):
+    rig, liq, cube, calib, tb = sorten_prepare()
+    n = tb['n']
+    pct = int(OPT.get('pct', 25)) if test else 100
+    base = OUT + ('/sorten-test' if test else '')
+    sub = '/sorten-test' if test else ''
+    # Standbilder (bei einer Variante nicht nötig)
+    for key in (FLAVORS if not SUF else ()):
+        use_flavor(key, liq, cube, load_flavor_calib(key, calib))
+        kinds = ('flavor', 'front') if key == 'kamille-pfirsich' else ('front',)
+        for kind in kinds:
+            p = '%s/stills/%s-%s.png' % (base, kind, key)
+            if fresh2(p, TB_MOTION):
+                continue
+            progress2(kind + '-' + key + ('-test' if test else ''), 1, render_still(key, kind, p, pct))
+    # turn-back (Mate ist nach der Schleife aktiv)
+    frames = OPT.get('frames', [1, 30, 60, 90, n]) if test else list(range(1, n + 1))
+    for i in frames:
+        p = '%s/turn-back%s/%04d.png' % (base, SUF, i)
+        if fresh3(p, TB_MOTION, [round(x * pct / 100) for x in TB_RES]):
+            continue
+        progress2('turn-back' + SUF + ('-test' if test else ''), i, render_tb_frame(i, n, p, pct))
+    # back-mate-blutorange: Pose letztes Frame, einmal extra in 2160 x 2880, Platte f_120
+    p = '%s/stills-hd/back-mate-blutorange%s.png' % (base, SUF)
+    if not fresh3(p, TB_MOTION, [round(x * pct / 100) for x in TB_HD]):
+        S.frame_set(TB_BASE + n)
+        plate_tex(tb_plate(n, n))
+        progress2('back-mate-blutorange' + SUF + ('-test' if test else ''), 1, render_to2(p, *TB_HD, region(*TB_HD), pct))
+    log('sorten-%s fertig' % ('test' if test else 'full'))
+
+
+
+# ---------------------------------------------------------------- turn-back fortsetzen (Mate): ab Frame 120 weiter, bis Bio/Fairtrade frontal
+# Aufruf mit OPT {"col_x": 739.5}. Eigene Datei motion-turnback-ext.json, Frames turn-back/0121.., back-mate-blutorange-bio.png.
+TB_EXT = OUT + '/motion-turnback-ext.json'
+
+
+def mode_tb_ext_bake():
+    rig, liq, cube, zc, solver, calib, _ = scene_prepare(need_motion=False)
+    tee = D.objects['Tee']
+    S.view_layers[0].update()
+    vref, _, _ = mesh_volume_world(tee, evaluated=False)
+    set_pose(rig, dict(spin=-360.0, tilt=0, rise=0)); S.view_layers[0].update()
+    bm = measure_beta(rig[2].matrix_world.copy())        # Ziel: Mitte der Logos (col_x) auf der Bildachse
+    main = json.load(open(OUT + '/motion-turnback.json'))
+    last = main['rows'][-1]
+    start, target = last['spin'], bm['spin_nutri']
+    delta = start - target
+    vmax = max(abs(main['rows'][i + 1]['spin'] - main['rows'][i]['spin']) for i in range(len(main['rows']) - 1))
+    m = max(2, math.ceil(delta / 0.9 / vmax)) + 1          # gleiche Höchstgeschwindigkeit wie turn-back
+    rows = []
+    for j in range(1, m):
+        t = j / (m - 1)
+        p = dict(frame=last['frame'] + j, scene_frame=last['scene_frame'] + j, spin=start - delta * ramp(t), rise=0.0, tilt=0.0)
+        set_pose(rig, p)
+        h, v, zmax = solve_level(liq, cube, vref)
+        area, dev, ndev = top_flatness(liq, h)
+        rows.append(dict(p, h=h, vol=v, vol_err=(v - vref) / vref, air_gap=zmax - h,
+                         top_area_cm2=area * 1e4, top_dev_mm=dev * 1000, top_tilt_deg=ndev))
+    json.dump(dict(vref=vref, start_spin=start, target_spin=target, delta=delta, vmax=vmax, beta_total=-360 - target,
+                   target_info=bm, rows=rows), open(TB_EXT, 'w'), indent=1)
+    log('tb-ext-bake fertig: %.3f° weiter, Frames %d..%d' % (delta, rows[0]['frame'], rows[-1]['frame']))
+
+
+def mode_sorten_ext():
+    rig, liq, cube, calib, tb = sorten_prepare()
+    ext = json.load(open(TB_EXT))
+    apply_keys_tb(rig, cube, ext['rows'])
+    use_flavor('mate-blutorange', liq, cube, load_flavor_calib('mate-blutorange', calib))
+    plate = PLATES + '/turn-back/f_120.png'   # nach Frame 120 bleibt der Hintergrund grau
+    for r in ext['rows']:
+        p = '%s/turn-back/%04d.png' % (OUT, r['frame'])
+        if fresh3(p, TB_EXT, TB_RES):
+            continue
+        S.frame_set(r['scene_frame']); plate_tex(plate)
+        progress2('turn-back-ext', r['frame'], render_to2(p, *TB_RES, region(*TB_RES)))
+    p = OUT + '/stills-hd/back-mate-blutorange-bio.png'
+    if not fresh3(p, TB_EXT, TB_HD):
+        S.frame_set(ext['rows'][-1]['scene_frame']); plate_tex(plate)
+        progress2('back-mate-blutorange-bio', 1, render_to2(p, *TB_HD, region(*TB_HD)))
+    log('sorten-ext fertig')
+
+
 if MODE == 'bake':
     mode_bake()
 elif MODE == 'step0':
@@ -588,3 +966,15 @@ elif MODE == 'test':
     mode_render(True)
 elif MODE == 'full':
     mode_render(False)
+elif MODE == 'tb-bake':
+    mode_tb_bake()
+elif MODE == 'sorten-step0':
+    mode_sorten_step0()
+elif MODE == 'sorten-test':
+    mode_sorten_render(True)
+elif MODE == 'sorten-full':
+    mode_sorten_render(False)
+elif MODE == 'tb-ext-bake':
+    mode_tb_ext_bake()
+elif MODE == 'sorten-ext':
+    mode_sorten_ext()

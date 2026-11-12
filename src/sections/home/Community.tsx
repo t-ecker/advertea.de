@@ -121,7 +121,7 @@ export function Community() {
 
         <div
           data-community-cta
-          className="mt-stack flex flex-col items-center gap-4 text-center motion-safe:absolute motion-safe:inset-x-gutter motion-safe:bottom-24 motion-safe:mt-0 md:flex-row md:justify-center md:gap-6 md:text-left motion-safe:md:bottom-gutter"
+          className="mt-stack flex flex-col items-center gap-4 text-center motion-safe:absolute motion-safe:inset-x-gutter motion-safe:bottom-24 motion-safe:mt-0 md:flex-row md:justify-center md:gap-6 md:text-left motion-safe:md:top-[calc(50%+var(--community-collage-height)/2-var(--community-collage-lift)+var(--spacing-stack))] motion-safe:md:bottom-auto"
         >
           <p className="max-w-[34ch] text-body font-medium text-balance">{community.offer}</p>
           <Button href={community.cta.href} target="_blank" rel="noopener noreferrer">

@@ -77,14 +77,24 @@ async function convertStills() {
       .webp(WEBP)
       .toFile(path.join(outDir, file.replace(/\.png$/i, ".webp"))),
   );
-  console.log(`✓ stills: ${pngs.length} Bilder`);
+  // Hochaufgelöste Fassungen (renders/stills-hd) ersetzen das Standbild in voller Größe
+  const hdDir = path.join(RENDERS_DIR, "stills-hd");
+  const hd = await listPngs(hdDir).catch(() => []);
+  await pool(hd, os.availableParallelism(), (file) =>
+    sharp(path.join(hdDir, file))
+      .webp(WEBP)
+      .toFile(path.join(outDir, file.replace(/\.png$/i, ".webp"))),
+  );
+  console.log(`✓ stills: ${pngs.length} Bilder, davon ${hd.length} hochaufgelöst`);
 }
 
 async function main() {
   let ids = process.argv.slice(2);
   if (ids.length === 0) {
     const entries = await readdir(RENDERS_DIR, { withFileTypes: true }).catch(() => []);
-    ids = entries.filter((e) => e.isDirectory()).map((e) => e.name);
+    // Hilfsordner des Render-Agenten sind keine Sequenzen (stills-hd läuft mit stills)
+    const skip = new Set(["stills-hd", "step0", "test"]);
+    ids = entries.filter((e) => e.isDirectory() && !skip.has(e.name)).map((e) => e.name);
   }
   if (ids.length === 0) {
     console.error(

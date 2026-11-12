@@ -154,7 +154,7 @@ async function writeSequence(id, total) {
 }
 
 /** Sequenzen, die schon echt gerendert sind (docs/render-auftrag-zitrone.md) */
-const REAL = new Set(["hero-rise", "turn-front"]);
+const REAL = new Set(["hero-rise", "turn-front", "turn-back"]);
 
 async function writeStills() {
   const outDir = path.join(BOTTLE_DIR, "stills");

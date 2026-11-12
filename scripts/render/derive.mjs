@@ -2,6 +2,7 @@
 /**
  * Leitet Standbilder aus den Roh-Renders ab (docs/render-auftrag-zitrone.md):
  *  - stills/ad-…      = letztes hero-rise-Frame (2880²) auf 1920² verkleinert, mittig auf 1440 × 1920 zugeschnitten
+ *  - stills-hd/ad-…   = dasselbe Frame ohne Verkleinern, 2160 × 2880 (die Bühne zeigt ad- bis 1,4-fach)
  *  - turn-front/0001  = Kopie von ad-…
  *  - stills/flavor-…  = Kopie des letzten turn-front-Frames
  *  - public/bottle/stills/hero-liegend.png = renders/hero-liegend-raw.png, Alpha-Umriss + 15 px, 2400 px breit
@@ -24,6 +25,11 @@ const resized = await sharp(path.join(R, "hero-rise", `${pad(nRise)}.png`))
   .png()
   .toBuffer();
 await sharp(resized).extract({ left: 240, top: 0, width: 1440, height: 1920 }).png().toFile(ad);
+await mkdir(path.join(R, "stills-hd"), { recursive: true });
+await sharp(path.join(R, "hero-rise", `${pad(nRise)}.png`))
+  .extract({ left: 360, top: 0, width: 2160, height: 2880 })
+  .png()
+  .toFile(path.join(R, "stills-hd/ad-gruentee-zitrone.png"));
 await copyFile(ad, path.join(R, "turn-front", "0001.png"));
 await copyFile(
   path.join(R, "turn-front", `${pad(nTurn)}.png`),

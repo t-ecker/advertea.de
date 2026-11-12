@@ -1,5 +1,4 @@
-// TODO: Sortenliste offen (docs/aufbau.md → Offene Punkte). Bekannt ist nur „Grüntee Zitrone“.
-// Sorte 2 und 3 sind Platzhalter zum Testen von Shop und Produktseite.
+// Drei Sorten auf der Startseite (Stand 12.11.2026), alle gerendert.
 
 export type Flavor = {
   slug: string;
@@ -24,9 +23,10 @@ export type Flavor = {
   nutrition: { kcal: number; sugar: number; caffeine: number };
   /**
    * Standbild der Flasche in Sektion 3: "flavor" = Render mit der Sortenfarbe im Glas
-   * (stills/flavor-<slug>.webp), "front" = neutrales Frontbild, solange es kein Render gibt
+   * (stills/flavor-<slug>.webp), "pending" = noch kein Render, Platzhalter
+   * stills/front-<slug>.webp (npm run frames:placeholder)
    */
-  stageStill: "flavor" | "front";
+  stageStill: "flavor" | "pending";
 };
 
 export const flavors: readonly Flavor[] = [
@@ -45,32 +45,34 @@ export const flavors: readonly Flavor[] = [
     stageStill: "flavor",
   },
   {
-    slug: "sorte-2",
-    name: "Sorte 2",
-    price: 0.99,
+    slug: "kamille-pfirsich",
+    name: "Kamille & Pfirsich",
+    price: 0.99, // TODO: Preis bestätigen
     volume: 330,
-    description: "TODO: Beschreibung Sorte 2",
-    taste: "TODO: Geschmack",
-    colorToken: "--color-flavor-2",
-    isPlaceholder: true,
-    // Platzhalter: ruhig verteilt, schneller (aus dem Prototyp „Pfirsich“)
-    shape: { sat: [38, 34, 30, 36, 28, 32, 30, 26], speed: 1.5, sink: 0 },
-    nutrition: { kcal: 0, sugar: 0, caffeine: 0 }, // TODO: Nährwerte Sorte 2
-    stageStill: "front",
+    description: "Kalt aufgegossener Kräutertee mit Kamillenblüten und Pfirsichsaft.",
+    taste: "Mild, blumig, fruchtig",
+    colorToken: "--color-flavor-kamille",
+    isPlaceholder: false,
+    // Weich und rund: viele kleine Satelliten, ruhig
+    shape: { sat: [38, 34, 30, 36, 28, 32, 30, 26], speed: 0.8, sink: 0 },
+    // Pro Flasche laut Etikett
+    nutrition: { kcal: 15, sugar: 3.3, caffeine: 0 },
+    stageStill: "flavor",
   },
   {
-    slug: "sorte-3",
-    name: "Sorte 3",
-    price: 0.99,
+    slug: "mate-blutorange",
+    name: "Mate & Blutorange",
+    price: 0.99, // TODO: Preis bestätigen
     volume: 330,
-    description: "TODO: Beschreibung Sorte 3",
-    taste: "TODO: Geschmack",
-    colorToken: "--color-flavor-3",
-    isPlaceholder: true,
-    // Platzhalter: wenige große Tropfen, langsam, sackt ab (aus dem Prototyp „Minze“)
-    shape: { sat: [70, 0, 58, 0, 52, 0, 46, 0], speed: 0.55, sink: 1 },
-    nutrition: { kcal: 0, sugar: 0, caffeine: 0 }, // TODO: Nährwerte Sorte 3
-    stageStill: "front",
+    description: "Kalt aufgegossener Mate mit Blutorangen- und Zitronensaft.",
+    taste: "Herb, fruchtig, wach",
+    colorToken: "--color-flavor-mate",
+    isPlaceholder: false,
+    // Energisch: viele Tropfen, schnell
+    shape: { sat: [44, 36, 40, 30, 42, 34, 38, 28], speed: 1.8, sink: 0 },
+    // Pro Flasche laut Etikett
+    nutrition: { kcal: 13, sugar: 3, caffeine: 43 },
+    stageStill: "flavor",
   },
 ];
 

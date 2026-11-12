@@ -23,8 +23,9 @@
 
   /* Sortenfarben: die einzige Sättigung der Seite (Farbe kommt aus dem Produkt) */
   --color-flavor-zitrone: oklch(0.88 0.18 95);
-  --color-flavor-2: oklch(0.66 0.19 18); /* TODO: Platzhalter-Sorte */
-  --color-flavor-3: oklch(0.78 0.16 60); /* TODO: Platzhalter-Sorte */
+  /* Sortenfarben von den Etiketten */
+  --color-flavor-kamille: #f7be94;
+  --color-flavor-mate: #e4572e;
   --color-on-flavor: oklch(0.2 0.008 70);
 
   /* Schriften (Variablen setzt next/font in layout.tsx) */
@@ -249,7 +250,7 @@
      Posts nacheinander von unten hochfahren; Überlappung als Anteil eines Posts) */
   --text-community: clamp(2.75rem, 0.5rem + 8.5vw, 10rem);
   --text-community--line-height: 0.92;
-  --community-scroll: 2.5;
+  --community-scroll: 1.8;
   --community-post-overlap: 0.35;
 
   /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
@@ -274,11 +275,14 @@
   :root {
     --community-post-width: min(
       calc((100vw - 2 * var(--spacing-gutter)) / 3.5),
-      calc((100svh - 10.75rem) / 1.41)
+      calc((100svh - 13rem) / 1.41)
     );
     --community-collage-width: calc(var(--community-post-width) * 3.4);
     --community-collage-height: calc(var(--community-post-width) * 1.41 + 1.75rem);
-    --community-collage-lift: 0rem;
+    /* Collage und Aktionszeile darunter zusammen vertikal mittig: Collage um die halbe Höhe der
+       Zeile (Button) plus Abstand nach oben */
+    --community-cta-height: 3rem;
+    --community-collage-lift: calc((var(--community-cta-height) + var(--spacing-stack)) / 2);
     /* Sorten-Form: Desktop größer (mobil passt sie in die Bühne oben) */
     --flavor-shape-scale: 0.72;
   }
