@@ -126,7 +126,7 @@
      Schrift und Abstände in cqw = Anteil der Flaschenbreite (der Block ist der Container).
      Zeile 1 beginnt an der linken Kante von „ADVERTEA“, Zeile 2 endet kurz vor dem Deckel. */
   --hero-bottle-span: 87.2%;
-  --hero-bottle-ratio: 2400 / 804;
+  --hero-bottle-ratio: 2400 / 800;
   --hero-type: 5.35cqw;
   --hero-gap: 2.4cqw;
   --hero-line1-start: 9.8%;
@@ -208,26 +208,31 @@
   --dur-float: 3200ms;
   --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
 
-  /* Sektion 2 (Warum Werbung): Höhe in Bildschirmhöhen (hält an), Breite der Textspalte, Breite
-     der Beschriftungen */
+  /* Sektion 2 (Warum Werbung): Höhe in Bildschirmhöhen (hält an) */
   --why-hold: 1.1;
   /* Desktop: Der Inhalt steht schon fest (und die Drehung ist fertig), wenn die Oberkante der
      Sektion bei diesem Anteil der Fensterhöhe liegt (Prozent). Kleiner = später */
   --why-stick: 25;
   /* Linie und Klammer zeichnen sich in --dur-draw und ziehen sich beim Verlassen in --dur-erase
-     zurück; die Linie geht am Ende so weit hoch */
+     zurück. Beim ersten Mal warten sie, bis das Diagramm die gelbe Fläche zeigt */
   --dur-draw: 1200ms;
   --dur-erase: 500ms;
-  --why-line-rise: 1.75rem;
-  --why-text-width: 62%;
-  --why-label-width: 11rem;
-  /* Preis an der Kasse: ca. 124 px bei 1440 */
-  --text-price: clamp(4rem, 1.5rem + 6.9vw, 8.5rem);
-  --text-price--letter-spacing: -0.04em;
-  /* Klammer und Linie: Strichstärke, Punkt am Linienende. Tiefe der Klammer und Abstand zur
-     Flasche in Prozent der Breite des Flaschen-Standbilds */
+  /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
+  --why-chart-width: 27.5rem;
+  /* Aufbau des Diagramms (einmal, Ablauf in WhyAdsChart) */
+  --dur-chart: 2600ms;
+  --why-figure-width: 12.5rem;
+  --text-figure: clamp(2.25rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.04em;
+  /* Diagrammfarben: Herstellung, Handel, Mehrwertsteuer, Streifen der Werbefläche */
+  --color-chart-make: oklch(0.27 0.004 90);
+  --color-chart-trade: oklch(0.53 0.006 85);
+  --color-chart-tax: oklch(0.76 0.012 85);
+  --color-chart-ad: var(--color-flavor-zitrone);
+  /* Klammer und Linie: Strichstärke. Tiefe der Klammer und Abstand zur Flasche in Prozent der
+     Breite des Flaschen-Standbilds */
   --rule-width: 2px;
-  --rule-dot-size: 0.5rem;
   --why-bracket-depth: 2.6;
   --why-bracket-gap: 1.6;
 

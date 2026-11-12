@@ -13,30 +13,25 @@ export const home = {
   },
   whyAds: {
     id: "warum-werbung",
-    heading: ["Warum Werbung", "auf der Flasche?"],
-    // Preise in Cent. Rechnung: full − ad = Preis an der Kasse (0,99 €).
-    // ad muss zum Etikett im Render passen („1,20 € weniger“)
-    price: { full: 219, ad: 120, currency: "€" },
-    priceLabels: {
-      full: "ohne Werbung",
-      ad: "zahlt die Marke, die auf deiner Flasche wirbt",
-      you: "zahlst du",
-      // Für Screenreader; {full}, {ad}, {you} werden ersetzt
-      summary:
-        "Ohne Werbung kostet die Flasche {full}. Die Marke, die auf deiner Flasche wirbt, zahlt {ad}. Du zahlst {you}.",
+    heading: ["Fast die Hälfte", "zahlt die Werbung."],
+    // Werte und Winkel des Diagramms: src/content/priceChart.ts
+    chart: {
+      center: ["Preis ohne", "Werbung"],
+      ad: "übernehmen die Marken auf deiner Flasche",
+      you: "zahlst du für den Rest",
+      // Für Screenreader (role="img")
+      label:
+        "So setzt sich der Preis ohne Werbung zusammen: Herstellung und Betrieb 55 Prozent, Handel und Vertrieb 29 Prozent, Mehrwertsteuer 16 Prozent. Davon übernehmen die Marken auf der Flasche 43 Prozent, du zahlst 0,99 Euro.",
     },
     text: {
-      lines: [
-        "Die Rückseite deiner Flasche ist vermietet.",
-        "An Werbung, die nicht nervt, sondern zahlt.",
-      ],
-      link: { label: "Mehr Infos", href: "/warum-werbung" },
+      lead: "Klingt zu gut?",
+      link: { label: "So funktioniert Advertea.", href: "/warum-werbung" },
     },
     cta: { label: "Als Marke werben", href: "/werbekunden" },
   },
   flavors: {
     id: "sorten",
-    heading: "Such dir einen Geschmack aus.",
+    heading: "Such dir einen Geschmack aus",
     linkLabel: "Zur Sorte",
     // Nährwerte pro Flasche, über dem Button
     nutrition: { kcal: "kcal", sugar: "Zucker", caffeine: "Koffein" },

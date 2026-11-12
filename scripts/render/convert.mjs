@@ -9,7 +9,7 @@
  *           public/bottle/stills/<name>.webp (1440 px breit)
  *
  * Nutzung:  npm run frames:convert                 # alle Ordner in renders/
- *           npm run frames:convert -- turn-ad      # nur bestimmte Sequenzen
+ *           npm run frames:convert -- turn-front   # nur bestimmte Sequenzen
  */
 import { readdir } from "node:fs/promises";
 import path from "node:path";
@@ -27,6 +27,11 @@ import {
 } from "./shared.mjs";
 
 const RENDERS_DIR = path.join(ROOT, "renders");
+/**
+ * Zusätzliche Stufen pro Sequenz. hero-rise wird in 2880² gerendert, braucht aber höchstens 1920
+ * (Pixeldichte für Sequenzen bei 1,5 gedeckelt, sequences.ts). 2880 kostet zu viel Speicher.
+ */
+const EXTRA_TIERS = { "hero-rise": [1920] };
 const STILL_WIDTH = Math.max(...TIERS);
 const collator = new Intl.Collator("en", { numeric: true });
 
@@ -46,7 +51,8 @@ async function convertSequence(id) {
 
   await resetDir(outDir);
   const counts = {};
-  for (const width of TIERS) {
+  const tiers = [...TIERS, ...(EXTRA_TIERS[id] ?? [])];
+  for (const width of tiers) {
     const tierDir = path.join(outDir, String(width));
     await resetDir(tierDir);
     await pool(pngs, os.availableParallelism(), (file, index) =>
@@ -57,8 +63,8 @@ async function convertSequence(id) {
     );
     counts[width] = pngs.length;
   }
-  await writeManifest(outDir, counts);
-  console.log(`✓ ${id}: ${pngs.length} Frames × ${TIERS.join(", ")} px`);
+  await writeManifest(outDir, counts, tiers);
+  console.log(`✓ ${id}: ${pngs.length} Frames × ${tiers.join(", ")} px`);
 }
 
 async function convertStills() {

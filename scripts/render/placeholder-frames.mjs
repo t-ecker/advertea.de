@@ -4,8 +4,10 @@
  * graue Flaschen-Silhouette mit Frame-Nummer, transparenter Hintergrund.
  * Echte Frames ersetzen später nur die Dateien (npm run frames:convert).
  *
- * Nutzung:  npm run frames:placeholder              # turn-ad + Standbilder (liegen im Repo)
- *           npm run frames:placeholder -- --all     # alle Sequenzen (nur lokal, gitignored)
+ * Echte Renders (REAL) und echte Standbilder (stageStill "flavor") werden nie überschrieben.
+ *
+ * Nutzung:  npm run frames:placeholder              # Standbilder der Platzhalter-Sorten
+ *           npm run frames:placeholder -- --all     # alle Platzhalter-Sequenzen (lokal, gitignored)
  *           npm run frames:placeholder -- turn-back # bestimmte Sequenzen
  */
 import { mkdir } from "node:fs/promises";
@@ -28,7 +30,6 @@ import {
 const SEQUENCES = {
   "intro-place": 54,
   "hero-rise": 60,
-  "turn-ad": 90,
   "turn-back": 75,
   ...Object.fromEntries(flavors.map((f) => [`flavor-${f.slug}`, 36])),
 };
@@ -122,7 +123,6 @@ function frameParams(id, frame, total) {
       handY: 360 + bottleY + dir.y * distance * leave,
     };
   }
-  if (id === "turn-ad") return { turn: t };
   return { turn: Math.sin(t * Math.PI) * 0.45 }; // flavor-*: Halbdrehung hin und zurück
 }
 
@@ -153,11 +153,15 @@ async function writeSequence(id, total) {
   console.log(`✓ ${id}: ${total} Frames × ${TIERS.join(", ")} px`);
 }
 
+/** Sequenzen, die schon echt gerendert sind (docs/render-auftrag-zitrone.md) */
+const REAL = new Set(["hero-rise", "turn-front"]);
+
 async function writeStills() {
   const outDir = path.join(BOTTLE_DIR, "stills");
   await mkdir(outDir, { recursive: true });
   const width = Math.max(...TIERS);
-  for (const { slug } of flavors) {
+  const placeholders = flavors.filter((flavor) => flavor.stageStill !== "flavor");
+  for (const { slug } of placeholders) {
     await render(
       bottleSvg({ label: `front-${slug}`, frame: 0, total: 0 }),
       width,
@@ -169,7 +173,7 @@ async function writeStills() {
       path.join(outDir, `ad-${slug}.webp`),
     );
   }
-  console.log(`✓ stills: ${flavors.length * 2} Bilder`);
+  console.log(`✓ stills: ${placeholders.length * 2} Bilder`);
 }
 
 /**
@@ -437,9 +441,13 @@ async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all");
   const requested = args.filter((a) => !a.startsWith("--"));
-  const ids = all ? Object.keys(SEQUENCES) : requested.length > 0 ? requested : ["turn-ad"];
+  const ids = all ? Object.keys(SEQUENCES) : requested.length > 0 ? requested : [];
 
   for (const id of ids) {
+    if (REAL.has(id)) {
+      console.log(`– ${id}: echter Render vorhanden, übersprungen`);
+      continue;
+    }
     const total = SEQUENCES[id];
     if (!total) {
       console.error(`Unbekannte Sequenz: ${id}. Bekannt: ${Object.keys(SEQUENCES).join(", ")}`);

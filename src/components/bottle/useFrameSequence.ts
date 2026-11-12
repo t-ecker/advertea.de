@@ -16,7 +16,7 @@ const CONCURRENCY = 6;
 export type FrameSequenceOptions = {
   /** Erst laden, wenn true (z. B. wenn die Sektion näher kommt). Standard: true */
   enabled?: boolean;
-  /** Breite des Canvas in CSS-Pixeln für die Wahl der Größe. Standard: Fensterbreite */
+  /** Angezeigte Bildbreite in CSS-Pixeln für die Wahl der Größe. Standard: Fensterbreite */
   displayWidth?: number;
   /** Reduced Motion: nur das letzte Frame laden und immer zeigen */
   stillOnly?: boolean;

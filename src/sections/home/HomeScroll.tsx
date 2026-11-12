@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import {
   BottleStage,
@@ -29,23 +29,71 @@ const STILL_SIZE = { width: 1440, height: 1920 };
 const BACK_BASE = 1578;
 // Rückseite nah (Nachhaltigkeit): letztes Bild von turn-back
 const BACK = stillUrl("back", flavors[0]?.slug ?? "");
-const FLAVOR_STILLS = flavors.map((flavor) => stillUrl("front", flavor.slug));
+// Sorten-Sektion: Render mit der Sortenfarbe im Glas (letztes Bild von turn-front), sonst Front
+const FLAVOR_STILLS = flavors.map((flavor) => stillUrl(flavor.stageStill, flavor.slug));
 const STILLS = [FRONT, AD, BACK, ...FLAVOR_STILLS];
 const FLIGHT_STILLS = [FRONT];
 const DESKTOP = "(min-width: 48rem)";
 /** Ohne Intro-Frames nach dieser Zeit direkt das Standbild zeigen */
 const INTRO_TIMEOUT_MS = 1200;
 /**
- * Geometrie der Sequenz hero-rise (quadratisch, 1920 Einheiten): Flaschenlänge und -mitte.
- * Muss zu scripts/render/placeholder-frames.mjs (writeHeroRise) und dem echten Render passen.
+ * Geometrie der Sequenz hero-rise (quadratisch, in 1920 Einheiten, gerendert in 2880):
+ * liegende Flasche in Frame 1, gemessen am Alpha-Umriss. Das letzte Frame ist ad-* mittig im
+ * Quadrat (links und rechts 240 Rand). Bei einem neuen Render neu messen.
  */
-const RISE = { size: 1920, length: 1458, center: { x: 960, y: 975 } };
+const RISE = { size: 1920, length: 1457.3, center: { x: 949.3, y: 959 } };
+/** hero-liegend.png: Anteil der Flaschenlänge an der Bildbreite (2368 von 2400, Flasche mittig) */
+const HERO_BOTTLE_SHARE = 2368 / 2400;
 /** Bühnen-Standbild: Seitenverhältnis Breite / Höhe */
 const STILL_ASPECT = 1440 / 1920;
+/** Bildbreiten für die Wahl der Frame-Größe in diesen Schritten runden (weniger Neuladen) */
+const SIZE_STEP = 128;
 /** Scrollgeschwindigkeit (px/s), bei der die Flasche voll in den Schwung kippt */
 const LEAN_VELOCITY = 2500;
 
 type IntroState = "pending" | "playing" | "done";
+
+/**
+ * Größte angezeigte Bildbreite in CSS-Pixeln, damit die Sequenzen die passende Größe laden statt
+ * nach Fensterbreite (mobil ist die Flasche nur ca. 300 px breit).
+ * stage: Standbild-Format in der Bühne bei der größten Pose. flight: Quadrat von hero-rise, am
+ * Start (Hero-Bild) oder am Ziel. Neu gemessen bei Größenänderung, gerundet auf SIZE_STEP.
+ */
+function useDisplaySizes(
+  root: RefObject<HTMLElement | null>,
+  stageBox: RefObject<HTMLElement | null>,
+) {
+  const [sizes, setSizes] = useState<{ stage: number; flight: number } | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const box = stageBox.current;
+      const hero = root.current?.querySelector<HTMLElement>("[data-hero-image]");
+      if (!box) return;
+      const style = getComputedStyle(box);
+      const w = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const h = box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const P = poses(window.matchMedia(DESKTOP).matches, 0, 0);
+      const maxScale = Math.max(...Object.values(P).map((pose) => pose.scale));
+      const still = Math.min(w, h * STILL_ASPECT);
+      const heroSquare = hero
+        ? ((hero.offsetWidth * HERO_BOTTLE_SHARE) / RISE.length) * RISE.size
+        : 0;
+      const round = (px: number) => Math.ceil(px / SIZE_STEP) * SIZE_STEP;
+      const next = {
+        stage: round(still * maxScale),
+        flight: round(Math.max(heroSquare, (still / STILL_ASPECT) * P.why.scale)),
+      };
+      setSizes((prev) =>
+        prev && prev.stage === next.stage && prev.flight === next.flight ? prev : next,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (stageBox.current) observer.observe(stageBox.current);
+    return () => observer.disconnect();
+  }, [root, stageBox]);
+  return sizes;
+}
 
 /**
  * Hand-Intro vorerst aus: Es legt die Bühnen-Flasche hin, im Hero liegt aber jetzt die eigene
@@ -82,19 +130,28 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const renderRef = useRef<() => void>(() => {});
   const reduced = useReducedMotion();
   const [loadRest, setLoadRest] = useState(false);
+  const sizes = useDisplaySizes(root, stageBox);
 
   const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
-  const turnAd = useFrameSequence("turn-ad", { stillOnly: reduced });
-  const heroRise = useFrameSequence("hero-rise", { enabled: !reduced });
+  const heroRise = useFrameSequence("hero-rise", {
+    enabled: !reduced && sizes !== null,
+    displayWidth: sizes?.flight,
+  });
   const flightSequences = useMemo(() => ({ "hero-rise": heroRise }), [heroRise]);
-  const turnBack = useFrameSequence("turn-back", { enabled: loadRest, stillOnly: reduced });
+  const rest = {
+    enabled: loadRest && sizes !== null,
+    displayWidth: sizes?.stage,
+    stillOnly: reduced,
+  };
+  const turnFront = useFrameSequence("turn-front", rest);
+  const turnBack = useFrameSequence("turn-back", rest);
   const sequences = useMemo(
     () => ({
       "intro-place": introSeq,
-      "turn-ad": turnAd,
+      "turn-front": turnFront,
       "turn-back": turnBack,
     }),
-    [introSeq, turnAd, turnBack],
+    [introSeq, turnFront, turnBack],
   );
 
   // Scroll-Choreografie
@@ -185,7 +242,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         };
         const scenes: [HTMLElement, StageSource][] = [
           [why, { still: AD }],
-          [flavorScene, { still: FRONT }],
+          [flavorScene, { still: FLAVOR_STILLS[0] ?? FRONT }],
           [sustainability, { still: BACK }],
         ];
         const states: StageSource[] = [{ still: FRONT }, ...scenes.map(([, source]) => source)];
@@ -236,14 +293,14 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         return st;
       };
 
-      // Hero → Sektion 2: erst fliegt die Hero-Flasche an ihren Platz und richtet sich auf
-      // (hero-rise), danach dreht die Bühnen-Flasche zur Werbefläche (turn-ad).
+      // Hero → Sektion 2: Die Hero-Flasche fliegt an ihren Platz, richtet sich auf und dreht dabei
+      // zur Werbefläche (hero-rise, endet pixelgleich mit dem Standbild ad-*).
       // Desktop: Sektion 2 steht schon fest, wenn ihre Oberkante bei --why-stick liegt (WhyAds),
-      // dort ist auch die Drehung fertig
+      // dort ist auch der Flug fertig
       const whyArrive = desktop ? `top ${readNumberToken("--why-stick", 0)}%` : arrive;
-      const flightEnd = desktop ? "top 55%" : "top 67%";
-      const flight = segment(why, "top bottom", flightEnd);
-      const toAd = segment(why, flightEnd, whyArrive);
+      const flight = segment(why, "top bottom", whyArrive);
+      // Sektion 2 → Sorten: Flasche dreht über die Rückseite zur Front, die Sortenfarbe steigt im
+      // Glas auf (turn-front, endet pixelgleich mit dem Standbild flavor-*)
       const backFromAd = segment(flavorScene, "top bottom", "top top");
       const flavorRun = segment(flavorScene, "top top", desktop ? "bottom bottom" : "bottom top");
       // Sorten → Nachhaltigkeit: Flasche dreht zur Rückseite und zoomt auf das Etikett
@@ -318,7 +375,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       let flightBase = 1;
       const measureFlight = () => {
         const r = heroImage.getBoundingClientRect();
-        const unit = r.width / RISE.length;
+        const unit = (r.width * HERO_BOTTLE_SHARE) / RISE.length;
         from = {
           x: r.left + r.width / 2 - RISE.center.x * unit,
           y: r.top + window.scrollY + r.height / 2 - RISE.center.y * unit,
@@ -367,8 +424,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         gsap.set(heroShadows, { opacity: 1 - Math.min(p / 0.2, 1) });
         gsap.set(heroLink, { pointerEvents: p > 0 ? "none" : "auto" });
         gsap.set(heroText, {
-          // Beim Drehen zur Werbefläche verschwindet der Hero-Text ganz (Sektion 2 steht früher fest)
-          opacity: (1 - (1 - recedeOpacity) * k) * (1 - toAd.progress),
+          // Gegen Ende des Flugs verschwindet der Hero-Text ganz (Sektion 2 steht früher fest)
+          opacity: (1 - (1 - recedeOpacity) * k) * (1 - Math.max(0, (p - 0.6) / 0.4)),
           scale: 1 - (1 - recedeScale) * k,
           transformOrigin: "0% 50%",
         });
@@ -383,7 +440,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       let setSteady = (_next: boolean) => {};
 
       function render() {
-        setSteady(desktop && toAd.progress >= 1 && backFromAd.progress === 0);
+        setSteady(desktop && flight.progress >= 1 && backFromAd.progress === 0);
         if (toBack.progress > 0) {
           applyPose(mixPose(P.flavors, P.sustainability, toBack.progress));
         } else if (backFromAd.progress > 0) {
@@ -405,12 +462,10 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           if (desktop) chooseFlavor(flavorFromScroll());
           showFlavor();
         } else if (backFromAd.progress > 0) {
-          show({ sequence: "turn-ad", progress: 1 - backFromAd.progress });
-        } else if (toAd.progress >= 1) {
-          // Drehung fertig: Standbild der Werbefläche (an ihm misst Sektion 2 die Klammer)
+          show({ sequence: "turn-front", progress: backFromAd.progress });
+        } else if (flight.progress >= 1) {
+          // Flug fertig: Standbild der Werbefläche (an ihm misst Sektion 2 die Klammer)
           show({ still: AD });
-        } else if (toAd.progress > 0) {
-          show({ sequence: "turn-ad", progress: toAd.progress });
         } else {
           if (flight.progress > 0) setLoadRest(true);
           show({ still: FRONT });
