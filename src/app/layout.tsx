@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import type { ReactNode } from "react";
+import { FooterGame } from "@/components/game/FooterGame";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SiteNav />
           <main>{children}</main>
           <SiteFooter />
+          <FooterGame />
         </SmoothScroll>
       </body>
     </html>

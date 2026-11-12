@@ -22,12 +22,27 @@ export const ui = {
   },
   footer: {
     label: "Weitere Seiten",
-    links: [
-      { label: "Warum Werbung", href: "/warum-werbung" },
-      { label: "Über uns", href: "/ueber-uns" },
-      { label: "Für Werbekunden", href: "/werbekunden" },
-      { label: "Impressum", href: "/impressum" },
-      { label: "Datenschutz", href: "/datenschutz" },
+    // Kleiner Hinweis für Werbekunden neben den Links
+    brands: {
+      text: "Deine Marke auf unserer Flasche?",
+      cta: { label: "Als Marke werben", href: "/werbekunden" },
+    },
+    groups: [
+      {
+        title: "Entdecken",
+        links: [
+          { label: "Shop", href: "/shop" },
+          { label: "Warum Werbung", href: "/warum-werbung" },
+          { label: "Über uns", href: "/ueber-uns" },
+        ],
+      },
+      {
+        title: "Rechtliches",
+        links: [
+          { label: "Impressum", href: "/impressum" },
+          { label: "Datenschutz", href: "/datenschutz" },
+        ],
+      },
     ],
     note: "Hochschulprojekt der HHN. Shop und Buchung sind Demos.",
   },

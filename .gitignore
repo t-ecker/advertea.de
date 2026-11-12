@@ -9,6 +9,8 @@ next-env.d.ts
 .DS_Store
 
 # Roh-Renders der Flasche (nur fertige WebPs unter public/bottle/ ins Repo)
+# Hintergrund-Platten für Blender (nur lokal für Renders, die Website braucht sie nicht)
+/scripts/render/plates/
 renders/
 
 # impeccable-ignore-start

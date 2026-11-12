@@ -266,6 +266,47 @@
   /* Mobil: Collage nach oben versetzt, damit Aktionstext und Button darunter Platz haben */
   --community-collage-lift: 5rem;
 
+  /* Footer: Schriftzug über die volle Breite (8 Buchstaben), unten leicht angeschnitten */
+  --text-footer-mark: calc((100vw - 2 * var(--spacing-gutter)) * 0.198);
+  --text-footer-mark--line-height: 0.78;
+  --text-footer-mark--letter-spacing: -0.045em;
+
+  /* Mini-Game unter dem Footer (Pixelart). Farben der Szene, der Figur und der fallenden Dinge */
+  --game-sky-1: oklch(0.78 0.08 235);
+  --game-sky-2: oklch(0.83 0.07 225);
+  --game-sky-3: oklch(0.88 0.055 210);
+  --game-sky-4: oklch(0.93 0.045 90);
+  --game-sun: oklch(0.93 0.13 95);
+  --game-cloud: oklch(0.985 0.004 80);
+  --game-city-far: oklch(0.74 0.035 245);
+  --game-city-near: oklch(0.56 0.04 250);
+  --game-window: oklch(0.9 0.1 90);
+  --game-grass: oklch(0.68 0.14 140);
+  --game-grass-dark: oklch(0.58 0.13 140);
+  --game-ground: oklch(0.5 0.07 60);
+  --game-skin: oklch(0.8 0.07 60);
+  --game-hair: oklch(0.35 0.05 50);
+  --game-shirt: var(--color-flavor-zitrone);
+  --game-pants: oklch(0.4 0.06 255);
+  --game-ink: var(--color-text);
+  --game-crate: oklch(0.58 0.12 150);
+  --game-crate-dark: oklch(0.44 0.1 150);
+  --game-glass: oklch(0.9 0.02 200);
+  --game-tea: oklch(0.72 0.13 70);
+  --game-cap: oklch(0.76 0.01 250);
+  --game-shine: oklch(0.99 0 0);
+  /* Gegner, solange kein Foto da ist: Limo, Energy-Drink, Eis-Latte */
+  --game-soda: oklch(0.62 0.2 30);
+  --game-soda-cap: oklch(0.5 0.17 260);
+  --game-soda-label: oklch(0.55 0.17 260);
+  --game-energy: oklch(0.88 0.22 135);
+  --game-energy-dark: oklch(0.25 0.03 250);
+  --game-can-top: oklch(0.8 0.01 250);
+  --game-latte: oklch(0.82 0.05 70);
+  --game-latte-dark: oklch(0.55 0.08 55);
+  --game-cream: oklch(0.98 0.01 90);
+  --game-straw: oklch(0.6 0.2 25);
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
