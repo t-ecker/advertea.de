@@ -23,12 +23,13 @@ export function poses(desktop: boolean, heroTilt: number, heroShift: number) {
       rotation: 0,
       opacity: 1,
     },
-    // Rückseite nah (Standbild back-*): groß, rechts, oben angeschnitten. Desktop: y rechnet
-    // HomeScroll so, dass der Glasboden mit dem Text links abschließt. Mobil wie gehabt
+    // Rückseite nah (Standbild back-*, Bio-Siegel vorne): groß, rechts, oben angeschnitten.
+    // Der Render ist nicht gezoomt (Flasche so groß wie vorne), der Zoom kommt nur von hier.
+    // Desktop: y rechnet HomeScroll so, dass der Glasboden mit dem Text links abschließt
     sustainability: {
       x: 0,
       y: desktop ? -1 : 0,
-      scale: desktop ? 1.3 : 1,
+      scale: desktop ? 3 : 2.3,
       rotation: 0,
       opacity: 1,
     },

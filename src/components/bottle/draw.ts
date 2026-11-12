@@ -32,11 +32,29 @@ export function drawContain(ctx: CanvasRenderingContext2D, img: Drawable, alpha 
   ctx.globalAlpha = 1;
 }
 
-/** Hält die Canvas-Auflösung passend zu Größe und Pixeldichte (max. 2x). */
-export function observeCanvasSize(canvas: HTMLCanvasElement, onResize: () => void): () => void {
+/**
+ * Hält die Canvas-Auflösung passend zu Größe und Pixeldichte (max. 2x).
+ * `resolution`: zusätzlicher Faktor, wenn das Canvas per CSS hochskaliert wird (Pose-Scale).
+ */
+/**
+ * Höchstens so viele Canvas-Pixel pro CSS-Pixel (Bildschirmdichte × resolution). Mehr Pixel, als
+ * die HD-Standbilder (2160 px breit) in der Bühne hergeben, kosten nur Speicher
+ */
+const MAX_CANVAS_DENSITY = 3.5;
+
+/** Canvas-Pixel pro CSS-Pixel für eine Auflösung (siehe observeCanvasSize) */
+export function canvasDensity(resolution = 1): number {
+  return Math.min(Math.min(window.devicePixelRatio, 2) * resolution, MAX_CANVAS_DENSITY);
+}
+
+export function observeCanvasSize(
+  canvas: HTMLCanvasElement,
+  onResize: () => void,
+  resolution = 1,
+): () => void {
   const observer = new ResizeObserver(([entry]) => {
     if (!entry) return;
-    const dpr = Math.min(window.devicePixelRatio, 2);
+    const dpr = canvasDensity(resolution);
     const box = entry.contentBoxSize[0];
     canvas.width = Math.round((box?.inlineSize ?? entry.contentRect.width) * dpr);
     canvas.height = Math.round((box?.blockSize ?? entry.contentRect.height) * dpr);

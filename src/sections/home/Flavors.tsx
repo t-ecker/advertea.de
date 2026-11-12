@@ -67,7 +67,7 @@ export function Flavors() {
                     <div key={key} className="flex flex-col-reverse">
                       <dt className="text-small text-text-muted">{content.nutrition[key]}</dt>
                       <dd className="text-body font-bold tabular-nums md:text-h3">
-                        {value}
+                        {value.toLocaleString("de-DE")}
                         {unit}
                       </dd>
                     </div>

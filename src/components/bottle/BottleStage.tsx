@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
-import { drawContain, observeCanvasSize } from "./draw";
+import { canvasDensity, drawContain, observeCanvasSize } from "./draw";
 import type { SequenceId } from "./sequences";
 import type { FrameSequence } from "./useFrameSequence";
 
@@ -15,6 +15,12 @@ export type BottleStageHandle = {
   show: (a: StageSource, b?: StageSource, mix?: number) => void;
   /** Horizontale Bewegungsunschärfe in CSS-Pixeln (0 = aus) */
   setMotionBlur: (px: number) => void;
+  /**
+   * Schweben und Neigen, im Canvas gezeichnet statt per CSS: rotation in Grad um die Mitte,
+   * y als Anteil der Höhe. Per CSS würde der Browser das (stark vergrößerte) Canvas drehen und
+   * dabei weichzeichnen, hier wird die Flasche jedes Mal neu aus dem Bild gezeichnet
+   */
+  setWobble: (rotation: number, y: number) => void;
 };
 
 type BottleStageProps = {
@@ -24,6 +30,8 @@ type BottleStageProps = {
   stills: readonly string[];
   /** Ersatzbild, wenn eine Sequenz (noch) fehlt */
   fallbackStill: string;
+  /** Größter CSS-Scale, mit dem das Canvas gezeigt wird: so viel höher auflösen (Standard 1) */
+  resolution?: number;
   className?: string;
 };
 
@@ -38,6 +46,7 @@ export function BottleStage({
   sequences,
   stills,
   fallbackStill,
+  resolution = 1,
   className,
 }: BottleStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -47,7 +56,10 @@ export function BottleStage({
     mix: 0,
   });
   const blur = useRef(0);
+  const wobble = useRef({ rotation: 0, y: 0 });
   const last = useRef({
+    rotation: 0,
+    y: 0,
     a: null as Img | null,
     b: null as Img | null,
     mix: -1,
@@ -80,17 +92,34 @@ export function BottleStage({
       imgB === prev.b &&
       mix === prev.mix &&
       blur.current === prev.blur &&
+      wobble.current.rotation === prev.rotation &&
+      wobble.current.y === prev.y &&
       canvas.width === prev.w &&
       canvas.height === prev.h
     ) {
       return;
     }
 
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const blurPx = blur.current * Math.min(window.devicePixelRatio, 2);
-    if (imgA) drawContain(ctx, imgA, imgB ? 1 - mix : 1, blurPx);
-    if (imgB) drawContain(ctx, imgB, mix, blurPx);
+    ctx.imageSmoothingQuality = "high";
+    const { rotation, y } = wobble.current;
+    if (rotation !== 0 || y !== 0) {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      ctx.translate(cx, cy + y * canvas.height);
+      ctx.rotate((rotation * Math.PI) / 180);
+      ctx.translate(-cx, -cy);
+    }
+    const blurPx = blur.current * canvasDensity(resolution);
+    // Überblenden ohne Einbruch der Deckkraft: b blendet in der ersten Hälfte unter a ein,
+    // a in der zweiten Hälfte über b aus
+    if (imgB) drawContain(ctx, imgB, Math.min(mix * 2, 1), blurPx);
+    if (imgA) drawContain(ctx, imgA, imgB ? Math.min((1 - mix) * 2, 1) : 1, blurPx);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     last.current = {
+      rotation,
+      y,
       a: imgA,
       b: imgB,
       mix,
@@ -98,13 +127,17 @@ export function BottleStage({
       w: canvas.width,
       h: canvas.height,
     };
-  }, [resolve]);
+  }, [resolve, resolution]);
 
   useImperativeHandle(
     ref,
     () => ({
       show: (a, b, mix = 0) => {
         state.current = { a, b, mix: Math.min(Math.max(mix, 0), 1) };
+        draw();
+      },
+      setWobble: (rotation, y) => {
+        wobble.current = { rotation, y };
         draw();
       },
       setMotionBlur: (px) => {
@@ -146,8 +179,8 @@ export function BottleStage({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    return canvas ? observeCanvasSize(canvas, draw) : undefined;
-  }, [draw]);
+    return canvas ? observeCanvasSize(canvas, draw, resolution) : undefined;
+  }, [draw, resolution]);
 
   return (
     <canvas

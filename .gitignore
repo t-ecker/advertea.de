@@ -45,6 +45,5 @@ yarn-error.log*
 *.pem
 
 # Platzhalter-Frames, die das Skript lokal erzeugt (echte Renders hero-rise und turn-front liegen im Repo)
-/public/bottle/turn-back/
 /public/bottle/flavor-*/
 /public/bottle/intro-place/

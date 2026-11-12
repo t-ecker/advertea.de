@@ -11,6 +11,7 @@ import {
   type BottleStageHandle,
   type StageSource,
 } from "@/components/bottle";
+import { frameProgress, TURN_BACK_ANGLES } from "@/components/bottle/timing";
 import { flavors } from "@/content/flavors";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
@@ -26,11 +27,14 @@ const FRONT = stillUrl("front", flavors[0]?.slug ?? "");
 const AD = stillUrl("ad", flavors[0]?.slug ?? "");
 // Standbilder 1440 × 1920. Im Standbild back-* liegt der Glasboden bei Zeile 1578
 const STILL_SIZE = { width: 1440, height: 1920 };
-const BACK_BASE = 1578;
+const BACK_BASE = 1705;
 // Rückseite nah (Nachhaltigkeit): letztes Bild von turn-back
-const BACK = stillUrl("back", flavors[0]?.slug ?? "");
+const BACK = stillUrl("back", flavors.at(-1)?.slug ?? "");
 // Sorten-Sektion: Render mit der Sortenfarbe im Glas (letztes Bild von turn-front), sonst Front
-const FLAVOR_STILLS = flavors.map((flavor) => stillUrl(flavor.stageStill, flavor.slug));
+// Sorten ohne Render zeigen ein Platzhalter-Frontbild (npm run frames:placeholder)
+const FLAVOR_STILLS = flavors.map((flavor) =>
+  stillUrl(flavor.stageStill === "flavor" ? "flavor" : "front", flavor.slug),
+);
 const STILLS = [FRONT, AD, BACK, ...FLAVOR_STILLS];
 const FLIGHT_STILLS = [FRONT];
 const DESKTOP = "(min-width: 48rem)";
@@ -44,6 +48,17 @@ const INTRO_TIMEOUT_MS = 1200;
 const RISE = { size: 1920, length: 1457.3, center: { x: 949.3, y: 959 } };
 /** hero-liegend.png: Anteil der Flaschenlänge an der Bildbreite (2368 von 2400, Flasche mittig) */
 const HERO_BOTTLE_SHARE = 2368 / 2400;
+/**
+ * Die Bühne wird per Pose hochskaliert: Canvas entsprechend höher auflösen. Pro Abschnitt nur so
+ * hoch wie nötig, denn ist das Canvas feiner als der Bildschirm, verkleinert der Browser es beim
+ * Zeichnen und es wird wieder weicher. Bis Sektion 3 reicht die größte Pose dort, ab der Drehung
+ * zu Sektion 4 (Nahaufnahme) die von Sektion 4
+ */
+const STAGE_POSES = poses(true, 0, 0);
+const STAGE_RESOLUTION = {
+  normal: Math.max(STAGE_POSES.why.scale, STAGE_POSES.flavors.scale),
+  close: STAGE_POSES.sustainability.scale,
+};
 /** Bühnen-Standbild: Seitenverhältnis Breite / Höhe */
 const STILL_ASPECT = 1440 / 1920;
 /** Bildbreiten für die Wahl der Frame-Größe in diesen Schritten runden (weniger Neuladen) */
@@ -118,8 +133,6 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const stageBox = useRef<HTMLDivElement>(null);
   const poseBox = useRef<HTMLDivElement>(null);
-  const leanBox = useRef<HTMLDivElement>(null);
-  const floatBox = useRef<HTMLDivElement>(null);
   const spinBox = useRef<HTMLDivElement>(null);
   const stage = useRef<BottleStageHandle>(null);
   const flightBox = useRef<HTMLDivElement>(null);
@@ -130,6 +143,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const renderRef = useRef<() => void>(() => {});
   const reduced = useReducedMotion();
   const [loadRest, setLoadRest] = useState(false);
+  const [closeUp, setCloseUp] = useState(false);
   const sizes = useDisplaySizes(root, stageBox);
 
   const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
@@ -164,8 +178,6 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const sustainability = scene("sustainability");
     const track = el.querySelector<HTMLElement>("[data-flavor-track]");
     const poseEl = poseBox.current;
-    const leanEl = leanBox.current;
-    const floatEl = floatBox.current;
     const spinEl = spinBox.current;
     const heroImage = el.querySelector<HTMLElement>("[data-hero-image]");
     const heroShadows = el.querySelector<HTMLElement>("[data-hero-shadows]");
@@ -174,7 +186,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     const flightEl = flightBox.current;
     if (!heroImage || !heroShadows || !heroLink || !heroText || !flightEl) return;
     if (!why || !flavorScene || !sustainability || !track) return;
-    if (!poseEl || !leanEl || !floatEl || !spinEl) return;
+    if (!poseEl || !spinEl) return;
 
     const show = (a: StageSource, b?: StageSource, mix?: number) => stage.current?.show(a, b, mix);
     const mm = gsap.matchMedia();
@@ -215,7 +227,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       }
 
       const cleanup = () => {
-        gsap.set([track, poseEl, leanEl, floatEl, spinEl, heroText, flightEl], {
+        gsap.set([track, poseEl, spinEl, heroText, flightEl], {
           clearProps: "transform,opacity,visibility",
         });
         gsap.set([heroImage, heroShadows, heroLink], {
@@ -434,13 +446,15 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const inFlavors = () =>
         toBack.progress === 0 && (flavorRun.progress > 0 || backFromAd.progress >= 1);
 
-      // Desktop, Sektion 2 nach der Drehung: Flasche steht still (kein Schweben, keine Neigung),
-      // damit Klammer und Linie aus WhyAds genau am Werbeblock sitzen
+      // Bis Sektion 2 steht die Flasche still, danach schwebt sie (setSteady in render)
       let steady = false;
       let setSteady = (_next: boolean) => {};
 
       function render() {
-        setSteady(desktop && flight.progress >= 1 && backFromAd.progress === 0);
+        // Bis Sektion 2 steht die Flasche still (kein Schweben, keine Neigung): Sie übernimmt am Ende
+        // des Flugs pixelgleich, und Klammer und Linie aus WhyAds sitzen am Werbeblock
+        setSteady(backFromAd.progress === 0);
+        setCloseUp(toBack.progress > 0);
         if (toBack.progress > 0) {
           applyPose(mixPose(P.flavors, P.sustainability, toBack.progress));
         } else if (backFromAd.progress > 0) {
@@ -451,13 +465,20 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         }
         renderFlight();
 
+        // Ab dem Flug (oder beim Einstieg weiter unten, z. B. Neuladen) die übrigen Sequenzen laden
+        if (flight.progress > 0) setLoadRest(true);
+
         // Während des Intros zeichnet das Intro selbst, die Pose gilt trotzdem
         if (intro.current !== "done") return;
 
         if (toBack.progress >= 1) {
           show({ still: BACK });
         } else if (toBack.progress > 0) {
-          show({ sequence: "turn-back", progress: toBack.progress });
+          // Sobald das letzte Frame dran wäre: gleich das HD-Standbild (gleiche Pose). Sonst bleibt
+          // die Flasche unscharf, bis der Scroll (Lenis läuft aus) den letzten Pixel erreicht
+          const progress = frameProgress(TURN_BACK_ANGLES, toBack.progress);
+          const lastFrame = 1 - 0.5 / (TURN_BACK_ANGLES.length - 1);
+          show(progress >= lastFrame ? { still: BACK } : { sequence: "turn-back", progress });
         } else if (inFlavors()) {
           if (desktop) chooseFlavor(flavorFromScroll());
           showFlavor();
@@ -467,16 +488,23 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           // Flug fertig: Standbild der Werbefläche (an ihm misst Sektion 2 die Klammer)
           show({ still: AD });
         } else {
-          if (flight.progress > 0) setLoadRest(true);
           show({ still: FRONT });
         }
       }
 
+      // Schwung und Schweben zeichnet die Bühne im Canvas (setWobble), nicht per CSS: So bleibt die
+      // Flasche auch stark vergrößert (Sektion 4) scharf. Die Tweens laufen auf Hilfsobjekten
+      const lean = { rotation: 0 };
+      const float = { rotation: 0, y: 0 };
+      const pushWobble = () =>
+        stage.current?.setWobble(lean.rotation + float.rotation, float.y / 100);
+
       // Schwung: Flasche lehnt sich in die Scrollrichtung und federt zurück
       const leanMax = readNumberToken("--stage-lean-max", 0);
-      const leanTo = gsap.quickTo(leanEl, "rotation", {
+      const leanTo = gsap.quickTo(lean, "rotation", {
         duration: readDurationToken("--dur-slow", 0.9),
         ease: easeFromToken("--ease-out"),
+        onUpdate: pushWobble,
       });
       triggers.push(
         ScrollTrigger.create({
@@ -493,14 +521,15 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       const leanBack = () => leanTo(0);
       ScrollTrigger.addEventListener("scrollEnd", leanBack);
 
-      // Schweben im Stand
-      const floatTween = gsap.to(floatEl, {
-        yPercent: -readNumberToken("--stage-float-y", 0),
+      // Schweben im Stand (y in Prozent der Bühnenhöhe)
+      const floatTween = gsap.to(float, {
+        y: -readNumberToken("--stage-float-y", 0),
         rotation: readNumberToken("--stage-float-rotation", 0),
         duration: readDurationToken("--dur-float", 3.2),
         ease: easeFromToken("--ease-float"),
         yoyo: true,
         repeat: -1,
+        onUpdate: pushWobble,
       });
       setSteady = (next) => {
         if (next === steady) return;
@@ -508,14 +537,15 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         if (next) {
           floatTween.pause();
           leanTo(0);
-          gsap.to(floatEl, {
-            yPercent: 0,
+          gsap.to(float, {
+            y: 0,
             rotation: 0,
             duration: readDurationToken("--dur-base", 0.4),
             ease: easeFromToken("--ease-out"),
+            onUpdate: pushWobble,
           });
         } else {
-          gsap.killTweensOf(floatEl);
+          gsap.killTweensOf(float);
           floatTween.restart();
         }
       };
@@ -568,6 +598,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         spin?.kill();
         stage.current?.setMotionBlur(0);
         floatTween.kill();
+        gsap.killTweensOf([lean, float]);
+        stage.current?.setWobble(0, 0);
         cleanup();
       };
     });
@@ -679,17 +711,14 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
         >
           <div ref={poseBox} className="size-full">
-            <div ref={leanBox} className="size-full">
-              <div ref={floatBox} className="size-full">
-                <div ref={spinBox} data-stage-spin className="size-full">
-                  <BottleStage
-                    ref={stage}
-                    sequences={sequences}
-                    stills={STILLS}
-                    fallbackStill={FRONT}
-                  />
-                </div>
-              </div>
+            <div ref={spinBox} data-stage-spin className="size-full">
+              <BottleStage
+                ref={stage}
+                sequences={sequences}
+                stills={STILLS}
+                fallbackStill={FRONT}
+                resolution={closeUp ? STAGE_RESOLUTION.close : STAGE_RESOLUTION.normal}
+              />
             </div>
           </div>
         </div>
