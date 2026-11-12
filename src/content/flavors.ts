@@ -36,7 +36,7 @@ export const flavors: readonly Flavor[] = [
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
     description:
-      "Kalt gezogener Grüntee trifft auf spritzigen Zitronensaft. Ein Hauch Agave nimmt der Säure die Spitze.",
+      "Kalt gezogener Grüntee trifft auf spritzigen Zitronensaft. Ein Hauch Agave nimmt der Säure die Spitze",
     taste: "Frisch, herb, sauer",
     colorToken: "--color-flavor-zitrone",
     isPlaceholder: false,
@@ -51,7 +51,7 @@ export const flavors: readonly Flavor[] = [
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
     description:
-      "Sanfte Kamillenblüten und saftiger Pfirsich, kalt aufgegossen. Weich, blumig und ganz ohne Koffein.",
+      "Sanfte Kamillenblüten und saftiger Pfirsich, kalt aufgegossen. Weich, blumig und ganz ohne Koffein",
     taste: "Mild, blumig, fruchtig",
     colorToken: "--color-flavor-kamille",
     isPlaceholder: false,
@@ -67,7 +67,7 @@ export const flavors: readonly Flavor[] = [
     price: 0.99, // TODO: Preis bestätigen
     volume: 330,
     description:
-      "Herber Mate macht wach, Blutorange bringt die Frucht und ein Spritzer Zitrone das Prickeln im Kopf.",
+      "Herber Mate macht wach, Blutorange bringt die Frucht und ein Spritzer Zitrone das Prickeln im Kopf",
     taste: "Herb, fruchtig, wach",
     colorToken: "--color-flavor-mate",
     isPlaceholder: false,
