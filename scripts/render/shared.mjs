@@ -19,8 +19,8 @@ export async function resetDir(dir) {
   await mkdir(dir, { recursive: true });
 }
 
-export async function writeManifest(sequenceDir, counts) {
-  const tiers = Object.fromEntries(TIERS.map((w) => [String(w), { count: counts[w] }]));
+export async function writeManifest(sequenceDir, counts, tierList = TIERS) {
+  const tiers = Object.fromEntries(tierList.map((w) => [String(w), { count: counts[w] }]));
   await writeFile(path.join(sequenceDir, "manifest.json"), `${JSON.stringify({ tiers })}\n`);
 }
 

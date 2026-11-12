@@ -7,7 +7,7 @@ import { FlavorShape } from "./FlavorShape";
 const { flavors: content } = home;
 
 /**
- * Sektion 3. Links „Such dir einen Geschmack aus.“, Sortenname, Nährwerte Beschreibung und „Zur Sorte“. Rechts liegt
+ * Sektion 3. Links „Such dir einen Geschmack aus“, Sortenname, Nährwerte Beschreibung und „Zur Sorte“. Rechts liegt
  * eine flüssige Form in der Sortenfarbe (FlavorShape). Sie scrollt mit der Sektion, die
  * Bühnen-Flasche landet beim Hereinscrollen in ihrem Kern.
  * Desktop: Die Sektion hält an, die Panels liegen übereinander, HomeScroll setzt data-active.
@@ -56,7 +56,7 @@ export function Flavors() {
                 <p className="max-w-prose text-body text-text-muted md:text-lead">
                   {flavor.description}
                 </p>
-                <dl className="flex gap-7 border-t border-text pt-4">
+                <dl className="flex gap-7">
                   {(
                     [
                       ["kcal", flavor.nutrition.kcal, ""],

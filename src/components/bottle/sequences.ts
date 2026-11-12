@@ -1,5 +1,6 @@
 /** Sequenz-IDs der Startseite (siehe docs/flasche.md). */
-export type SequenceId = "intro-place" | "hero-rise" | "turn-ad" | "turn-back" | `flavor-${string}`;
+export type SequenceId =
+  "intro-place" | "hero-rise" | "turn-front" | "turn-back" | `flavor-${string}`;
 
 /** Inhalt von public/bottle/<id>/manifest.json */
 export type SequenceManifest = {
@@ -17,13 +18,18 @@ export function frameUrl(id: SequenceId, tier: string, index: number): string {
   return `${BOTTLE_BASE_PATH}/${id}/${tier}/f_${String(index + 1).padStart(3, "0")}.webp`;
 }
 
-export function stillUrl(kind: "front" | "ad" | "back", flavorSlug: string): string {
+export type StillKind = "front" | "ad" | "back" | "flavor";
+
+export function stillUrl(kind: StillKind, flavorSlug: string): string {
   return `${BOTTLE_BASE_PATH}/stills/${kind}-${flavorSlug}.webp`;
 }
 
+const MAX_SEQUENCE_DPR = 1.5;
+
 /**
  * Kleinste Größe, die die benötigte Pixelbreite abdeckt, sonst die größte.
- * Pixeldichte wird bei 2 gedeckelt, damit 3x-Handys nicht die große Größe laden.
+ * Pixeldichte wird bei 1,5 gedeckelt: Bei einer bewegten Flasche sieht man den Unterschied zu 2x
+ * kaum, entpackte Frames brauchen aber Breite × Höhe × 4 Byte Speicher (120 Frames!).
  */
 export function pickTier(manifest: SequenceManifest, cssWidth: number, dpr: number): string | null {
   const widths = Object.keys(manifest.tiers)
@@ -31,7 +37,7 @@ export function pickTier(manifest: SequenceManifest, cssWidth: number, dpr: numb
     .filter(Number.isFinite)
     .sort((a, b) => a - b);
   if (widths.length === 0) return null;
-  const needed = cssWidth * Math.min(dpr, 2);
+  const needed = cssWidth * Math.min(dpr, MAX_SEQUENCE_DPR);
   const tier = widths.find((w) => w >= needed) ?? widths[widths.length - 1];
   return String(tier);
 }

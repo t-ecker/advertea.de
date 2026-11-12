@@ -4,10 +4,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { easeFromToken } from "@/lib/ease";
-import { readDurationToken, readNumberToken, readToken } from "@/lib/tokens";
+import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { poses } from "./poses";
+import { LINE_AT } from "./WhyAdsChart";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,16 +16,19 @@ const DESKTOP = "(min-width: 48rem)";
 
 /**
  * Standbild der Werbefläche (stills/ad-*.webp, 1440 × 1920), gemessen am Render:
- * Werbeblock von der Oberkante der NABE-Anzeige bis zur Unterkante der Kante-Anzeige
+ * Werbeblock von der Oberkante der nochmal.-Anzeige bis zur Unterkante der Restlos-Anzeige
  * (Prozent der Bildhöhe), linke Flaschenkante (Prozent der Bildbreite).
  * Bei einem neuen Render neu messen.
  */
-const STILL = { width: 1440, height: 1920, adTop: 37.85, adBottom: 75.79, bottleLeft: 33.65 };
+const STILL = { width: 1440, height: 1920, adTop: 37.56, adBottom: 75.76, bottleLeft: 33.75 };
 
 type Geometry = {
   width: number;
   height: number;
-  dot: { x: number; y: number; r: number };
+  /** Start an der gelben Fläche */
+  start: { x: number; y: number };
+  /** x, an dem die Linie nach unten knickt */
+  knee: number;
   top: number;
   bottom: number;
   /** x der Klammer-Enden (an der Flasche) */
@@ -40,14 +44,14 @@ type Geometry = {
  */
 function measure(
   container: HTMLElement,
-  anchor: HTMLElement,
-  amount: HTMLElement,
+  origin: HTMLElement,
+  figures: HTMLElement,
 ): Geometry | null {
   const stage = document.querySelector<HTMLElement>("[data-stage-box]");
   if (!stage) return null;
   const c = container.getBoundingClientRect();
-  const a = anchor.getBoundingClientRect();
-  const m = amount.getBoundingClientRect();
+  const o = origin.getBoundingClientRect();
+  const f = figures.getBoundingClientRect();
   const box = stage.getBoundingClientRect();
   const style = getComputedStyle(stage);
   const pl = Number.parseFloat(style.paddingLeft);
@@ -74,8 +78,8 @@ function measure(
   return {
     width: c.width,
     height: c.height,
-    // Punkt mittig unter dem Betrag, in der Höhe des Platzhalters unter der Beschriftung
-    dot: { x: m.left - c.left + m.width / 2, y: a.top - c.top + a.height / 2, r: a.width / 2 },
+    start: { x: o.left - c.left, y: o.top - c.top },
+    knee: f.right - c.left,
     top: Y((STILL.adTop / 100) * STILL.height),
     bottom: Y((STILL.adBottom / 100) * STILL.height),
     right: X((STILL.bottleLeft / 100) * STILL.width) - gap,
@@ -89,65 +93,38 @@ const round = (g: Geometry) =>
 type WhyAdsBracketProps = {
   section: RefObject<HTMLElement | null>;
   container: RefObject<HTMLElement | null>;
-  /** Unsichtbarer Platzhalter in Punktgröße unter der Beschriftung des Werbebetrags */
-  anchor: RefObject<HTMLElement | null>;
-  /** Der Werbebetrag (1,20 €): Der Punkt sitzt mittig darunter */
-  amount: RefObject<HTMLElement | null>;
-  /** Textblock links. Wird bei Bedarf leicht angehoben, damit die Linie zum Punkt hochgeht */
-  content: RefObject<HTMLElement | null>;
+  /** Punkt an der Außenkante der gelben Fläche im Diagramm */
+  origin: RefObject<HTMLElement | null>;
+  /** Zahlenspalte neben dem Diagramm: An ihrer rechten Kante knickt die Linie */
+  figures: RefObject<HTMLElement | null>;
 };
 
-/** Länge-Token (rem oder px) in Pixel */
-function readLength(name: `--${string}`, fallback: number) {
-  const raw = readToken(name);
-  const value = Number.parseFloat(raw);
-  if (!Number.isFinite(value)) return fallback;
-  if (!raw.endsWith("rem")) return value;
-  return value * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-}
-
 /**
- * Sektion 2 (Desktop): geschweifte Klammer am Werbeblock der Flasche und Linie bis unter den
- * Werbebetrag, als ein SVG. Sobald die Sektion feststeht (nach der turn-ad-Drehung), zeichnet sich
- * in --dur-draw erst die Linie vom Punkt bis zur Klammerspitze, dann die Klammer von der Spitze
- * nach oben und unten. Verlässt man die Sektion (in beide Richtungen), zieht sich alles in
- * --dur-erase zurück. Zeitgesteuert, nicht an den Scroll gekoppelt.
- * Die Linie liegt auf Höhe der Klammerspitze und geht am Ende um --why-line-rise hoch zum Punkt.
- * Liegt der Punkt dafür zu tief, hebt sich der Textblock entsprechend an.
- * Gezeichnet wird nur per transform (scale), die Klammer über eine Maske.
- * Reduced Motion: sofort komplett.
+ * Sektion 2 (Desktop): geschweifte Klammer am Werbeblock der Flasche und Linie von der gelben
+ * Fläche im Diagramm: waagerecht, an der Zahlenspalte nach unten, dann zur Klammerspitze. Sobald
+ * die Sektion feststeht, zeichnet sich in --dur-draw erst die Linie, dann die Klammer von der Spitze
+ * nach oben und unten. Beim ersten Mal wartet das, bis das Diagramm (WhyAdsChart) die gelbe Fläche
+ * aufgebaut hat. Verlässt man die Sektion (in beide Richtungen), zieht sich alles in --dur-erase
+ * zurück. Zeitgesteuert, nicht an den Scroll gekoppelt.
+ * Linie per stroke-dashoffset, Klammer per scale über eine Maske. Reduced Motion: sofort komplett.
  */
-export function WhyAdsBracket({ section, container, anchor, amount, content }: WhyAdsBracketProps) {
+export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBracketProps) {
   const desktop = useMediaQuery(DESKTOP);
   const reduced = useReducedMotion();
   const [geo, setGeo] = useState<Geometry | null>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const lift = useRef(0);
   // useId enthält Doppelpunkte, die in url(#…) nicht zuverlässig funktionieren
   const maskId = `why-brace-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   // Messen bei Laden, Größenänderung (ScrollTrigger-Refresh) und nach dem Laden der Schrift
   useEffect(() => {
-    const block = content.current;
-    if (!desktop) {
-      if (block) gsap.set(block, { clearProps: "transform" });
-      lift.current = 0;
-      return;
-    }
+    if (!desktop) return;
     let last = "";
     const update = () => {
       const c = container.current;
-      const a = anchor.current;
-      const m = amount.current;
-      const next = c && a && m ? measure(c, a, m) : null;
-      if (next && block) {
-        // Punkt ohne Anhebung, dann so weit anheben, dass er --why-line-rise über der Linie liegt
-        const natural = next.dot.y + lift.current;
-        const line = (next.top + next.bottom) / 2 - readLength("--why-line-rise", 24);
-        lift.current = Math.max(0, natural - line);
-        gsap.set(block, { y: -lift.current });
-        next.dot.y = natural - lift.current;
-      }
+      const o = origin.current;
+      const f = figures.current;
+      const next = c && o && f ? measure(c, o, f) : null;
       const key = next ? round(next) : "";
       if (key === last) return;
       last = key;
@@ -157,7 +134,7 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
     void document.fonts.ready.then(update);
     ScrollTrigger.addEventListener("refresh", update);
     return () => ScrollTrigger.removeEventListener("refresh", update);
-  }, [desktop, container, anchor, amount, content]);
+  }, [desktop, container, origin, figures]);
 
   useEffect(() => {
     const el = svg.current;
@@ -174,27 +151,27 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
       // Drehpunkts mit einer Verschiebung aus, und die Klammer endet verschoben (unten fehlt)
       const origin = (target: string, svgOrigin: string) =>
         gsap.set(q(target), { svgOrigin, smoothOrigin: false });
-      origin("[data-rise]", `${geo.dot.x} ${geo.dot.y}`);
-      origin("[data-run]", `${geo.dot.x} ${mid}`);
       origin("[data-open]", `${geo.right} ${mid}`);
 
       const tl = gsap
         .timeline({ paused: true, defaults: { ease: "none" } })
-        .fromTo(q("[data-dot]"), { opacity: 0 }, { opacity: 1, duration: 0.08 })
-        .fromTo(q("[data-rise]"), { scaleY: 0 }, { scaleY: 1, duration: 0.1 })
-        .fromTo(q("[data-run]"), { scaleX: 0 }, { scaleX: 1, duration: 0.47 })
-        .fromTo(q("[data-open]"), { scaleY: 0 }, { scaleY: 1, duration: 0.35 });
+        .fromTo(q("[data-run]"), { strokeDashoffset: 1 }, { strokeDashoffset: 1e-4, duration: 0.6 })
+        .fromTo(q("[data-open]"), { scaleY: 0 }, { scaleY: 1, duration: 0.4 });
 
       // Zeichnen, solange die Sektion feststeht (von --why-stick bis die Sektion unten endet),
       // in beide Scrollrichtungen. Beim Verlassen zieht sich alles schnell zurück
       const ease = easeFromToken("--ease-in-out");
+      // Beim ersten Zeichnen auf das Diagramm warten (gleicher Auslöser wie WhyAdsChart)
+      let first = true;
       const toggle = (on: boolean) => {
         tween?.kill();
         tween = gsap.to(tl, {
           progress: on ? 1 : 0,
           duration: readDurationToken(on ? "--dur-draw" : "--dur-erase", on ? 1.2 : 0.5),
+          delay: on && first ? LINE_AT * readDurationToken("--dur-chart", 2.6) : 0,
           ease,
         });
+        if (on) first = false;
       };
       const stick = readNumberToken("--why-stick", 0);
       const active = ScrollTrigger.create({
@@ -206,6 +183,7 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
       });
       // Nach Größenänderung oder beim Laden mitten in der Sektion: sofort im richtigen Zustand
       tl.progress(active.isActive ? 1 : 0);
+      if (active.isActive) first = false;
     }, el);
 
     return () => {
@@ -216,7 +194,7 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
 
   if (!desktop || !geo) return null;
 
-  const { top, bottom, right, depth, dot } = geo;
+  const { top, bottom, right, depth, start, knee } = geo;
   const mid = (top + bottom) / 2;
   const tip = right - depth;
   const stem = right - depth / 2;
@@ -230,6 +208,7 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
     `L${stem},${bottom - r}`,
     `Q${stem},${bottom} ${right},${bottom}`,
   ].join(" ");
+  const run = `M${start.x},${start.y} H${knee} V${mid} H${tip}`;
   const pad = depth;
 
   return (
@@ -257,9 +236,7 @@ export function WhyAdsBracket({ section, container, anchor, amount, content }: W
           />
         </mask>
       </defs>
-      <circle data-dot cx={dot.x} cy={dot.y} r={dot.r} fill="currentColor" stroke="none" />
-      <line data-rise x1={dot.x} y1={dot.y} x2={dot.x} y2={mid} vectorEffect="non-scaling-stroke" />
-      <line data-run x1={dot.x} y1={mid} x2={tip} y2={mid} vectorEffect="non-scaling-stroke" />
+      <path data-run d={run} pathLength={1} strokeDasharray="1" strokeLinecap="butt" />
       <path d={brace} mask={`url(#${maskId})`} vectorEffect="non-scaling-stroke" />
     </svg>
   );
