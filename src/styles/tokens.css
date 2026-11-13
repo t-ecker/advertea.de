@@ -193,10 +193,8 @@
      (0 = genau die Flaschenfarbe). Klein halten, die Renders spiegeln die reine Farbe im Glas */
   --flavor-shape-soften: 0.15;
 
-  /* Sorten (Desktop): zusätzliche Scrollstrecke nach der letzten Sorte (in Bildschirmhöhen) und
-     wie weit man rückwärts scrollen muss, bis die vorige Sorte kommt (Anteil einer Sorte) */
-  --flavor-hold: 0.3;
-  --flavor-back-threshold: 0.25;
+  /* Sorten (Desktop): Scrollstrecke pro Sorte in Bildschirmhöhen, für jede Sorte gleich */
+  --flavor-step: 0.6;
 
   /* Sortenwechsel: Panel springt in --dur-flavor, Flasche fährt in --dur-flavor-out raus und in
      --dur-flavor-in wieder rein, also kurz nach dem Farbwechsel wieder an ihrem Platz */
@@ -216,7 +214,7 @@
   --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
 
   /* Sektion 2 (Warum Werbung): Höhe in Bildschirmhöhen (hält an) */
-  --why-hold: 1.1;
+  --why-hold: 0.85;
   /* Desktop: Der Inhalt steht schon fest (und die Drehung ist fertig), wenn die Oberkante der
      Sektion bei diesem Anteil der Fensterhöhe liegt (Prozent). Kleiner = später */
   --why-stick: 25;
@@ -227,7 +225,11 @@
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
   --why-chart-width: 27.5rem;
   /* Aufbau des Diagramms (einmal, Ablauf in WhyAdsChart) */
-  --dur-chart: 2600ms;
+  --dur-chart: 1600ms;
+  /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
+  --dur-scroll-stop: 600ms;
+  /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */
+  --scroll-stop-gap: 200ms;
   --why-figure-width: 12.5rem;
   --text-figure: clamp(2.25rem, 1.5rem + 1.6vw, 2.75rem);
   --text-figure--line-height: 1;
@@ -248,6 +250,8 @@
 
   /* Sektion 4 (Nachhaltigkeit): Breite der Textspalte, Seitenverhältnis der Videokarte,
      wie weit der Glasboden unter der Textunterkante steht (Anteil der Bildschirmhöhe) */
+  /* Höhe der Sektion Nachhaltigkeit: über eine Bildschirmhöhe hinaus hält sie so lange an */
+  --sustain-height: 125dvh;
   --sustain-width: 32.5rem;
   --sustain-bottle-drop: 0.08;
   --sustain-video-ratio: 13 / 6;

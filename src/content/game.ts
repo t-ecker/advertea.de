@@ -3,8 +3,8 @@ export const game = {
   id: "spiel",
   // Große Überschrift, spricht direkt an
   thanks: "Freut uns, dass du bis hier unten gescrollt hast",
-  heading: "Als Belohnung: Fang die Advertea-Flaschen",
-  intro: "Und weich dem überzuckerten, überteuerten Rest aus",
+  heading: "Als Belohnung gibt’s ein kleines Spiel",
+  intro: "Fang nur die Advertea-Flaschen",
   canvasLabel:
     "Spielfeld: Flaschen fallen vom Himmel, eine Figur mit Mehrweg-Kiste fängt sie. Steuerung mit der Maus oder den Pfeiltasten.",
   start: "Spielen",

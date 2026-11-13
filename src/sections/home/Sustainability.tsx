@@ -15,7 +15,7 @@ export function Sustainability() {
     <section
       id={content.id}
       data-scene="sustainability"
-      className="relative z-20 h-[150dvh] scroll-mt-8 md:z-0"
+      className="relative z-20 h-(--sustain-height) scroll-mt-8 md:z-0"
     >
       <div className="sticky top-0 flex min-h-dvh flex-col justify-center px-gutter py-16 md:w-1/2 md:pl-(--flavor-inset)">
         <div

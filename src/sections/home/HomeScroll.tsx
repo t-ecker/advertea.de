@@ -3,7 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { useLenis } from "@/components/providers/SmoothScroll";
+import { setScrollInputFilter, useLenis } from "@/components/providers/SmoothScroll";
 import {
   BottleStage,
   stillUrl,
@@ -145,6 +145,8 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const [loadRest, setLoadRest] = useState(false);
   const [closeUp, setCloseUp] = useState(false);
+  /** Scrollposition, an der Sektion 2 steht (Ende des Flugs). Dort bremst ein langer Scroll ab */
+  const whyStop = useRef<number | null>(null);
   const sizes = useDisplaySizes(root, stageBox);
 
   const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
@@ -312,6 +314,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       // dort ist auch der Flug fertig
       const whyArrive = desktop ? `top ${readNumberToken("--why-stick", 0)}%` : arrive;
       const flight = segment(why, "top bottom", whyArrive);
+      whyStop.current = desktop ? flight.end : null;
       // Sektion 2 → Sorten: Flasche dreht über die Rückseite zur Front, die Sortenfarbe steigt im
       // Glas auf (turn-front, endet pixelgleich mit dem Standbild flavor-*)
       const backFromAd = segment(flavorScene, "top bottom", "top top");
@@ -360,22 +363,10 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         if (desktop) setActive(target);
       };
 
-      // Desktop: Sorte aus dem Scroll. Hinter der letzten Sorte liegt eine Haltestrecke.
-      // Vorwärts wechselt die Sorte nach einer halben Strecke, rückwärts schon früher.
-      const hold = readNumberToken("--flavor-hold", 0);
-      const backThreshold = readNumberToken("--flavor-back-threshold", 0.5);
-      const flavorFromScroll = () => {
-        const p = flavorRun.progress * (lastIndex + hold);
-        let t = flavor.target;
-        if (flavorRun.direction >= 0) {
-          while (t < lastIndex && p > t + 0.5) t++;
-        } else {
-          while (t > 0 && p < t - backThreshold) t--;
-        }
-        // Sprünge (z. B. Anker-Link) ohne passende Richtung: auf die nächste Sorte setzen
-        if (Math.abs(p - t) > 1) t = Math.min(Math.max(Math.round(p), 0), lastIndex);
-        return t;
-      };
+      // Desktop: Sorte aus dem Scroll. Jede Sorte bekommt gleich viel Scrollstrecke
+      // (--flavor-step), vorwärts wie rückwärts an derselben Stelle
+      const flavorFromScroll = () =>
+        Math.min(Math.max(Math.floor(flavorRun.progress * (lastIndex + 1)), 0), lastIndex);
 
       // Flug: Start = liegendes Hero-Bild (scrollt mit), Ziel = Bühnen-Flasche in Pose „why“.
       // Beide als Quadrat der Sequenz in Viewport-Pixeln, pro Frame neu gemessen.
@@ -597,6 +588,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       alignSustain();
 
       const onRefresh = () => {
+        whyStop.current = desktop ? flight.end : null;
         measureFlight();
         alignSustain();
         render();
@@ -686,6 +678,61 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       window.removeEventListener("keydown", block);
     };
   }, [overlay, reduced, lenis]);
+
+  // Weicher Halt bei Sektion 2: Läuft ein Scroll (Mausrad, Trackpad) vorwärts über den Punkt, an
+  // dem die Sektion steht, bremst Lenis genau dort ab. Der Rest dieser Geste (auch Trackpad-
+  // Schwung) wird verworfen, erst eine neue Geste scrollt weiter. Kein zusätzlicher Scrollweg.
+  // Hochscrollen geht jederzeit, Anker-Links und programmatisches Scrollen bleiben unberührt
+  useEffect(() => {
+    if (!lenis) return;
+    const duration = readDurationToken("--dur-scroll-stop", 0.6);
+    const gestureGap = readDurationToken("--scroll-stop-gap", 0.2) * 1000;
+    let lastInput = 0;
+    let holding = false;
+    let settling = false;
+    let release = 0;
+
+    const endHold = () => {
+      if (!settling) holding = false;
+    };
+    setScrollInputFilter((data) => {
+      lastInput = performance.now();
+      if (holding && data.deltaY > 0) {
+        // Geste läuft noch: verwerfen, erst nach einer Pause wieder frei
+        data.event.preventDefault();
+        window.clearTimeout(release);
+        release = window.setTimeout(endHold, gestureGap);
+        return false;
+      }
+      if (data.deltaY < 0) holding = false;
+      return true;
+    });
+
+    const onScroll = () => {
+      const stop = whyStop.current;
+      if (stop === null || holding || performance.now() - lastInput > gestureGap) return;
+      if (lenis.direction > 0 && lenis.animatedScroll < stop - 1 && lenis.targetScroll > stop + 1) {
+        holding = true;
+        settling = true;
+        lenis.scrollTo(stop, {
+          duration,
+          easing: gsap.parseEase(easeFromToken("--ease-out")),
+          onComplete: () => {
+            settling = false;
+            if (performance.now() - lastInput > gestureGap) holding = false;
+          },
+        });
+        window.clearTimeout(release);
+        release = window.setTimeout(endHold, gestureGap);
+      }
+    };
+    const offScroll = lenis.on("scroll", onScroll);
+    return () => {
+      offScroll();
+      window.clearTimeout(release);
+      setScrollInputFilter(null);
+    };
+  }, [lenis]);
 
   return (
     <div ref={root} className="relative isolate overflow-x-clip">
