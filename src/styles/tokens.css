@@ -1,6 +1,6 @@
 /*
- * Design-Tokens – Phase 1 (Rohbau), siehe docs/design.md.
- * Alle Werte im Code kommen von hier. Themes in ./themes/ überschreiben sie.
+ * Design-Tokens – Phase 3 (festgelegt), siehe docs/design.md und DESIGN.md.
+ * Alle Werte im Code kommen von hier. Ändert sich ein Wert, DESIGN.md und .impeccable/design.json nachziehen.
  * Die Tailwind-Standardwerte sind bewusst gelöscht (`initial`), damit nur Tokens nutzbar sind.
  */
 

@@ -8,10 +8,9 @@ import { Cursor } from "@/components/ui/Cursor";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { pages } from "@/content/pages";
 import { site } from "@/content/site";
-import { isThemeSwitchEnabled, themes, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-// Phase-1-Schrift (docs/design.md). next/font lädt sie lokal, ohne Anfrage an Google im Browser.
+// Schrift des festgelegten Designs (docs/design.md). next/font lädt sie lokal, ohne Anfrage an Google im Browser.
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
@@ -33,12 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="de" className={geist.variable} suppressHydrationWarning>
-      <head>
-        {isThemeSwitchEnabled && (
-          <script dangerouslySetInnerHTML={{ __html: themeScript(themes) }} />
-        )}
-      </head>
+    <html lang="de" className={geist.variable}>
       <body>
         <Cursor />
         <SmoothScroll>

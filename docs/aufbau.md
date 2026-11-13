@@ -27,7 +27,7 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 Optionale Funktion: **Kampagnen-Check** auf `/werbekunden` (siehe unten).
 
-Reihenfolge beim Bauen: Grundgerüst → Startseite (neutraler Rohbau) → Designphase (siehe `docs/design.md`) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
+Reihenfolge beim Bauen: Grundgerüst → Startseite → Design festgelegt (Phase 3, siehe `docs/design.md`, 13.11.2026) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
 
 **Keine 360°-Drehung per Drag**, nirgends (weder Shop, Produktseite noch Buchungstool). Die Flasche bewegt sich nur auf der Startseite, gesteuert durch den Scroll.
 

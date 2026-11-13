@@ -7,7 +7,7 @@ Semesterprojekt (HHN, Online Marketing). Fallunternehmen GreenSip verkauft den C
 - `docs/aufbau.md` – Seiten, Sektionen, Inhalte, Owner, Status. **Immer lesen.**
 - `docs/marke.md` – Produkt, Werte, Zielgruppen (Lena, Jonas), Ton. Lesen bei Texten und Inhalten.
 - `docs/flasche.md` – Wie die Flasche technisch funktioniert (vorgerenderte Bildsequenzen). Lesen bei allem, was die Flasche betrifft.
-- `docs/design.md` – Tokens, Motion-Regeln, aktuelle Designphase, Referenzen. Lesen bei allem Visuellen.
+- `docs/design.md` – das festgelegte Design: Tokens, Bausteine für Unterseiten, Motion-Regeln. Lesen bei allem Visuellen. `DESIGN.md` im Root ist dieselbe Designwelt im Impeccable-Format.
 - `docs/entscheidungen/` – Entscheidungen früherer Sessions. Vor dem Start die Dateinamen überfliegen und passende Einträge lesen.
 
 ## Stack
@@ -29,14 +29,14 @@ src/sections/          eine Datei pro Sektion, z. B. home/Hero.tsx
 src/components/ui/     Basis-Komponenten (Button, Heading, Section, Sheet …)
 src/components/bottle/ Flaschen-Player und -Logik
 src/content/           ALLE Texte als TS-Objekte, nie hart im JSX
-src/styles/            tokens.css, themes/
+src/styles/            tokens.css
 src/lib/               Helfer, Stores
 public/bottle/         Bildsequenzen (Format: docs/flasche.md)
 ```
 
 ## Arbeitsweise
 
-- **Befehle:** `/aufgabe <was>` startet eine Aufgabe, `/design-variante <name> <richtung>` probiert eine Designrichtung aus, `/fertig` schließt ab.
+- **Befehle:** `/aufgabe <was>` startet eine Aufgabe, `/fertig` schließt ab.
 
 1. **Erst planen, dann bauen.** Vor jeder Aufgabe einen kurzen Plan zeigen (betroffene Dateien, Vorgehen, offene Fragen; max. ~10 Zeilen) und auf Freigabe warten. Ohne Plan direkt umsetzen nur bei Kleinigkeiten (Tippfehler, einzelner Wert) oder wenn der Nutzer „mach direkt“ sagt.
 2. **Bei Unklarheiten fragen statt raten.** Besonders, wenn `docs/aufbau.md` etwas offen lässt.
@@ -59,7 +59,7 @@ public/bottle/         Bildsequenzen (Format: docs/flasche.md)
 ## Skills – wer ist wofür zuständig
 
 - **impeccable** (v4.8): Design-Qualität und Anti-AI-Slop. Gilt für alles Visuelle; sein Hook prüft UI-Dateien automatisch nach jeder Änderung. Befehle wie `/impeccable critique <ziel>`, `bolder`, `quieter`, `polish`, `audit` nur auf Aufforderung ausführen.
-  - **Phase 1 und 2** (siehe `docs/design.md`): Impeccable erfindet keine eigene Designwelt und schreibt keine `DESIGN.md`. Visuelle Vorgaben kommen aus `docs/design.md`. Erst in Phase 3 erzeugt `/impeccable document` die `DESIGN.md` aus dem gewählten Theme.
+  - **Phase 3** (seit 13.11.2026, siehe `docs/design.md`): Das Design der Startseite ist festgelegt. `DESIGN.md` und `.impeccable/design.json` beschreiben es für Impeccable. Unterseiten bauen nur aus vorhandenen Tokens, Komponenten und den Bausteinen in `docs/design.md`. Impeccable erfindet keine neue Designwelt. Ändert sich das Design, `docs/design.md`, `DESIGN.md` und `.impeccable/design.json` gemeinsam anpassen.
   - `PRODUCT.md` (von `/impeccable init`) fasst `docs/marke.md` zusammen. Bei Widersprüchen gilt `docs/marke.md`.
   - Das eigene Prüfen per Screenshot aus impeccable nur auf Aufforderung (Token-Regel oben).
 - **apple-design**: alles, was man anfasst: Bottom-Sheet-Menü, horizontaler Sorten-Wisch auf Mobil, Buttons, Cards, Formulare im Checkout und Buchungstool.

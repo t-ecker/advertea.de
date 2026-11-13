@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "lenis/dist/lenis.css";
-/* Themes (Phase 2) hier importieren, z. B. @import "../styles/themes/<richtung>.css"; */
 
 @layer base {
   html {
