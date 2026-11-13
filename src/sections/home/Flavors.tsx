@@ -21,7 +21,7 @@ export function Flavors() {
       data-scene="flavors"
       aria-labelledby="flavors-heading"
       style={{ "--flavor-count": flavors.length } as CSSProperties}
-      className="relative z-0 motion-safe:md:h-[calc((var(--flavor-count)+var(--flavor-hold))*100dvh)]"
+      className="relative z-0 motion-safe:md:h-[calc((1+var(--flavor-count)*var(--flavor-step))*100dvh)]"
     >
       <h2 id="flavors-heading" className="sr-only">
         {content.heading}

@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+import Lenis, { type VirtualScrollData } from "lenis";
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -21,6 +21,16 @@ function setCurrent(next: Lenis | null) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+/**
+ * Filter für Scroll-Eingaben (Mausrad, Trackpad): gibt er false zurück, verwirft Lenis die Eingabe.
+ * Für den weichen Halt der Startseite (HomeScroll). null = alles durchlassen.
+ */
+let inputFilter: ((data: VirtualScrollData) => boolean) | null = null;
+
+export function setScrollInputFilter(filter: ((data: VirtualScrollData) => boolean) | null) {
+  inputFilter = filter;
 }
 
 /** Lenis-Instanz für scrollTo o. Ä. null bei Reduced Motion und vor dem Mount. */
@@ -48,6 +58,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       syncTouch: false,
       anchors: true,
       autoRaf: false,
+      virtualScroll: (data) => inputFilter?.(data) ?? true,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
