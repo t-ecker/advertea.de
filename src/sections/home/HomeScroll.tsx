@@ -687,16 +687,29 @@ export function HomeScroll({ children }: { children: ReactNode }) {
     if (!lenis) return;
     const duration = readDurationToken("--dur-scroll-stop", 0.6);
     const gestureGap = readDurationToken("--scroll-stop-gap", 0.2) * 1000;
+    const maxHold = readDurationToken("--scroll-stop-max", 0.9) * 1000;
     let lastInput = 0;
     let holding = false;
     let settling = false;
     let release = 0;
+    let holdStart = 0;
+    let lastDelta = 0;
 
     const endHold = () => {
       if (!settling) holding = false;
     };
     setScrollInputFilter((data) => {
-      lastInput = performance.now();
+      const now = performance.now();
+      lastInput = now;
+      const delta = Math.abs(data.deltaY);
+      // Trackpad-Schwung klingt ab. Steigt der Ausschlag wieder deutlich, ist das eine neue Geste.
+      // Spätestens nach --scroll-stop-max ist der Halt vorbei, sonst wirkt die Seite hängend
+      const rising = !settling && delta >= 6 && delta > lastDelta * 1.5;
+      lastDelta = delta;
+      if (holding && data.deltaY > 0 && (rising || now - holdStart > maxHold)) {
+        holding = false;
+        window.clearTimeout(release);
+      }
       if (holding && data.deltaY > 0) {
         // Geste läuft noch: verwerfen, erst nach einer Pause wieder frei
         data.event.preventDefault();
@@ -714,6 +727,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       if (lenis.direction > 0 && lenis.animatedScroll < stop - 1 && lenis.targetScroll > stop + 1) {
         holding = true;
         settling = true;
+        holdStart = performance.now();
         lenis.scrollTo(stop, {
           duration,
           easing: gsap.parseEase(easeFromToken("--ease-out")),
