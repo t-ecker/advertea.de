@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-13T12:00:00Z",
+  "title": "Design System: Advertea",
+  "extensions": {
+    "colorMeta": {
+      "paper-warm": {
+        "role": "neutral",
+        "displayName": "Warmes Papier",
+        "canonical": "oklch(0.955 0.006 80)",
+        "tonalRamp": [
+          "oklch(0.2 0.006 80)",
+          "oklch(0.32 0.006 80)",
+          "oklch(0.45 0.006 80)",
+          "oklch(0.58 0.006 80)",
+          "oklch(0.7 0.006 80)",
+          "oklch(0.82 0.006 80)",
+          "oklch(0.9 0.006 80)",
+          "oklch(0.955 0.006 80)"
+        ]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Helles Papier",
+        "canonical": "oklch(0.985 0.004 80)"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Tinte",
+        "canonical": "oklch(0.2 0.008 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 70)",
+          "oklch(0.2 0.008 70)",
+          "oklch(0.32 0.009 70)",
+          "oklch(0.46 0.01 70)",
+          "oklch(0.6 0.01 70)",
+          "oklch(0.74 0.009 70)",
+          "oklch(0.86 0.008 75)",
+          "oklch(0.95 0.006 80)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Tinte gedämpft",
+        "canonical": "oklch(0.46 0.01 70)"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Haarlinie",
+        "canonical": "oklch(0.86 0.008 75)"
+      },
+      "lemon-accent": {
+        "role": "tertiary",
+        "displayName": "Zitronen-Akzent",
+        "canonical": "oklch(0.89 0.16 98)"
+      },
+      "label-zitrone": {
+        "role": "secondary",
+        "displayName": "Etikett Zitrone",
+        "canonical": "oklch(0.88 0.18 95)",
+        "tonalRamp": [
+          "oklch(0.3 0.06 95)",
+          "oklch(0.42 0.09 95)",
+          "oklch(0.55 0.12 95)",
+          "oklch(0.68 0.15 95)",
+          "oklch(0.8 0.17 95)",
+          "oklch(0.88 0.18 95)",
+          "oklch(0.93 0.11 95)",
+          "oklch(0.97 0.05 95)"
+        ]
+      },
+      "label-kamille": {
+        "role": "secondary",
+        "displayName": "Etikett Kamille & Pfirsich",
+        "canonical": "#f7be94"
+      },
+      "label-mate": {
+        "role": "secondary",
+        "displayName": "Etikett Mate & Blutorange",
+        "canonical": "#e4572e"
+      },
+      "on-photo": {
+        "role": "neutral",
+        "displayName": "Auf Foto",
+        "canonical": "oklch(0.975 0.006 85)"
+      },
+      "photo-placeholder": {
+        "role": "neutral",
+        "displayName": "Foto-Platzhalter",
+        "canonical": "oklch(0.32 0.012 70)"
+      },
+      "chart-make": {
+        "role": "neutral",
+        "displayName": "Diagramm Herstellung",
+        "canonical": "oklch(0.27 0.004 90)"
+      },
+      "chart-trade": {
+        "role": "neutral",
+        "displayName": "Diagramm Handel",
+        "canonical": "oklch(0.53 0.006 85)"
+      },
+      "chart-tax": {
+        "role": "neutral",
+        "displayName": "Diagramm Steuer",
+        "canonical": "oklch(0.76 0.012 85)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Eine Riesenzeile pro Seite, die als Bild wirkt (Community-Zeile, Footer-Schriftzug)."
+      },
+      "hero": { "displayName": "Hero", "purpose": "Hero und Headlines neben einer Grafik." },
+      "headline": {
+        "displayName": "Headline (H1)",
+        "purpose": "Seitentitel der Unterseiten, große Sektions-Headlines."
+      },
+      "title": { "displayName": "Title (H2)", "purpose": "Standard-Sektions-Headline." },
+      "subtitle": { "displayName": "Subtitle (H3)", "purpose": "Zwischentitel, FAQ-Fragen." },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Einleitung unter Headlines, gedämpft, max. 40rem."
+      },
+      "body": { "displayName": "Body", "purpose": "Fließtext, Buttons, Links." },
+      "label": { "displayName": "Label", "purpose": "Beschriftungen, Meta, Hinweise, gedämpft." },
+      "figure": { "displayName": "Kennzahl", "purpose": "Preise und Anteile, tabular-nums." }
+    },
+    "shadows": [
+      {
+        "name": "shadow-md",
+        "value": "0 4px 12px oklch(0.2 0.008 70 / 0.08), 0 16px 40px oklch(0.2 0.008 70 / 0.08)",
+        "purpose": "Karten, die über Inhalt schweben (Social-Karten)."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px oklch(0.2 0.008 70 / 0.06), 0 2px 8px oklch(0.2 0.008 70 / 0.05)",
+        "purpose": "Kleine Overlays."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Einblenden, Reveals."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Übergänge zwischen Zuständen."
+      },
+      { "name": "dur-fast", "value": "150ms", "purpose": "Hover, Press." },
+      { "name": "dur-base", "value": "400ms", "purpose": "UI-Übergänge." },
+      { "name": "dur-slow", "value": "900ms", "purpose": "Text-Reveals, große Elemente." },
+      { "name": "dur-reduced", "value": "200ms", "purpose": "Überblendung bei Reduced Motion." },
+      { "name": "stagger", "value": "60ms", "purpose": "Abstand bei gestaffelten Elementen." },
+      { "name": "press-scale", "value": "0.97", "purpose": "Buttons beim Drücken." },
+      {
+        "name": "hover-veil",
+        "value": "0.15",
+        "purpose": "Deckkraft des hellen Schleiers über Buttons beim Hover."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hauptaktion einer Sektion: schwarze Pille mit Pfeil, heller Schleier beim Hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Zum Shop<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12h16m0 0-6-6m6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; background: oklch(0.2 0.008 70); color: oklch(0.955 0.006 80); font: 500 1rem/1.55 Geist, ui-sans-serif, sans-serif; text-decoration: none; transition: scale 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: oklch(0.955 0.006 80); opacity: 0; transition: opacity 150ms; pointer-events: none; } .ds-btn-primary:hover::after { opacity: 0.15; } .ds-btn-primary:active { scale: 0.97; } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.2 0.008 70); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Nebenaktion: helle Pille mit Haarlinie.",
+      "html": "<button class=\"ds-btn-secondary\">Mehr erfahren</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; border: 1px solid oklch(0.86 0.008 75); background: oklch(0.985 0.004 80); color: oklch(0.2 0.008 70); font: 500 1rem/1.55 Geist, ui-sans-serif, sans-serif; transition: scale 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: oklch(0.97 0.005 80); } .ds-btn-secondary:active { scale: 0.97; } .ds-btn-secondary:focus-visible { outline: 2px solid oklch(0.2 0.008 70); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-pill-mobile",
+      "description": "Desktop: Textlinks und Shop-Pille oben rechts. Mobil liegt dasselbe in einer hellen Pille unten.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Warum Werbung</a><a href=\"#\" class=\"ds-nav-link\">Werbekunden</a><a href=\"#\" class=\"ds-nav-shop\">Shop</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 2rem; font: 500 1rem/1.55 Geist, ui-sans-serif, sans-serif; } .ds-nav-link { color: oklch(0.2 0.008 70); text-decoration: none; text-underline-offset: 6px; transition: opacity 150ms; } .ds-nav-link:hover { opacity: 0.6; } .ds-nav-link[aria-current=page] { text-decoration: underline; } .ds-nav-shop { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; background: oklch(0.2 0.008 70); color: oklch(0.955 0.006 80); text-decoration: none; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Zweizeilige Headline mit festem Umbruch, gedämpfter Lead darunter, ohne Schlusspunkte.",
+      "html": "<div class=\"ds-head\"><h2><span>Die Hälfte</span><span>zahlt die Werbung</span></h2><p>Firmen buchen eine Fläche auf der Flasche, das senkt den Preis auf unter 1 €</p></div>",
+      "css": ".ds-head { display: flex; flex-direction: column; gap: 1.5rem; max-width: 40rem; font-family: Geist, ui-sans-serif, sans-serif; color: oklch(0.2 0.008 70); } .ds-head h2 { margin: 0; font-size: 3.25rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; } .ds-head h2 span { display: block; } .ds-head p { margin: 0; font-size: 1.25rem; line-height: 1.45; color: oklch(0.46 0.01 70); }"
+    },
+    {
+      "name": "Fact List",
+      "kind": "custom",
+      "description": "Faktenpunkte mit Tinten-Linie oben statt Karten.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Glas statt Plastik</dt><dd>Recycelbares Glas, 330 ml</dd></div><div><dt>Bio und Fairtrade</dt><dd>Tee aus fairem Anbau</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.75rem; margin: 0; font-family: Geist, ui-sans-serif, sans-serif; } .ds-facts div { display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid oklch(0.2 0.008 70); padding-top: 1rem; } .ds-facts dt { font-weight: 700; color: oklch(0.2 0.008 70); } .ds-facts dd { margin: 0; font-size: 0.875rem; color: oklch(0.46 0.01 70); }"
+    },
+    {
+      "name": "Key Figure",
+      "kind": "custom",
+      "description": "Kennzahl groß und fett mit tabellarischen Ziffern, Beschriftung gedämpft darunter.",
+      "html": "<div class=\"ds-figure\"><strong>0,99 €</strong><span>pro Flasche</span></div>",
+      "css": ".ds-figure { display: flex; flex-direction: column; gap: 0.25rem; font-family: Geist, ui-sans-serif, sans-serif; } .ds-figure strong { font-size: 2.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: oklch(0.2 0.008 70); } .ds-figure span { font-size: 0.875rem; color: oklch(0.46 0.01 70); }"
+    },
+    {
+      "name": "Social Card",
+      "kind": "card",
+      "refersTo": "social-card",
+      "description": "Schwebende Karte für nutzergenerierte Fotos, leicht gedreht in Collagen.",
+      "html": "<article class=\"ds-social\"><div class=\"ds-social-img\"></div><div class=\"ds-social-meta\"><span class=\"ds-social-avatar\">L</span><span class=\"ds-social-user\">lena.martens</span><span>♥ 1.284</span></div></article>",
+      "css": ".ds-social { width: 14rem; padding: 0.5rem 0.5rem 0; border-radius: 1rem; background: oklch(0.985 0.004 80); box-shadow: 0 4px 12px oklch(0.2 0.008 70 / 0.08), 0 16px 40px oklch(0.2 0.008 70 / 0.08); rotate: -3deg; font: 400 0.875rem/1.45 Geist, ui-sans-serif, sans-serif; color: oklch(0.2 0.008 70); } .ds-social-img { aspect-ratio: 4 / 5; border-radius: 0.5rem; background: oklch(0.32 0.012 70); } .ds-social-meta { display: flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.25rem; } .ds-social-avatar { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: oklch(0.32 0.012 70); color: oklch(0.975 0.006 85); font-weight: 500; } .ds-social-user { flex: 1; font-weight: 500; }"
+    },
+    {
+      "name": "Cart Badge",
+      "kind": "chip",
+      "refersTo": "cart-badge",
+      "description": "Einziger gelber Akzent in der UI: Zähler am Warenkorb.",
+      "html": "<span class=\"ds-badge\">2</span>",
+      "css": ".ds-badge { display: inline-grid; place-items: center; min-width: 1.25rem; padding: 0 0.375rem; border-radius: 999px; background: oklch(0.89 0.16 98); color: oklch(0.2 0.008 70); font: 700 0.875rem/1.45 Geist, ui-sans-serif, sans-serif; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Das ehrliche Etikett",
+    "overview": "Die Seite ist ein ruhiger, warmer Grund, auf dem das Produkt spricht. Farbe gibt es nur dort, wo ein Etikett ist: Zitronengelb, Pfirsich, Blutorange. Alles andere ist warmes Papiergrau und fast Schwarz.\n\nDie Haltung ist selbstbewusst und direkt: Werbung zahlt den Preis, und das sagt die Seite offen. Das Freche steckt in Sprache und Bewegung, nicht im Dekor. Nachhaltigkeit zeigt sich über Reduktion, echte Handyfotos und ruhiges Licht, nie über Blätter-Icons.\n\nDie Dichte ist niedrig: viel Luft, eine Aussage und eine Hauptaktion pro Sektion.",
+    "keyCharacteristics": [
+      "Warmer, flacher Papiergrund ohne Verläufe und Texturen",
+      "Eine Schrift (Geist), fette, enge, zweizeilige Headlines",
+      "Sättigung nur aus den Etikettfarben der drei Sorten",
+      "Schwarze Pillen-Buttons mit Pfeil",
+      "Echte Handyfotos, vorgerenderte Flaschen",
+      "Viel Scroll-Inszenierung mit ruhiger Reduced-Motion-Variante"
+    ],
+    "rules": [
+      {
+        "name": "The Label Rule",
+        "body": "Sättigung kommt nur aus einem Etikett. Eine Etikettfarbe erscheint nur dort, wo ihre Sorte gezeigt oder gemeint ist.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Pure Rule",
+        "body": "Kein #000, kein #fff. Tinte und Papier sind immer leicht warm.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Line Rule",
+        "body": "Headlines brechen an einer festen Stelle in zwei Zeilen um, nicht dem Zufall der Breite überlassen.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Period Rule",
+        "body": "Keine Schlusspunkte in Headlines und kurzen Texten, keine Kursivschrift, keine Versalien-Eyebrows.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lines-Not-Boxes Rule",
+        "body": "Gruppen mit einer Linie oben trennen statt in Kästen. Schatten nur für Karten, die wirklich über etwas liegen.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do jeden Wert aus src/styles/tokens.css nehmen, fehlende als Token anlegen.",
+      "Do Headlines fett, eng und zweizeilig mit festem Umbruch setzen.",
+      "Do Etikettfarben nur dort einsetzen, wo ihre Sorte gezeigt wird.",
+      "Do echte Handyfotos aus dem Alltag nutzen (4:5 hoch, 4:3 quer).",
+      "Do Kennzahlen groß, fett und mit tabular-nums zeigen.",
+      "Do für jede Animation eine Reduced-Motion-Variante bauen, nur transform und opacity animieren."
+    ],
+    "donts": [
+      "Don't Verläufe, Texturen, Blätter-Icons oder grüne Öko-Symbolik einsetzen.",
+      "Don't Gelb als große Fläche nutzen.",
+      "Don't reines Schwarz oder Weiß nutzen, keine dunklen Sektionen.",
+      "Don't Inhalte in Kästen mit Hintergrund und Schatten packen, wenn eine Linie reicht.",
+      "Don't Schlusspunkte in Headlines, Kursivschrift oder Versalien-Eyebrows.",
+      "Don't Stockfotos, Studio-Models oder Echtzeit-3D.",
+      "Don't mehr als eine Hauptaktion pro Sektion."
+    ]
+  }
+}

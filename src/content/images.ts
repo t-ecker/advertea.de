@@ -53,26 +53,26 @@ export const images = {
     ratio: 10 / 18,
   },
   communityBike: {
-    src: "/images/community/fahrrad.webp",
+    src: "/images/community/fahrrad-2.webp",
     alt: "Junge Frau auf dem Fahrrad an einer Ampel hält lachend eine Advertea-Flasche in die Kamera",
     brief: "Hochformat 4:5, Handy-Look. Junge Frau auf dem Fahrrad in der Stadt, Abendsonne.",
     ratio: 4 / 5,
   },
   communityPicnic: {
-    src: "/images/community/picknick.webp",
+    src: "/images/community/picknick-2.webp",
     alt: "Vier Freunde auf einer Picknickdecke im Park stoßen mit Advertea-Flaschen an",
     brief: "Hochformat 4:5, Handy-Look von oben. Picknickdecke im Park, vier Flaschen stoßen an.",
     ratio: 4 / 5,
   },
   communityDesk: {
-    src: "/images/community/bibliothek-quer.webp",
+    src: "/images/community/bibliothek-quer-2.webp",
     alt: "Student lacht am Tisch in der Uni-Bibliothek, vor ihm eine offene Advertea-Flasche und eine Brezel",
     brief: "Querformat 4:3, Handy-Look. Lernplatz in der Uni-Bibliothek, Flasche im Vordergrund.",
     // Ganzes Bild (Bibliothek und Laptop sichtbar), daher als einziger Post im Querformat
     ratio: 4 / 3,
   },
   communityKiosk: {
-    src: "/images/community/kiosk.webp",
+    src: "/images/community/spaeti.webp",
     alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",
     brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
     ratio: 4 / 5,

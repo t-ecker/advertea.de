@@ -1,6 +1,6 @@
 /*
- * Design-Tokens – Phase 1 (Rohbau), siehe docs/design.md.
- * Alle Werte im Code kommen von hier. Themes in ./themes/ überschreiben sie.
+ * Design-Tokens – Phase 3 (festgelegt), siehe docs/design.md und DESIGN.md.
+ * Alle Werte im Code kommen von hier. Ändert sich ein Wert, DESIGN.md und .impeccable/design.json nachziehen.
  * Die Tailwind-Standardwerte sind bewusst gelöscht (`initial`), damit nur Tokens nutzbar sind.
  */
 
@@ -230,6 +230,8 @@
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */
   --scroll-stop-gap: 200ms;
+  /* Längster Halt: danach scrollt auch ein noch laufender Trackpad-Schwung weiter */
+  --scroll-stop-max: 900ms;
   --why-figure-width: 12.5rem;
   --text-figure: clamp(2.25rem, 1.5rem + 1.6vw, 2.75rem);
   --text-figure--line-height: 1;
