@@ -104,4 +104,35 @@ export const images = {
       "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
     ratio: 4 / 3,
   },
+  // Über uns: Gruppenfoto und vier Porträts (echte Fotos des Teams)
+  aboutGroup: {
+    alt: "Das Advertea-Team sitzt zu viert an einem Tisch voller Flaschen, Etiketten-Entwürfe und Laptops",
+    brief:
+      "Querformat 4:3, Handy-Look. Alle vier Teammitglieder an einem Tisch in der Hochschule, darauf Flaschen aller drei Sorten, ausgedruckte Etiketten-Entwürfe, Laptops. Jemand hält eine Flasche in die Kamera, die anderen lachen. Echtes Foto, kein KI-Bild.",
+    ratio: 4 / 3,
+  },
+  aboutMember1: {
+    alt: "Porträt eines Teammitglieds von Advertea",
+    brief:
+      "Hochformat 4:5, Handy-Look, Tageslicht. Teammitglied 1 am Hochschul-Campus vor einer Backsteinwand, lacht in die Kamera, Flasche Grüntee Zitrone in der Hand. Echtes Foto der Person, kein KI-Bild.",
+    ratio: 4 / 5,
+  },
+  aboutMember2: {
+    alt: "Porträt eines Teammitglieds von Advertea",
+    brief:
+      "Hochformat 4:5, Handy-Look, Tageslicht. Teammitglied 2 in der Mensa am Tisch, Flasche Kamille & Pfirsich neben dem Tablett, schaut zur Seite und lacht. Echtes Foto der Person, kein KI-Bild.",
+    ratio: 4 / 5,
+  },
+  aboutMember3: {
+    alt: "Porträt eines Teammitglieds von Advertea",
+    brief:
+      "Hochformat 4:5, Handy-Look, Tageslicht. Teammitglied 3 auf einer Treppe vor dem Hochschulgebäude, Rucksack daneben, Flasche Mate & Blutorange in der Hand. Echtes Foto der Person, kein KI-Bild.",
+    ratio: 4 / 5,
+  },
+  aboutMember4: {
+    alt: "Porträt eines Teammitglieds von Advertea",
+    brief:
+      "Hochformat 4:5, Handy-Look, Tageslicht. Teammitglied 4 im Seminarraum vor einem Whiteboard mit Skizzen der Flasche, Laptop unterm Arm. Echtes Foto der Person, kein KI-Bild.",
+    ratio: 4 / 5,
+  },
 } as const satisfies Record<string, ImageSlot>;

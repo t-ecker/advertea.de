@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import { Heading } from "./Heading";
 
 export type ProseBlock = {
@@ -17,7 +18,14 @@ export function Prose({ blocks }: { blocks: readonly ProseBlock[] }) {
             {block.heading}
           </Heading>
           {block.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-body whitespace-pre-line text-text-muted">
+            <p
+              key={paragraph}
+              className={cn(
+                "text-body",
+                // Markierte Platzhalter fallen auf, damit sie niemand für fertigen Text hält
+                paragraph.startsWith("TODO") ? "font-medium text-text" : "text-text-muted",
+              )}
+            >
               {paragraph}
             </p>
           ))}

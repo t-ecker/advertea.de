@@ -393,6 +393,9 @@
   --giant-char-width: 0.52;
   /* So weit schieben sich die zwei Zeilen beim Scrollen auseinander (Prozent der Zeilenbreite) */
   --giant-drift: 9;
+  /* Durchgestrichene Wörter (ausgeschlossene Branchen): Lage und Stärke des Strichs */
+  --strike-top: 52%;
+  --strike-weight: 0.09em;
   /* Wörter des Leitsatzes, die noch nicht gelesen sind */
   --statement-dim: 0.16;
 
