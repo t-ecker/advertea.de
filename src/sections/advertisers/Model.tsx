@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { Heading, Lines } from "@/components/ui/Heading";
+import { PriceBar } from "@/components/ui/PriceBar";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
+import { advertisers } from "@/content/advertisers";
+import { pricing } from "@/content/pricing";
+import { cn } from "@/lib/cn";
+
+const { model } = advertisers;
+
+/**
+ * „Dein Budget landet im Preis“: der Preis-Balken baut sich einmal auf und erklärt die Zahl,
+ * um die es Werbekunden geht (Werbefläche = Anteil am Preis). Darunter die Rechnung in drei
+ * Zeilen. Ruhig: kein Anhalten, kein Scrub.
+ */
+export function Model() {
+  return (
+    <Section id={model.id} className="scroll-mt-8">
+      <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
+        <Reveal className="flex flex-col gap-stack md:col-span-5">
+          <Heading level={2} data-reveal>
+            <Lines lines={model.heading} />
+          </Heading>
+          <p data-reveal className="max-w-prose text-lead text-text-muted">
+            {model.text}
+          </p>
+          <p data-reveal>
+            <Link
+              href={model.link.href}
+              className="font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
+            >
+              {model.link.label}
+            </Link>
+          </p>
+        </Reveal>
+
+        <div className="flex flex-col gap-stack md:col-span-6 md:col-start-7">
+          <PriceBar parts={pricing.parts} adShare={pricing.adShareExact} label={model.barLabel} />
+          <Reveal>
+            <dl className="flex flex-col">
+              {model.rows.map((row) => (
+                <div
+                  key={row.key}
+                  data-reveal
+                  className={cn(
+                    "flex items-baseline justify-between gap-4 border-t py-4",
+                    row.key === "shelf" ? "border-text" : "border-border",
+                  )}
+                >
+                  <dt className="flex items-center gap-3 text-body text-text-muted">
+                    {row.key === "ad" && (
+                      <span
+                        aria-hidden="true"
+                        className="size-3 shrink-0 rounded-full bg-(--color-chart-ad)"
+                      />
+                    )}
+                    {row.label}
+                  </dt>
+                  <dd
+                    className={cn(
+                      "font-bold whitespace-nowrap tabular-nums",
+                      row.key === "shelf"
+                        ? "text-(length:--text-figure) leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing)"
+                        : "text-h3",
+                    )}
+                  >
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </div>
+    </Section>
+  );
+}

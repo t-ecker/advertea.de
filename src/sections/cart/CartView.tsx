@@ -127,7 +127,7 @@ export function CartView() {
             <div className="flex flex-col gap-4">
               <PriceBar
                 parts={BAR_PARTS}
-                adShare={pricing.adShare}
+                adShare={pricing.adShareExact}
                 label={summary.saved(formatPrice(saved))}
                 className="[--price-bar-height:calc(var(--spacing)*12)]"
               />

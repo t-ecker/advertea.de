@@ -21,6 +21,8 @@ export const pricing = {
   adPays: round(withoutAds - shelf),
   /** Werbeanteil in Prozent, gerundet wie auf der Startseite */
   adShare: priceChart.ad.display,
+  /** Werbeanteil in Prozent, exakt (für die Breite der Werbefläche im Balken) */
+  adShareExact: priceChart.ad.share,
   /** Mehrweg-Pfand pro Flasche (Etikett) */
   deposit: 0.15,
   /** Kostenanteile am Preis ohne Werbung in Euro, Reihenfolge wie im Balken */

@@ -97,4 +97,11 @@ export const images = {
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
     ratio: 4 / 3,
   },
+  // Werbekunden: die Rückseite im Alltag, Anzeige gut lesbar
+  advertisersDesk: {
+    alt: "Advertea-Flasche mit der Werbefläche nach vorn auf einem Schreibtisch neben Laptop und Notizbuch",
+    brief:
+      "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
+    ratio: 4 / 3,
+  },
 } as const satisfies Record<string, ImageSlot>;
