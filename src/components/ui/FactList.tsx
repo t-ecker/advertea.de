@@ -1,0 +1,28 @@
+import { cn } from "@/lib/cn";
+
+type FactListProps = {
+  items: readonly { title: string; text: string }[];
+  /** Spalten ab sm (Standard 2, wie Nachhaltigkeit auf der Startseite) */
+  columns?: 2 | 3;
+  className?: string;
+};
+
+/** Faktenliste: Punkte mit Tinten-Linie oben, Titel fett, Text gedämpft. Keine Kästen. */
+export function FactList({ items, columns = 2, className }: FactListProps) {
+  return (
+    <dl
+      className={cn(
+        "grid grid-cols-1 gap-x-gutter gap-y-8 sm:grid-cols-2",
+        columns === 3 && "lg:grid-cols-3",
+        className,
+      )}
+    >
+      {items.map((item) => (
+        <div key={item.title} data-reveal className="flex flex-col gap-1 border-t border-text pt-4">
+          <dt className="text-body font-bold">{item.title}</dt>
+          <dd className="max-w-prose text-small text-text-muted">{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

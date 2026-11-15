@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PagePlaceholder } from "@/components/PagePlaceholder";
 import { flavors, getFlavor } from "@/content/flavors";
 import { pages } from "@/content/pages";
+import { ProductDetail } from "@/sections/product/ProductDetail";
 
 type Props = { params: Promise<{ sorte: string }> };
 
@@ -26,5 +26,5 @@ export default async function ProductPage({ params }: Props) {
   const flavor = getFlavor(sorte);
   if (!flavor) notFound();
 
-  return <PagePlaceholder heading={flavor.name} intro={pages.product.intro} />;
+  return <ProductDetail flavor={flavor} />;
 }

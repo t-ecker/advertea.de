@@ -1,0 +1,81 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { stillUrl, type StillKind } from "@/components/bottle/sequences";
+import { cn } from "@/lib/cn";
+
+/**
+ * Standbilder sind 1440 × 1920 (ad-*: 2160 × 2880, gleiches Verhältnis) mit viel transparentem
+ * Rand. Ausschnitt der Flasche in Prozent des Bildes, am Alpha-Umriss gemessen (33,61–66,32 %
+ * breit, 12,71–88,80 % hoch) plus etwas Luft für den Schatten. Bei neuen Renders neu messen.
+ */
+const STILL = { width: 1440, height: 1920 };
+const BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
+const boxWidth = BOX.right - BOX.left;
+const boxHeight = BOX.bottom - BOX.top;
+
+/** Seitenverhältnis der zugeschnittenen Flasche (Breite / Höhe), ca. 1 : 3 */
+export const BOTTLE_RATIO = (boxWidth * STILL.width) / (boxHeight * STILL.height);
+
+const imageStyle: CSSProperties = {
+  width: `${(100 / boxWidth) * 100}%`,
+  height: "auto",
+  left: `${(-BOX.left / boxWidth) * 100}%`,
+  top: `${(-BOX.top / boxHeight) * 100}%`,
+};
+
+type BottleStillProps = {
+  kind: StillKind;
+  slug: string;
+  alt: string;
+  /** Breite des Bildes (nicht der Flasche): ca. das Dreifache der sichtbaren Flaschenbreite */
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+  /** Zweites Standbild, das einmal weich darüber einblendet (z. B. flavor über front) */
+  overlayKind?: StillKind;
+};
+
+/**
+ * Flasche als Standbild (docs/flasche.md), eng auf die Flasche zugeschnitten. Die Höhe oder
+ * Breite setzt die Seite über className, das Seitenverhältnis kommt von hier.
+ */
+export function BottleStill({
+  kind,
+  slug,
+  alt,
+  sizes,
+  priority,
+  className,
+  overlayKind,
+}: BottleStillProps) {
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ aspectRatio: BOTTLE_RATIO }}
+    >
+      <Image
+        src={stillUrl(kind, slug)}
+        alt={alt}
+        width={STILL.width}
+        height={STILL.height}
+        sizes={sizes}
+        priority={priority}
+        className="absolute max-w-none select-none"
+        style={imageStyle}
+        draggable={false}
+      />
+      {overlayKind && (
+        <Image
+          src={stillUrl(overlayKind, slug)}
+          alt=""
+          width={STILL.width}
+          height={STILL.height}
+          sizes={sizes}
+          className="absolute max-w-none select-none motion-safe:animate-steep"
+          style={imageStyle}
+          draggable={false}
+        />
+      )}
+    </div>
+  );
+}

@@ -77,4 +77,24 @@ export const images = {
     brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
     ratio: 4 / 5,
   },
+  // ---------- Unterseiten (Nachtschicht 15.11.2026). Alle ohne `src`: Fotos fehlen noch ----------
+  // Produktseite: ein Foto pro Sorte, zeigt den Moment, für den die Sorte gemacht ist
+  productZitrone: {
+    alt: "Studentin im Hörsaal, vor ihr auf dem Klapptisch eine Flasche Advertea Grüntee Zitrone",
+    brief:
+      "Querformat 4:3, Handy-Look. Früher Morgen im Hörsaal, Studentin mit Laptop, auf dem Klapptisch eine offene Flasche Grüntee Zitrone (gelbes Etikett), Licht durchs Fenster, leicht unscharfer Hintergrund.",
+    ratio: 4 / 3,
+  },
+  productKamille: {
+    alt: "Junge Frau auf dem WG-Sofa mit Decke und Buch, daneben eine Flasche Advertea Kamille & Pfirsich",
+    brief:
+      "Querformat 4:3, Handy-Look. Abend im WG-Zimmer, warme Lampe, junge Frau mit Decke und Buch auf dem Sofa, auf dem Fensterbrett eine Flasche Kamille & Pfirsich (pfirsichfarbenes Etikett), eine Katze darf mit drauf.",
+    ratio: 4 / 3,
+  },
+  productMate: {
+    alt: "Zwei Studierende nachts am Küchentisch mit Laptops und Karteikarten, dazwischen Flaschen Advertea Mate & Blutorange",
+    brief:
+      "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
+    ratio: 4 / 3,
+  },
 } as const satisfies Record<string, ImageSlot>;

@@ -71,6 +71,8 @@
   --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
   --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
   --spacing-stack: clamp(1.5rem, 1rem + 2vw, 3rem);
+  /* Unterseiten: Abstand über dem Seitenkopf (Platz für Logo und Navigation) */
+  --spacing-page-top: clamp(7rem, 5.5rem + 6vw, 12rem);
 
   /* Breiten */
   --container-*: initial;
@@ -98,6 +100,41 @@
   /* Animationen */
   --animate-*: initial;
   --animate-spinner: spinner var(--dur-spinner) linear infinite;
+  /* Unterseiten: Seitenkopf steigt beim Laden einmal auf (reines CSS, ohne JS sichtbar) */
+  --animate-rise: rise var(--dur-slow) var(--ease-out) both;
+  /* Flaschen-Standbild: Sortenfarbe zieht ins Glas (Überblendung front → flavor) */
+  --animate-steep: steep var(--dur-steep) var(--ease-in-out) var(--dur-slow) both;
+  /* Kurze Bestätigung (Häkchen nach „In den Warenkorb“) */
+  --animate-pop: pop var(--dur-base) var(--ease-out) both;
+
+  /* Strich durch den Preis ohne Werbung zeichnet sich einmal (Kauf-Card, Warenkorb) */
+  --animate-strike: strike var(--dur-base) var(--ease-out) var(--dur-slow) both;
+
+  @keyframes strike {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--reveal-y) * 1px));
+    }
+  }
+
+  @keyframes steep {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
 
   @keyframes spinner {
     to {
@@ -325,6 +362,58 @@
   --game-cream: oklch(0.98 0.01 90);
   --game-straw: oklch(0.6 0.2 25);
 
+  /* ---------- Unterseiten (Nachtschicht 15.11.2026, docs/entscheidungen) ---------- */
+
+  /* Reveal beim Reinscrollen: Strecke von unten in px (GSAP und CSS-Keyframe „rise“) */
+  --reveal-y: 28;
+  /* Diagramme und Zähler auf Unterseiten: Aufbau einmal, wenn sie ins Bild kommen */
+  --dur-count: 1200ms;
+  /* Sortenfarbe zieht ins Glas (Produktseite) */
+  --dur-steep: 1800ms;
+
+  /* Riesenzeile der Unterseiten (Preis im Shop, Sortenname auf der Produktseite, Leitsatz):
+     eine Zeile, die als Bild wirkt. Breite der Seite bestimmt die Größe */
+  --text-giant: clamp(4.5rem, 1rem + 17vw, 19rem);
+  --text-giant--line-height: 0.86;
+  --text-giant--letter-spacing: -0.055em;
+  /* Leitsatz (Über uns, Warum Werbung): groß, mehrzeilig, Wörter füllen sich beim Scrollen */
+  --text-statement: clamp(2.25rem, 1rem + 5.2vw, 6rem);
+  --text-statement--line-height: 1;
+  --text-statement--letter-spacing: -0.04em;
+  /* Sortenname hinter der Flasche (Produktseite): mittlere Buchstabenbreite von Geist Bold in em.
+     Die Schriftgröße folgt daraus und aus der Länge des längsten Worts (füllt die Bühne) */
+  --giant-char-width: 0.52;
+  /* So weit schieben sich die zwei Zeilen beim Scrollen auseinander (Prozent der Zeilenbreite) */
+  --giant-drift: 9;
+  /* Wörter des Leitsatzes, die noch nicht gelesen sind */
+  --statement-dim: 0.16;
+
+  /* Flaschen-Standbild auf Unterseiten: Höhe der großen Flasche (Produktseite), der Flaschen im
+     Regal (Shop) und der kleinen Flasche in Listen (Warenkorb, Buchung) */
+  --bottle-hero-height: min(58svh, 30rem);
+  --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
+  --bottle-row-height: 5.5rem;
+  /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */
+  --bottle-lift: -3%;
+
+  /* Kauf-Card (Produktseite): größte Breite */
+  --buy-card-width: 26rem;
+
+  /* Preis-Balken (Warum Werbung, Werbekunden): Höhe, Streifen der Werbefläche wie im Diagramm
+     der Startseite (9er-Raster, 3,6 breit, 45° gedreht) */
+  --price-bar-height: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  /* Warum Werbung: Scrollstrecke der Rechnung in Bildschirmhöhen (hält an) */
+  --price-story-scroll: 2.2;
+
+  /* Formulare (Checkout, Buchung): Höhe der Felder */
+  --field-height: 3.25rem;
+
+  /* Buchungstool: Seitenverhältnis der Motiv-Vorschau. Halbe Fläche = eine von zwei Anzeigen,
+     ganze Fläche = beide. Am Render ad-* gemessen, TODO: echte Maße der Werbefläche */
+  --booking-motif-ratio-half: 10 / 9;
+  --booking-motif-ratio-full: 6 / 11;
+  --booking-preview-width: 13rem;
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -342,6 +431,8 @@
        Zeile (Button) plus Abstand nach oben */
     --community-cta-height: 3rem;
     --community-collage-lift: calc((var(--community-cta-height) + var(--spacing-stack)) / 2);
+    /* Unterseiten: große Flasche auf der Produktseite */
+    --bottle-hero-height: min(78svh, 46rem);
     /* Sorten-Form: Desktop größer (mobil passt sie in die Bühne oben) */
     --flavor-shape-scale: 0.72;
   }

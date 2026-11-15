@@ -34,3 +34,12 @@ export function Heading({ level = 2, size, className, ...rest }: HeadingProps) {
     />
   );
 }
+
+/** Feste Umbrüche: eine Zeile pro Eintrag (Text als Array in src/content). */
+export function Lines({ lines }: { lines: readonly string[] }) {
+  return lines.map((line) => (
+    <span key={line} className="block">
+      {line}
+    </span>
+  ));
+}
