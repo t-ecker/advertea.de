@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 type Level = 1 | 2 | 3 | 4;
@@ -18,7 +18,7 @@ type HeadingProps = {
   level?: Level;
   /** Optische Größe, unabhängig von der Ebene */
   size?: Size;
-} & ComponentPropsWithoutRef<"h1">;
+} & ComponentProps<"h1">;
 
 export function Heading({ level = 2, size, className, ...rest }: HeadingProps) {
   const Tag = `h${level}` as const;

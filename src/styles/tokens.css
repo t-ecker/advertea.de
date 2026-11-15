@@ -106,6 +106,14 @@
   --animate-steep: steep var(--dur-steep) var(--ease-in-out) var(--dur-slow) both;
   /* Kurze Bestätigung (Häkchen nach „In den Warenkorb“) */
   --animate-pop: pop var(--dur-base) var(--ease-out) both;
+  /* Shop: Flaschen steigen hinter der Regalkante auf */
+  --animate-shelf: shelf var(--dur-slow) var(--ease-out) both;
+
+  @keyframes shelf {
+    from {
+      transform: translateY(100%);
+    }
+  }
 
   /* Strich durch den Preis ohne Werbung zeichnet sich einmal (Kauf-Card, Warenkorb) */
   --animate-strike: strike var(--dur-base) var(--ease-out) var(--dur-slow) both;
@@ -393,6 +401,8 @@
   --bottle-hero-height: min(58svh, 30rem);
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
+  /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */
+  --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */
   --bottle-lift: -3%;
 

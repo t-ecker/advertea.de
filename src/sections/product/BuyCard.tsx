@@ -58,10 +58,8 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
       </div>
 
       <div className="flex flex-col gap-2 border-t border-border pt-6">
-        <p
-          className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
-          aria-label={card.price.label(price, card.price.withoutAds)}
-        >
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="sr-only">{card.price.label(price, card.price.withoutAds)}</span>
           <span aria-hidden="true" className={figureClass}>
             {price}
           </span>
