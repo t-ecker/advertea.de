@@ -77,13 +77,14 @@ export function PageHeader({
     <Section flush className={cn("pt-page-top pb-stack", className)}>
       {aside ? (
         // Links Headline und Lead, rechts das Bild, beide oben bündig. Mobil steht das Bild darunter.
-        // Headline mit Bild höchstens h1, sonst bricht sie in acht Spalten um.
-        <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
-          <div className="flex flex-col gap-stack md:col-span-8">
+        // Headline mit Bild höchstens h1, sonst bricht sie in acht Spalten um. Ab lg ist die
+        // Textspalte so breit wie die Headline, das Bild nimmt den ganzen Rest.
+        <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter lg:grid-cols-[auto_minmax(0,1fr)]">
+          <div className="flex flex-col gap-stack md:col-span-8 lg:col-auto">
             {title}
             {body}
           </div>
-          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-4">
+          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-4 lg:col-auto">
             {aside}
           </div>
         </div>
