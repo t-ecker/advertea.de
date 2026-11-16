@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -27,7 +26,7 @@ const normalize = (value: string) =>
  * Gefiltert wird im Browser, nichts wird gesendet. Ohne Suche steht die Verbreitung (storeStats)
  * da, sichtbar sind je pageSize Treffer, „Weitere anzeigen“ holt die nächsten.
  * Beim Tippen gleiten die Treffer an ihren neuen Platz (Motion layout), neue blenden von unten
- * ein. Links unter der Suche ein Foto aus dem Supermarkt mit leichtem Parallax (ab md).
+ * ein. Links unter der Suche ein Foto aus dem Späti (ab md), ganz sichtbar, ohne Parallax.
  * Reduced Motion: Liste wechselt ohne Bewegung.
  */
 export function StoreFinder() {
@@ -79,12 +78,12 @@ export function StoreFinder() {
               className={fieldClass}
             />
           </form>
-          <Parallax
-            speed={0.6}
-            className="hidden max-w-(--buy-card-width) rounded-lg bg-photo-placeholder md:block"
-          >
-            <Photo image={images.shopSupermarket} sizes="(min-width: 48rem) 26rem, 100vw" />
-          </Parallax>
+          {/* Ohne Parallax, damit das ganze Foto samt Oberkante zu sehen ist */}
+          <Photo
+            image={images.shopSupermarket}
+            sizes="(min-width: 48rem) 26rem, 100vw"
+            className="hidden max-w-(--buy-card-width) overflow-hidden rounded-lg md:block"
+          />
         </Reveal>
 
         <div className="flex flex-col gap-4 md:col-span-6 md:col-start-7">
