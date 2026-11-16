@@ -97,6 +97,7 @@ export const product = {
   },
   others: {
     heading: ["Noch nicht", "deins?"],
+    lead: "Dann probier mal eine von diesen:",
   },
   bottleAlt: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
   // Ein Foto pro Sorte (Slots in images.ts)

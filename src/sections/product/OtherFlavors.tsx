@@ -26,9 +26,14 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
   return (
     <Section flush className="pb-section" data-other-flavors>
       <Reveal className="flex flex-col gap-stack">
-        <Heading level={2} data-reveal>
-          <Lines lines={product.others.heading} />
-        </Heading>
+        <div className="flex flex-col gap-4">
+          <Heading level={2} data-reveal>
+            <Lines lines={product.others.heading} />
+          </Heading>
+          <p data-reveal className="text-lead text-text-muted">
+            {product.others.lead}
+          </p>
+        </div>
         <ul className="grid grid-cols-2 gap-x-gutter">
           {others.map((other, i) => (
             <li key={other.slug} data-reveal>
