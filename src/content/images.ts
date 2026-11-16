@@ -130,14 +130,16 @@ export const images = {
   },
   // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
   aboutHeader: {
-    alt: "Hand nimmt im Supermarkt eine Flasche Advertea aus dem unteren Regalfach, darüber stehen teure Bio-Getränke",
+    src: "/images/about/regal.webp",
+    alt: "Hand nimmt im Supermarkt eine Flasche Advertea Grüntee Zitrone für 0,99 € aus dem Regal, ein Fach darüber stehen Säfte für 3,49 € und 4,29 €",
     brief:
       "Querformat 4:3, Handy-Look. Getränkeregal im Supermarkt, eine Hand nimmt eine Flasche Grüntee Zitrone aus dem unteren Fach. Ein Fach darüber teure Bio-Säfte und Smoothies ohne lesbare Marken, Preisschilder gut sichtbar.",
     ratio: 4 / 3,
   },
   // Über uns, „Warum wir das machen“: der Moment, in dem Geld entscheidet
   aboutMission: {
-    alt: "Studentin steht mit offenem Geldbeutel vor dem Getränkeregal und vergleicht die Preisschilder",
+    src: "/images/about/preise-vergleichen.webp",
+    alt: "Studentin steht mit offenem Geldbeutel und ein paar Münzen in der Hand vor dem Saftregal und überlegt",
     brief:
       "Querformat 4:3, Handy-Look. Studentin im Supermarkt vor dem Getränkeregal, offener Geldbeutel mit ein paar Münzen in der Hand, schaut nachdenklich auf die Preisschilder. Leuchtstoffröhrenlicht, keine lesbaren Marken.",
     ratio: 4 / 3,
