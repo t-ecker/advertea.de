@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { setCursorColor } from "@/components/ui/Cursor";
-import { useLenis } from "@/components/providers/SmoothScroll";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
@@ -15,27 +14,19 @@ import { product } from "@/content/shop";
 import { formatPrice } from "@/lib/format";
 
 /**
- * „Noch nicht deins?“ am Ende der Produktseite: die zwei anderen Sorten groß nebeneinander, ohne
- * Trennlinien. Hinter jeder Flasche eine runde Fläche in ihrer Etikettfarbe. Die Flaschen schweben
+ * „Noch nicht deins?“ am Ende der Produktseite: Überschrift zentriert, darunter die zwei anderen
+ * Sorten groß nebeneinander, ohne Trennlinien. Hinter jeder Flasche eine runde Fläche in ihrer Etikettfarbe. Die Flaschen schweben
  * und neigen sich beim Scrollen gegeneinander (FloatingBottle). Mit Maus hebt sich die Flasche,
- * die Fläche wächst leicht, der Cursor nimmt die Sortenfarbe an. Klick: neue Sorte beginnt oben.
+ * die Fläche wächst leicht, der Cursor nimmt die Sortenfarbe an.
  * Reduced Motion: alles steht, Hover ohne Bewegung.
  */
 export function OtherFlavors({ flavor }: { flavor: Flavor }) {
   const others = flavors.filter((other) => other.slug !== flavor.slug);
-  const lenis = useLenis();
-
-  // Neue Sorte beginnt oben: vor dem Seitenwechsel sofort nach oben springen (Lenis hält sonst
-  // die alte Position, weil die Route gleich bleibt)
-  const toTop = () => {
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-    else window.scrollTo(0, 0);
-  };
-
   return (
-    <Section flush className="pb-section" data-other-flavors>
+    <Section flush className="pt-section pb-section" data-other-flavors>
       <Reveal className="flex flex-col gap-stack">
-        <div className="flex flex-col gap-4">
+        {/* Zentriert über den Flaschen: setzt sich vom linksbündigen Satz zum Foto davor ab */}
+        <div className="flex flex-col items-center gap-4 text-center">
           <Heading level={2} data-reveal>
             <Lines lines={product.others.heading} />
           </Heading>
@@ -50,7 +41,6 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                 href={`/shop/${other.slug}`}
                 onPointerEnter={() => setCursorColor(other.colorToken)}
                 onPointerLeave={() => setCursorColor(flavor.colorToken)}
-                onClick={toTop}
                 className="group flex flex-col items-center gap-6 text-center"
                 style={{ "--other": `var(${other.colorToken})` } as CSSProperties}
               >
