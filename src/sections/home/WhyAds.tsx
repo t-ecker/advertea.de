@@ -33,8 +33,9 @@ export function WhyAds() {
   const bracket = useRef<HTMLDivElement>(null);
 
   // Desktop: Der Inhalt steht --why-stick früher fest und ragt dadurch in den Hero. Er blendet
-  // deshalb erst ein, während die Flasche anfliegt (unsichtbar = nicht klickbar). Linie und
-  // Klammer blenden mit ein, damit sie nicht schon an der drehenden Flasche hängen
+  // deshalb erst ein, während die Flasche anfliegt (unsichtbar = nicht klickbar), und am Ende der
+  // Sektion genauso wieder aus. Linie und Klammer blenden mit, damit sie nicht an der drehenden
+  // Flasche hängen
   useEffect(() => {
     const trigger = section.current;
     const block = content.current;
@@ -42,16 +43,32 @@ export function WhyAds() {
     if (!trigger || !block || !lines) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 48rem) and (prefers-reduced-motion: no-preference)", () => {
+      const targets = [block, lines];
+      const stick = readNumberToken("--why-stick", 0);
+      // Ein- und Ausblenden über dieselbe Scroll-Strecke (Anteil der Fensterhöhe)
+      const fade = 50 - stick;
       gsap.fromTo(
-        [block, lines],
+        targets,
         { autoAlpha: 0 },
         {
           autoAlpha: 1,
           ease: "none",
+          scrollTrigger: { trigger, start: "top 50%", end: `top ${stick}%`, scrub: true },
+        },
+      );
+      // Spiegelbildlich am Ende: Kurz bevor die Sektion losgelassen wird, blenden Text, Diagramm,
+      // Linie und Klammer wieder aus, bevor die Flasche zur nächsten Sektion dreht
+      gsap.fromTo(
+        targets,
+        { autoAlpha: 1 },
+        {
+          autoAlpha: 0,
+          ease: "none",
+          immediateRender: false,
           scrollTrigger: {
             trigger,
-            start: "top 50%",
-            end: `top ${readNumberToken("--why-stick", 0)}%`,
+            start: `bottom ${100 + fade}%`,
+            end: "bottom bottom",
             scrub: true,
           },
         },
