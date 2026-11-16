@@ -436,6 +436,15 @@
   --bottle-hero-height: min(58svh, 30rem);
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
+  /* Warenkorb: Flaschen eines Pakets überlappen so weit */
+  --bundle-row-overlap: 1.25rem;
+  /* Shop, Kombi-Pakete: Breite eines Pakets in der Reihe, Flaschenhöhe, Überlappung, kleinere
+     Flaschen außen, große Flaschenzahl hinter der Gruppe */
+  --bundle-card-width: clamp(16rem, 72vw, 24rem);
+  --bundle-bottle-height: clamp(9rem, 7rem + 6vw, 13rem);
+  --bundle-overlap: calc(var(--bundle-bottle-height) * 0.12);
+  --bundle-side-scale: 0.86;
+  --bundle-count-size: clamp(7rem, 5rem + 8vw, 12rem);
   /* Mobil: Flasche neben Text (Werbekunden, Warum Werbung) kleiner als auf der Produktseite */
   --bottle-aside-scale: 0.72;
   /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */

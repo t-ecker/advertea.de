@@ -13,7 +13,8 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
 import { pricing } from "@/content/pricing";
-import { MAX_QUANTITY, cart } from "@/content/shop";
+import { cart } from "@/content/shop";
+import { cn } from "@/lib/cn";
 import { useCart, useCartReady } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { readSprings } from "@/lib/springs";
@@ -71,9 +72,9 @@ export function CartView() {
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
           <ul className="flex flex-col border-b border-border md:col-span-7">
             <AnimatePresence mode="popLayout">
-              {lines.map(({ flavor, quantity, total: lineTotal }, i) => (
+              {lines.map((line, i) => (
                 <motion.li
-                  key={flavor.slug}
+                  key={line.key}
                   layout
                   initial={{ opacity: 0, y: motionValues.y }}
                   animate={{
@@ -90,44 +91,53 @@ export function CartView() {
                   className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
                 >
                   <Link
-                    href={`/shop/${flavor.slug}`}
+                    href={line.href}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="row-span-2"
+                    className="row-span-2 flex"
                   >
-                    <BottleStill
-                      kind="front"
-                      slug={flavor.slug}
-                      alt=""
-                      sizes="16rem"
-                      className="h-[calc(var(--bottle-row-height)*1.4)]"
-                    />
+                    {/* Paket: bis zu drei Flaschen leicht überlappend */}
+                    {[...new Set(line.slugs)].map((slug, j) => (
+                      <BottleStill
+                        key={slug}
+                        kind="front"
+                        slug={slug}
+                        alt=""
+                        sizes="16rem"
+                        className={cn(
+                          "h-[calc(var(--bottle-row-height)*1.4)]",
+                          j > 0 && "-ml-(--bundle-row-overlap)",
+                        )}
+                      />
+                    ))}
                   </Link>
                   <div className="flex min-w-0 flex-col gap-1">
                     <Link
-                      href={`/shop/${flavor.slug}`}
+                      href={line.href}
                       className="text-h3 font-medium underline-offset-6 hover:underline"
                     >
-                      {flavor.name}
+                      {line.name}
                     </Link>
                     <p className="text-small text-text-muted">
-                      {lineCopy.each(formatPrice(flavor.price))}
+                      {line.kind === "bundle"
+                        ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
+                        : lineCopy.each(formatPrice(line.unitPrice))}
                     </p>
                   </div>
                   <p className="text-right text-body font-bold tabular-nums">
-                    {formatPrice(lineTotal)}
+                    {formatPrice(line.total)}
                   </p>
                   <QuantityStepper
-                    value={quantity}
-                    onChange={(value) => setQuantity(flavor.slug, value)}
-                    max={MAX_QUANTITY}
-                    labels={lineCopy.quantity(flavor.name)}
+                    value={line.quantity}
+                    onChange={(value) => setQuantity(line.key, value)}
+                    max={line.max}
+                    labels={lineCopy.quantity(line.name, line.kind === "bundle")}
                     className="justify-self-start"
                   />
                   <button
                     type="button"
-                    onClick={() => remove(flavor.slug)}
-                    aria-label={lineCopy.remove(flavor.name)}
+                    onClick={() => remove(line.key)}
+                    aria-label={lineCopy.remove(line.name)}
                     className="inline-flex min-h-11 items-center justify-self-end text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
                   >
                     {lineCopy.removeShort}

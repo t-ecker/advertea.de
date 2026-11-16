@@ -8,6 +8,8 @@ import { formatPrice } from "@/lib/format";
 
 /** Größte Menge pro Sorte im Warenkorb (Demo) */
 export const MAX_QUANTITY = 24;
+/** Höchstens so viele gleiche Pakete im Warenkorb */
+export const MAX_BUNDLES = 10;
 
 export const shop = {
   header: {
@@ -24,6 +26,27 @@ export const shop = {
     details: "Zur Sorte",
     detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
+  },
+  // Kombi-Pakete unter den Einzelflaschen (Pakete und Preise: bundles.ts)
+  bundles: {
+    id: "pakete",
+    heading: ["Im Paket", "günstiger"],
+    lead: "Mehr Flaschen, kleinerer Preis. Den Rabatt geben wir von unserer Marge, die Werbung auf der Flasche bleibt dieselbe",
+    prev: "Vorheriges Paket",
+    next: "Nächstes Paket",
+    contents: (items: readonly { name: string; quantity: number }[]) => {
+      const first = items[0]?.quantity;
+      return items.length > 1 && items.every((item) => item.quantity === first)
+        ? `Je ${first} × alle drei Sorten`
+        : items.map((item) => `${item.quantity} × ${item.name}`).join(", ");
+    },
+    regular: (price: string) => `statt ${price}`,
+    saving: (price: string) => `Du sparst ${price}`,
+    perBottle: (price: string) => `${price} pro Flasche`,
+    deposit: (price: string) => `zzgl. ${price} Pfand`,
+    add: "In den Warenkorb",
+    added: "Im Warenkorb",
+    addLabel: (name: string) => `${name} in den Warenkorb`,
   },
   stores: {
     id: "laeden",
@@ -120,14 +143,15 @@ export const cart = {
     cta: { label: "Zum Shop", href: "/shop" },
   },
   line: {
-    quantity: (name: string) => ({
+    quantity: (name: string, bundle = false) => ({
       group: `Menge ${name}`,
-      less: "Eine Flasche weniger",
-      more: "Eine Flasche mehr",
+      less: bundle ? "Ein Paket weniger" : "Eine Flasche weniger",
+      more: bundle ? "Ein Paket mehr" : "Eine Flasche mehr",
     }),
     remove: (name: string) => `${name} entfernen`,
     removeShort: "Entfernen",
     each: (price: string) => `${price} pro Flasche`,
+    eachBundle: (price: string, bottles: number) => `${price} pro Paket, ${bottles} Flaschen`,
   },
   summary: {
     heading: "Summe",

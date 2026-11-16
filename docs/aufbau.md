@@ -86,6 +86,7 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 ## Shop (`/shop`)
 
 - Übersicht aller Geschmacksrichtungen. Jede Sorte führt zur Produktseite.
+- **Kombi-Pakete** unter den Sorten: horizontale Reihe mit Pfeilen (Probierpaket, Sixpack, 12er-Kisten, 24er-Kasten), günstiger als einzeln. Ein Paket ist ein eigener Posten im Warenkorb (`src/content/bundles.ts`).
 - Pro Sorte: Standbild der Flasche, Name, Preis, Schnell-„In den Warenkorb“.
 - **Partner-Store-Finder:** Bereich „Auch im Laden“ mit Liste der Verkaufsstellen (Name, Stadt, Adresse) und Suche nach Stadt oder PLZ. Daten in `src/content/stores.ts`. Karte optional.
 

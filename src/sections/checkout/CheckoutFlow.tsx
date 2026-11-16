@@ -302,15 +302,15 @@ export function CheckoutFlow() {
               {summary.heading}
             </Heading>
             <ul className="flex flex-col">
-              {lines.map(({ flavor, quantity, total: lineTotal }) => (
+              {lines.map((line) => (
                 <li
-                  key={flavor.slug}
+                  key={line.key}
                   className="flex items-baseline justify-between gap-4 border-t border-border py-3"
                 >
                   <span className="text-body">
-                    <span className="font-bold tabular-nums">{quantity} ×</span> {flavor.name}
+                    <span className="font-bold tabular-nums">{line.quantity} ×</span> {line.name}
                   </span>
-                  <span className="text-body tabular-nums">{formatPrice(lineTotal)}</span>
+                  <span className="text-body tabular-nums">{formatPrice(line.total)}</span>
                 </li>
               ))}
               <li className="flex items-baseline justify-between gap-4 border-t border-text py-4">

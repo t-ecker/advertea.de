@@ -1,23 +1,67 @@
 "use client";
 
-import { flavors, type Flavor } from "@/content/flavors";
+import { bundleKey, bundles, bottlesIn } from "@/content/bundles";
+import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
+import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
 import { useCart } from "./cart";
 
-export type CartLine = { flavor: Flavor; quantity: number; total: number };
+/** Eine Zeile im Warenkorb: eine Sorte (Flaschen) oder ein Kombi-Paket */
+export type CartLine = {
+  key: string;
+  kind: "flavor" | "bundle";
+  name: string;
+  href: string;
+  /** Sorten für das Bild (eine Sorte oder die Sorten im Paket) */
+  slugs: readonly string[];
+  quantity: number;
+  max: number;
+  unitPrice: number;
+  /** Flaschen pro Stück (1 bei einer Sorte) */
+  bottlesEach: number;
+  total: number;
+};
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
-/** Zeilen und Summen des Warenkorbs, in der Reihenfolge der Sorten. */
+/** Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. */
 export function useCartLines() {
   const items = useCart((state) => state.items);
-  const lines: CartLine[] = flavors
-    .map((flavor) => ({ flavor, quantity: items[flavor.slug] ?? 0 }))
+
+  const flavorLines: CartLine[] = flavors.map((flavor) => ({
+    key: flavor.slug,
+    kind: "flavor",
+    name: flavor.name,
+    href: `/shop/${flavor.slug}`,
+    slugs: [flavor.slug],
+    quantity: items[flavor.slug] ?? 0,
+    max: MAX_QUANTITY,
+    unitPrice: flavor.price,
+    bottlesEach: 1,
+    total: 0,
+  }));
+  const bundleLines: CartLine[] = bundles.map((bundle) => ({
+    key: bundleKey(bundle.id),
+    kind: "bundle",
+    name: bundle.name,
+    href: "/shop#pakete",
+    slugs: bundle.contents.map((item) => item.slug),
+    quantity: items[bundleKey(bundle.id)] ?? 0,
+    max: MAX_BUNDLES,
+    unitPrice: bundle.price,
+    bottlesEach: bottlesIn(bundle),
+    total: 0,
+  }));
+
+  const lines = [...flavorLines, ...bundleLines]
     .filter((line) => line.quantity > 0)
-    .map((line) => ({ ...line, total: round(line.flavor.price * line.quantity) }));
-  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+    .map((line) => ({ ...line, total: round(line.unitPrice * line.quantity) }));
+
+  /** Flaschen insgesamt (Pfand, Ersparnis) */
+  const count = lines.reduce((sum, line) => sum + line.quantity * line.bottlesEach, 0);
   const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0));
   const deposit = round(count * pricing.deposit);
+  const withoutAds = round(count * pricing.withoutAds);
 
   return {
     lines,
@@ -25,9 +69,9 @@ export function useCartLines() {
     subtotal,
     deposit,
     total: round(subtotal + deposit),
-    /** Betrag, den die Werbung auf diesen Flaschen übernimmt */
-    saved: round(count * pricing.saving),
+    /** Ersparnis gegenüber dem Preis ohne Werbung (bei Paketen inklusive Paketrabatt) */
+    saved: round(withoutAds - subtotal),
     /** Was die Flaschen ohne Werbung kosten würden */
-    withoutAds: round(count * pricing.withoutAds),
+    withoutAds,
   };
 }
