@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
+import { CountUp } from "@/components/ui/CountUp";
+import { Parallax } from "@/components/ui/Parallax";
+import { Rule } from "@/components/ui/Rule";
 import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
@@ -35,11 +38,12 @@ function Nutrition({ flavor }: { flavor: Flavor }) {
           <div
             key={label}
             data-reveal
-            className="flex flex-col-reverse justify-end gap-2 border-t border-text pt-4"
+            className="relative flex flex-col-reverse justify-end gap-2 pt-4"
           >
+            <Rule />
             <dt className="text-small text-text-muted">{label}</dt>
             <dd className={figureClass}>
-              {value.toLocaleString("de-DE")}
+              <CountUp value={value.toLocaleString("de-DE")} />
               <span className="text-body">{unit}</span>
             </dd>
           </div>
@@ -136,11 +140,9 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
       {photo && (
         <Section flush className="pb-section">
           <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">
-            <Photo
-              image={photo}
-              sizes="(min-width: 48rem) 58vw, 100vw"
-              className="rounded-lg md:col-span-7"
-            />
+            <Parallax className="rounded-lg bg-photo-placeholder md:col-span-7">
+              <Photo image={photo} sizes="(min-width: 48rem) 58vw, 100vw" />
+            </Parallax>
             <p className="text-h2 font-bold text-balance md:col-span-5">
               {product.moments[flavor.slug]}
             </p>
@@ -165,7 +167,7 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
                     slug={other.slug}
                     alt=""
                     sizes="16rem"
-                    className="h-(--bottle-row-height) shrink-0"
+                    className="h-(--bottle-row-height) shrink-0 transition-transform duration-(--dur-base) ease-out group-hover:-rotate-[calc(var(--sub-bottle-tilt)*1deg)] motion-reduce:transition-none"
                   />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="text-h3 font-medium">{other.name}</span>

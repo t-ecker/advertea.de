@@ -97,6 +97,21 @@ export const images = {
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
     ratio: 4 / 3,
   },
+  // Shop, „Auch im Laden“
+  shopSupermarket: {
+    src: "/images/shop/supermarkt.webp",
+    alt: "Junger Mann greift im Supermarkt lachend nach einer Flasche Advertea im Kühlregal",
+    brief:
+      "Hochformat 3:4, Handy-Look. Supermarkt, Kühlregal offen, junger Mann greift nach einer Flasche Grüntee Zitrone und lacht in die Kamera.",
+    ratio: 3 / 4,
+  },
+  // Warum Werbung: der Moment, in dem der Preis zählt
+  whyAdsCheckout: {
+    alt: "Hand legt an der Supermarktkasse eine Flasche Advertea aufs Band, daneben ein Kassenbon über 0,99 €",
+    brief:
+      "Hochformat 4:5, Handy-Look mit Blitz. Supermarktkasse von oben, eine Hand legt eine Flasche Grüntee Zitrone aufs Band, daneben ein zerknitterter Kassenbon, auf dem 0,99 € lesbar ist. Ein paar Münzen in der anderen Hand.",
+    ratio: 4 / 5,
+  },
   // Werbekunden: die Rückseite im Alltag, Anzeige gut lesbar
   advertisersDesk: {
     alt: "Advertea-Flasche mit der Werbefläche nach vorn auf einem Schreibtisch neben Laptop und Notizbuch",

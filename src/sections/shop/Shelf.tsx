@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { setCursorColor } from "@/components/ui/Cursor";
+import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { CheckIcon, PlusIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -63,6 +64,7 @@ function QuickAdd({ slug, name }: { slug: string; name: string }) {
 /**
  * Regal im Shop: oben der Preis als Riesenzeile (alle Sorten kosten gleich viel), davor stehen die
  * drei Flaschen auf einer Linie. Beim Laden steigen sie nacheinander hinter der Regalkante auf.
+ * Danach schweben sie leicht versetzt und neigen sich beim Scrollen gegeneinander (FloatingBottle).
  * Mit Maus hebt sich die Flasche unter dem Zeiger, der Cursor-Kreis nimmt ihre Etikettfarbe an.
  * Darunter pro Sorte: Name, Geschmack, Preis und der schnelle Weg in den Warenkorb.
  * Reduced Motion: steht sofort.
@@ -91,14 +93,16 @@ export function Shelf() {
               className="group block px-2 motion-safe:animate-shelf motion-safe:[animation-delay:calc(var(--stagger)*var(--i)*2)]"
               style={{ "--i": i + 2 } as CSSProperties}
             >
-              <BottleStill
-                kind="flavor"
-                slug={flavor.slug}
-                alt=""
-                sizes="(min-width: 48rem) 30rem, 60vw"
-                priority
-                className="h-(--bottle-shelf-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
-              />
+              <FloatingBottle trigger="section" mirror={i % 2 === 1} phase={i / flavors.length}>
+                <BottleStill
+                  kind="flavor"
+                  slug={flavor.slug}
+                  alt=""
+                  sizes="(min-width: 48rem) 30rem, 60vw"
+                  priority
+                  className="h-(--bottle-shelf-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
+                />
+              </FloatingBottle>
             </Link>
           </li>
         ))}

@@ -4,10 +4,12 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
+import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import type { Flavor } from "@/content/flavors";
 import { product } from "@/content/shop";
 import { cn } from "@/lib/cn";
 import { readNumberToken } from "@/lib/tokens";
+import { ProductShape } from "./ProductShape";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +21,8 @@ const words = (name: string) => name.split(" ").filter((word) => word !== "&");
  * (front-<sorte>, keine Drehung). Beim Laden zieht einmal die Sortenfarbe ins Glas (flavor über
  * front). Desktop: Die Bühne klebt, während rechts Kauf-Card und Fakten scrollen; die zwei Zeilen
  * des Namens schieben sich dabei langsam auseinander (an den Scroll gekoppelt).
+ * Hinter allem liegt die flüssige Sortenform (ProductShape), die Flasche schwebt und neigt sich
+ * beim Scrollen leicht (FloatingBottle). Keine Drehung, die gehört der Startseite.
  * Reduced Motion: alles steht.
  */
 export function ProductStage({ flavor, className }: { flavor: Flavor; className?: string }) {
@@ -53,6 +57,12 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
       )}
       style={{ "--chars": longest } as CSSProperties}
     >
+      <div className="absolute top-[calc(50%+var(--spacing-page-top)/2)] left-1/2 -translate-1/2 md:top-1/2">
+        <ProductShape
+          flavor={flavor}
+          className="motion-safe:animate-unveil motion-safe:[animation-delay:var(--dur-slow)]"
+        />
+      </div>
       <p
         aria-hidden="true"
         className="absolute inset-x-0 top-[calc(50%+var(--spacing-page-top)/2)] -translate-y-1/2 font-display text-[length:calc(100cqw/(var(--chars)*var(--giant-char-width)))] leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) select-none motion-safe:animate-rise md:top-1/2"
@@ -63,15 +73,17 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
           </span>
         ))}
       </p>
-      <BottleStill
-        kind="front"
-        overlayKind={flavor.stageStill === "flavor" ? "flavor" : undefined}
-        slug={flavor.slug}
-        alt={product.bottleAlt(flavor.name)}
-        sizes="(min-width: 48rem) 48rem, 34rem"
-        priority
-        className="relative h-(--bottle-hero-height) motion-safe:animate-rise"
-      />
+      <FloatingBottle trigger="[data-product-top]" className="relative">
+        <BottleStill
+          kind="front"
+          overlayKind={flavor.stageStill === "flavor" ? "flavor" : undefined}
+          slug={flavor.slug}
+          alt={product.bottleAlt(flavor.name)}
+          sizes="(min-width: 48rem) 48rem, 34rem"
+          priority
+          className="h-(--bottle-hero-height) motion-safe:animate-rise"
+        />
+      </FloatingBottle>
     </div>
   );
 }
