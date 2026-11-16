@@ -7,7 +7,6 @@ import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon, PlusIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { figureClass } from "@/components/ui/Stat";
 import { bottlesIn, bundleKey, bundles, pricePerBottle, type Bundle } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
@@ -74,7 +73,7 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
 
   return (
     <article
-      className="group flex h-full flex-col gap-5 rounded-lg bg-surface p-5 md:p-6"
+      className="group flex h-full flex-col gap-5 rounded-lg bg-surface p-4 sm:p-5 md:p-6"
       style={{ "--sticker": stickerColorOf(bundle) } as CSSProperties}
     >
       {/* Bild: Preis pro Flasche riesig, die Flaschen stehen davor, kleine Pille mit der Anzahl */}
@@ -120,11 +119,11 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
       </div>
 
       <div className="mt-auto">
-        {/* Immer eine Zeile: Paketpreis und Literpreis (Anzahl steht in Pille und Inhalt) */}
-        <p className="flex items-baseline gap-x-3 whitespace-nowrap">
-          <span className={figureClass}>{formatPrice(bundle.price)}</span>
-          <span className="text-body text-text-muted tabular-nums">
-            {copy.meta(formatPrice(bundle.price / liters))}
+        {/* Immer eine Zeile: Paketpreis, Anzahl und Literpreis */}
+        <p className="flex items-baseline gap-x-2 whitespace-nowrap">
+          <span className="text-h3 font-bold tabular-nums">{formatPrice(bundle.price)}</span>
+          <span className="text-small text-text-muted tabular-nums">
+            {copy.forBottles(bottles)} · {copy.meta(formatPrice(bundle.price / liters))}
           </span>
         </p>
       </div>
