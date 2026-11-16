@@ -176,7 +176,7 @@ export function CheckoutFlow() {
       <PageHeader
         heading={checkout.empty.heading}
         lead={checkout.empty.lead}
-        className="min-h-[70dvh]"
+        className="min-h-(--empty-min-height)"
       >
         <Button href={checkout.empty.cta.href}>
           {checkout.empty.cta.label}

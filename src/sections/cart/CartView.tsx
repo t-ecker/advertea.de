@@ -41,7 +41,11 @@ export function CartView() {
 
   if (lines.length === 0) {
     return (
-      <PageHeader heading={cart.empty.heading} lead={cart.empty.lead} className="min-h-[70dvh]">
+      <PageHeader
+        heading={cart.empty.heading}
+        lead={cart.empty.lead}
+        className="min-h-(--empty-min-height)"
+      >
         <Button href={cart.empty.cta.href}>
           {cart.empty.cta.label}
           <ArrowIcon />

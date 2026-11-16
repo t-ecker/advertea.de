@@ -420,6 +420,8 @@
   /* Warum Werbung: Scrollstrecke der Rechnung in Bildschirmhöhen (hält an) */
   --price-story-scroll: 2.2;
 
+  /* Leerer Warenkorb / leerer Checkout: Mindesthöhe, damit der Footer nicht hochrutscht */
+  --empty-min-height: 70dvh;
   /* Formulare (Checkout, Buchung): Höhe der Felder */
   --field-height: 3.25rem;
 
