@@ -20,8 +20,8 @@ const words = (name: string) => name.split(" ").filter((word) => word !== "&");
  * Bühne der Produktseite: der Sortenname als Riesenzeile, davor die Flasche als Standbild
  * (front-<sorte>, keine Drehung). Beim Laden zieht einmal die Sortenfarbe ins Glas (flavor über
  * front). Desktop: Die Bühne klebt, während rechts Kauf-Card und Fakten scrollen; die zwei Zeilen
- * des Namens schieben sich dabei langsam auseinander (an den Scroll gekoppelt), rechts an der
- * Bühnenkante abgeschnitten, damit sie nicht in die rechte Spalte laufen.
+ * des Namens wandern dabei langsam nach links (an den Scroll gekoppelt), damit die rechte Zeile
+ * nicht in die rechte Spalte läuft.
  * Hinter allem liegt die flüssige Sortenform (ProductShape), die Flasche schwebt und neigt sich
  * beim Scrollen leicht (FloatingBottle). Keine Drehung, die gehört der Startseite.
  * Reduced Motion: alles steht.
@@ -42,8 +42,9 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
       const tl = gsap.timeline({
         scrollTrigger: { trigger, start: "top top", end: "bottom top", scrub: true },
       });
-      targets.forEach((line, i) => {
-        tl.to(line, { xPercent: i % 2 === 0 ? -drift : drift, ease: "none" }, 0);
+      targets.forEach((line) => {
+        // Beide Zeilen wandern nach links: Die rechte darf nicht in Kauf-Card und Läden laufen
+        tl.to(line, { xPercent: -drift, ease: "none" }, 0);
       });
     });
     return () => mm.revert();
@@ -64,20 +65,16 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
           className="motion-safe:animate-unveil motion-safe:[animation-delay:var(--dur-slow)]"
         />
       </div>
-      {/* Rechts an der Bühnenkante abschneiden: Die Zeilen schieben sich beim Scrollen
-          auseinander und dürfen nicht in Kauf-Card und Läden laufen. Links und oben/unten frei */}
-      <div className="pointer-events-none absolute inset-0 md:[clip-path:inset(-100%_0_-100%_-100vw)]">
-        <p
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[calc(50%+var(--spacing-page-top)/2)] -translate-y-1/2 font-display text-[length:calc(100cqw/(var(--chars)*var(--giant-char-width)))] leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) select-none motion-safe:animate-rise md:top-1/2"
-        >
-          {lines.map((line, i) => (
-            <span key={line} data-line className={cn("block", i % 2 === 1 && "text-right")}>
-              {line}
-            </span>
-          ))}
-        </p>
-      </div>
+      <p
+        aria-hidden="true"
+        className="absolute inset-x-0 top-[calc(50%+var(--spacing-page-top)/2)] -translate-y-1/2 font-display text-[length:calc(100cqw/(var(--chars)*var(--giant-char-width)))] leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) select-none motion-safe:animate-rise md:top-1/2"
+      >
+        {lines.map((line, i) => (
+          <span key={line} data-line className={cn("block", i % 2 === 1 && "text-right")}>
+            {line}
+          </span>
+        ))}
+      </p>
       <FloatingBottle trigger="[data-product-top]" className="relative">
         <BottleStill
           kind="front"
