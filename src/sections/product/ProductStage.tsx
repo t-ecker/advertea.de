@@ -66,7 +66,7 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
       </div>
       {/* Rechts an der Bühnenkante abschneiden: Die Zeilen schieben sich beim Scrollen
           auseinander und dürfen nicht in Kauf-Card und Läden laufen. Links und oben/unten frei */}
-      <div className="pointer-events-none absolute inset-0 [clip-path:inset(-100%_0_-100%_-100vw)]">
+      <div className="pointer-events-none absolute inset-0 md:[clip-path:inset(-100%_0_-100%_-100vw)]">
         <p
           aria-hidden="true"
           className="absolute inset-x-0 top-[calc(50%+var(--spacing-page-top)/2)] -translate-y-1/2 font-display text-[length:calc(100cqw/(var(--chars)*var(--giant-char-width)))] leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) select-none motion-safe:animate-rise md:top-1/2"
