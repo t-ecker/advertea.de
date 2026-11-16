@@ -62,7 +62,9 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
             {card.price.suffix}
           </span>
         </p>
-        <p className="text-small text-text-muted">{card.meta(flavor.volume)}</p>
+        <p className="text-small text-text-muted">
+          {card.meta(flavor.volume, formatPrice(flavor.price / (flavor.volume / 1000)))}
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">

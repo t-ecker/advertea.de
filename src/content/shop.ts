@@ -112,7 +112,8 @@ export const product = {
       label: (price: string, without: string) =>
         `${price} statt ${without}, die die Flasche ohne Werbung kosten würde`,
     },
-    meta: (volume: number) => `${volume} ml Mehrweg-Glas`,
+    // Füllmenge und Grundpreis pro Liter (Preisangabenverordnung), nur hier, wo man kaufen kann
+    meta: (volume: number, perLiter: string) => `${volume} ml Mehrweg-Glas · ${perLiter}/l`,
     quantity: { group: "Menge", less: "Eine Flasche weniger", more: "Eine Flasche mehr" },
     add: "In den Warenkorb",
     added: "Liegt im Warenkorb",

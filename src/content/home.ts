@@ -1,9 +1,12 @@
 // Textentwürfe für die Startseite. Ton: docs/marke.md (Käufer: locker, frech, nie belehrend).
 // Fakten nur aus docs/marke.md und dem Etikett-Entwurf (Zutaten, Nährwerte, Pfand).
+// Pfand: Betrag nur hier in der FAQ und im Warenkorb (docs/aufbau.md).
 // Das Team überarbeitet die Texte hier, nicht im JSX.
 
 import { excludedExamplesText } from "./excluded";
 import { images, videos } from "./images";
+import { pricing } from "./pricing";
+import { formatPrice } from "@/lib/format";
 
 export const home = {
   hero: {
@@ -105,8 +108,7 @@ export const home = {
       },
       {
         question: "Was mache ich mit der leeren Flasche?",
-        answer:
-          "Zurückbringen. Die Glasflasche ist Mehrweg: Gib sie im Laden beim Leergut ab, wir füllen sie neu.",
+        answer: `Zurückbringen. Die Glasflasche ist Mehrweg: Gib sie im Laden beim Leergut ab, wir füllen sie neu. Beim Kauf kommen ${formatPrice(pricing.deposit)} Pfand dazu, an der Kasse zahlst du also ${formatPrice(pricing.shelf + pricing.deposit)}. Das Pfand bekommst du beim Zurückgeben wieder, der Tee selbst kostet ${formatPrice(pricing.shelf)}.`,
       },
       {
         question: "Wie viel Koffein steckt drin?",
