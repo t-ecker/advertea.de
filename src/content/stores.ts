@@ -3,7 +3,7 @@
 
 export type Store = {
   name: string;
-  /** Art des Ladens (docs/marke.md: Supermarkt, Bio-Markt, Café) */
+  /** Art des Ladens (docs/marke.md: Supermarkt, Bio-Markt, Café; dazu Kiosk) */
   kind: string;
   city: string;
   zip: string;
@@ -29,6 +29,14 @@ export const stores: readonly Store[] = [
     city: "Heilbronn",
     zip: "74076",
     address: "Kastanienweg 12",
+    flavors: ["gruentee-zitrone", "mate-blutorange"],
+  },
+  {
+    name: "Kiosk am Neckarufer",
+    kind: "Kiosk",
+    city: "Heilbronn",
+    zip: "74076",
+    address: "Uferweg 9",
     flavors: ["gruentee-zitrone", "mate-blutorange"],
   },
   {
