@@ -13,7 +13,7 @@ import { ProductStage } from "./ProductStage";
 /**
  * Nährwerte pro Flasche: drei große Zahlen untereinander, Einheit und Bezeichnung daneben.
  * Darüber „Pro Flasche“ mit der Füllmenge. Die Zahlen zählen beim Hereinkommen hoch (CountUp),
- * ein Strich in Sortenfarbe trägt den Block. Keine Linien, keine Tabelle.
+ * Keine Linien, keine Tabelle.
  */
 function Nutrition({ flavor }: { flavor: Flavor }) {
   const { nutrition } = product;
@@ -28,7 +28,7 @@ function Nutrition({ flavor }: { flavor: Flavor }) {
     },
   ];
   return (
-    <Reveal className="flex flex-col gap-6 border-l-(length:--rule-width) border-(--flavor) pl-6">
+    <Reveal className="flex flex-col gap-6">
       <p data-reveal className="text-small font-medium text-text-muted">
         {nutrition.heading(flavor.volume)}
       </p>
