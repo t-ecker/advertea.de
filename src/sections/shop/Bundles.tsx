@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { ArrowIcon, CheckIcon, PlusIcon } from "@/components/ui/Icons";
+import { ArrowIcon, PlusIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import {
@@ -17,11 +17,10 @@ import {
   type Bundle,
 } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
-import { MAX_BUNDLES, shop } from "@/content/shop";
-import { useCart } from "@/lib/cart";
+import { shop } from "@/content/shop";
+import { useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
-import { readDurationToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const { bundles: copy } = shop;
@@ -33,45 +32,32 @@ const bottleSlugs = (bundle: Bundle) => {
   return slugs.length >= 3 ? slugs.slice(0, 3) : [first, first, first];
 };
 
+/** „In den Warenkorb“; liegt das Paket im Warenkorb, wird der Button zu „Warenkorb ansehen“ */
 function AddBundle({ bundle }: { bundle: Bundle }) {
   const key = bundleKey(bundle.id);
   const add = useCart((state) => state.add);
   const inCart = useCart((state) => state.items[key] ?? 0);
-  const [added, setAdded] = useState(false);
-  const timer = useRef<number>(0);
+  const ready = useCartReady();
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const onAdd = () => {
-    add(key);
-    setAdded(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(
-      () => setAdded(false),
-      readDurationToken("--dur-slow", 0.9) * 2000,
+  if (ready && inCart > 0) {
+    return (
+      <Button href={copy.viewCart.href} className="w-full whitespace-nowrap">
+        <span className="inline-flex items-center gap-2 motion-safe:animate-rise">
+          {copy.viewCart.label}
+          <ArrowIcon />
+        </span>
+      </Button>
     );
-  };
+  }
 
   return (
     <Button
-      onClick={onAdd}
-      disabled={inCart >= MAX_BUNDLES}
+      onClick={() => add(key)}
       aria-label={copy.addLabel(bundle.name)}
       className="w-full whitespace-nowrap"
     >
-      <span aria-live="polite" className="inline-flex items-center gap-2">
-        {added ? (
-          <>
-            <CheckIcon className="motion-safe:animate-pop" />
-            {copy.added}
-          </>
-        ) : (
-          <>
-            <PlusIcon />
-            {copy.add}
-          </>
-        )}
-      </span>
+      <PlusIcon />
+      {copy.add}
     </Button>
   );
 }
@@ -145,7 +131,8 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
  * Kombi-Pakete unter den Einzelflaschen: eine horizontale Reihe, durch die man mit den Pfeilen
  * klickt (Touch und Trackpad: auch wischen). Das Mausrad scrollt die Seite normal weiter.
  * Pakete rasten ein (scroll-snap). Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
- * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab.
+ * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab und wird
+ * danach zu „Warenkorb ansehen“.
  * Reduced Motion: Reihe springt statt zu gleiten, Hover ohne Bewegung.
  */
 export function Bundles() {

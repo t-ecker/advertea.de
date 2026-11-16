@@ -63,8 +63,9 @@ export const shop = {
     saving: (price: string) => `Du sparst ${price}`,
     perBottle: (price: string) => `${price} pro Flasche`,
     add: "In den Warenkorb",
-    added: "Im Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
+    // Liegt das Paket im Warenkorb, wird der Button dazu
+    viewCart: { label: "Warenkorb ansehen", href: "/warenkorb" },
   },
   stores: {
     id: "laeden",
@@ -106,7 +107,8 @@ export const product = {
     quantity: { group: "Menge", less: "Eine Flasche weniger", more: "Eine Flasche mehr" },
     add: "In den Warenkorb",
     added: "Liegt im Warenkorb",
-    toCart: { label: "Zum Warenkorb", href: "/warenkorb" },
+    // Nach dem Hinzufügen wird der Button dazu, bis man die Menge ändert
+    viewCart: { label: "Warenkorb ansehen", href: "/warenkorb" },
     saved: (amount: string) => `Dank der Werbung sparst du ${amount}`,
   },
   nutrition: {

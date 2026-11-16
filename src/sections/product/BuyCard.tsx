@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
@@ -12,7 +11,6 @@ import { pricing } from "@/content/pricing";
 import { MAX_QUANTITY, product } from "@/content/shop";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { readDurationToken } from "@/lib/tokens";
 import { suggestionFor, type Suggestion } from "@/lib/upsell";
 import { UpsellSheet, markUpsellSeen, upsellSeen } from "./UpsellSheet";
 
@@ -21,7 +19,8 @@ const { card } = product;
 /**
  * Kauf-Card der Produktseite (die einzige gewollte Card, CLAUDE.md): Sorte, Preis, Menge,
  * „In den Warenkorb“. Der Preis ohne Werbung steht durchgestrichen daneben; der Strich zeichnet
- * sich einmal (scale). Nach dem Hinzufügen bestätigt die Card kurz und bietet den Warenkorb an.
+ * sich einmal (scale). Nach dem Hinzufügen bestätigt die Card, und der Button wird zu „Warenkorb
+ * ansehen“, bis man die Menge ändert.
  * Gibt es ein passendes Paket, öffnet sich einmal pro Sorte und Besuch ein Sheet (UpsellSheet).
  */
 export function BuyCard({ flavor }: { flavor: Flavor }) {
@@ -31,9 +30,6 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
   const [justAdded, setJustAdded] = useState(false);
   // Paket-Vorschlag nach dem Hinzufügen (einmal pro Sorte und Besuch)
   const [offer, setOffer] = useState<Suggestion | null>(null);
-  const timer = useRef<number>(0);
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const price = formatPrice(flavor.price);
   const room = Math.max(MAX_QUANTITY - inCart, 0);
@@ -49,12 +45,6 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
       }
     }
     setJustAdded(true);
-    window.clearTimeout(timer.current);
-    // Bestätigung bleibt so lange stehen wie ein großer Übergang mal vier
-    timer.current = window.setTimeout(
-      () => setJustAdded(false),
-      readDurationToken("--dur-slow", 0.9) * 4000,
-    );
   };
 
   return (
@@ -92,14 +82,27 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
         <div className="flex flex-wrap items-center gap-3">
           <QuantityStepper
             value={Math.min(quantity, Math.max(room, 1))}
-            onChange={setQuantity}
+            onChange={(value) => {
+              setQuantity(value);
+              setJustAdded(false);
+            }}
             max={Math.max(room, 1)}
             labels={card.quantity}
           />
-          <Button onClick={onAdd} disabled={room === 0} className="flex-1 whitespace-nowrap">
-            {card.add}
-            <ArrowIcon />
-          </Button>
+          {/* Nach dem Hinzufügen wird der Button zu „Warenkorb ansehen“ (bis die Menge sich ändert) */}
+          {justAdded ? (
+            <Button href={card.viewCart.href} className="flex-1 whitespace-nowrap">
+              <span key="view" className="inline-flex items-center gap-2 motion-safe:animate-rise">
+                {card.viewCart.label}
+                <ArrowIcon />
+              </span>
+            </Button>
+          ) : (
+            <Button onClick={onAdd} disabled={room === 0} className="flex-1 whitespace-nowrap">
+              {card.add}
+              <ArrowIcon />
+            </Button>
+          )}
         </div>
 
         <div aria-live="polite" className="flex min-h-11 flex-col justify-center">
@@ -109,12 +112,6 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
                 <CheckIcon className="size-4" />
               </span>
               {card.added}
-              <Link
-                href={card.toCart.href}
-                className="underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
-              >
-                {card.toCart.label}
-              </Link>
             </p>
           ) : (
             <p className="text-small text-text-muted">
