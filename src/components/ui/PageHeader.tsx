@@ -54,7 +54,7 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   const title = (
-    <Heading level={1} size={size}>
+    <Heading level={1} size={aside ? "h1" : size}>
       <MaskedLines lines={heading} />
     </Heading>
   );
@@ -76,11 +76,14 @@ export function PageHeader({
   return (
     <Section flush className={cn("pt-page-top pb-stack", className)}>
       {aside ? (
-        // Headline über die volle Breite (auch in Display-Größe ohne Umbruch), darunter Lead und Bild
+        // Links Headline und Lead, rechts das Bild, beide oben bündig. Mobil steht das Bild darunter.
+        // Headline mit Bild höchstens h1, sonst bricht sie in acht Spalten um.
         <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
-          <div className="md:col-span-12">{title}</div>
-          <div className="md:col-span-6">{body}</div>
-          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-5 md:col-start-8">
+          <div className="flex flex-col gap-stack md:col-span-8">
+            {title}
+            {body}
+          </div>
+          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-4">
             {aside}
           </div>
         </div>
