@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ImageSlot } from "@/content/images";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
-import { readNumberToken } from "@/lib/tokens";
+import { readDurationToken, readNumberToken } from "@/lib/tokens";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Photo } from "./Photo";
 
 type PhotoSliderProps = {
@@ -14,16 +15,33 @@ type PhotoSliderProps = {
 };
 
 /**
- * Mehrere Fotos an einer Stelle, eins sichtbar. Weiter mit Klick aufs Foto, über die Punkte oder
- * per Wisch (Touch). Kein automatischer Wechsel. Überblendung nur über opacity in --dur-base.
- * Seitenverhältnis vom ersten Foto. Reduced Motion: Wechsel ohne Überblendung.
+ * Mehrere Fotos an einer Stelle, eins sichtbar. Wechselt endlos von selbst (--slider-interval),
+ * pausiert bei Maus oder Fokus darauf. Weiter auch mit Klick aufs Foto, über die Punkte oder per
+ * Wisch (Touch). Überblendung nur über opacity in --dur-base.
+ * Seitenverhältnis vom ersten Foto. Reduced Motion: kein Autoplay, Wechsel ohne Überblendung.
  */
 export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
   const labels = ui.slider;
   const [active, setActive] = useState(0);
+  // Pause, solange Maus oder Fokus auf dem Slider liegt
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
   const start = useRef<number | null>(null);
   const total = images.length;
   const go = (index: number) => setActive((index + total) % total);
+
+  // Endlos weiter im Takt von --slider-interval. Nach jedem Wechsel (auch von Hand) beginnt der
+  // Takt neu. Kein Autoplay bei Reduced Motion, im Hintergrund-Tab oder mit nur einem Foto
+  useEffect(() => {
+    if (total < 2 || paused || reduced) return;
+    const timer = window.setTimeout(
+      () => {
+        if (!document.hidden) setActive((current) => (current + 1) % total);
+      },
+      readDurationToken("--slider-interval", 5) * 1000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [active, paused, reduced, total]);
 
   const onPointerDown = (event: PointerEvent) => {
     start.current = event.clientX;
@@ -42,6 +60,10 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
       aria-roledescription="carousel"
       aria-label={labels.group}
       className={cn("relative", className)}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       <div className="overflow-hidden rounded-lg bg-photo-placeholder">
         <button
