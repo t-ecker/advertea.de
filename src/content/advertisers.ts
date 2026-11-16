@@ -221,7 +221,7 @@ export const booking = {
     },
     motif: {
       title: "Motiv",
-      text: "PNG, JPG oder WebP. Die Datei bleibt in deinem Browser und wird nirgends hochgeladen",
+      text: "Nur PNG. Die Datei bleibt in deinem Browser und wird nirgends hochgeladen",
       specHeading: "So groß ist deine Fläche",
       spec: (mm: string, width: number, height: number) =>
         `${mm} · mindestens ${width} × ${height} px`,

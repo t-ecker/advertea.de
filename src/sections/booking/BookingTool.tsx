@@ -30,7 +30,7 @@ import { checkMotif, cropToFormat, formatRatio, readSize } from "@/lib/motifChec
 const { steps, summary, stop } = booking;
 /** So viele Startmonate stehen zur Wahl */
 const START_MONTHS = 6;
-const ACCEPT = "image/png,image/jpeg,image/webp";
+const ACCEPT = "image/png";
 
 type Motif = { url: string; name: string; width: number; height: number };
 /** Zugeschnittene Fassung, gilt nur für das Format, für das sie geschnitten wurde */
@@ -134,7 +134,7 @@ export function BookingTool() {
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (!file || !file.type.startsWith("image/") || !format) return;
+    if (!file || file.type !== ACCEPT || !format) return;
     const url = URL.createObjectURL(file);
     const size = await readSize(url).catch(() => null);
     if (!size) return URL.revokeObjectURL(url);
