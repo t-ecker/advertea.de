@@ -107,7 +107,8 @@ export const images = {
   },
   // Produktseite, zweites Foto im Slider: die andere Hälfte des Satzes daneben
   productZitroneSport: {
-    alt: "Junge Frau sitzt nach dem Bouldern auf der Matte, Kreide an den Händen, und trinkt Advertea Grüntee Zitrone",
+    src: "/images/product/zitrone-bouldern.webp",
+    alt: "Junge Frau lacht nach dem Bouldern in der Kletterhalle, Kreide an den Händen, in der Hand eine offene Flasche Advertea Grüntee Zitrone",
     brief:
       "Querformat 4:3, Handy-Look. Boulderhalle am Nachmittag, junge Frau mit Kreide an den Händen sitzt auf der blauen Matte, lacht und trinkt aus einer Flasche Grüntee Zitrone.",
     ratio: 4 / 3,
