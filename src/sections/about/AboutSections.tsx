@@ -22,7 +22,7 @@ export function Vision() {
   );
 }
 
-/** Mission: Text links, großes Gruppenfoto rechts. */
+/** Mission: Text links, großes Foto (Arbeit an den Etiketten) rechts. */
 export function Mission() {
   return (
     <Section id={mission.id} className="scroll-mt-8">

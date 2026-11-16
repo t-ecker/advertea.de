@@ -6,6 +6,7 @@ import { images } from "./images";
 
 export const about = {
   header: {
+    photo: images.aboutHeadquarters,
     heading: ["Gutes Trinken", "für jeden Geldbeutel"],
     lead: "Advertea ist Bio-Cold-Brew-Tee, den sich alle leisten können. Nicht weil wir sparen, sondern weil die Werbung auf der Flasche mitzahlt",
   },
@@ -22,7 +23,7 @@ export const about = {
       "Wir finden: Das muss nicht so sein.\nHochwertige, nachhaltige Getränke sollen dort stehen, wo man sowieso einkauft, und so viel kosten wie alles andere auch. Den Unterschied zahlt die Werbung auf der Rückseite",
     ],
     link: { label: "So rechnet sich das", href: "/warum-werbung" },
-    photo: images.aboutGroup,
+    photo: images.aboutWorkbench,
   },
   values: {
     id: "werte",

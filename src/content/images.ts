@@ -33,24 +33,28 @@ export const videos = {
 } as const satisfies Record<string, VideoSlot>;
 
 export const images = {
-  // Mini-Game unter dem Footer: Gegner (zu süß oder zu teuer). Ohne Foto zeichnet das Spiel sie
+  // Mini-Game unter dem Footer: Gegner (zu süß oder zu teuer), freigestellt. Ohne Foto zeichnet das
+  // Spiel sie
   gameSoda: {
+    src: "/images/game/limo.webp",
     alt: "Limo in der PET-Flasche",
     brief:
       "Freigestellt (transparenter Hintergrund, PNG oder WebP mit Alpha), ca. 800 px hoch, frontal, Studiolicht von links. 0,5-l-PET-Flasche mit knallroter Limo und neutralem Etikett ohne Marke oder Logo.",
-    ratio: 9.5 / 25,
+    ratio: 230 / 800,
   },
   gameEnergy: {
+    src: "/images/game/energy.webp",
     alt: "Energy-Drink-Dose",
     brief:
       "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Schlanke 250-ml-Dose in Neongrün mit dunklem Blitz-Muster, ohne Marke oder Logo.",
-    ratio: 7.5 / 19,
+    ratio: 299 / 800,
   },
   gameLatte: {
+    src: "/images/game/latte.webp",
     alt: "Eis-Latte im Becher mit Sahnehaube",
     brief:
       "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Durchsichtiger Kunststoffbecher mit Eis-Latte, hoher Sahnehaube und Strohhalm, ohne Marke oder Logo, wirkt teuer.",
-    ratio: 10 / 18,
+    ratio: 379 / 800,
   },
   communityBike: {
     src: "/images/community/fahrrad-2.webp",
@@ -77,21 +81,24 @@ export const images = {
     brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
     ratio: 4 / 5,
   },
-  // ---------- Unterseiten (Nachtschicht 15.11.2026). Alle ohne `src`: Fotos fehlen noch ----------
+  // ---------- Unterseiten ----------
   // Produktseite: ein Foto pro Sorte, zeigt den Moment, für den die Sorte gemacht ist
   productZitrone: {
+    src: "/images/product/zitrone-hoersaal.webp",
     alt: "Studentin im Hörsaal, vor ihr auf dem Klapptisch eine Flasche Advertea Grüntee Zitrone",
     brief:
       "Querformat 4:3, Handy-Look. Früher Morgen im Hörsaal, Studentin mit Laptop, auf dem Klapptisch eine offene Flasche Grüntee Zitrone (gelbes Etikett), Licht durchs Fenster, leicht unscharfer Hintergrund.",
     ratio: 4 / 3,
   },
   productKamille: {
+    src: "/images/product/kamille-sofa.webp",
     alt: "Junge Frau auf dem WG-Sofa mit Decke und Buch, daneben eine Flasche Advertea Kamille & Pfirsich",
     brief:
       "Querformat 4:3, Handy-Look. Abend im WG-Zimmer, warme Lampe, junge Frau mit Decke und Buch auf dem Sofa, auf dem Fensterbrett eine Flasche Kamille & Pfirsich (pfirsichfarbenes Etikett), eine Katze darf mit drauf.",
     ratio: 4 / 3,
   },
   productMate: {
+    src: "/images/product/mate-kuechentisch.webp",
     alt: "Zwei Studierende nachts am Küchentisch mit Laptops und Karteikarten, dazwischen Flaschen Advertea Mate & Blutorange",
     brief:
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
@@ -107,6 +114,7 @@ export const images = {
   },
   // Warum Werbung: der Moment, in dem der Preis zählt
   whyAdsCheckout: {
+    src: "/images/why-ads/kasse.webp",
     alt: "Hand legt an der Supermarktkasse eine Flasche Advertea aufs Band, daneben ein Kassenbon über 0,99 €",
     brief:
       "Hochformat 4:5, Handy-Look mit Blitz. Supermarktkasse von oben, eine Hand legt eine Flasche Grüntee Zitrone aufs Band, daneben ein zerknitterter Kassenbon, auf dem 0,99 € lesbar ist. Ein paar Münzen in der anderen Hand.",
@@ -114,16 +122,26 @@ export const images = {
   },
   // Werbekunden: die Rückseite im Alltag, Anzeige gut lesbar
   advertisersDesk: {
+    src: "/images/advertisers/schreibtisch.webp",
     alt: "Advertea-Flasche mit der Werbefläche nach vorn auf einem Schreibtisch neben Laptop und Notizbuch",
     brief:
       "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
     ratio: 4 / 3,
   },
-  // Über uns: Gruppenfoto
-  aboutGroup: {
-    alt: "Das Advertea-Team sitzt zu viert an einem Tisch voller Flaschen, Etiketten-Entwürfe und Laptops",
+  // Über uns, Seitenkopf: der Firmensitz
+  aboutHeadquarters: {
+    src: "/images/about/firmensitz.webp",
+    alt: "Firmensitz von Advertea: renovierte Backstein-Lagerhalle mit Gründach, großem Schriftzug über dem Eingang, Fahrrädern und Kisten mit Flaschen im Hof",
     brief:
-      "Querformat 4:3, Handy-Look. Alle vier Teammitglieder an einem Tisch in der Hochschule, darauf Flaschen aller drei Sorten, ausgedruckte Etiketten-Entwürfe, Laptops. Jemand hält eine Flasche in die Kamera, die anderen lachen. Echtes Foto, kein KI-Bild.",
+      "Querformat 4:3, Handy-Look. Alte, modernisierte Lagerhalle aus Backstein mit Gründach und Efeu, Schriftzug ADVERTEA über dem Glaseingang, Hof mit Kies, Hochbeeten, Fahrrädern und Getränkekisten.",
+    ratio: 4 / 3,
+  },
+  // Über uns, „Warum wir das machen“: Arbeit an den Etiketten (kein Gruppenfoto)
+  aboutWorkbench: {
+    src: "/images/about/etiketten-tisch.webp",
+    alt: "Hände an einem Tisch voller Etiketten-Entwürfe mit Notizen, dazu Flaschen aller drei Sorten, Laptops und eine To-do-Liste",
+    brief:
+      "Querformat 4:3, Handy-Look von leicht oben. Projekttisch mit ausgedruckten Etiketten-Entwürfen und handschriftlichen Notizen, Flaschen aller drei Sorten, Laptops, Kaffeetassen. Nur Hände, keine Gesichter.",
     ratio: 4 / 3,
   },
 } as const satisfies Record<string, ImageSlot>;

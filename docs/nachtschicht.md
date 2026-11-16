@@ -110,6 +110,8 @@ Alle stehen mit `TODO` in `src/content/`:
 
 ## Benötigte Fotos (Slot, Format, Beschreibung)
 
+**Stand 16.11.2026:** Alle Fotos sind eingesetzt. Kein Gruppenfoto und keine Porträts vom Team: Über uns zeigt stattdessen den Firmensitz (`aboutHeadquarters`) und die Arbeit an den Etiketten (`aboutWorkbench`).
+
 Alle Slots stehen in `src/content/images.ts` (ohne `src`, die Seite zeigt den Platzhalter mit der Beschreibung). Handy-Look, echter Alltag.
 
 | Slot               | Format | Seite           | Beschreibung                                                                                                                    |
