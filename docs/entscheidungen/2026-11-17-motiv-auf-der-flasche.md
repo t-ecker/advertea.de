@@ -10,7 +10,7 @@
 - Schritt „Motiv“ zeigt die Vorgabe vor dem Hochladen (Skizze, Maße, Pixel).
 - Prüfung im Browser: Seitenverhältnis darf höchstens 3 % abweichen. Sonst kommt das Motiv nicht auf die Flasche, bis man „Mittig zuschneiden und ansehen“ wählt. Zu kleine Auflösung: nur Hinweis. Formatwechsel prüft neu, ein Zuschnitt gilt nur für sein Format.
 - Vorschau: Motiv in der vermessenen Werbefläche des Renders `ad-gruentee-zitrone` (halb = obere Anzeige, ganz = beide), per Canvas um die Flasche gebogen (asin-Verteilung, Fläche = 81 % des Durchmessers), darüber Licht- und Schattenverlauf. Immer die Zitrone-Rückseite, weil es nur dieses Render gibt.
-- Layout: Desktop Schritte links (6 Spalten), Flasche groß rechts und stehend, Zusammenfassung darunter ohne Linien. Mobil Flasche oben, nach passendem Motiv scrollt die Seite zu ihr.
+- Layout: Reihenfolge Format, Motiv, Sorten und Auflage, Zeitraum (Fläche und Motiv gehören zusammen). Desktop: Schritte und darunter die Zusammenfassung links, rechts nur die Flasche, vertikal mittig stehend (`--booking-preview-top`), begleitet alle Schritte. Mobil: Flasche im Schritt „Motiv“ unter dem Hochladen, die Seite scrollt nach einem passenden Motiv zu ihr.
 - Nichts verlässt den Browser (Object-URLs, werden freigegeben).
 
 ## Grund

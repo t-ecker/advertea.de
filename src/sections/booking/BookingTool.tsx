@@ -204,236 +204,229 @@ export function BookingTool() {
     <>
       <PageHeader heading={booking.header.heading} lead={booking.header.lead} />
       <Section flush className="pb-section">
-        {/* Desktop: Schritte links, rechts die Flasche mit dem Motiv groß und stehend, darunter die
-            Zusammenfassung. Mobil: Flasche oben, dann Schritte, dann Zusammenfassung */}
+        {/* Links die Schritte (Format, Motiv, Sorten, Zeitraum) und darunter die Zusammenfassung.
+            Rechts (ab md) die Flasche mit dem Motiv, mobil steht sie im Schritt „Motiv“ */}
         <div className="grid grid-cols-1 gap-section md:grid-cols-12 md:gap-x-gutter">
-          <div className="flex flex-col border-b border-text md:col-span-6">
-            <Step index={1} title={steps.format.title}>
-              <fieldset className="flex flex-col border-b border-border">
-                <legend className="sr-only">{steps.format.title}</legend>
-                {adFormats.map((item) => (
-                  <Choice
-                    key={item.id}
-                    type="radio"
-                    name="format"
-                    value={item.id}
-                    checked={state.format === item.id}
-                    onChange={() => state.setFormat(item.id)}
-                    title={item.title}
-                    text={item.text}
-                    aside={
-                      <span className="flex flex-col items-end">
-                        {formatPrice(item.price)}
-                        <span className="text-small font-regular text-text-muted">
-                          {steps.format.priceUnit}
+          <div className="flex flex-col md:col-span-6">
+            <div className="flex flex-col border-b border-text">
+              <Step index={1} title={steps.format.title}>
+                <fieldset className="flex flex-col border-b border-border">
+                  <legend className="sr-only">{steps.format.title}</legend>
+                  {adFormats.map((item) => (
+                    <Choice
+                      key={item.id}
+                      type="radio"
+                      name="format"
+                      value={item.id}
+                      checked={state.format === item.id}
+                      onChange={() => state.setFormat(item.id)}
+                      title={item.title}
+                      text={item.text}
+                      aside={
+                        <span className="flex flex-col items-end">
+                          {formatPrice(item.price)}
+                          <span className="text-small font-regular text-text-muted">
+                            {steps.format.priceUnit}
+                          </span>
                         </span>
-                      </span>
-                    }
-                  />
-                ))}
-              </fieldset>
-            </Step>
-
-            <Step index={2} title={steps.flavors.title}>
-              <fieldset className="flex flex-col border-b border-border">
-                <legend className="pb-3 text-small text-text-muted">
-                  {steps.flavors.flavorsLegend}
-                </legend>
-                {flavors.map((flavor) => (
-                  <Choice
-                    key={flavor.slug}
-                    type="checkbox"
-                    name="flavors"
-                    value={flavor.slug}
-                    checked={state.flavors.includes(flavor.slug)}
-                    onChange={() => state.toggleFlavor(flavor.slug)}
-                    title={flavor.name}
-                    aside={
-                      <span
-                        aria-hidden="true"
-                        className="block size-3 rounded-full"
-                        style={{ backgroundColor: `var(${flavor.colorToken})` }}
-                      />
-                    }
-                  />
-                ))}
-              </fieldset>
-              <p aria-live="polite" className="text-small font-medium empty:hidden">
-                {chosen.length === 0 ? steps.flavors.none : null}
-              </p>
-              <div className="flex flex-col gap-3">
-                <p className="text-small text-text-muted">{steps.flavors.quantityLabel}</p>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <QuantityStepper
-                    value={state.quantity}
-                    onChange={state.setQuantity}
-                    min={circulation.min}
-                    max={circulation.max}
-                    step={circulation.step}
-                    labels={steps.flavors.quantity}
-                    format={formatNumber}
-                    className="[&_output]:min-w-24"
-                  />
-                  {chosen.length > 1 && (
-                    <p className="text-small text-text-muted tabular-nums">
-                      {steps.flavors.perFlavor(
-                        formatNumber(Math.round(state.quantity / chosen.length)),
-                      )}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </Step>
-
-            <Step index={3} title={steps.period.title}>
-              <label htmlFor={startId} className="flex flex-col sm:max-w-(--buy-card-width)">
-                <span className={fieldLabelClass}>{steps.period.startLabel}</span>
-                <select
-                  id={startId}
-                  value={state.startOffset}
-                  onChange={(event) => state.setStartOffset(Number(event.target.value))}
-                  className={cn(fieldClass, "cursor-pointer")}
-                >
-                  {months.map((month) => (
-                    <option key={month.offset} value={month.offset}>
-                      {month.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <fieldset className="flex flex-col border-b border-border">
-                <legend className="pb-3 text-small text-text-muted">
-                  {steps.period.durationLegend}
-                </legend>
-                {durations.map((weeks) => (
-                  <Choice
-                    key={weeks}
-                    type="radio"
-                    name="weeks"
-                    value={String(weeks)}
-                    checked={state.weeks === weeks}
-                    onChange={() => state.setWeeks(weeks)}
-                    title={steps.period.weeks(weeks)}
-                  />
-                ))}
-              </fieldset>
-            </Step>
-
-            <Step index={4} title={steps.motif.title}>
-              {/* Vorgabe vor dem Hochladen: Skizze der Rückseite, gewählte Fläche hervorgehoben */}
-              {format && (
-                <div className="flex items-center gap-5">
-                  <span
-                    aria-hidden="true"
-                    className="relative block aspect-(--motif-sketch-ratio) w-(--motif-sketch-width) shrink-0 overflow-hidden rounded-sm border border-text"
-                  >
-                    <span
-                      className={cn(
-                        "absolute inset-x-0 top-0 origin-top bg-accent transition-[scale] duration-(--dur-base) ease-out motion-reduce:transition-none",
-                        "h-full",
-                        format.id === "half" ? "scale-y-(--motif-sketch-half)" : "scale-y-100",
-                      )}
+                      }
                     />
-                  </span>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-body font-bold">{steps.motif.specHeading}</p>
-                    <p className="text-small text-text-muted tabular-nums">
-                      {format.title}:{" "}
-                      {steps.motif.spec(format.mm, format.px.width, format.px.height)}
-                    </p>
+                  ))}
+                </fieldset>
+              </Step>
+              <Step index={2} title={steps.motif.title}>
+                {/* Vorgabe vor dem Hochladen: Skizze der Rückseite, gewählte Fläche hervorgehoben */}
+                {format && (
+                  <div className="flex items-center gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="relative block aspect-(--motif-sketch-ratio) w-(--motif-sketch-width) shrink-0 overflow-hidden rounded-sm border border-text"
+                    >
+                      <span
+                        className={cn(
+                          "absolute inset-x-0 top-0 origin-top bg-accent transition-[scale] duration-(--dur-base) ease-out motion-reduce:transition-none",
+                          "h-full",
+                          format.id === "half" ? "scale-y-(--motif-sketch-half)" : "scale-y-100",
+                        )}
+                      />
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <p className="text-body font-bold">{steps.motif.specHeading}</p>
+                      <p className="text-small text-text-muted tabular-nums">
+                        {format.title}:{" "}
+                        {steps.motif.spec(format.mm, format.px.width, format.px.height)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
-              <p className="max-w-prose text-body text-text-muted">{steps.motif.text}</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <label
-                  htmlFor={fileId}
-                  className={cn(
-                    hoverVeil,
-                    "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-pill border border-border bg-surface px-6 text-body font-medium transition-[scale] duration-(--dur-fast) ease-out select-none active:scale-(--press-scale) has-focus-visible:outline has-focus-visible:outline-(length:--focus-width) has-focus-visible:outline-offset-(--focus-offset) has-focus-visible:outline-text",
-                  )}
-                >
-                  {motif ? steps.motif.replace : steps.motif.choose}
-                  <input
-                    id={fileId}
-                    type="file"
-                    accept={ACCEPT}
-                    onChange={(event) => void onFile(event)}
-                    className="sr-only"
-                  />
-                </label>
-                {motif && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMotif(null);
-                      setCropped(null);
-                    }}
-                    className="inline-flex min-h-11 items-center text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
+                )}
+                <p className="max-w-prose text-body text-text-muted">{steps.motif.text}</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <label
+                    htmlFor={fileId}
+                    className={cn(
+                      hoverVeil,
+                      "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-pill border border-border bg-surface px-6 text-body font-medium transition-[scale] duration-(--dur-fast) ease-out select-none active:scale-(--press-scale) has-focus-visible:outline has-focus-visible:outline-(length:--focus-width) has-focus-visible:outline-offset-(--focus-offset) has-focus-visible:outline-text",
+                    )}
                   >
-                    {steps.motif.remove}
-                  </button>
-                )}
-              </div>
-              {!motif && <p className="text-small text-text-muted">{steps.motif.later}</p>}
-              {/* Ergebnis der Prüfung */}
-              <div aria-live="polite" className="flex flex-col items-start gap-4 empty:hidden">
-                {fileError && <p className="max-w-prose text-body font-medium">{fileError}</p>}
-                {check?.status === "ratio" && (
-                  <>
-                    <p className="max-w-prose text-body font-medium">
-                      {steps.motif.ratio(formatRatio(check.got), formatRatio(check.need))}
-                    </p>
-                    <Button variant="secondary" onClick={() => void onCrop()}>
-                      {steps.motif.crop}
-                    </Button>
-                  </>
-                )}
-                {check?.status === "ok" && shown && (
-                  <>
-                    <p className="inline-flex items-center gap-2 text-body font-medium tabular-nums">
-                      <CheckIcon className="size-5" />
-                      {steps.motif.ok(shown.width, shown.height)}
-                    </p>
-                    {check.small && format && (
-                      <p className="max-w-prose text-small text-text-muted tabular-nums">
-                        {steps.motif.small(
-                          shown.width,
-                          shown.height,
-                          format.px.width,
-                          format.px.height,
+                    {motif ? steps.motif.replace : steps.motif.choose}
+                    <input
+                      id={fileId}
+                      type="file"
+                      accept={ACCEPT}
+                      onChange={(event) => void onFile(event)}
+                      className="sr-only"
+                    />
+                  </label>
+                  {motif && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMotif(null);
+                        setCropped(null);
+                      }}
+                      className="inline-flex min-h-11 items-center text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
+                    >
+                      {steps.motif.remove}
+                    </button>
+                  )}
+                </div>
+                {!motif && <p className="text-small text-text-muted">{steps.motif.later}</p>}
+                {/* Ergebnis der Prüfung */}
+                <div aria-live="polite" className="flex flex-col items-start gap-4 empty:hidden">
+                  {fileError && <p className="max-w-prose text-body font-medium">{fileError}</p>}
+                  {check?.status === "ratio" && (
+                    <>
+                      <p className="max-w-prose text-body font-medium">
+                        {steps.motif.ratio(formatRatio(check.got), formatRatio(check.need))}
+                      </p>
+                      <Button variant="secondary" onClick={() => void onCrop()}>
+                        {steps.motif.crop}
+                      </Button>
+                    </>
+                  )}
+                  {check?.status === "ok" && shown && (
+                    <>
+                      <p className="inline-flex items-center gap-2 text-body font-medium tabular-nums">
+                        <CheckIcon className="size-5" />
+                        {steps.motif.ok(shown.width, shown.height)}
+                      </p>
+                      {check.small && format && (
+                        <p className="max-w-prose text-small text-text-muted tabular-nums">
+                          {steps.motif.small(
+                            shown.width,
+                            shown.height,
+                            format.px.width,
+                            format.px.height,
+                          )}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+                {/* Mobil: Vorschau direkt hier, unter dem Hochladen */}
+                <div ref={preview} className="flex flex-col items-center gap-3 md:hidden">
+                  {format && (
+                    <FloatingBottle>
+                      <MotifBottle
+                        format={format}
+                        motifUrl={shown?.url ?? null}
+                        alt={summary.previewAlt(motif?.name ?? "")}
+                        emptyLabel={`${summary.previewEmpty} · ${format.mm}`}
+                        className="h-(--booking-bottle-height)"
+                      />
+                    </FloatingBottle>
+                  )}
+                  <p className="text-center text-small text-text-muted">{summary.previewNote}</p>
+                </div>
+              </Step>
+              <Step index={3} title={steps.flavors.title}>
+                <fieldset className="flex flex-col border-b border-border">
+                  <legend className="pb-3 text-small text-text-muted">
+                    {steps.flavors.flavorsLegend}
+                  </legend>
+                  {flavors.map((flavor) => (
+                    <Choice
+                      key={flavor.slug}
+                      type="checkbox"
+                      name="flavors"
+                      value={flavor.slug}
+                      checked={state.flavors.includes(flavor.slug)}
+                      onChange={() => state.toggleFlavor(flavor.slug)}
+                      title={flavor.name}
+                      aside={
+                        <span
+                          aria-hidden="true"
+                          className="block size-3 rounded-full"
+                          style={{ backgroundColor: `var(${flavor.colorToken})` }}
+                        />
+                      }
+                    />
+                  ))}
+                </fieldset>
+                <p aria-live="polite" className="text-small font-medium empty:hidden">
+                  {chosen.length === 0 ? steps.flavors.none : null}
+                </p>
+                <div className="flex flex-col gap-3">
+                  <p className="text-small text-text-muted">{steps.flavors.quantityLabel}</p>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <QuantityStepper
+                      value={state.quantity}
+                      onChange={state.setQuantity}
+                      min={circulation.min}
+                      max={circulation.max}
+                      step={circulation.step}
+                      labels={steps.flavors.quantity}
+                      format={formatNumber}
+                      className="[&_output]:min-w-24"
+                    />
+                    {chosen.length > 1 && (
+                      <p className="text-small text-text-muted tabular-nums">
+                        {steps.flavors.perFlavor(
+                          formatNumber(Math.round(state.quantity / chosen.length)),
                         )}
                       </p>
                     )}
-                  </>
-                )}
-              </div>
-            </Step>
-          </div>
-
-          <aside
-            aria-labelledby="booking-summary"
-            className="contents md:sticky md:top-24 md:col-span-5 md:col-start-8 md:flex md:flex-col md:gap-stack md:self-start"
-          >
-            <div
-              ref={preview}
-              className="order-first flex flex-col items-center gap-3 md:order-none"
-            >
-              {format && (
-                <FloatingBottle>
-                  <MotifBottle
-                    format={format}
-                    motifUrl={shown?.url ?? null}
-                    alt={summary.previewAlt(motif?.name ?? "")}
-                    emptyLabel={`${summary.previewEmpty} · ${format.mm}`}
-                    className="h-(--booking-bottle-height)"
-                  />
-                </FloatingBottle>
-              )}
-              <p className="text-center text-small text-text-muted">{summary.previewNote}</p>
+                  </div>
+                </div>
+              </Step>
+              <Step index={4} title={steps.period.title}>
+                <label htmlFor={startId} className="flex flex-col sm:max-w-(--buy-card-width)">
+                  <span className={fieldLabelClass}>{steps.period.startLabel}</span>
+                  <select
+                    id={startId}
+                    value={state.startOffset}
+                    onChange={(event) => state.setStartOffset(Number(event.target.value))}
+                    className={cn(fieldClass, "cursor-pointer")}
+                  >
+                    {months.map((month) => (
+                      <option key={month.offset} value={month.offset}>
+                        {month.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <fieldset className="flex flex-col border-b border-border">
+                  <legend className="pb-3 text-small text-text-muted">
+                    {steps.period.durationLegend}
+                  </legend>
+                  {durations.map((weeks) => (
+                    <Choice
+                      key={weeks}
+                      type="radio"
+                      name="weeks"
+                      value={String(weeks)}
+                      checked={state.weeks === weeks}
+                      onChange={() => state.setWeeks(weeks)}
+                      title={steps.period.weeks(weeks)}
+                    />
+                  ))}
+                </fieldset>
+              </Step>
             </div>
-
-            <div className="order-last flex flex-col gap-stack md:order-none">
+            <section
+              aria-labelledby="booking-summary"
+              className="flex flex-col gap-stack pt-section"
+            >
               <Heading level={2} size="h3" id="booking-summary">
                 {summary.heading}
               </Heading>
@@ -453,7 +446,26 @@ export function BookingTool() {
                 {summary.cta}
                 <ArrowIcon />
               </Button>
-            </div>
+            </section>
+          </div>
+
+          {/* Desktop: Flasche mit dem Motiv steht rechts mittig im Bild und begleitet alle Schritte */}
+          <aside
+            aria-label={summary.previewNote}
+            className="hidden md:sticky md:top-(--booking-preview-top) md:col-span-5 md:col-start-8 md:flex md:flex-col md:items-center md:gap-3 md:self-start"
+          >
+            {format && (
+              <FloatingBottle>
+                <MotifBottle
+                  format={format}
+                  motifUrl={shown?.url ?? null}
+                  alt={summary.previewAlt(motif?.name ?? "")}
+                  emptyLabel={`${summary.previewEmpty} · ${format.mm}`}
+                  className="h-(--booking-bottle-height)"
+                />
+              </FloatingBottle>
+            )}
+            <p className="text-center text-small text-text-muted">{summary.previewNote}</p>
           </aside>
         </div>
       </Section>

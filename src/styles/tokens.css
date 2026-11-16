@@ -501,7 +501,9 @@
      ganze Fläche = beide. Am Render ad-* gemessen, TODO: echte Maße der Werbefläche */
   /* Buchungstool: Höhe der Flasche in der Vorschau, Ecken der Werbefläche, Licht und Schatten
      über dem Motiv (Rundung der Flasche: Ränder dunkler, Glanzstreifen links der Mitte) */
-  --booking-bottle-height: clamp(26rem, 18rem + 30vw, 46rem);
+  --booking-bottle-height: min(clamp(26rem, 18rem + 30vw, 46rem), 80svh);
+  /* Flasche bleibt vertikal mittig im Fenster stehen */
+  --booking-preview-top: calc((100svh - var(--booking-bottle-height)) / 2);
   --motif-radius: 3%;
   /* Skizze der Fläche im Schritt „Motiv“: ganze Fläche 60 × 115 mm, halbe Fläche oben 55 mm */
   --motif-sketch-ratio: 60 / 115;
