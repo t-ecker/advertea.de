@@ -105,6 +105,25 @@ export const images = {
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
     ratio: 4 / 3,
   },
+  // Produktseite, zweites Foto im Slider: die andere Hälfte des Satzes daneben
+  productZitroneSport: {
+    alt: "Junge Frau sitzt nach dem Bouldern auf der Matte, Kreide an den Händen, und trinkt Advertea Grüntee Zitrone",
+    brief:
+      "Querformat 4:3, Handy-Look. Boulderhalle am Nachmittag, junge Frau mit Kreide an den Händen sitzt auf der blauen Matte, lacht und trinkt aus einer Flasche Grüntee Zitrone.",
+    ratio: 4 / 3,
+  },
+  productKamilleSonntag: {
+    alt: "Junge Frau sonnt sich am Sonntagvormittag auf dem Balkon, auf dem Tisch eine Flasche Advertea Kamille & Pfirsich und ein halbes Croissant",
+    brief:
+      "Querformat 4:3, Handy-Look. Sonntagvormittag auf einem kleinen Stadtbalkon mit Kräutern, junge Frau im Klappstuhl mit geschlossenen Augen in der Sonne, auf dem Bistrotisch Kamille & Pfirsich, Croissant, Zeitung.",
+    ratio: 4 / 3,
+  },
+  productMateParty: {
+    alt: "Freunde feiern nachts in der WG die abgegebene Projektarbeit und halten Advertea Mate & Blutorange hoch",
+    brief:
+      "Querformat 4:3, Handy-Look mit Blitz. Spontane WG-Party nach der Abgabe, Lichterkette, einer springt mit erhobenen Armen, mehrere Flaschen Mate & Blutorange.",
+    ratio: 4 / 3,
+  },
   // Shop, „Auch im Laden“
   shopSupermarket: {
     src: "/images/community/spaeti.webp",

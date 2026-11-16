@@ -3,7 +3,7 @@
 // flavors.ts, priceChart.ts und dem Etikett. Pfand nennen nur Warenkorb und Checkout.
 // Das Team überarbeitet die Texte hier.
 
-import { images } from "./images";
+import { images, type ImageSlot } from "./images";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
 
@@ -92,8 +92,8 @@ export const product = {
   // Zusatz pro Sorte: wofür sie gemacht ist (Text, kein Fakt)
   moments: {
     "gruentee-zitrone": "Für die Vorlesung um acht und alles danach",
-    "kamille-pfirsich": "Für den Abend, an dem du noch schlafen willst",
-    "mate-blutorange": "Für die Lernnacht vor der Abgabe",
+    "kamille-pfirsich": "Für ruhige Abende und lange Sonntage",
+    "mate-blutorange": "Für die Lernnacht vor der Abgabe und die Party danach",
   } as Record<string, string>,
   card: {
     price: {
@@ -126,12 +126,17 @@ export const product = {
     joiner: "oder",
   },
   bottleAlt: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
-  // Ein Foto pro Sorte (Slots in images.ts)
+  // Zwei Fotos pro Sorte im Slider, je eine Hälfte des Satzes (moments)
   photos: {
-    "gruentee-zitrone": images.productZitrone,
-    "kamille-pfirsich": images.productKamille,
-    "mate-blutorange": images.productMate,
-  } as Record<string, (typeof images)[keyof typeof images]>,
+    "gruentee-zitrone": [images.productZitrone, images.productZitroneSport],
+    "kamille-pfirsich": [images.productKamille, images.productKamilleSonntag],
+    "mate-blutorange": [images.productMate, images.productMateParty],
+  } as Record<string, readonly ImageSlot[]>,
+  slider: {
+    group: "Fotos",
+    slide: (index: number, total: number) => `Foto ${index} von ${total}`,
+    next: "Nächstes Foto",
+  },
 } as const;
 
 export const cart = {

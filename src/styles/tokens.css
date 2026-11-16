@@ -456,6 +456,8 @@
   --bundle-count-mix: 60%;
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
   --dialog-width: 30rem;
+  /* Foto-Slider: Wisch ab dieser Strecke (px) */
+  --swipe-distance: 40;
   /* Produktseite: große Zahlen der Nährwerte pro Flasche */
   --text-nutrition: clamp(3rem, 2rem + 3.5vw, 5rem);
   /* Dialog erscheint: wächst von dieser Größe und steigt um --reveal-y (px) */

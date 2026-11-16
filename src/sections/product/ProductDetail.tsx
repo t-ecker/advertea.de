@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { CountUp } from "@/components/ui/CountUp";
-import { Parallax } from "@/components/ui/Parallax";
-import { Photo } from "@/components/ui/Photo";
+import { PhotoSlider } from "@/components/ui/PhotoSlider";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import type { Flavor } from "@/content/flavors";
@@ -56,7 +55,7 @@ function Nutrition({ flavor }: { flavor: Flavor }) {
  * Die Etikettfarbe der Sorte ist der Akzent der Seite (--flavor) und die Cursorfarbe (Cursor.tsx).
  */
 export function ProductDetail({ flavor }: { flavor: Flavor }) {
-  const photo = product.photos[flavor.slug];
+  const photos = product.photos[flavor.slug];
 
   return (
     <div style={{ "--flavor": `var(${flavor.colorToken})` } as CSSProperties}>
@@ -77,14 +76,17 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
         </div>
       </section>
 
-      {photo && (
+      {photos && photos.length > 0 && (
         // Abstand oben, damit die Sortenform hinter der großen Flasche frei ausläuft
         <Section flush className="pt-section pb-section">
           <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">
             {/* Foto rechts, Satz rechtsbündig direkt links daneben (mobil: Foto oben, rechtsbündig) */}
-            <Parallax className="w-(--moment-photo-width) justify-self-end rounded-lg bg-photo-placeholder md:col-span-5 md:col-start-8 md:row-start-1 md:w-auto md:justify-self-stretch">
-              <Photo image={photo} sizes="(min-width: 48rem) 40vw, 80vw" />
-            </Parallax>
+            <PhotoSlider
+              images={photos}
+              sizes="(min-width: 48rem) 40vw, 80vw"
+              labels={product.slider}
+              className="w-(--moment-photo-width) justify-self-end md:col-span-5 md:col-start-8 md:row-start-1 md:w-auto md:justify-self-stretch"
+            />
             <p className="text-h2 font-bold text-balance md:col-span-6 md:col-start-2 md:row-start-1 md:text-right">
               {product.moments[flavor.slug]}
             </p>

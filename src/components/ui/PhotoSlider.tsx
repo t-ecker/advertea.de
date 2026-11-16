@@ -1,0 +1,92 @@
+"use client";
+
+import { useRef, useState, type PointerEvent } from "react";
+import type { ImageSlot } from "@/content/images";
+import { cn } from "@/lib/cn";
+import { readNumberToken } from "@/lib/tokens";
+import { Photo } from "./Photo";
+
+type PhotoSliderProps = {
+  images: readonly ImageSlot[];
+  sizes: string;
+  labels: { group: string; slide: (index: number, total: number) => string; next: string };
+  className?: string;
+};
+
+/**
+ * Mehrere Fotos an einer Stelle, eins sichtbar. Weiter mit Klick aufs Foto, über die Punkte oder
+ * per Wisch (Touch). Kein automatischer Wechsel. Überblendung nur über opacity in --dur-base.
+ * Seitenverhältnis vom ersten Foto. Reduced Motion: Wechsel ohne Überblendung.
+ */
+export function PhotoSlider({ images, sizes, labels, className }: PhotoSliderProps) {
+  const [active, setActive] = useState(0);
+  const start = useRef<number | null>(null);
+  const total = images.length;
+  const go = (index: number) => setActive((index + total) % total);
+
+  const onPointerDown = (event: PointerEvent) => {
+    start.current = event.clientX;
+  };
+  const onPointerUp = (event: PointerEvent) => {
+    if (start.current === null) return;
+    const distance = event.clientX - start.current;
+    start.current = null;
+    if (Math.abs(distance) < readNumberToken("--swipe-distance", 40)) return;
+    go(active + (distance < 0 ? 1 : -1));
+  };
+
+  return (
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={labels.group}
+      className={cn("flex flex-col gap-4", className)}
+    >
+      <div className="overflow-hidden rounded-lg bg-photo-placeholder">
+        <button
+          type="button"
+          onClick={() => go(active + 1)}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          aria-label={labels.next}
+          className="relative block w-full cursor-pointer touch-pan-y"
+          style={{ aspectRatio: images[0]?.ratio }}
+        >
+          {images.map((image, i) => (
+            <div
+              key={image.alt}
+              aria-hidden={i !== active}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-(--dur-base) ease-out motion-reduce:transition-none",
+                i === active ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <Photo image={image} fill sizes={sizes} />
+            </div>
+          ))}
+        </button>
+      </div>
+      {total > 1 && (
+        <div className="flex justify-center gap-1">
+          {images.map((image, i) => (
+            <button
+              key={image.alt}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={labels.slide(i + 1, total)}
+              aria-current={i === active}
+              className="group grid size-11 place-items-center"
+            >
+              <span
+                className={cn(
+                  "size-2 rounded-full transition-[scale,opacity] duration-(--dur-fast) ease-out",
+                  i === active ? "scale-125 bg-text" : "bg-text opacity-30 group-hover:opacity-60",
+                )}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
