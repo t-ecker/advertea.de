@@ -444,10 +444,8 @@
   --bottle-lift: -3%;
   /* Produktseite: Foto der Sorte im Alltag, Breite mobil (ab md über das Raster) */
   --moment-photo-width: 80%;
-  /* Produktseite, „Noch nicht deins?“: runde Fläche in Sortenfarbe hinter der Flasche und wie
-     stark sie beim Hover wächst */
-  --other-disc-size: calc(var(--bottle-shelf-height) * 0.62);
-  --other-disc-hover-scale: 1.06;
+  /* Produktseite, „Noch nicht deins?“: Höhe der Flasche in den Farbfeldern */
+  --other-bottle-height: clamp(11rem, 6rem + 16vw, 24rem);
 
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;
