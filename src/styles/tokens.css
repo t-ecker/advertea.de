@@ -115,6 +115,39 @@
     }
   }
 
+  /* Seitenkopf: Jede Headline-Zeile steigt aus ihrer Maske auf (wie der Footer-Schriftzug) */
+  --animate-line: line var(--dur-line) var(--ease-out) both;
+
+  @keyframes line {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  /* Flasche auf Unterseiten: schwebt ruhig im Stand (Werte wie die Bühne der Startseite) */
+  --animate-float: float var(--dur-float) var(--ease-float) infinite alternate;
+
+  @keyframes float {
+    from {
+      transform: translateY(calc(var(--stage-float-y) * -0.5%))
+        rotate(calc(var(--stage-float-rotation) * -0.5deg));
+    }
+    to {
+      transform: translateY(calc(var(--stage-float-y) * 0.5%))
+        rotate(calc(var(--stage-float-rotation) * 0.5deg));
+    }
+  }
+
+  /* Einblenden eines Bildes im Seitenkopf: wächst leicht aus der Mitte */
+  --animate-unveil: unveil var(--dur-unveil) var(--ease-out) both;
+
+  @keyframes unveil {
+    from {
+      opacity: 0;
+      transform: scale(var(--unveil-scale));
+    }
+  }
+
   /* Strich durch den Preis ohne Werbung zeichnet sich einmal (Kauf-Card, Warenkorb) */
   --animate-strike: strike var(--dur-base) var(--ease-out) var(--dur-slow) both;
 
@@ -431,6 +464,28 @@
   --booking-motif-ratio-full: 6 / 11;
   --booking-preview-width: 13rem;
 
+  /* ---------- Unterseiten: Bewegung (design/unterseiten-motion) ---------- */
+
+  /* Seitenkopf: Zeilen steigen aus der Maske. Polster unter der Maske, damit Unterlängen nicht
+     abgeschnitten werden (wird per negativem Rand ausgeglichen) */
+  --dur-line: 1100ms;
+  --line-mask-pad: 0.14em;
+  /* Bild im Seitenkopf wächst aus dieser Größe auf 1 */
+  --dur-unveil: 1400ms;
+  --unveil-scale: 0.92;
+  /* Parallax von Fotos: Verschiebung in Prozent der Bildhöhe, nach oben und unten */
+  --parallax-shift: 9;
+  /* Flasche auf Unterseiten: Neigung (Grad) und Weg (Prozent der Höhe), an den Scroll gekoppelt.
+     Bewusst klein, die großen Drehungen gehören der Startseite */
+  --sub-bottle-tilt: 5;
+  --sub-bottle-drift: 6;
+  /* Linien (Faktenlisten, Kennzahlen) zeichnen sich von links */
+  --dur-rule: 1000ms;
+  /* Bildstreifen (Über uns, Warum Werbung): Weg beim Durchscrollen in Prozent der Streifenbreite */
+  --strip-drift: 14;
+  /* Sortenform hinter der Flasche (Produktseite): Größe relativ zur Flaschenhöhe */
+  --product-shape-scale: 1.15;
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -468,5 +523,13 @@
     --stage-float-y: 0;
     --stage-float-rotation: 0;
     --stage-motion-blur: 0;
+    --dur-line: var(--dur-reduced);
+    --dur-unveil: var(--dur-reduced);
+    --dur-rule: var(--dur-reduced);
+    --unveil-scale: 1;
+    --parallax-shift: 0;
+    --sub-bottle-tilt: 0;
+    --sub-bottle-drift: 0;
+    --strip-drift: 0;
   }
 }

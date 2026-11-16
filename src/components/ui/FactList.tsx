@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { Rule } from "./Rule";
 
 type FactListProps = {
   items: readonly { title: string; text: string }[];
@@ -18,7 +19,8 @@ export function FactList({ items, columns = 2, className }: FactListProps) {
       )}
     >
       {items.map((item) => (
-        <div key={item.title} data-reveal className="flex flex-col gap-1 border-t border-text pt-4">
+        <div key={item.title} data-reveal className="relative flex flex-col gap-1 pt-4">
+          <Rule />
           <dt className="text-body font-bold">{item.title}</dt>
           <dd className="max-w-prose text-small text-text-muted">{item.text}</dd>
         </div>

@@ -13,7 +13,7 @@ type RevealProps = ComponentPropsWithoutRef<"div">;
 /**
  * Reveal beim Reinscrollen wie auf der Startseite: von unten (y) und opacity, --ease-out, einmal,
  * gestaffelt mit --stagger. Kinder mit `data-reveal` kommen nacheinander; gibt es keine, kommt der
- * Block als Ganzes.
+ * Block als Ganzes. Linien mit `data-rule` (<Rule>) zeichnen sich dazu von links.
  * Ohne JavaScript ist alles sichtbar. Was beim Laden schon im Bild steht, bleibt stehen (kein
  * Aufblitzen nach dem Hydrieren). Reduced Motion: keine Bewegung.
  */
@@ -28,6 +28,21 @@ export function Reveal({ children, ...rest }: RevealProps) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       const marked = el.querySelectorAll("[data-reveal]");
       const targets = marked.length ? marked : el;
+      const rules = el.querySelectorAll("[data-rule]");
+      if (rules.length) {
+        gsap.fromTo(
+          rules,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: readDurationToken("--dur-rule", 1),
+            ease: easeFromToken("--ease-out"),
+            stagger: readDurationToken("--stagger", 0.06) * 2,
+            clearProps: "transform",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          },
+        );
+      }
       gsap.fromTo(
         targets,
         { y: readNumberToken("--reveal-y", 28), opacity: 0 },
