@@ -14,7 +14,8 @@ export const MAX_BUNDLES = 10;
 
 export const shop = {
   header: {
-    heading: ["Drei Sorten", "ein Preis"],
+    // Kleine Zeile über dem Riesenpreis (h1): Der Preis ist die eigentliche Überschrift
+    heading: "Drei Sorten, ein Preis",
   },
   shelf: {
     id: "sorten",

@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
 import { pages } from "@/content/pages";
 import { shop } from "@/content/shop";
 import { toMetadata } from "@/lib/metadata";
@@ -11,7 +11,12 @@ export const metadata = toMetadata(pages.shop);
 export default function ShopPage() {
   return (
     <>
-      <PageHeader heading={shop.header.heading} />
+      {/* Leise Überschrift, der Riesenpreis darunter (Shelf) trägt die Seite */}
+      <Section flush className="pt-page-top">
+        <h1 className="text-center text-lead font-medium text-text-muted motion-safe:animate-rise">
+          {shop.header.heading}
+        </h1>
+      </Section>
       <Shelf />
       <Bundles />
       <StoreFinder />
