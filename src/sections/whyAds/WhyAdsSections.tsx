@@ -47,7 +47,7 @@ export function BackSide() {
   );
 }
 
-/** Ausgeschlossene Branchen: drei große, durchgestrichene Wörter. */
+/** Ausgeschlossene Branchen: große, durchgestrichene Wörter (ganze Liste aus excluded.ts). */
 export function Excluded() {
   return (
     <Section>

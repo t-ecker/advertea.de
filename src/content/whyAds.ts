@@ -1,6 +1,7 @@
 // Textentwürfe für /warum-werbung (vertieft Sektion 2 der Startseite). Ton: Käufer, locker und
 // direkt, nie entschuldigend (docs/marke.md). Zahlen nur aus priceChart.ts über pricing.ts.
 
+import { excludedIndustries } from "./excluded";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
 
@@ -59,9 +60,9 @@ export const whyAdsPage = {
   },
   excluded: {
     heading: ["Nicht jede Marke", "darf mitzahlen"],
-    lead: "Wir prüfen, wer auf die Flasche kommt. Drei Branchen bleiben draußen, egal was sie bieten",
+    lead: "Wir prüfen, wer auf die Flasche kommt. Diese Branchen bleiben draußen, egal was sie bieten",
     // docs/marke.md → Werte → Glaubwürdige Werbung
-    items: ["Fast Fashion", "Alkohol", "Tabak"],
+    items: excludedIndustries,
     label: "Ausgeschlossen:",
   },
 } as const;

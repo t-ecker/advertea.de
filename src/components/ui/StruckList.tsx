@@ -48,17 +48,15 @@ export function StruckList({ label, items }: StruckListProps) {
   }, []);
 
   return (
-    <ul ref={root} className="flex flex-col items-start gap-2">
+    <ul ref={root} className="flex flex-wrap items-start gap-x-[0.5em] gap-y-2 text-h1">
       {items.map((item) => (
         <li key={item} data-struck-word className="relative">
           <span className="sr-only">{label} </span>
-          <span className="font-display text-(length:--text-statement) leading-(--text-statement--line-height) font-bold tracking-(--text-statement--letter-spacing) text-text-muted">
-            {item}
-          </span>
+          <span className="font-display font-bold whitespace-nowrap text-text-muted">{item}</span>
           <span
             data-struck-line
             aria-hidden="true"
-            className="absolute -inset-x-2 top-(--strike-top) h-(--strike-weight) origin-left bg-text text-(length:--text-statement)"
+            className="absolute -inset-x-2 top-(--strike-top) h-(--strike-weight) origin-left bg-text"
           />
         </li>
       ))}

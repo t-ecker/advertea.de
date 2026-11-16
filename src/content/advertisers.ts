@@ -7,6 +7,7 @@
 // docs/aufbau.md → Offene Punkte „Werbeformate, Reichweite, Preise“): Namen der Formate,
 // Preise pro Flasche, Mindestauflage, Laufzeiten, Auswertung per QR-Code.
 
+import { excludedExamples, excludedIndustries } from "./excluded";
 import { images } from "./images";
 import { pricing } from "./pricing";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -63,7 +64,10 @@ export const advertisers = {
       },
       // Aus dem Render ad-*: zwei Anzeigen im Werbeblock. TODO: bestätigen
       { value: "2", label: "Anzeigen pro Flasche, mehr Platz verkaufen wir nicht" },
-      { value: "3", label: "Branchen bleiben draußen: Fast Fashion, Alkohol, Tabak" },
+      {
+        value: String(excludedIndustries.length),
+        label: "Branchen bleiben draußen, darunter Alkohol, Tabak und Glücksspiel",
+      },
     ],
   },
   model: {
@@ -129,7 +133,7 @@ export const advertisers = {
       },
       {
         title: "Kuratiert",
-        text: "Nur geprüfte Marken. Fast Fashion, Alkohol und Tabak sind ausgeschlossen",
+        text: `Nur geprüfte Marken. ${excludedExamples} sind ausgeschlossen, dazu weitere Branchen`,
       },
       {
         title: "Kein Streuverlust",
@@ -186,8 +190,7 @@ export const advertisers = {
     items: [
       {
         question: "Wer darf auf der Flasche werben?",
-        answer:
-          "Marken, die zu unseren Werten passen. Fast Fashion, Alkohol und Tabak sind ausgeschlossen. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.",
+        answer: `Marken, die zu unseren Werten passen. Ausgeschlossen sind ${excludedIndustries.slice(0, -1).join(", ")} und ${excludedIndustries.at(-1)}. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.`,
       },
       {
         question: "Wie wird abgerechnet?",

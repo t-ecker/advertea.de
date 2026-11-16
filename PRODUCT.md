@@ -43,7 +43,7 @@ Werbung zahlt den Preisunterschied zwischen Bio und billig. Niemand muss zwische
 - Ton Käufer: locker, mit Humor, frech, nie belehrend. Keine Öko-Kitsch- oder Verzichts-Rhetorik, keine Greenwashing-Floskeln.
 - Ton Werbekunden: sachlich, knapp, selbstbewusst, Zahlen statt Buzzwords.
 - Werte: Zugänglichkeit, Nachhaltigkeit (Bio, Fairtrade, Glas, klimaneutral bis 2030), Transparenz, glaubwürdige Werbung, Chancengleichheit.
-- Ausgeschlossene Werbekunden: Fast Fashion, Alkohol, Tabak.
+- Ausgeschlossene Werbekunden: Fast Fashion, Alkohol, Tabak, E-Zigaretten, Glücksspiel, Sportwetten, fossile Energie, Waffen, Sofortkredite (Liste in `src/content/excluded.ts`).
 
 ## Evidence on Hand
 
