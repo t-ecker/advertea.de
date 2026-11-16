@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon, PlusIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { figureClass } from "@/components/ui/Stat";
 import {
   bottlesIn,
   bundleKey,
@@ -62,6 +63,13 @@ function AddBundle({ bundle }: { bundle: Bundle }) {
   );
 }
 
+/** Tönung der Bildfläche: Etikettfarbe bei einer Sorte, neutral bei gemischten Paketen */
+const tintOf = (bundle: Bundle) => {
+  const slugs = new Set(bundle.contents.map((item) => item.slug));
+  const only = slugs.size === 1 ? getFlavor([...slugs][0] ?? "") : undefined;
+  return `var(${only?.colorToken ?? "--color-bundle-neutral"})`;
+};
+
 function BundleCard({ bundle }: { bundle: Bundle }) {
   const bottles = bottlesIn(bundle);
   const slugs = bottleSlugs(bundle);
@@ -69,18 +77,22 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
     name: getFlavor(item.slug)?.name ?? item.slug,
     quantity: item.quantity,
   }));
+  const liters = (bottles * (getFlavor(slugs[0] ?? "")?.volume ?? 330)) / 1000;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface">
-      {/* Flaschengruppe vor der großen Flaschenzahl */}
-      <div className="relative flex items-end justify-center px-6 pt-10">
+    <article
+      className="group flex h-full flex-col gap-6 rounded-lg bg-surface p-5"
+      style={{ "--tint": tintOf(bundle) } as CSSProperties}
+    >
+      {/* Getönte Bildfläche: Flaschengruppe vor der großen Flaschenzahl */}
+      <div className="relative flex aspect-(--bundle-visual-ratio) items-end justify-center overflow-hidden rounded-md bg-[color-mix(in_oklch,var(--tint)_var(--bundle-tint-mix),var(--color-surface))]">
         <span
           aria-hidden="true"
-          className="absolute inset-0 grid place-items-center font-display text-(length:--bundle-count-size) leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) text-border tabular-nums select-none"
+          className="absolute inset-0 grid place-items-center font-display text-(length:--bundle-count-size) leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) text-[color-mix(in_oklch,var(--tint)_var(--bundle-count-mix),var(--color-surface))] tabular-nums select-none"
         >
           {bottles}
         </span>
-        <div className="relative flex items-end transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)">
+        <div className="relative flex items-end pb-(--bundle-bottle-inset) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)">
           {slugs.map((slug, i) => (
             <BottleStill
               key={`${slug}-${i}`}
@@ -99,30 +111,28 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-5 md:p-6">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-h3 font-bold">{bundle.name}</h3>
-          <p className="text-small text-text-muted">{bundle.note}</p>
-        </div>
-        <p className="text-body">{copy.contents(contents)}</p>
-
-        <div className="mt-auto flex flex-col gap-1">
-          <p className="flex flex-wrap items-baseline gap-x-3">
-            <span className="text-h3 font-bold tabular-nums">{formatPrice(bundle.price)}</span>
-            <span className="text-small text-text-muted tabular-nums line-through">
-              {copy.regular(formatPrice(regularPrice(bundle)))}
-            </span>
-          </p>
-          <p className="text-small font-medium tabular-nums">
-            {copy.saving(formatPrice(bundleSaving(bundle)))}
-          </p>
-          <p className="text-small text-text-muted tabular-nums">
-            {copy.perBottle(formatPrice(pricePerBottle(bundle)))}
-          </p>
-        </div>
-
-        <AddBundle bundle={bundle} />
+      <div className="flex flex-col gap-1">
+        <h3 className="text-h3 font-bold">{bundle.name}</h3>
+        <p className="text-small text-text-muted">{copy.contents(contents)}</p>
       </div>
+
+      <div className="mt-auto flex flex-col gap-3">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className={figureClass}>{formatPrice(bundle.price)}</span>
+          <span className="text-small text-text-muted tabular-nums line-through">
+            <span className="sr-only">{copy.regularLabel} </span>
+            {formatPrice(regularPrice(bundle))}
+          </span>
+          <span className="text-small font-bold tabular-nums">
+            {copy.saving(formatPrice(bundleSaving(bundle)))}
+          </span>
+        </p>
+        <p className="text-small text-text-muted tabular-nums">
+          {copy.unitPrices(formatPrice(pricePerBottle(bundle)), formatPrice(bundle.price / liters))}
+        </p>
+      </div>
+
+      <AddBundle bundle={bundle} />
     </article>
   );
 }
@@ -176,34 +186,34 @@ export function Bundles() {
   return (
     <Section id={copy.id} flush className="scroll-mt-8 pb-section">
       <Reveal className="flex flex-col gap-stack">
-        <div className="flex items-end justify-between gap-6">
-          <div className="flex flex-col gap-4">
-            <Heading level={2} data-reveal>
-              <Lines lines={copy.heading} />
-            </Heading>
-            <p data-reveal className="max-w-prose text-lead text-text-muted">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Heading level={2} data-reveal>
+            <Lines lines={copy.heading} />
+          </Heading>
+          <div className="flex flex-col items-start gap-4 md:max-w-(--container-lead) md:items-end">
+            <p data-reveal className="text-lead text-text-muted md:text-right">
               {copy.lead}
             </p>
-          </div>
-          <div data-reveal className="hidden shrink-0 gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              disabled={edges.start}
-              aria-label={copy.prev}
-              className={arrow}
-            >
-              <ArrowIcon className="size-5 rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              disabled={edges.end}
-              aria-label={copy.next}
-              className={arrow}
-            >
-              <ArrowIcon className="size-5" />
-            </button>
+            <div data-reveal className="hidden gap-2 sm:flex">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                disabled={edges.start}
+                aria-label={copy.prev}
+                className={arrow}
+              >
+                <ArrowIcon className="size-5 rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                disabled={edges.end}
+                aria-label={copy.next}
+                className={arrow}
+              >
+                <ArrowIcon className="size-5" />
+              </button>
+            </div>
           </div>
         </div>
 

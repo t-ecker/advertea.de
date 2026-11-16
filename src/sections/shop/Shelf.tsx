@@ -11,7 +11,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { flavors } from "@/content/flavors";
 import { shop } from "@/content/shop";
-import { formatPrice } from "@/lib/format";
 
 const { shelf } = shop;
 const DEFAULT_CURSOR = "--color-flavor-zitrone";
@@ -21,7 +20,7 @@ const DEFAULT_CURSOR = "--color-flavor-zitrone";
  * drei Flaschen auf einer Linie. Beim Laden steigen sie nacheinander hinter der Regalkante auf.
  * Danach schweben sie leicht versetzt und neigen sich beim Scrollen gegeneinander (FloatingBottle).
  * Mit Maus hebt sich die Flasche unter dem Zeiger, der Cursor-Kreis nimmt ihre Etikettfarbe an.
- * Darunter pro Sorte: Name, Geschmack, Preis und der Weg zur Sorte (Menge wählt man dort).
+ * Darunter pro Sorte: Name, Geschmack und der Weg zur Sorte (Menge wählt man dort).
  * Reduced Motion: steht sofort.
  */
 export function Shelf() {
@@ -71,22 +70,16 @@ export function Shelf() {
               data-reveal
               className="flex flex-col gap-4 border-b border-border py-6 md:items-center md:border-0 md:text-center"
             >
-              <div className="flex items-baseline justify-between gap-4 md:flex-col md:items-center md:gap-1">
+              {/* Preis steht groß über dem Regal, hier nur Name und Geschmack */}
+              <div className="flex flex-col gap-1 md:items-center">
                 <Link
                   href={`/shop/${flavor.slug}`}
                   className="text-h3 font-medium underline-offset-6 hover:underline"
                 >
                   {flavor.name}
                 </Link>
-                <p className="text-body font-bold tabular-nums md:order-last md:pt-2">
-                  {formatPrice(flavor.price)}
-                  <span className="pl-2 text-small font-regular text-text-muted">
-                    {shelf.perBottle(flavor.volume)}
-                  </span>
-                </p>
-                <p className="hidden text-small text-text-muted md:block">{flavor.taste}</p>
+                <p className="text-small text-text-muted">{flavor.taste}</p>
               </div>
-              <p className="text-small text-text-muted md:hidden">{flavor.taste}</p>
               <div>
                 <Button
                   href={`/shop/${flavor.slug}`}

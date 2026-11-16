@@ -27,6 +27,8 @@
   --color-flavor-kamille: #f7be94;
   --color-flavor-mate: #e4572e;
   --color-on-flavor: oklch(0.2 0.008 70);
+  /* Gemischte Pakete im Shop: neutrale Tönung statt Etikettfarbe */
+  --color-bundle-neutral: oklch(0.8 0.015 75);
 
   /* Schriften (Variablen setzt next/font in layout.tsx) */
   --font-*: initial;
@@ -444,7 +446,14 @@
   --bundle-bottle-height: clamp(9rem, 7rem + 6vw, 13rem);
   --bundle-overlap: calc(var(--bundle-bottle-height) * 0.12);
   --bundle-side-scale: 0.86;
-  --bundle-count-size: clamp(7rem, 5rem + 8vw, 12rem);
+  --bundle-count-size: clamp(8rem, 6rem + 8vw, 14rem);
+  /* Bildfläche eines Pakets: Seitenverhältnis, Tönung aus der Etikettfarbe (Anteil der Farbe auf
+     Weiß) und kräftigere Tönung für die Flaschenzahl dahinter */
+  --bundle-visual-ratio: 7 / 5;
+  /* Abstand der Flaschen zur Unterkante der Bildfläche */
+  --bundle-bottle-inset: calc(var(--bundle-bottle-height) * 0.08);
+  --bundle-tint-mix: 30%;
+  --bundle-count-mix: 60%;
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
   --dialog-width: 30rem;
   /* Produktseite: große Zahlen der Nährwerte pro Flasche */

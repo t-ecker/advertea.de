@@ -23,7 +23,6 @@ export const shop = {
     // Riesenzeile hinter dem Regal
     price: formatPrice(pricing.shelf),
     priceLabel: (price: string) => `Jede Flasche kostet ${price}`,
-    perBottle: (volume: number) => `${volume} ml`,
     details: "Zur Sorte",
     detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
@@ -50,7 +49,7 @@ export const shop = {
   bundles: {
     id: "pakete",
     heading: ["Gleich", "auf Vorrat"],
-    lead: "Mehr Flaschen, kleinerer Preis. Den Rabatt geben wir von unserer Marge, die Werbung auf der Flasche bleibt dieselbe",
+    lead: "Mehr Flaschen, kleinerer Preis",
     prev: "Vorheriges Paket",
     next: "Nächstes Paket",
     contents: (items: readonly { name: string; quantity: number }[]) => {
@@ -59,9 +58,11 @@ export const shop = {
         ? `Je ${first} × alle drei Sorten`
         : items.map((item) => `${item.quantity} × ${item.name}`).join(", ");
     },
-    regular: (price: string) => `statt ${price}`,
+    regularLabel: "Einzeln",
     saving: (price: string) => `Du sparst ${price}`,
-    perBottle: (price: string) => `${price} pro Flasche`,
+    // Preis pro Flasche und Grundpreis pro Liter. Pfand ohne Betrag (Betrag nur im Warenkorb)
+    unitPrices: (perBottle: string, perLiter: string) =>
+      `${perBottle} / Flasche · ${perLiter}/l · zzgl. Pfand`,
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
     // Liegt das Paket im Warenkorb, wird der Button dazu
