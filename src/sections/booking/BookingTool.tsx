@@ -52,8 +52,8 @@ function Step({ index, title, children }: { index: number; title: string; childr
 
 /**
  * Buchungstool als Demo (docs/aufbau.md): Format, Sorten und Auflage, Zeitraum, Motiv, daneben
- * die Zusammenfassung mit berechnetem Preis. „Kampagne anfragen“ endet mit dem Hinweis auf das
- * Hochschulprojekt.
+ * die Zusammenfassung der Auswahl ohne Gesamtpreis (den gibt es als Angebot). „Anfrage senden“
+ * endet mit dem Hinweis auf das Hochschulprojekt.
  * Die Auswahl liegt im localStorage (Zustand, lib/booking.ts). Das Motiv wird nie hochgeladen:
  * Die Datei bleibt als Object-URL im Browser und wird beim Ersetzen und Verlassen freigegeben.
  * Vorschau: flach im Seitenverhältnis der Werbefläche neben der Flasche, nicht auf das Glas
