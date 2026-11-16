@@ -4,6 +4,5 @@ export const site = {
   logo: "ADVERTEA",
   url: "https://advertea.de",
   locale: "de_DE",
-  defaultDescription:
-    "TODO: Bio-Cold-Brew-Tee unter 1 €, weil die Werbung auf der Flasche mitzahlt.",
+  defaultDescription: "Bio-Cold-Brew-Tee unter 1 €, weil die Werbung auf der Flasche mitzahlt.",
 } as const;

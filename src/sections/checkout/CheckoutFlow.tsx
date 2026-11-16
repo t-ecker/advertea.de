@@ -235,7 +235,6 @@ export function CheckoutFlow() {
                 {field("zip", { className: "col-span-1" })}
                 {field("city", { className: "col-span-1" })}
               </div>
-              <p className="max-w-prose text-small text-text-muted">{steps.address.hint}</p>
             </Step>
 
             <Step

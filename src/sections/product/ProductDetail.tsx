@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
 import { flavors, type Flavor } from "@/content/flavors";
-import { product, shop } from "@/content/shop";
+import { product } from "@/content/shop";
 import { storesForFlavor } from "@/content/stores";
 import { formatPrice } from "@/lib/format";
 import { BuyCard } from "./BuyCard";
@@ -70,14 +70,7 @@ function Stores({ flavor }: { flavor: Flavor }) {
             data-reveal
             className="flex items-baseline justify-between gap-4 border-t border-border py-3"
           >
-            <span className="text-body font-medium">
-              {store.name}
-              {store.isExample && (
-                <span className="ml-2 text-small font-regular text-text-muted">
-                  {shop.stores.exampleBadge}
-                </span>
-              )}
-            </span>
+            <span className="text-body font-medium">{store.name}</span>
             <span className="shrink-0 text-small text-text-muted">{store.city}</span>
           </li>
         ))}

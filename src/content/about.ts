@@ -50,25 +50,8 @@ export const about = {
       },
     ],
   },
-  team: {
-    id: "team",
-    heading: ["Vier Leute", "eine Flasche"],
-    lead: "Wir studieren an der Hochschule Heilbronn und haben Advertea im Fach Online Marketing entwickelt",
-    // TODO: Namen, Rollen und Fotos der vier Teammitglieder eintragen. Bis dahin sichtbare
-    // Platzhalter, keine erfundenen Namen.
-    members: [
-      { name: "Name folgt", role: "Rolle folgt", photo: images.aboutMember1 },
-      { name: "Name folgt", role: "Rolle folgt", photo: images.aboutMember2 },
-      { name: "Name folgt", role: "Rolle folgt", photo: images.aboutMember3 },
-      { name: "Name folgt", role: "Rolle folgt", photo: images.aboutMember4 },
-    ],
-  },
-  project: {
-    heading: "Ehrlich gesagt",
-    text: "Advertea und das Unternehmen GreenSip sind ein Fallbeispiel. Diese Website ist ein Semesterprojekt, den Tee gibt es noch nicht zu kaufen. Shop und Buchung sind Demos, die vor dem Abschluss enden",
-  },
   closing: {
-    heading: ["Bis dahin:", "schau dich um"],
+    heading: ["Genug gelesen", "jetzt probieren"],
     cta: { label: "Zu den Sorten", href: "/shop" },
     brands: {
       text: "Du vertrittst eine Marke?",

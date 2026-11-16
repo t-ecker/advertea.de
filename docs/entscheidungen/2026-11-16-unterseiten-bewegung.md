@@ -2,7 +2,7 @@
 
 - Datum: 2026-11-16
 - Branch: design/unterseiten-motion (auf feat/unterseiten-nacht)
-- Betrifft: alle Unterseiten, `src/components/ui/` (PageHeader, Reveal, Stat, FactList, BottleStill, neu: Parallax, Drift, CountUp, TweenNumber, Rule, FloatingBottle), `src/sections/product/ProductShape.tsx`, `src/sections/advertisers/FormatBottle.tsx`, `tokens.css`, `docs/aufbau.md`, `docs/design.md`
+- Betrifft: alle Unterseiten, `src/components/ui/` (PageHeader, Reveal, Stat, FactList, BottleStill, neu: Parallax, CountUp, TweenNumber, Rule, FloatingBottle), `src/sections/product/ProductShape.tsx`, `src/sections/advertisers/FormatBottle.tsx`, `tokens.css`, `docs/aufbau.md`, `docs/design.md`
 
 ## Entscheidung
 
@@ -16,4 +16,4 @@
 
 ## Grund
 
-Wunsch des Teams nach mehr Visuals und Animation auf den Unterseiten. Die Startseite soll trotzdem der Höhepunkt bleiben: Alles Neue ist kleiner als dort und funktioniert ohne JavaScript. Reduced Motion schaltet die Bewegung über Tokens ab (`--parallax-shift`, `--sub-bottle-*`, `--strip-drift` = 0, Dauern auf `--dur-reduced`).
+Wunsch des Teams nach mehr Visuals und Animation auf den Unterseiten. Die Startseite soll trotzdem der Höhepunkt bleiben: Alles Neue ist kleiner als dort und funktioniert ohne JavaScript. Reduced Motion schaltet die Bewegung über Tokens ab (`--parallax-shift`, `--sub-bottle-*` = 0, Dauern auf `--dur-reduced`).

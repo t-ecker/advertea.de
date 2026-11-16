@@ -92,8 +92,6 @@ export const advertisers = {
     lead: "Die Werbefläche sitzt auf der Rückseite, direkt über den Nährwerten. Dort schaut hin, wer die Flasche dreht",
     priceUnit: "pro Flasche",
     minimum: `ab ${formatNumber(circulation.min)} Flaschen`,
-    // Sichtbarer Hinweis, solange Formate und Preise nicht festgelegt sind
-    exampleNote: "Formate und Preise sind Beispielwerte für dieses Hochschulprojekt",
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
     included: {
@@ -158,7 +156,7 @@ export const advertisers = {
         { label: "Kontakte, mindestens", value: formatNumber(exampleRun) },
       ],
       total: { label: "Kampagne", value: formatPrice(exampleRun * (exampleFormat?.price ?? 0)) },
-      note: "Beispielwerte. Mindestens ein Kontakt pro Flasche: die Person, die sie kauft",
+      note: "Mindestens ein Kontakt pro Flasche: die Person, die sie kauft",
     },
     photo: images.advertisersDesk,
   },
@@ -201,11 +199,6 @@ export const advertisers = {
         answer:
           "Ja. Du lädst dein Motiv im Buchungstool hoch und siehst es sofort in der Vorschau. Wir prüfen es vor dem Druck.",
       },
-      {
-        question: "Kann ich wirklich buchen?",
-        answer:
-          "Noch nicht. Advertea ist ein Hochschulprojekt der Hochschule Heilbronn. Das Buchungstool ist eine Demo, die vor dem Abschluss endet. Es wird nichts gesendet.",
-      },
     ],
   },
   closing: {
@@ -218,7 +211,7 @@ export const advertisers = {
 export const booking = {
   header: {
     heading: ["Kampagne", "zusammenstellen"],
-    lead: "Fünf Angaben, ein Preis. Das Tool ist eine Demo: Am Ende wird nichts gesendet",
+    lead: "Fünf Angaben, ein Preis. Danach ist deine Anfrage fertig",
   },
   steps: {
     format: {
@@ -270,7 +263,7 @@ export const booking = {
     bottles: (count: string) => `${count} Flaschen`,
     period: (start: string, weeks: number) => `ab ${start}, ${weeks} Wochen`,
     total: "Kampagnenpreis",
-    totalNote: "Beispielpreis, zzgl. MwSt.",
+    totalNote: "zzgl. MwSt.",
     cta: "Kampagne anfragen",
   },
   stop: {

@@ -19,7 +19,7 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 | `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
 | `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
 | `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
-| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | t-ecker | Review    |
+| `/ueber-uns`              | Über uns / Mission | beide       | Mission, Werte                                     | fest      | t-ecker | Review    |
 | `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
 | `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
 
@@ -136,7 +136,7 @@ Bisherige Kampagnen und Partner.
 
 ## Über uns / Mission (`/ueber-uns`)
 
-Team, Mission und Werte aus Lab #1 (siehe `docs/marke.md`).
+Mission und Werte aus Lab #1 (siehe `docs/marke.md`). Keine Team-Sektion (siehe `docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md`).
 
 ## Impressum und Datenschutz
 
@@ -155,7 +155,7 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [ ] Werbeformate, Reichweite, Preise. Annahme der Nachtschicht (15.11.2026): zwei Formate (halbe / ganze Fläche), Beispielpreise aus der Preisrechnung, auf der Seite als Beispiel gekennzeichnet (`src/content/advertisers.ts`)
 - [x] Zahlen für „Warum Werbung“: Werbung übernimmt 43,1 % des Preises ohne Werbung, 0,99 € an der Kasse (`src/content/priceChart.ts`). Das Etikett im Render („1,20 € weniger“) ist ein Platzhalter und muss beim neuen Render angepasst werden
 - [ ] Ablauf des Buchungstools bestätigen; Motiv-Vorschau auf einem Flaschen-Standbild oder ganz ohne? Annahme der Nachtschicht: vorgeschlagener Ablauf, Vorschau flach im Seitenverhältnis der Werbefläche neben der Flasche
-- [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen. Annahme der Nachtschicht: fiktiv, zehn Beispiel-Läden mit Badge „Beispiel“ (`src/content/stores.ts`)
+- [x] Partner-Stores: fiktiv, aber glaubwürdig benannt und ohne Kennzeichnung auf der Seite. Der Hinweis steht nur im Impressum (`src/content/stores.ts`, `docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md`)
 - [ ] Position und Maße der Werbefläche auf der Flasche
 - [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du). Gebaut mit Du
 - [ ] Texte für alle Sektionen: Claude Code schreibt Entwürfe im Ton aus `docs/marke.md` (keine leeren Platzhalter, keine erfundenen Zahlen). Das Team überarbeitet sie später in `src/content/`.

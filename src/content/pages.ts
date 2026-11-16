@@ -38,16 +38,14 @@ export const pages = {
   cart: {
     path: "/warenkorb",
     title: "Warenkorb",
-    description:
-      "Dein Warenkorb bei Advertea. Demo eines Hochschulprojekts, er liegt nur in deinem Browser.",
+    description: "Dein Warenkorb bei Advertea: Sorten prüfen, Menge ändern, zur Kasse.",
     heading: "Warenkorb",
     intro: "TODO: Inhalt prüfen, Menge ändern",
   },
   checkout: {
     path: "/checkout",
     title: "Kasse",
-    description:
-      "Bestellablauf als Demo. Er endet vor der Zahlung, es wird nichts gesendet oder gespeichert.",
+    description: "In drei Schritten zu deinem Bio-Tee: Adresse, Versand, Zahlung.",
     heading: "Checkout",
     intro: "TODO: Bestellablauf als Demo",
   },
@@ -55,7 +53,7 @@ export const pages = {
     path: "/warum-werbung",
     title: "Warum Werbung",
     description:
-      "Warum eine Bio-Flasche bei Advertea 0,99 € kostet: Marken werben auf der Rückseite und übernehmen 43 % des Preises.",
+      "Warum eine Bio-Flasche bei Advertea 0,99 € kostet: Marken werben auf der Rückseite, dadurch ist sie 43 % günstiger.",
     heading: "Warum Werbung",
     intro: "TODO: Wie die Werbung den Preis senkt",
   },
@@ -71,7 +69,7 @@ export const pages = {
     path: "/werbekunden/buchen",
     title: "Kampagne buchen",
     description:
-      "Kampagne auf der Advertea-Flasche zusammenstellen: Format, Sorten, Auflage, Zeitraum und Motiv. Demo ohne Abschluss.",
+      "Kampagne auf der Advertea-Flasche zusammenstellen: Format, Sorten, Auflage, Zeitraum und Motiv.",
     heading: "Kampagne buchen",
     intro: "TODO: Buchungstool als Demo",
   },

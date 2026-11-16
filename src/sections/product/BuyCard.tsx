@@ -108,8 +108,6 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
           </p>
         )}
       </div>
-
-      <p className="border-t border-border pt-4 text-small text-text-muted">{card.demo}</p>
     </div>
   );
 }

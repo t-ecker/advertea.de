@@ -24,7 +24,7 @@ const normalize = (value: string) =>
 
 /**
  * „Auch im Laden“: Liste der Verkaufsstellen mit Suche nach Stadt oder PLZ (docs/aufbau.md).
- * Gefiltert wird im Browser, nichts wird gesendet. Fiktive Läden tragen sichtbar „Beispiel“.
+ * Gefiltert wird im Browser, nichts wird gesendet.
  * Beim Tippen gleiten die Treffer an ihren neuen Platz (Motion layout), neue blenden von unten
  * ein. Links unter der Suche ein Foto aus dem Supermarkt mit leichtem Parallax (ab md).
  * Reduced Motion: Liste wechselt ohne Bewegung.
@@ -41,7 +41,6 @@ export function StoreFinder() {
   const results = q
     ? stores.filter((store) => normalize(store.city).includes(q) || store.zip.startsWith(q))
     : stores;
-  const hasExamples = stores.some((store) => store.isExample);
 
   return (
     <Section id={copy.id} className="scroll-mt-8">
@@ -103,14 +102,7 @@ export function StoreFinder() {
                     }}
                     className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-border py-4"
                   >
-                    <p className="text-body font-bold">
-                      {store.name}
-                      {store.isExample && (
-                        <span className="ml-2 text-small font-regular text-text-muted">
-                          {copy.exampleBadge}
-                        </span>
-                      )}
-                    </p>
+                    <p className="text-body font-bold">{store.name}</p>
                     <p className="text-small text-text-muted">{store.kind}</p>
                     <p className="text-small text-text-muted">
                       {store.address}, {store.zip} {store.city}
@@ -147,7 +139,6 @@ export function StoreFinder() {
               </Button>
             </div>
           )}
-          {hasExamples && <p className="text-small text-text-muted">{copy.exampleNote}</p>}
         </div>
       </div>
     </Section>

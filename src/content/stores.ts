@@ -1,7 +1,5 @@
-// TODO: Echte oder fiktive Partner-Stores? (docs/aufbau.md → Offene Punkte)
-// Annahme der Nachtschicht (15.11.2026): fiktiv. Alle Einträge sind Beispiele (isExample) und
-// werden auf der Seite sichtbar als „Beispiel“ gekennzeichnet. Namen und Adressen sind
-// erkennbar erfunden, nur Stadt und PLZ sind echt, damit die Suche etwas findet.
+// Partner-Läden: erfunden. Der Hinweis darauf steht nur im Impressum (docs/aufbau.md → Offene
+// Punkte). Namen und Adressen sind ausgedacht, Stadt und PLZ echt, damit die Suche etwas findet.
 
 export type Store = {
   name: string;
@@ -12,101 +10,90 @@ export type Store = {
   address: string;
   /** Slugs aus flavors.ts */
   flavors: readonly string[];
-  isExample: boolean;
 };
 
 const all = ["gruentee-zitrone", "kamille-pfirsich", "mate-blutorange"] as const;
 
 export const stores: readonly Store[] = [
   {
-    name: "Bio-Markt Musterhof",
+    name: "Grünkern Bio-Markt",
     kind: "Bio-Markt",
     city: "Heilbronn",
     zip: "74072",
-    address: "Musterstraße 1",
+    address: "Lindenstraße 14",
     flavors: all,
-    isExample: true,
   },
   {
-    name: "Café Beispiel am Campus",
+    name: "Café Hörsaal",
     kind: "Café",
     city: "Heilbronn",
     zip: "74076",
-    address: "Musterweg 12",
+    address: "Kastanienweg 12",
     flavors: ["gruentee-zitrone", "mate-blutorange"],
-    isExample: true,
   },
   {
-    name: "Supermarkt Mustermann",
+    name: "Frischemarkt Kessler",
     kind: "Supermarkt",
     city: "Stuttgart",
     zip: "70173",
-    address: "Beispielplatz 3",
+    address: "Marktgasse 3",
     flavors: all,
-    isExample: true,
   },
   {
-    name: "Unverpackt-Laden Beispiel",
+    name: "Füllgut Unverpackt",
     kind: "Bio-Markt",
     city: "Stuttgart",
     zip: "70176",
-    address: "Musterstraße 48",
+    address: "Ahornstraße 48",
     flavors: ["gruentee-zitrone", "kamille-pfirsich"],
-    isExample: true,
   },
   {
-    name: "Späti Muster",
+    name: "Späti am Eck",
     kind: "Kiosk",
     city: "Berlin",
     zip: "10115",
-    address: "Beispielallee 7",
+    address: "Birkenallee 7",
     flavors: ["mate-blutorange", "gruentee-zitrone"],
-    isExample: true,
   },
   {
-    name: "Bio-Markt Beispielkiez",
+    name: "Kiezkorb Bio",
     kind: "Bio-Markt",
     city: "Berlin",
     zip: "10999",
-    address: "Musterufer 21",
+    address: "Uferweg 21",
     flavors: all,
-    isExample: true,
   },
   {
-    name: "Café Muster",
+    name: "Café Quadrat",
     kind: "Café",
     city: "Mannheim",
     zip: "68159",
-    address: "Beispielquadrat M1, 4",
+    address: "Lindenhofplatz 4",
     flavors: ["kamille-pfirsich", "gruentee-zitrone"],
-    isExample: true,
   },
   {
-    name: "Supermarkt Beispiel",
+    name: "Frischemarkt Lorenz",
     kind: "Supermarkt",
     city: "Karlsruhe",
     zip: "76133",
-    address: "Musterplatz 9",
+    address: "Ulmenplatz 9",
     flavors: all,
-    isExample: true,
   },
   {
-    name: "Bio-Markt Mustergarten",
+    name: "Gartenglück Bio-Markt",
     kind: "Bio-Markt",
     city: "München",
     zip: "80331",
-    address: "Beispielgasse 5",
+    address: "Holundergasse 5",
     flavors: ["gruentee-zitrone", "kamille-pfirsich"],
-    isExample: true,
   },
   {
-    name: "Café Beispiel am Hafen",
+    name: "Café Kaimauer",
     kind: "Café",
     city: "Hamburg",
     zip: "20095",
-    address: "Musterkai 2",
+    address: "Fleetweg 2",
     flavors: ["mate-blutorange", "kamille-pfirsich"],
-    isExample: true,
   },
 ];
 

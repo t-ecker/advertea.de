@@ -66,7 +66,7 @@ export function Formats() {
               ))}
             </ul>
             <p data-reveal className="text-small text-text-muted">
-              {formats.minimum}. {formats.exampleNote}
+              {formats.minimum}
             </p>
           </Reveal>
 

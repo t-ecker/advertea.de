@@ -38,10 +38,6 @@ export const shop = {
     count: (count: number) => (count === 1 ? "1 Laden" : `${count} Läden`),
     empty: "Hier gibt es uns noch nicht. Online liefern wir überallhin",
     emptyCta: { label: "Zu den Sorten", href: "#sorten" },
-    exampleBadge: "Beispiel",
-    // TODO: echte Partner-Stores eintragen, dann entfällt der Hinweis
-    exampleNote:
-      "Die Läden sind Beispiele für dieses Hochschulprojekt. Namen und Adressen sind erfunden",
     carries: "Führt",
   },
 } as const;
@@ -69,7 +65,6 @@ export const product = {
     added: "Liegt im Warenkorb",
     toCart: { label: "Zum Warenkorb", href: "/warenkorb" },
     saved: (amount: string) => `Dank der Werbung sparst du ${amount}`,
-    demo: "Demo-Shop: Dein Warenkorb bleibt in deinem Browser",
   },
   nutrition: {
     heading: "Pro Flasche",
@@ -134,8 +129,7 @@ export const cart = {
     subtotal: "Zwischensumme",
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
-    // Kein echter Versand, also auch kein erfundener Preis
-    shippingValue: "entfällt in der Demo",
+    shippingValue: "kostenlos",
     total: "Gesamt",
     saved: (amount: string) => `Dank der Werbung auf deinen Flaschen sparst du ${amount}`,
     cta: { label: "Zur Kasse", href: "/checkout" },
@@ -146,7 +140,7 @@ export const cart = {
 
 export const checkout = {
   heading: ["Fast", "geschafft"],
-  lead: "Drei kurze Schritte. Bezahlt wird am Ende nichts, das hier ist eine Demo",
+  lead: "Drei kurze Schritte bis zu deinem Tee",
   stepLabel: (index: number, total: number) => `Schritt ${index} von ${total}`,
   edit: "Ändern",
   next: "Weiter",
@@ -161,7 +155,6 @@ export const checkout = {
         zip: "PLZ",
         city: "Stadt",
       },
-      hint: "Deine Angaben bleiben auf dieser Seite. Sie werden weder gesendet noch gespeichert",
     },
     shipping: {
       title: "Wie schnell?",
@@ -177,8 +170,7 @@ export const checkout = {
           text: "Im Partner-Laden deiner Wahl, ohne Karton",
         },
       ],
-      // Kein erfundener Versandpreis
-      price: "Demo",
+      price: "kostenlos",
     },
     payment: {
       title: "Wie zahlst du?",

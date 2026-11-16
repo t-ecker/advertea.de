@@ -481,8 +481,6 @@
   --sub-bottle-drift: 6;
   /* Linien (Faktenlisten, Kennzahlen) zeichnen sich von links */
   --dur-rule: 1000ms;
-  /* Bildstreifen (Über uns, Warum Werbung): Weg beim Durchscrollen in Prozent der Streifenbreite */
-  --strip-drift: 14;
   /* Sortenform hinter der Flasche (Produktseite): Größe relativ zur Flaschenhöhe */
   --product-shape-scale: 1.15;
 
@@ -530,6 +528,5 @@
     --parallax-shift: 0;
     --sub-bottle-tilt: 0;
     --sub-bottle-drift: 0;
-    --strip-drift: 0;
   }
 }
