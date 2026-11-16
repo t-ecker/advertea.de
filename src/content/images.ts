@@ -128,7 +128,21 @@ export const images = {
       "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
     ratio: 4 / 3,
   },
-  // Über uns, Seitenkopf: der Firmensitz
+  // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
+  aboutHeader: {
+    alt: "Hand nimmt im Supermarkt eine Flasche Advertea aus dem unteren Regalfach, darüber stehen teure Bio-Getränke",
+    brief:
+      "Querformat 4:3, Handy-Look. Getränkeregal im Supermarkt, eine Hand nimmt eine Flasche Grüntee Zitrone aus dem unteren Fach. Ein Fach darüber teure Bio-Säfte und Smoothies ohne lesbare Marken, Preisschilder gut sichtbar.",
+    ratio: 4 / 3,
+  },
+  // Über uns, „Warum wir das machen“: der Moment, in dem Geld entscheidet
+  aboutMission: {
+    alt: "Studentin steht mit offenem Geldbeutel vor dem Getränkeregal und vergleicht die Preisschilder",
+    brief:
+      "Querformat 4:3, Handy-Look. Studentin im Supermarkt vor dem Getränkeregal, offener Geldbeutel mit ein paar Münzen in der Hand, schaut nachdenklich auf die Preisschilder. Leuchtstoffröhrenlicht, keine lesbaren Marken.",
+    ratio: 4 / 3,
+  },
+  // Über uns, „Aus Heilbronn“: der Firmensitz
   aboutHeadquarters: {
     src: "/images/about/firmensitz.webp",
     alt: "Firmensitz von Advertea: renovierte Backstein-Lagerhalle mit Gründach, großem Schriftzug über dem Eingang, Fahrrädern und Kisten mit Flaschen im Hof",
@@ -136,7 +150,7 @@ export const images = {
       "Querformat 4:3, Handy-Look. Alte, modernisierte Lagerhalle aus Backstein mit Gründach und Efeu, Schriftzug ADVERTEA über dem Glaseingang, Hof mit Kies, Hochbeeten, Fahrrädern und Getränkekisten.",
     ratio: 4 / 3,
   },
-  // Über uns, „Warum wir das machen“: Arbeit an den Etiketten (kein Gruppenfoto)
+  // Über uns, „Aus Heilbronn“: Arbeit an den Etiketten (kein Gruppenfoto, keine Gesichter)
   aboutWorkbench: {
     src: "/images/about/etiketten-tisch.webp",
     alt: "Hände an einem Tisch voller Etiketten-Entwürfe mit Notizen, dazu Flaschen aller drei Sorten, Laptops und eine To-do-Liste",

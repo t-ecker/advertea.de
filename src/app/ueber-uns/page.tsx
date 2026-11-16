@@ -4,7 +4,7 @@ import { Photo } from "@/components/ui/Photo";
 import { about } from "@/content/about";
 import { pages } from "@/content/pages";
 import { toMetadata } from "@/lib/metadata";
-import { Mission, Values, Vision } from "@/sections/about/AboutSections";
+import { Company, Mission, Values, Vision } from "@/sections/about/AboutSections";
 import { TryClosing } from "@/sections/shared/TryClosing";
 
 export const metadata = toMetadata(pages.about);
@@ -24,6 +24,7 @@ export default function AboutPage() {
       <Vision />
       <Mission />
       <Values />
+      <Company />
       <TryClosing />
     </>
   );

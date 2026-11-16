@@ -3,8 +3,8 @@ import { Rule } from "./Rule";
 
 type FactListProps = {
   items: readonly { title: string; text: string }[];
-  /** Spalten ab sm (Standard 2, wie Nachhaltigkeit auf der Startseite) */
-  columns?: 2 | 3;
+  /** Spalten ab sm (Standard 2, wie Nachhaltigkeit auf der Startseite; 1 für schmale Spalten) */
+  columns?: 1 | 2 | 3;
   className?: string;
 };
 
@@ -13,7 +13,8 @@ export function FactList({ items, columns = 2, className }: FactListProps) {
   return (
     <dl
       className={cn(
-        "grid grid-cols-1 gap-x-gutter gap-y-8 sm:grid-cols-2",
+        "grid grid-cols-1 gap-x-gutter gap-y-8",
+        columns !== 1 && "sm:grid-cols-2",
         columns === 3 && "lg:grid-cols-3",
         className,
       )}

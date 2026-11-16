@@ -3,10 +3,11 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
+import { stores } from "./stores";
 
 export const about = {
   header: {
-    photo: images.aboutHeadquarters,
+    photo: images.aboutHeader,
     heading: ["Gutes Trinken", "für jeden Geldbeutel"],
     lead: "Advertea ist Bio-Cold-Brew-Tee, den sich alle leisten können. Nicht weil wir sparen, sondern weil die Werbung auf der Flasche mitzahlt",
   },
@@ -23,7 +24,7 @@ export const about = {
       "Wir finden: Das muss nicht so sein.\nHochwertige, nachhaltige Getränke sollen dort stehen, wo man sowieso einkauft, und so viel kosten wie alles andere auch. Den Unterschied zahlt die Werbung auf der Rückseite",
     ],
     link: { label: "So rechnet sich das", href: "/warum-werbung" },
-    photo: images.aboutWorkbench,
+    photo: images.aboutMission,
   },
   values: {
     id: "werte",
@@ -51,5 +52,26 @@ export const about = {
         text: "Nachhaltig trinken soll nicht davon abhängen, wie viel jemand verdient",
       },
     ],
+  },
+  // Firmeninfos: Standort und Gründung. Keine Namen (docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md)
+  company: {
+    id: "heilbronn",
+    heading: ["Gemacht in", "Heilbronn"],
+    location: {
+      photo: images.aboutHeadquarters,
+      facts: [
+        { title: "Sitz", text: "Bildungscampus, 74076 Heilbronn" },
+        { title: "Gegründet", text: "Oktober 2026" },
+        { title: "Im Laden", text: `In ${stores.length} Partnerläden und im Onlineshop` },
+      ],
+    },
+    founding: {
+      heading: "Wie es angefangen hat",
+      paragraphs: [
+        "Vier Studierende, ein Tisch auf dem Bildungscampus und eine Frage aus dem Supermarkt: Warum kostet das Gute immer mehr?",
+        "Im Oktober 2026 haben wir Advertea gegründet. Seitdem tüfteln wir an Rezepten und Etiketten und suchen Marken, die auf unsere Flasche passen",
+      ],
+      photo: images.aboutWorkbench,
+    },
   },
 } as const;

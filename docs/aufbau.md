@@ -19,7 +19,7 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 | `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
 | `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
 | `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
-| `/ueber-uns`              | Über uns / Mission | beide       | Mission, Werte                                     | fest      | t-ecker | Review    |
+| `/ueber-uns`              | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
 | `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
 | `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
 

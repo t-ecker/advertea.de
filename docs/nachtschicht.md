@@ -110,7 +110,7 @@ Alle stehen mit `TODO` in `src/content/`:
 
 ## Benötigte Fotos (Slot, Format, Beschreibung)
 
-**Stand 16.11.2026:** Alle Fotos sind eingesetzt. Kein Gruppenfoto und keine Porträts vom Team: Über uns zeigt stattdessen den Firmensitz (`aboutHeadquarters`) und die Arbeit an den Etiketten (`aboutWorkbench`).
+**Stand 16.11.2026:** Alle Fotos sind eingesetzt außer `aboutHeader` und `aboutMission` (Über uns, Platzhalter). Kein Gruppenfoto und keine Porträts vom Team: Firmensitz (`aboutHeadquarters`) und Etiketten-Tisch (`aboutWorkbench`) stehen in der Sektion „Gemacht in Heilbronn“.
 
 Alle Slots stehen in `src/content/images.ts` (ohne `src`, die Seite zeigt den Platzhalter mit der Beschreibung). Handy-Look, echter Alltag.
 
