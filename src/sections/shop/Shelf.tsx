@@ -74,7 +74,7 @@ export function Shelf() {
               <div className="flex flex-col gap-1 md:items-center">
                 <Link
                   href={`/shop/${flavor.slug}`}
-                  className="text-h3 font-medium underline-offset-6 hover:underline"
+                  className="text-h3 font-bold underline-offset-6 hover:underline"
                 >
                   {flavor.name}
                 </Link>
@@ -83,7 +83,6 @@ export function Shelf() {
               <div>
                 <Button
                   href={`/shop/${flavor.slug}`}
-                  variant="secondary"
                   aria-label={shelf.detailsLabel(flavor.name)}
                   className="group whitespace-nowrap"
                 >
@@ -94,6 +93,18 @@ export function Shelf() {
             </li>
           ))}
         </ul>
+        <p
+          data-reveal
+          className="mx-auto max-w-lead pt-stack text-center text-lead text-text-muted"
+        >
+          {shelf.why.text}{" "}
+          <Link
+            href={shelf.why.link.href}
+            className="font-bold text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
+          >
+            {shelf.why.link.label}
+          </Link>
+        </p>
       </Reveal>
     </Section>
   );

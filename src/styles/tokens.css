@@ -27,8 +27,6 @@
   --color-flavor-kamille: #f7be94;
   --color-flavor-mate: #e4572e;
   --color-on-flavor: oklch(0.2 0.008 70);
-  /* Gemischte Pakete im Shop: neutrale Tönung statt Etikettfarbe */
-  --color-bundle-neutral: oklch(0.8 0.015 75);
 
   /* Schriften (Variablen setzt next/font in layout.tsx) */
   --font-*: initial;
@@ -446,14 +444,13 @@
   --bundle-bottle-height: clamp(9rem, 7rem + 6vw, 13rem);
   --bundle-overlap: calc(var(--bundle-bottle-height) * 0.12);
   --bundle-side-scale: 0.86;
-  --bundle-count-size: clamp(8rem, 6rem + 8vw, 14rem);
-  /* Bildfläche eines Pakets: Seitenverhältnis, Tönung aus der Etikettfarbe (Anteil der Farbe auf
-     Weiß) und kräftigere Tönung für die Flaschenzahl dahinter */
-  --bundle-visual-ratio: 7 / 5;
-  /* Abstand der Flaschen zur Unterkante der Bildfläche */
-  --bundle-bottle-inset: calc(var(--bundle-bottle-height) * 0.08);
-  --bundle-tint-mix: 30%;
-  --bundle-count-mix: 60%;
+  /* Paket-Bild: Preis pro Flasche riesig, Flaschen ragen um --bundle-price-overlap hinein,
+     runder Aufkleber mit der Flaschenzahl (Größe, Abstand von unten, Neigung in Grad) */
+  --bundle-price-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
+  --bundle-price-overlap: calc(var(--bundle-price-size) * 0.35);
+  --bundle-sticker-size: clamp(4.5rem, 4rem + 1.5vw, 5.5rem);
+  --bundle-sticker-bottom: calc(var(--bundle-bottle-height) * 0.12);
+  --bundle-sticker-tilt: 8;
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
   --dialog-width: 30rem;
   /* Foto-Slider: Wisch ab dieser Strecke (px) */

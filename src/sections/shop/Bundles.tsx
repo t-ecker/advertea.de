@@ -14,10 +14,10 @@ import {
   bundleSaving,
   bundles,
   pricePerBottle,
-  regularPrice,
   type Bundle,
 } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
+import { pricing } from "@/content/pricing";
 import { shop } from "@/content/shop";
 import { useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
@@ -63,11 +63,11 @@ function AddBundle({ bundle }: { bundle: Bundle }) {
   );
 }
 
-/** Tönung der Bildfläche: Etikettfarbe bei einer Sorte, neutral bei gemischten Paketen */
-const tintOf = (bundle: Bundle) => {
+/** Farbe des Aufklebers: Etikettfarbe bei einer Sorte, Akzent bei gemischten Paketen */
+const stickerColorOf = (bundle: Bundle) => {
   const slugs = new Set(bundle.contents.map((item) => item.slug));
   const only = slugs.size === 1 ? getFlavor([...slugs][0] ?? "") : undefined;
-  return `var(${only?.colorToken ?? "--color-bundle-neutral"})`;
+  return `var(${only?.colorToken ?? "--color-accent"})`;
 };
 
 function BundleCard({ bundle }: { bundle: Bundle }) {
@@ -81,54 +81,59 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
 
   return (
     <article
-      className="group flex h-full flex-col gap-6 rounded-lg bg-surface p-5"
-      style={{ "--tint": tintOf(bundle) } as CSSProperties}
+      className="group flex h-full flex-col gap-5 rounded-lg bg-surface p-5 md:p-6"
+      style={{ "--sticker": stickerColorOf(bundle) } as CSSProperties}
     >
-      {/* Getönte Bildfläche: Flaschengruppe vor der großen Flaschenzahl */}
-      <div className="relative flex aspect-(--bundle-visual-ratio) items-end justify-center overflow-hidden rounded-md bg-[color-mix(in_oklch,var(--tint)_var(--bundle-tint-mix),var(--color-surface))]">
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 grid place-items-center font-display text-(length:--bundle-count-size) leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) text-[color-mix(in_oklch,var(--tint)_var(--bundle-count-mix),var(--color-surface))] tabular-nums select-none"
-        >
-          {bottles}
-        </span>
-        <div className="relative flex items-end pb-(--bundle-bottle-inset) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)">
-          {slugs.map((slug, i) => (
-            <BottleStill
-              key={`${slug}-${i}`}
-              kind="front"
-              slug={slug}
-              alt=""
-              sizes="12rem"
-              className={cn(
-                "h-(--bundle-bottle-height) origin-bottom",
-                i !== 1 && "scale-(--bundle-side-scale)",
-                i === 1 && "z-10",
-                i > 0 && "-ml-(--bundle-overlap)",
-              )}
-            />
-          ))}
+      {/* Bild: Preis pro Flasche riesig, die Flaschen stehen davor, Aufkleber mit der Anzahl */}
+      <div className="flex flex-col items-center gap-3">
+        <div className="relative flex flex-col items-center">
+          <p className="font-display text-(length:--bundle-price-size) leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) whitespace-nowrap tabular-nums select-none">
+            {formatPrice(pricePerBottle(bundle))}
+          </p>
+          <div className="relative z-10 -mt-(--bundle-price-overlap) flex items-end transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)">
+            {slugs.map((slug, i) => (
+              <BottleStill
+                key={`${slug}-${i}`}
+                kind="front"
+                slug={slug}
+                alt=""
+                sizes="12rem"
+                className={cn(
+                  "h-(--bundle-bottle-height) origin-bottom",
+                  i !== 1 && "scale-(--bundle-side-scale)",
+                  i === 1 && "z-10",
+                  i > 0 && "-ml-(--bundle-overlap)",
+                )}
+              />
+            ))}
+            <span
+              aria-hidden="true"
+              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 grid size-(--bundle-sticker-size) translate-x-1/2 -rotate-[calc(var(--bundle-sticker-tilt)*1deg)] place-content-center rounded-full bg-(--sticker) text-center text-on-flavor shadow-sm"
+            >
+              <span className="text-h2 leading-none font-bold tabular-nums">{bottles}</span>
+              <span className="text-small font-medium">{copy.sticker}</span>
+            </span>
+          </div>
         </div>
+        <p className="text-small tabular-nums">
+          <span className="font-bold">{copy.perBottle}</span>{" "}
+          <span className="text-text-muted">{copy.instead}</span>{" "}
+          <span className="text-text-muted line-through">{formatPrice(pricing.shelf)}</span>
+        </p>
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 border-t border-border pt-5">
         <h3 className="text-h3 font-bold">{bundle.name}</h3>
         <p className="text-small text-text-muted">{copy.contents(contents)}</p>
       </div>
 
-      <div className="mt-auto flex flex-col gap-3">
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <div className="mt-auto flex flex-col gap-1">
+        <p className="flex flex-wrap items-baseline gap-x-3">
           <span className={figureClass}>{formatPrice(bundle.price)}</span>
-          <span className="text-small text-text-muted tabular-nums line-through">
-            <span className="sr-only">{copy.regularLabel} </span>
-            {formatPrice(regularPrice(bundle))}
-          </span>
-          <span className="text-small font-bold tabular-nums">
-            {copy.saving(formatPrice(bundleSaving(bundle)))}
-          </span>
+          <span className="text-body text-text-muted">{copy.forBottles(bottles)}</span>
         </p>
         <p className="text-small text-text-muted tabular-nums">
-          {copy.unitPrices(formatPrice(pricePerBottle(bundle)), formatPrice(bundle.price / liters))}
+          {copy.meta(formatPrice(bundleSaving(bundle)), formatPrice(bundle.price / liters))}
         </p>
       </div>
 

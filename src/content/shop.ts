@@ -26,6 +26,11 @@ export const shop = {
     details: "Zur Sorte",
     detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
+    // Zeile unter den Sorten
+    why: {
+      text: "Warum so günstig? Die Rückseite jeder Flasche ist Werbefläche.",
+      link: { label: "So funktioniert’s", href: "/warum-werbung" },
+    },
   },
   // Paket-Vorschläge beim Klick auf „Zur Kasse“ (Logik: lib/upsell.ts)
   upsell: {
@@ -58,11 +63,14 @@ export const shop = {
         ? `Je ${first} × alle drei Sorten`
         : items.map((item) => `${item.quantity} × ${item.name}`).join(", ");
     },
-    regularLabel: "Einzeln",
-    saving: (price: string) => `Du sparst ${price}`,
-    // Preis pro Flasche und Grundpreis pro Liter. Pfand ohne Betrag (Betrag nur im Warenkorb)
-    unitPrices: (perBottle: string, perLiter: string) =>
-      `${perBottle} / Flasche · ${perLiter}/l · zzgl. Pfand`,
+    // Bildfläche: Preis pro Flasche groß, darunter der Einzelpreis zum Vergleich
+    perBottle: "pro Flasche",
+    instead: "statt",
+    // Aufkleber mit der Flaschenzahl
+    sticker: "Flaschen",
+    forBottles: (count: number) => `für ${count} Flaschen`,
+    // Ersparnis und Grundpreis pro Liter. Pfand ohne Betrag (Betrag nur im Warenkorb)
+    meta: (saving: string, perLiter: string) => `Du sparst ${saving} · ${perLiter}/l · zzgl. Pfand`,
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
     // Liegt das Paket im Warenkorb, wird der Button dazu
