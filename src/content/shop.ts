@@ -96,8 +96,9 @@ export const product = {
     limit: 4,
   },
   others: {
-    // Leitet die zwei Riesenzeilen mit den anderen Sorten ein, liest sich mit ihnen als Satz
-    label: "Oder lieber",
+    // Ein Satz mit den zwei anderen Sorten als Pillen: „Noch nicht deins? Probier [A] oder [B]“
+    intro: "Noch nicht deins? Probier",
+    joiner: "oder",
   },
   bottleAlt: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
   // Ein Foto pro Sorte (Slots in images.ts)
