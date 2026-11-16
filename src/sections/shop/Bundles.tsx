@@ -108,7 +108,7 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
             ))}
             <span
               aria-hidden="true"
-              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 grid size-(--bundle-sticker-size) translate-x-1/2 -rotate-[calc(var(--bundle-sticker-tilt)*1deg)] place-content-center rounded-full bg-(--sticker) text-center text-on-flavor shadow-sm"
+              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 grid size-(--bundle-sticker-size) translate-x-1/2 -rotate-[calc(var(--bundle-sticker-tilt)*1deg)] place-content-center gap-0.5 rounded-full bg-(--sticker) p-(--bundle-sticker-pad) text-center text-on-flavor shadow-sm"
             >
               <span className="text-h2 leading-none font-bold tabular-nums">{bottles}</span>
               <span className="text-small font-medium">{copy.sticker}</span>

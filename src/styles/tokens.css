@@ -448,7 +448,9 @@
      runder Aufkleber mit der Flaschenzahl (Größe, Abstand von unten, Neigung in Grad) */
   --bundle-price-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
   --bundle-price-overlap: calc(var(--bundle-price-size) * 0.35);
-  --bundle-sticker-size: clamp(4.5rem, 4rem + 1.5vw, 5.5rem);
+  --bundle-sticker-size: clamp(5.75rem, 5rem + 1.75vw, 7rem);
+  /* Innenabstand im Aufkleber, damit „Flaschen“ nicht an den Rand stößt */
+  --bundle-sticker-pad: calc(var(--bundle-sticker-size) * 0.14);
   --bundle-sticker-bottom: calc(var(--bundle-bottle-height) * 0.12);
   --bundle-sticker-tilt: 8;
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
