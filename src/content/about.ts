@@ -59,8 +59,8 @@ export const about = {
     location: {
       photo: images.aboutHeadquarters,
       facts: [
-        { title: "Sitz", text: "Bildungscampus, 74076 Heilbronn" },
-        { title: "Gegründet", text: "Oktober 2026" },
+        { title: "Sitz", text: "Weipertstraße 47, 74076 Heilbronn (Bildungscampus)" },
+        { title: "Gegründet", text: "2023, neu ausgerichtet im Oktober 2026" },
         {
           title: "Erhältlich",
           text: "In über 40 Städten und mehr als 600 Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke",
@@ -70,8 +70,8 @@ export const about = {
     founding: {
       heading: "Wie es angefangen hat",
       paragraphs: [
-        "Vier Studierende, ein Tisch auf dem Bildungscampus und eine Frage aus dem Supermarkt: Warum kostet das Gute immer mehr?",
-        "Im Oktober 2026 haben wir Advertea gegründet. Seitdem tüfteln wir an Rezepten und Etiketten und suchen Marken, die auf unsere Flasche passen",
+        "2023: vier Studierende, ein Tisch auf dem Bildungscampus und eine Frage aus dem Supermarkt: Warum kostet das Gute immer mehr?",
+        "Aus der Frage wurde ein Bio-Tee, aus dem Tee eine Marke. Im Oktober 2026 haben wir Advertea neu ausgerichtet: Seitdem zahlt die Werbung auf der Flasche mit, und wir suchen Marken, die zu uns passen",
       ],
       photo: images.aboutWorkbench,
     },
