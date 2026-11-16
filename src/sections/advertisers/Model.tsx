@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { CountUp } from "@/components/ui/CountUp";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { PriceBar } from "@/components/ui/PriceBar";
 import { Reveal } from "@/components/ui/Reveal";
+import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
 import { pricing } from "@/content/pricing";
@@ -43,11 +45,9 @@ export function Model() {
                 <div
                   key={row.key}
                   data-reveal
-                  className={cn(
-                    "flex items-baseline justify-between gap-4 border-t py-4",
-                    row.key === "shelf" ? "border-text" : "border-border",
-                  )}
+                  className="relative flex items-baseline justify-between gap-4 py-4"
                 >
+                  <Rule muted={row.key !== "shelf"} />
                   <dt className="flex items-center gap-3 text-body text-text-muted">
                     {row.key === "ad" && (
                       <span
@@ -65,7 +65,7 @@ export function Model() {
                         : "text-h3",
                     )}
                   >
-                    {row.value}
+                    <CountUp value={row.value} />
                   </dd>
                 </div>
               ))}

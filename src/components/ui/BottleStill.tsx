@@ -13,6 +13,9 @@ const BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
 const boxWidth = BOX.right - BOX.left;
 const boxHeight = BOX.bottom - BOX.top;
 
+/** Höhe im Standbild (Prozent der Bildhöhe) → Höhe im zugeschnittenen Rahmen (Prozent) */
+export const boxY = (imagePercent: number) => ((imagePercent - BOX.top) / boxHeight) * 100;
+
 /** Seitenverhältnis der zugeschnittenen Flasche (Breite / Höhe), ca. 1 : 3 */
 export const BOTTLE_RATIO = (boxWidth * STILL.width) / (boxHeight * STILL.height);
 

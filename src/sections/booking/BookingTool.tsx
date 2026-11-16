@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
+import { FloatingBottle } from "@/components/ui/FloatingBottle";
+import { TweenNumber } from "@/components/ui/TweenNumber";
 import { Button, hoverVeil } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { DemoNotice } from "@/components/ui/DemoNotice";
@@ -311,13 +313,15 @@ export function BookingTool() {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-end gap-5">
-                <BottleStill
-                  kind="ad"
-                  slug={AD_SLUG}
-                  alt=""
-                  sizes="24rem"
-                  className="h-[calc(var(--bottle-row-height)*3)] shrink-0"
-                />
+                <FloatingBottle className="shrink-0">
+                  <BottleStill
+                    kind="ad"
+                    slug={AD_SLUG}
+                    alt=""
+                    sizes="24rem"
+                    className="h-[calc(var(--bottle-row-height)*3)]"
+                  />
+                </FloatingBottle>
                 <div
                   className={cn(
                     "relative w-(--booking-preview-width) max-w-full overflow-hidden rounded-sm bg-photo-placeholder",
@@ -358,7 +362,10 @@ export function BookingTool() {
               <div className="flex flex-col gap-1 border-t border-text py-4">
                 <dt className="text-body font-bold">{summary.total}</dt>
                 <dd aria-live="polite" className={figureClass}>
-                  {formatPrice(total)}
+                  <span className="sr-only">{formatPrice(total)}</span>
+                  <span aria-hidden="true">
+                    <TweenNumber value={total} format={formatPrice} />
+                  </span>
                 </dd>
                 <dd className="text-small text-text-muted">{summary.totalNote}</dd>
               </div>
