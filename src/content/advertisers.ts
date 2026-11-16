@@ -236,6 +236,8 @@ export const booking = {
       small: (width: number, height: number, minWidth: number, minHeight: number) =>
         `Für den Druck etwas klein: ${width} × ${height} px, empfohlen ab ${minWidth} × ${minHeight} px`,
       cropped: "Zugeschnitten",
+      notPng: (name: string) => `${name} ist kein PNG. Bitte wähl eine PNG-Datei`,
+      unreadable: "Die Datei ließ sich nicht öffnen. Bitte wähl eine andere PNG-Datei",
     },
   },
   summary: {

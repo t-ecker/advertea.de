@@ -67,6 +67,8 @@ export function BookingTool() {
   const state = useBooking();
   const [motif, setMotif] = useState<Motif | null>(null);
   const [cropped, setCropped] = useState<Cropped | null>(null);
+  // Datei abgelehnt (kein PNG oder nicht lesbar): Hinweis statt stillem Ignorieren
+  const [fileError, setFileError] = useState<string | null>(null);
   const preview = useRef<HTMLDivElement>(null);
   const [stopped, setStopped] = useState(false);
   const [wasReset, setWasReset] = useState(false);
@@ -134,10 +136,15 @@ export function BookingTool() {
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (!file || file.type !== ACCEPT || !format) return;
+    if (!file || !format) return;
+    if (file.type !== ACCEPT) return setFileError(steps.motif.notPng(file.name));
     const url = URL.createObjectURL(file);
     const size = await readSize(url).catch(() => null);
-    if (!size) return URL.revokeObjectURL(url);
+    if (!size) {
+      URL.revokeObjectURL(url);
+      return setFileError(steps.motif.unreadable);
+    }
+    setFileError(null);
     setCropped(null);
     setMotif({ url, name: file.name, ...size });
     if (checkMotif(size.width, size.height, format).status === "ok") showPreview();
@@ -199,7 +206,7 @@ export function BookingTool() {
       <Section flush className="pb-section">
         {/* Desktop: Schritte links, rechts die Flasche mit dem Motiv groß und stehend, darunter die
             Zusammenfassung. Mobil: Flasche oben, dann Schritte, dann Zusammenfassung */}
-        <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
+        <div className="grid grid-cols-1 gap-section md:grid-cols-12 md:gap-x-gutter">
           <div className="flex flex-col border-b border-text md:col-span-6">
             <Step index={1} title={steps.format.title}>
               <fieldset className="flex flex-col border-b border-border">
@@ -371,6 +378,7 @@ export function BookingTool() {
               {!motif && <p className="text-small text-text-muted">{steps.motif.later}</p>}
               {/* Ergebnis der Prüfung */}
               <div aria-live="polite" className="flex flex-col items-start gap-4 empty:hidden">
+                {fileError && <p className="max-w-prose text-body font-medium">{fileError}</p>}
                 {check?.status === "ratio" && (
                   <>
                     <p className="max-w-prose text-body font-medium">
