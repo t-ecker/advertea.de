@@ -5,11 +5,13 @@ type FactListProps = {
   items: readonly { title: string; text: string }[];
   /** Spalten ab sm (Standard 2, wie Nachhaltigkeit auf der Startseite; 1 für schmale Spalten) */
   columns?: 1 | 2 | 3;
+  /** Linie über jedem Punkt (Standard). false: nur Typografie und Abstand */
+  rules?: boolean;
   className?: string;
 };
 
 /** Faktenliste: Punkte mit Tinten-Linie oben, Titel fett, Text gedämpft. Keine Kästen. */
-export function FactList({ items, columns = 2, className }: FactListProps) {
+export function FactList({ items, columns = 2, rules = true, className }: FactListProps) {
   return (
     <dl
       className={cn(
@@ -20,8 +22,12 @@ export function FactList({ items, columns = 2, className }: FactListProps) {
       )}
     >
       {items.map((item) => (
-        <div key={item.title} data-reveal className="relative flex flex-col gap-1 pt-4">
-          <Rule />
+        <div
+          key={item.title}
+          data-reveal
+          className={cn("relative flex flex-col gap-1", rules && "pt-4")}
+        >
+          {rules && <Rule />}
           <dt className="text-body font-bold">{item.title}</dt>
           <dd className="max-w-prose text-small text-text-muted">{item.text}</dd>
         </div>

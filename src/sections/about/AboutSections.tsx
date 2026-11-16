@@ -108,7 +108,7 @@ export function Company() {
             <Heading level={2} data-reveal>
               <Lines lines={company.heading} />
             </Heading>
-            <FactList items={location.facts} columns={1} />
+            <FactList items={location.facts} columns={1} rules={false} />
           </Reveal>
         </div>
 

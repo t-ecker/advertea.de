@@ -3,7 +3,6 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
-import { stores } from "./stores";
 
 export const about = {
   header: {
@@ -62,7 +61,10 @@ export const about = {
       facts: [
         { title: "Sitz", text: "Bildungscampus, 74076 Heilbronn" },
         { title: "Gegründet", text: "Oktober 2026" },
-        { title: "Im Laden", text: `In ${stores.length} Partnerläden und im Onlineshop` },
+        {
+          title: "Erhältlich",
+          text: "In über 40 Städten und mehr als 600 Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke",
+        },
       ],
     },
     founding: {
