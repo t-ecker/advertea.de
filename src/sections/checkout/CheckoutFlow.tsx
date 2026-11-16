@@ -51,7 +51,10 @@ type StepProps = {
   children: ReactNode;
 };
 
-/** Ein Schritt: Linie oben, Nummer und Titel. Offen nur der aktuelle, erledigte als eine Zeile. */
+/**
+ * Ein Schritt: Linie oben, Nummer und Titel. Offen nur der aktuelle, erledigte als eine Zeile.
+ * Die Linie zeichnet sich von links, wenn der Schritt drankommt (Fortschritt). Reduced Motion: steht.
+ */
 function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, children }: StepProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const isOpen = index === current;
@@ -70,10 +73,17 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
   };
 
   return (
-    <section
-      aria-label={checkout.stepLabel(index + 1, STEP_KEYS.length)}
-      className={cn("border-t py-6", isOpen ? "border-text" : "border-border")}
-    >
+    <section aria-label={checkout.stepLabel(index + 1, STEP_KEYS.length)} className="relative py-6">
+      {/* Fortschritt: Haarlinie immer, Tinten-Linie zeichnet sich, sobald der Schritt dran ist */}
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-0 top-0 h-px origin-left bg-text transition-transform duration-(--dur-rule) ease-out motion-reduce:transition-none",
+          isOpen || isDone ? "scale-x-100" : "scale-x-0",
+          isDone && "bg-text-muted",
+        )}
+      />
       <div className="flex items-baseline gap-4">
         <span
           aria-hidden="true"

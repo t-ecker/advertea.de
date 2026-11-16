@@ -17,6 +17,7 @@ import { MAX_QUANTITY, cart } from "@/content/shop";
 import { useCart, useCartReady } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { readSprings } from "@/lib/springs";
+import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useCartLines } from "@/lib/useCartLines";
 
 const { line: lineCopy, summary } = cart;
@@ -35,6 +36,12 @@ export function CartView() {
   const remove = useCart((state) => state.remove);
   const { lines, count, subtotal, deposit, total, saved, withoutAds } = useCartLines();
   const [spring] = useState(readSprings);
+  // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
+  const [motionValues] = useState(() =>
+    typeof window === "undefined"
+      ? { y: 0, stagger: 0 }
+      : { y: readNumberToken("--reveal-y", 28), stagger: readDurationToken("--stagger", 0.06) },
+  );
 
   // Vor dem Lesen aus dem localStorage weder „leer“ noch Inhalt zeigen
   if (!ready) return <div aria-hidden="true" className="min-h-dvh" />;
@@ -63,11 +70,22 @@ export function CartView() {
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
           <ul className="flex flex-col border-b border-border md:col-span-7">
-            <AnimatePresence initial={false} mode="popLayout">
-              {lines.map(({ flavor, quantity, total: lineTotal }) => (
+            <AnimatePresence mode="popLayout">
+              {lines.map(({ flavor, quantity, total: lineTotal }, i) => (
                 <motion.li
                   key={flavor.slug}
                   layout
+                  initial={{ opacity: 0, y: motionValues.y }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                      type: "spring",
+                      visualDuration: spring.ui * 2,
+                      bounce: spring.bounce,
+                      delay: motionValues.stagger * (i + 3),
+                    },
+                  }}
                   exit={{ opacity: 0 }}
                   className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
                 >
