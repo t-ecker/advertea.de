@@ -132,7 +132,7 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
         <Section flush className="pt-section pb-section">
           <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">
             {/* Foto rechts, Satz links (mobil: Foto oben, rechtsbündig) */}
-            <Parallax className="w-(--moment-photo-width) justify-self-end rounded-lg bg-photo-placeholder md:col-span-5 md:col-start-8 md:row-start-1 md:w-auto">
+            <Parallax className="w-(--moment-photo-width) justify-self-end rounded-lg bg-photo-placeholder md:col-span-5 md:col-start-8 md:row-start-1 md:w-auto md:justify-self-stretch">
               <Photo image={photo} sizes="(min-width: 48rem) 40vw, 80vw" />
             </Parallax>
             <p className="text-h2 font-bold text-balance md:col-span-6 md:col-start-1 md:row-start-1">
