@@ -11,7 +11,7 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 | ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
 | `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
 | `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
-| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | t-ecker | Review    |
+| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
 | `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
 | `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
 | `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
@@ -93,8 +93,10 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 ## Produktseite (`/shop/[sorte]`)
 
 - Links die große Flasche als Standbild (`front-<sorte>`). Keine Drehung.
-- Rechts der Kaufbereich als Card: Sorte, Preis, Menge (330 ml), „In den Warenkorb“.
-- **Partner-Stores:** kompakter Hinweis „In diesen Läden erhältlich“ mit den Stores, die diese Sorte führen.
+- Rechts der Kaufbereich als Card: Sorte, Preis, Literpreis, Menge, „In den Warenkorb“ (danach „Warenkorb ansehen“). Darunter Nährwerte pro Flasche groß.
+- Alltagsfotos als Slider (zwei Fotos, wechselt endlos), daneben ein Satz, dessen zwei Hälften zu den Fotos passen.
+- Am Ende ein Satz mit den anderen Sorten als Pillen: „Noch nicht deins? Probier [A] oder [B]“.
+- Keine Läden-Liste mehr (die stehen im Shop, siehe Ladensuche).
 
 ## Warenkorb und Checkout
 
@@ -112,20 +114,20 @@ Erklärt ausführlich, wie die Werbung auf der Flasche den Preis senkt. Ziel des
 
 ### Infos (`/werbekunden`)
 
-Werbeformate, Reichweite, Preise. CTA zum Buchungstool.
+Werbeformate mit Preis pro Flasche, Reichweite mit Collage der Rückseite im Alltag, Ablauf, FAQ, CTA zum Buchungstool. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
 
 **Optional – Kampagnen-Check:** nur, wenn am Ende noch Zeit ist. Kurzes Formular (max. 5 Felder, z. B. Branche, Region, Zeitraum, Budgetrahmen, Kampagnenziel), das sofort eine Schätzung anzeigt (Flaschen, Kontakte). Demo, nichts wird gesendet.
 
 ### Kampagne buchen (`/werbekunden/buchen`) – Buchungstool
 
-Anfrage oder Buchung als Demo. Wie der Checkout endet sie ohne Abschluss, mit Hinweis auf das Hochschulprojekt. Vorgeschlagener Ablauf (mit Team bestätigen):
+Anfrage als Demo. Wie der Checkout endet sie ohne Abschluss, mit Hinweis auf das Hochschulprojekt. Ablauf:
 
-1. Format wählen
-2. Sorte(n) und Auflage wählen
-3. Zeitraum wählen
-4. Motiv hochladen (Vorschau siehe Offene Punkte)
-5. Zusammenfassung mit berechnetem Preis
-6. „Kampagne anfragen“ → Hinweis Hochschulprojekt
+1. Format wählen (halbe oder ganze Fläche, Preis pro Flasche)
+2. Motiv hochladen (nur PNG): Vorgabe der Maße vorher, Prüfung des Seitenverhältnisses (sperrt bis zum Zuschneiden), Vorschau auf der Rückseite der Flasche (siehe `docs/entscheidungen/2026-11-17-motiv-auf-der-flasche.md`)
+3. Sorte(n) und Auflage wählen
+4. Zeitraum wählen
+5. Zusammenfassung ohne Gesamtpreis (Preis kommt als Angebot), Hinweis, dass alles besprochen und angepasst werden kann
+6. „Anfrage senden“ → Hinweis Hochschulprojekt
 
 Ein hochgeladenes Motiv bleibt im Browser (Object-URL). Es wird nie hochgeladen oder gespeichert.
 
@@ -155,9 +157,9 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [x] Pro Sorte die drei wichtigsten Nährwerte zeigen: kcal, Zucker, Koffein pro Flasche in Sektion 3 über „Zur Sorte“. Grüntee Zitrone laut Etikett: 46 kcal, 12 g Zucker, 50 mg Koffein. Sorte 2 und 3 fehlen.
 - [ ] Wortlaut des Disclaimers aus Folie 139. Im Impressum steht ein markierter Platzhalter (`src/content/legal.ts`)
-- [ ] Werbeformate, Reichweite, Preise. Annahme der Nachtschicht (15.11.2026): zwei Formate (halbe / ganze Fläche), Beispielpreise aus der Preisrechnung, auf der Seite als Beispiel gekennzeichnet (`src/content/advertisers.ts`)
+- [ ] Werbeformate, Reichweite, Preise. Annahme: zwei Formate (halbe Fläche 60 × 55 mm, ganze Fläche 60 × 115 mm, mind. 710 × 650 bzw. 710 × 1360 px), Preise pro Flasche aus der Preisrechnung (`src/content/advertisers.ts`). Echte Etikettmaße fehlen noch
 - [x] Zahlen für „Warum Werbung“: Werbung übernimmt 43,1 % des Preises ohne Werbung, 0,99 € an der Kasse (`src/content/priceChart.ts`). Das Etikett im Render („1,20 € weniger“) ist ein Platzhalter und muss beim neuen Render angepasst werden
-- [ ] Ablauf des Buchungstools bestätigen; Motiv-Vorschau auf einem Flaschen-Standbild oder ganz ohne? Annahme der Nachtschicht: vorgeschlagener Ablauf, Vorschau flach im Seitenverhältnis der Werbefläche neben der Flasche
+- [x] Ablauf des Buchungstools und Motiv-Vorschau → siehe „Kampagne buchen“ oben: Motiv als zweiter Schritt, Vorschau auf dem Render der Rückseite (Zitrone), gebogen um die Flasche
 - [x] Partner-Stores: fiktiv, aber glaubwürdig benannt und ohne Kennzeichnung auf der Seite. Der Hinweis steht nur im Impressum (`src/content/stores.ts`, `docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md`)
 - [ ] Position und Maße der Werbefläche auf der Flasche
 - [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du). Gebaut mit Du
