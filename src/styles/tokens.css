@@ -445,11 +445,10 @@
   --bundle-overlap: calc(var(--bundle-bottle-height) * 0.12);
   --bundle-side-scale: 0.86;
   --bundle-count-size: clamp(7rem, 5rem + 8vw, 12rem);
-  /* Sheet (Paket-Vorschlag nach „In den Warenkorb“): Breite ab md, Wegwischen ab dieser Strecke
-     (px) oder Geschwindigkeit (px/s) */
-  --sheet-width: 26rem;
-  --sheet-dismiss-distance: 80;
-  --sheet-dismiss-velocity: 500;
+  /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
+  --dialog-width: 30rem;
+  /* Dialog erscheint: wächst von dieser Größe und steigt um --reveal-y (px) */
+  --dialog-enter-scale: 0.96;
   /* Mobil: Flasche neben Text (Werbekunden, Warum Werbung) kleiner als auf der Produktseite */
   --bottle-aside-scale: 0.72;
   /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */

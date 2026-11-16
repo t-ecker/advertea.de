@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
-import { Sheet } from "@/components/ui/Sheet";
+import { Dialog } from "@/components/ui/Dialog";
 import { shop } from "@/content/shop";
 import { useCart } from "@/lib/cart";
 import { suggestBundles, type Suggestion } from "@/lib/upsell";
@@ -13,7 +13,7 @@ import { UpsellOffer } from "@/sections/shop/UpsellOffer";
 const { checkout: copy } = shop.upsell;
 
 /**
- * „Zur Kasse“ im Warenkorb. Lohnt sich ein Paket (lib/upsell.ts), fragt ein Sheet vorher nach:
+ * „Zur Kasse“ im Warenkorb. Lohnt sich ein Paket (lib/upsell.ts), fragt ein Dialog in der Mitte vorher nach:
  * höchstens zwei Vorschläge, jeder einzeln annehmbar, darunter „Weiter zur Kasse“.
  * Nichts ändert sich ohne Klick. Ohne passenden Vorschlag geht es direkt zur Kasse.
  */
@@ -35,7 +35,7 @@ export function CheckoutUpsell({ href, label }: { href: string; label: string })
         {label}
         <ArrowIcon />
       </Button>
-      <Sheet
+      <Dialog
         open={offers.length > 0}
         onClose={() => setOffers([])}
         labelledBy={titleId}
@@ -54,7 +54,7 @@ export function CheckoutUpsell({ href, label }: { href: string; label: string })
           {copy.continue}
           <ArrowIcon />
         </Button>
-      </Sheet>
+      </Dialog>
     </>
   );
 }
