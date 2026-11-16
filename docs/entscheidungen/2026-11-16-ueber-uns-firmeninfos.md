@@ -6,7 +6,7 @@
 
 ## Entscheidung
 
-- Neue Sektion „Gemacht in Heilbronn“ nach den Werten: Firmensitz-Foto mit Fakten (Sitz Weipertstraße 47, 74076 Heilbronn, Bildungscampus; gegründet 2023, neu ausgerichtet im Oktober 2026; über 40 Städte und mehr als 600 Partnerläden, ohne Trennlinien), darunter „Wie es angefangen hat“ mit dem Foto vom Etiketten-Tisch.
+- Neue Sektion „Gemacht in Heilbronn“ nach den Werten: Firmensitz-Foto mit Fakten (Sitz Weipertstraße 47, 74076 Heilbronn, Bildungscampus; gegründet 2023, neu ausgerichtet im Oktober 2026; über 40 Städte und mehr als 600 Partnerläden, ohne Trennlinien). „Wie es angefangen hat“ mit dem Foto vom Etiketten-Tisch ist wieder entfallen (überlud die Seite mit Bild und Farbe, keine neuen Infos).
 - Gründer ohne Namen: „vier Studierende“. Keine Porträts, kein Gruppenfoto (passt zu `2026-11-16-wirkt-wie-echte-firma.md`).
 - Adresse: Weipertstraße 47 ist die Navi-Adresse des Bildungscampus laut hs-heilbronn.de (Besucheradresse dort ohne Straße).
 - Die Zahlen sollen ein etabliertes, verbreitetes Produkt zeigen (auch Kiosk und Café), keine Neugründung.

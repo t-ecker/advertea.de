@@ -152,12 +152,4 @@ export const images = {
       "Querformat 4:3, Handy-Look. Alte, modernisierte Lagerhalle aus Backstein mit Gründach und Efeu, Schriftzug ADVERTEA über dem Glaseingang, Hof mit Kies, Hochbeeten, Fahrrädern und Getränkekisten.",
     ratio: 4 / 3,
   },
-  // Über uns, „Aus Heilbronn“: Arbeit an den Etiketten (kein Gruppenfoto, keine Gesichter)
-  aboutWorkbench: {
-    src: "/images/about/etiketten-tisch.webp",
-    alt: "Hände an einem Tisch voller Etiketten-Entwürfe mit Notizen, dazu Flaschen aller drei Sorten, Laptops und eine To-do-Liste",
-    brief:
-      "Querformat 4:3, Handy-Look von leicht oben. Projekttisch mit ausgedruckten Etiketten-Entwürfen und handschriftlichen Notizen, Flaschen aller drei Sorten, Laptops, Kaffeetassen. Nur Hände, keine Gesichter.",
-    ratio: 4 / 3,
-  },
 } as const satisfies Record<string, ImageSlot>;

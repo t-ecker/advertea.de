@@ -90,45 +90,25 @@ export function Values() {
 }
 
 /**
- * Firmeninfos: oben der Firmensitz groß mit den Fakten daneben, darunter versetzt die Gründung
- * mit dem Foto vom Etiketten-Tisch. Keine Namen, keine Porträts. Mobil alles untereinander.
+ * Firmeninfos: der Firmensitz groß mit den Fakten daneben. Keine Namen, keine Porträts.
+ * Mobil untereinander.
  */
 export function Company() {
-  const { location, founding } = company;
+  const { location } = company;
   return (
     <Section id={company.id} className="scroll-mt-8">
-      <div className="flex flex-col gap-section">
-        <div className="grid gap-stack md:grid-cols-12 md:items-end md:gap-x-gutter">
-          <Reveal className="md:col-span-7">
-            <Parallax className="rounded-lg bg-photo-placeholder">
-              <Photo image={location.photo} sizes="(min-width: 48rem) 58vw, 100vw" />
-            </Parallax>
-          </Reveal>
-          <Reveal className="flex flex-col gap-stack md:col-span-5">
-            <Heading level={2} data-reveal>
-              <Lines lines={company.heading} />
-            </Heading>
-            <FactList items={location.facts} columns={1} rules={false} />
-          </Reveal>
-        </div>
-
-        <div className="grid gap-stack md:grid-cols-12 md:items-center md:gap-x-gutter">
-          <Reveal className="flex flex-col gap-stack md:col-span-5">
-            <Heading level={3} size="h3" data-reveal>
-              {founding.heading}
-            </Heading>
-            {founding.paragraphs.map((paragraph) => (
-              <p key={paragraph} data-reveal className="max-w-prose text-lead text-text-muted">
-                {paragraph}
-              </p>
-            ))}
-          </Reveal>
-          <Reveal className="md:col-span-6 md:col-start-7">
-            <Parallax className="rounded-lg bg-photo-placeholder">
-              <Photo image={founding.photo} sizes="(min-width: 48rem) 50vw, 100vw" />
-            </Parallax>
-          </Reveal>
-        </div>
+      <div className="grid gap-stack md:grid-cols-12 md:items-end md:gap-x-gutter">
+        <Reveal className="md:col-span-7">
+          <Parallax className="rounded-lg bg-photo-placeholder">
+            <Photo image={location.photo} sizes="(min-width: 48rem) 58vw, 100vw" />
+          </Parallax>
+        </Reveal>
+        <Reveal className="flex flex-col gap-stack md:col-span-5">
+          <Heading level={2} data-reveal>
+            <Lines lines={company.heading} />
+          </Heading>
+          <FactList items={location.facts} columns={1} rules={false} />
+        </Reveal>
       </div>
     </Section>
   );

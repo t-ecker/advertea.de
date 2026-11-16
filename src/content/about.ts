@@ -67,13 +67,5 @@ export const about = {
         },
       ],
     },
-    founding: {
-      heading: "Wie es angefangen hat",
-      paragraphs: [
-        "2023: vier Studierende, ein Tisch auf dem Bildungscampus und eine Frage aus dem Supermarkt: Warum kostet das Gute immer mehr?",
-        "Aus der Frage wurde ein Bio-Tee, aus dem Tee eine Marke. Im Oktober 2026 haben wir Advertea neu ausgerichtet: Seitdem zahlt die Werbung auf der Flasche mit, und wir suchen Marken, die zu uns passen",
-      ],
-      photo: images.aboutWorkbench,
-    },
   },
 } as const;
