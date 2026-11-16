@@ -1,6 +1,7 @@
 // Textentwürfe für Shop, Produktseite, Warenkorb und Checkout.
 // Ton: docs/marke.md (Käufer: locker, frech, nie belehrend). Fakten nur aus docs/marke.md,
-// flavors.ts, priceChart.ts und dem Etikett (Pfand). Das Team überarbeitet die Texte hier.
+// flavors.ts, priceChart.ts und dem Etikett. Pfand nennen nur Warenkorb und Checkout.
+// Das Team überarbeitet die Texte hier.
 
 import { images } from "./images";
 import { pricing } from "./pricing";
@@ -30,7 +31,7 @@ export const shop = {
   // Kombi-Pakete unter den Einzelflaschen (Pakete und Preise: bundles.ts)
   bundles: {
     id: "pakete",
-    heading: ["Im Paket", "günstiger"],
+    heading: ["Gleich", "auf Vorrat"],
     lead: "Mehr Flaschen, kleinerer Preis. Den Rabatt geben wir von unserer Marge, die Werbung auf der Flasche bleibt dieselbe",
     prev: "Vorheriges Paket",
     next: "Nächstes Paket",
@@ -43,7 +44,6 @@ export const shop = {
     regular: (price: string) => `statt ${price}`,
     saving: (price: string) => `Du sparst ${price}`,
     perBottle: (price: string) => `${price} pro Flasche`,
-    deposit: (price: string) => `zzgl. ${price} Pfand`,
     add: "In den Warenkorb",
     added: "Im Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
@@ -84,8 +84,7 @@ export const product = {
       label: (price: string, without: string) =>
         `${price} statt ${without}, die die Flasche ohne Werbung kosten würde`,
     },
-    meta: (volume: number) =>
-      `${volume} ml Mehrweg-Glas, zzgl. ${formatPrice(pricing.deposit)} Pfand`,
+    meta: (volume: number) => `${volume} ml Mehrweg-Glas`,
     quantity: { group: "Menge", less: "Eine Flasche weniger", more: "Eine Flasche mehr" },
     add: "In den Warenkorb",
     added: "Liegt im Warenkorb",
@@ -106,7 +105,7 @@ export const product = {
       { title: "Cold Brew", text: "Kalt aufgegossen statt heiß gekocht" },
       {
         title: "Mehrweg-Glas",
-        text: `Zurück in den Laden. ${formatPrice(pricing.deposit)} Pfand`,
+        text: "Zurück in den Laden, wir füllen sie neu",
       },
     ],
     why: {

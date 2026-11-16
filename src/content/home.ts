@@ -43,7 +43,7 @@ export const home = {
     points: [
       { title: "Bio", text: "Alle Zutaten aus kontrolliert biologischem Anbau" },
       { title: "Fairtrade", text: "Fair gehandelter Tee" },
-      { title: "Mehrweg-Glas", text: "Zurück in den Laden. 0,15 € Pfand" },
+      { title: "Mehrweg-Glas", text: "Zurück in den Laden, wir füllen sie neu" },
       { title: "Klimaneutral bis 2030", text: "Unser Ziel, offen dokumentiert" },
     ],
     video: videos.homeSustainability,
@@ -106,7 +106,7 @@ export const home = {
       {
         question: "Was mache ich mit der leeren Flasche?",
         answer:
-          "Zurückbringen. Die Glasflasche ist Mehrweg, du bekommst 0,15 € Pfand zurück, wo du Pfand abgibst.",
+          "Zurückbringen. Die Glasflasche ist Mehrweg und kommt überall dort zurück, wo du Pfand abgibst. Wir füllen sie neu.",
       },
       {
         question: "Wie viel Koffein steckt drin?",

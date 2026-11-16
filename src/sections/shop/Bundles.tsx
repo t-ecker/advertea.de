@@ -17,7 +17,6 @@ import {
   type Bundle,
 } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
-import { pricing } from "@/content/pricing";
 import { MAX_BUNDLES, shop } from "@/content/shop";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/cn";
@@ -132,8 +131,7 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
             {copy.saving(formatPrice(bundleSaving(bundle)))}
           </p>
           <p className="text-small text-text-muted tabular-nums">
-            {copy.perBottle(formatPrice(pricePerBottle(bundle)))} ·{" "}
-            {copy.deposit(formatPrice(bottles * pricing.deposit))}
+            {copy.perBottle(formatPrice(pricePerBottle(bundle)))}
           </p>
         </div>
 
