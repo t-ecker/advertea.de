@@ -194,7 +194,7 @@ Warmes Papier und Tinte, dazu drei Etikettfarben als einzige Sättigung.
 - **Headline** (700, clamp(2.5rem → 5rem), 0.98): Seitentitel der Unterseiten, große Sektions-Headlines.
 - **Title** (700, clamp(1.875rem → 3.25rem), 1.05): Standard-Sektions-Headline.
 - **Subtitle** (500, clamp(1.375rem → 1.875rem), 1.15): Zwischentitel, FAQ-Fragen.
-- **Lead** (400, clamp(1.125rem → 1.375rem), 1.45): Einleitung unter Headlines, gedämpft, max. 40rem breit.
+- **Lead** (400, clamp(1.125rem → 1.375rem), 1.45): Einleitung unter Headlines, gedämpft, max. 40rem breit (im Seitenkopf 32rem).
 - **Body** (400, 1rem, 1.55): Fließtext, Buttons, Links. Max. 40rem breit.
 - **Label** (400, 0.875rem, 1.45): Beschriftungen, Meta, Hinweise, immer gedämpft.
 - **Figure** (700, clamp(2.25rem → 2.75rem), 1, tabular-nums): Kennzahlen wie Preis und Anteile.
