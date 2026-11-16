@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
-import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
+import { ArrowIcon } from "@/components/ui/Icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { figureClass } from "@/components/ui/Stat";
 import type { Flavor } from "@/content/flavors";
@@ -17,8 +17,8 @@ const { card } = product;
 /**
  * Kauf-Card der Produktseite (die einzige gewollte Card, CLAUDE.md): Sorte, Preis, Menge,
  * „In den Warenkorb“. Der Preis ohne Werbung steht durchgestrichen daneben; der Strich zeichnet
- * sich einmal (scale). Nach dem Hinzufügen bestätigt die Card, und der Button wird zu „Warenkorb
- * ansehen“, bis man die Menge ändert.
+ * sich einmal (scale). Nach dem Hinzufügen verschwinden Mengenauswahl und Hinweis, der Button wird
+ * zu „Warenkorb ansehen“.
  */
 export function BuyCard({ flavor }: { flavor: Flavor }) {
   const add = useCart((state) => state.add);
@@ -66,16 +66,15 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <QuantityStepper
-          value={Math.min(quantity, Math.max(room, 1))}
-          onChange={(value) => {
-            setQuantity(value);
-            setJustAdded(false);
-          }}
-          max={Math.max(room, 1)}
-          labels={card.quantity}
-        />
-        {/* Nach dem Hinzufügen wird der Button zu „Warenkorb ansehen“ (bis die Menge sich ändert) */}
+        {/* Nach dem Hinzufügen bleibt nur der Button, er wird zu „Warenkorb ansehen“ */}
+        {!justAdded && (
+          <QuantityStepper
+            value={Math.min(quantity, Math.max(room, 1))}
+            onChange={setQuantity}
+            max={Math.max(room, 1)}
+            labels={card.quantity}
+          />
+        )}
         {justAdded ? (
           <Button href={card.viewCart.href} className="flex-1 whitespace-nowrap">
             <span key="view" className="inline-flex items-center gap-2 motion-safe:animate-rise">
@@ -91,20 +90,15 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
         )}
       </div>
 
-      <div aria-live="polite" className="flex min-h-11 flex-col justify-center">
-        {justAdded ? (
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body font-medium motion-safe:animate-rise">
-            <span className="grid size-6 place-items-center rounded-full bg-(--flavor) text-on-flavor motion-safe:animate-pop">
-              <CheckIcon className="size-4" />
-            </span>
-            {card.added}
-          </p>
-        ) : (
-          <p className="text-small text-text-muted">
-            {card.saved(formatPrice(pricing.saving * quantity))}
-          </p>
-        )}
-      </div>
+      {/* Bestätigung nur für Screenreader, sichtbar bleibt allein der Button */}
+      <p aria-live="polite" className="sr-only">
+        {justAdded ? card.added : ""}
+      </p>
+      {!justAdded && (
+        <p className="text-small text-text-muted">
+          {card.saved(formatPrice(pricing.saving * quantity))}
+        </p>
+      )}
     </div>
   );
 }
