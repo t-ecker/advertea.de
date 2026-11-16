@@ -445,14 +445,10 @@
   --bundle-overlap: calc(var(--bundle-bottle-height) * 0.12);
   --bundle-side-scale: 0.86;
   /* Paket-Bild: Preis pro Flasche riesig, Flaschen ragen um --bundle-price-overlap hinein,
-     runder Aufkleber mit der Flaschenzahl (Größe, Abstand von unten, Neigung in Grad) */
+     kleine Pille mit der Flaschenzahl (Abstand von unten) */
   --bundle-price-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
   --bundle-price-overlap: calc(var(--bundle-price-size) * 0.35);
-  --bundle-sticker-size: clamp(5.75rem, 5rem + 1.75vw, 7rem);
-  /* Innenabstand im Aufkleber, damit „Flaschen“ nicht an den Rand stößt */
-  --bundle-sticker-pad: calc(var(--bundle-sticker-size) * 0.14);
   --bundle-sticker-bottom: calc(var(--bundle-bottle-height) * 0.12);
-  --bundle-sticker-tilt: 8;
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
   --dialog-width: 30rem;
   /* Foto-Slider: Wisch ab dieser Strecke (px) */
