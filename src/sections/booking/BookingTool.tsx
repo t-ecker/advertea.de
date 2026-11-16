@@ -9,13 +9,13 @@ import {
   type ChangeEvent,
   type ReactNode,
 } from "react";
-import { BottleStill } from "@/components/ui/BottleStill";
+import { MotifBottle } from "@/components/booking/MotifBottle";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Button, hoverVeil } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { DemoNotice } from "@/components/ui/DemoNotice";
 import { Heading } from "@/components/ui/Heading";
-import { ArrowIcon } from "@/components/ui/Icons";
+import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
@@ -25,14 +25,16 @@ import { flavors } from "@/content/flavors";
 import { useBooking, useBookingReady } from "@/lib/booking";
 import { cn } from "@/lib/cn";
 import { formatNumber, formatPrice } from "@/lib/format";
+import { checkMotif, cropToFormat, formatRatio, readSize } from "@/lib/motifCheck";
 
 const { steps, summary, stop } = booking;
-const AD_SLUG = flavors[0]?.slug ?? "";
 /** So viele Startmonate stehen zur Wahl */
 const START_MONTHS = 6;
 const ACCEPT = "image/png,image/jpeg,image/webp";
 
-type Motif = { url: string; name: string };
+type Motif = { url: string; name: string; width: number; height: number };
+/** Zugeschnittene Fassung, gilt nur für das Format, für das sie geschnitten wurde */
+type Cropped = { url: string; width: number; height: number; format: string };
 
 function Step({ index, title, children }: { index: number; title: string; children: ReactNode }) {
   return (
@@ -56,13 +58,16 @@ function Step({ index, title, children }: { index: number; title: string; childr
  * endet mit dem Hinweis auf das Hochschulprojekt.
  * Die Auswahl liegt im localStorage (Zustand, lib/booking.ts). Das Motiv wird nie hochgeladen:
  * Die Datei bleibt als Object-URL im Browser und wird beim Ersetzen und Verlassen freigegeben.
- * Vorschau: flach im Seitenverhältnis der Werbefläche neben der Flasche, nicht auf das Glas
- * montiert (Maße der Werbefläche sind offen).
+ * Motiv: Vor dem Hochladen steht die Vorgabe der Fläche (Maße, Pixel). Danach wird geprüft:
+ * Seitenverhältnis (sperrt, bis man mittig zuschneidet) und Auflösung (nur Hinweis). Ein passendes
+ * Motiv erscheint auf der Rückseite der Flasche (MotifBottle), die rechts groß steht.
  */
 export function BookingTool() {
   const ready = useBookingReady();
   const state = useBooking();
   const [motif, setMotif] = useState<Motif | null>(null);
+  const [cropped, setCropped] = useState<Cropped | null>(null);
+  const preview = useRef<HTMLDivElement>(null);
   const [stopped, setStopped] = useState(false);
   const [wasReset, setWasReset] = useState(false);
   const notice = useRef<HTMLDivElement>(null);
@@ -73,11 +78,15 @@ export function BookingTool() {
     void useBooking.persist.rehydrate();
   }, []);
 
-  // Object-URL freigeben, wenn das Motiv ersetzt wird oder die Seite verlassen wird
+  // Object-URLs freigeben, wenn das Motiv ersetzt wird oder die Seite verlassen wird
   useEffect(() => {
     if (!motif) return;
     return () => URL.revokeObjectURL(motif.url);
   }, [motif]);
+  useEffect(() => {
+    if (!cropped) return;
+    return () => URL.revokeObjectURL(cropped.url);
+  }, [cropped]);
 
   useEffect(() => {
     if (!stopped) return;
@@ -104,11 +113,41 @@ export function BookingTool() {
   const chosen = flavors.filter((flavor) => state.flavors.includes(flavor.slug));
   const startLabel = months.find((month) => month.offset === state.startOffset)?.label ?? "";
 
-  const onFile = (event: ChangeEvent<HTMLInputElement>) => {
+  // Prüfung: Zugeschnittenes gilt als passend, sonst Seitenverhältnis und Größe des Originals.
+  // Nur ein passendes Motiv kommt auf die Flasche
+  const fit = cropped && motif && cropped.format === format?.id ? cropped : null;
+  const check =
+    motif && format
+      ? fit
+        ? checkMotif(fit.width, fit.height, format)
+        : checkMotif(motif.width, motif.height, format)
+      : null;
+  const shown = check?.status === "ok" ? (fit ?? motif) : null;
+
+  // Mobil: nach einem passenden Motiv zur Flasche springen
+  const showPreview = () => {
+    if (window.matchMedia("(min-width: 48rem)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    preview.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  };
+
+  const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (!file || !file.type.startsWith("image/")) return;
-    setMotif({ url: URL.createObjectURL(file), name: file.name });
+    if (!file || !file.type.startsWith("image/") || !format) return;
+    const url = URL.createObjectURL(file);
+    const size = await readSize(url).catch(() => null);
+    if (!size) return URL.revokeObjectURL(url);
+    setCropped(null);
+    setMotif({ url, name: file.name, ...size });
+    if (checkMotif(size.width, size.height, format).status === "ok") showPreview();
+  };
+
+  const onCrop = async () => {
+    if (!motif || !format) return;
+    const result = await cropToFormat(motif.url, format);
+    setCropped({ ...result, format: format.id });
+    showPreview();
   };
 
   if (stopped) {
@@ -127,6 +166,7 @@ export function BookingTool() {
                 onClick={() => {
                   state.reset();
                   setMotif(null);
+                  setCropped(null);
                   setWasReset(true);
                 }}
               >
@@ -147,15 +187,20 @@ export function BookingTool() {
     ],
     [summary.rows.quantity, summary.bottles(formatNumber(state.quantity))],
     [summary.rows.period, summary.period(startLabel, state.weeks)],
-    [summary.rows.motif, motif?.name ?? summary.motifMissing],
+    [
+      summary.rows.motif,
+      motif ? (fit ? `${motif.name} · ${steps.motif.cropped}` : motif.name) : summary.motifMissing,
+    ],
   ] as const;
 
   return (
     <>
       <PageHeader heading={booking.header.heading} lead={booking.header.lead} />
       <Section flush className="pb-section">
+        {/* Desktop: Schritte links, rechts die Flasche mit dem Motiv groß und stehend, darunter die
+            Zusammenfassung. Mobil: Flasche oben, dann Schritte, dann Zusammenfassung */}
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <div className="flex flex-col border-b border-text md:col-span-7">
+          <div className="flex flex-col border-b border-text md:col-span-6">
             <Step index={1} title={steps.format.title}>
               <fieldset className="flex flex-col border-b border-border">
                 <legend className="sr-only">{steps.format.title}</legend>
@@ -268,6 +313,30 @@ export function BookingTool() {
             </Step>
 
             <Step index={4} title={steps.motif.title}>
+              {/* Vorgabe vor dem Hochladen: Skizze der Rückseite, gewählte Fläche hervorgehoben */}
+              {format && (
+                <div className="flex items-center gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="relative block aspect-(--motif-sketch-ratio) w-(--motif-sketch-width) shrink-0 overflow-hidden rounded-sm border border-text"
+                  >
+                    <span
+                      className={cn(
+                        "absolute inset-x-0 top-0 origin-top bg-accent transition-[scale] duration-(--dur-base) ease-out motion-reduce:transition-none",
+                        "h-full",
+                        format.id === "half" ? "scale-y-(--motif-sketch-half)" : "scale-y-100",
+                      )}
+                    />
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-body font-bold">{steps.motif.specHeading}</p>
+                    <p className="text-small text-text-muted tabular-nums">
+                      {format.title}:{" "}
+                      {steps.motif.spec(format.mm, format.px.width, format.px.height)}
+                    </p>
+                  </div>
+                </div>
+              )}
               <p className="max-w-prose text-body text-text-muted">{steps.motif.text}</p>
               <div className="flex flex-wrap items-center gap-4">
                 <label
@@ -282,14 +351,17 @@ export function BookingTool() {
                     id={fileId}
                     type="file"
                     accept={ACCEPT}
-                    onChange={onFile}
+                    onChange={(event) => void onFile(event)}
                     className="sr-only"
                   />
                 </label>
                 {motif && (
                   <button
                     type="button"
-                    onClick={() => setMotif(null)}
+                    onClick={() => {
+                      setMotif(null);
+                      setCropped(null);
+                    }}
                     className="inline-flex min-h-11 items-center text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
                   >
                     {steps.motif.remove}
@@ -297,75 +369,83 @@ export function BookingTool() {
                 )}
               </div>
               {!motif && <p className="text-small text-text-muted">{steps.motif.later}</p>}
+              {/* Ergebnis der Prüfung */}
+              <div aria-live="polite" className="flex flex-col items-start gap-4 empty:hidden">
+                {check?.status === "ratio" && (
+                  <>
+                    <p className="max-w-prose text-body font-medium">
+                      {steps.motif.ratio(formatRatio(check.got), formatRatio(check.need))}
+                    </p>
+                    <Button variant="secondary" onClick={() => void onCrop()}>
+                      {steps.motif.crop}
+                    </Button>
+                  </>
+                )}
+                {check?.status === "ok" && shown && (
+                  <>
+                    <p className="inline-flex items-center gap-2 text-body font-medium tabular-nums">
+                      <CheckIcon className="size-5" />
+                      {steps.motif.ok(shown.width, shown.height)}
+                    </p>
+                    {check.small && format && (
+                      <p className="max-w-prose text-small text-text-muted tabular-nums">
+                        {steps.motif.small(
+                          shown.width,
+                          shown.height,
+                          format.px.width,
+                          format.px.height,
+                        )}
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
             </Step>
           </div>
 
           <aside
             aria-labelledby="booking-summary"
-            className="flex flex-col gap-stack self-start md:sticky md:top-24 md:col-span-4 md:col-start-9"
+            className="contents md:sticky md:top-24 md:col-span-5 md:col-start-8 md:flex md:flex-col md:gap-stack md:self-start"
           >
-            <Heading level={2} size="h3" id="booking-summary">
-              {summary.heading}
-            </Heading>
-
-            <div className="flex flex-col gap-3">
-              <div className="flex items-end gap-5">
-                <FloatingBottle className="shrink-0">
-                  <BottleStill
-                    kind="ad"
-                    slug={AD_SLUG}
-                    alt=""
-                    sizes="24rem"
-                    className="h-[calc(var(--bottle-row-height)*3)]"
+            <div
+              ref={preview}
+              className="order-first flex flex-col items-center gap-3 md:order-none"
+            >
+              {format && (
+                <FloatingBottle>
+                  <MotifBottle
+                    format={format}
+                    motifUrl={shown?.url ?? null}
+                    alt={summary.previewAlt(motif?.name ?? "")}
+                    emptyLabel={`${summary.previewEmpty} · ${format.mm}`}
+                    className="h-(--booking-bottle-height)"
                   />
                 </FloatingBottle>
-                <div
-                  className={cn(
-                    "relative w-(--booking-preview-width) max-w-full overflow-hidden rounded-sm bg-photo-placeholder",
-                    state.format === "full"
-                      ? "aspect-(--booking-motif-ratio-full)"
-                      : "aspect-(--booking-motif-ratio-half)",
-                  )}
-                >
-                  {motif ? (
-                    // Object-URL aus dem Browser: next/image kann sie nicht optimieren
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={motif.url}
-                      src={motif.url}
-                      alt={summary.previewAlt(motif.name)}
-                      className="absolute inset-0 size-full object-cover motion-safe:animate-rise"
-                    />
-                  ) : (
-                    <p className="absolute inset-0 grid place-items-center p-3 text-center text-small text-on-photo-muted">
-                      {summary.previewEmpty}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <p className="text-small text-text-muted">{summary.previewNote}</p>
+              )}
+              <p className="text-center text-small text-text-muted">{summary.previewNote}</p>
             </div>
 
-            <dl className="flex flex-col border-b border-border">
-              {rows.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex items-baseline justify-between gap-4 border-t border-border py-3"
-                >
-                  <dt className="shrink-0 text-body text-text-muted">{label}</dt>
-                  <dd className="min-w-0 truncate text-right text-body">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <Button
-              onClick={() => setStopped(true)}
-              disabled={chosen.length === 0}
-              className="w-full sm:w-auto sm:self-start"
-            >
-              {summary.cta}
-              <ArrowIcon />
-            </Button>
+            <div className="order-last flex flex-col gap-stack md:order-none">
+              <Heading level={2} size="h3" id="booking-summary">
+                {summary.heading}
+              </Heading>
+              <dl className="flex flex-col">
+                {rows.map(([label, value]) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 py-2">
+                    <dt className="shrink-0 text-body text-text-muted">{label}</dt>
+                    <dd className="min-w-0 truncate text-right text-body">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button
+                onClick={() => setStopped(true)}
+                disabled={chosen.length === 0}
+                className="w-full sm:w-auto sm:self-start"
+              >
+                {summary.cta}
+                <ArrowIcon />
+              </Button>
+            </div>
           </aside>
         </div>
       </Section>

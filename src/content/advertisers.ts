@@ -18,6 +18,10 @@ export type AdFormat = {
   text: string;
   /** TODO: Beispielpreis pro Flasche in Euro */
   price: number;
+  /** Druckmaß der Fläche (Annahme, Etikettmaße offen) */
+  mm: string;
+  /** Mindestgröße des Motivs in Pixeln (300 dpi), legt auch das Seitenverhältnis fest */
+  px: { width: number; height: number };
 };
 
 // Preise aus der Rückwärtsrechnung (docs/preisrechnung.md): Die ganze Fläche deckt die Lücke
@@ -30,12 +34,16 @@ export const adFormats: readonly AdFormat[] = [
     title: "Halbe Fläche",
     text: "Eine von zwei Anzeigen auf der Rückseite. Die zweite gehört einer anderen geprüften Marke",
     price: Math.ceil((pricing.adCost / 2) * 100) / 100,
+    mm: "60 × 55 mm",
+    px: { width: 710, height: 650 },
   },
   {
     id: "full",
     title: "Ganze Fläche",
     text: "Beide Anzeigen gehören dir: ein großes Motiv oder zwei, die zusammen erzählen",
     price: pricing.adCost,
+    mm: "60 × 115 mm",
+    px: { width: 710, height: 1360 },
   },
 ];
 
@@ -214,18 +222,28 @@ export const booking = {
     motif: {
       title: "Motiv",
       text: "PNG, JPG oder WebP. Die Datei bleibt in deinem Browser und wird nirgends hochgeladen",
+      specHeading: "So groß ist deine Fläche",
+      spec: (mm: string, width: number, height: number) =>
+        `${mm} · mindestens ${width} × ${height} px`,
       choose: "Motiv auswählen",
       replace: "Anderes Motiv",
       remove: "Entfernen",
       later: "Kein Motiv zur Hand? Du kannst es nachreichen",
+      ok: (width: number, height: number) => `Passt: ${width} × ${height} px`,
+      ratio: (got: string, need: string) =>
+        `Das Seitenverhältnis passt nicht: Dein Motiv ist ${got}, die Fläche braucht ${need}. Erst nach dem Zuschneiden kommt es auf die Flasche`,
+      crop: "Mittig zuschneiden und ansehen",
+      small: (width: number, height: number, minWidth: number, minHeight: number) =>
+        `Für den Druck etwas klein: ${width} × ${height} px, empfohlen ab ${minWidth} × ${minHeight} px`,
+      cropped: "Zugeschnitten",
     },
   },
   summary: {
     heading: "Deine Kampagne",
     previewEmpty: "Dein Motiv",
     previewAlt: (name: string) => `Vorschau deines Motivs ${name}`,
-    // TODO: Maße der Werbefläche offen (docs/aufbau.md), Vorschau zeigt nur das Seitenverhältnis
-    previewNote: "Vorschau im Seitenverhältnis der Werbefläche",
+    // Annahme: Etikettmaße offen (docs/aufbau.md). Vorschau auf dem Render der Rückseite (Zitrone)
+    previewNote: "Vorschau auf der Rückseite. Die Rundung der Flasche ist angenähert",
     rows: {
       format: "Format",
       flavors: "Sorten",

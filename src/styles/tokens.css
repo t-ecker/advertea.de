@@ -499,9 +499,23 @@
 
   /* Buchungstool: Seitenverhältnis der Motiv-Vorschau. Halbe Fläche = eine von zwei Anzeigen,
      ganze Fläche = beide. Am Render ad-* gemessen, TODO: echte Maße der Werbefläche */
-  --booking-motif-ratio-half: 10 / 9;
-  --booking-motif-ratio-full: 6 / 11;
-  --booking-preview-width: 13rem;
+  /* Buchungstool: Höhe der Flasche in der Vorschau, Ecken der Werbefläche, Licht und Schatten
+     über dem Motiv (Rundung der Flasche: Ränder dunkler, Glanzstreifen links der Mitte) */
+  --booking-bottle-height: clamp(26rem, 18rem + 30vw, 46rem);
+  --motif-radius: 3%;
+  /* Skizze der Fläche im Schritt „Motiv“: ganze Fläche 60 × 115 mm, halbe Fläche oben 55 mm */
+  --motif-sketch-ratio: 60 / 115;
+  --motif-sketch-width: 2.75rem;
+  --motif-sketch-half: 0.478;
+  --motif-shade: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-text) 35%, transparent),
+    transparent 22%,
+    color-mix(in oklch, var(--color-surface) 22%, transparent) 36%,
+    transparent 50%,
+    transparent 74%,
+    color-mix(in oklch, var(--color-text) 40%, transparent)
+  );
 
   /* ---------- Unterseiten: Bewegung (design/unterseiten-motion) ---------- */
 
