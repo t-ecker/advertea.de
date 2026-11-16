@@ -8,7 +8,7 @@ import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { fieldClass } from "@/components/ui/TextField";
+import { fieldClass, fieldLabelClass } from "@/components/ui/TextField";
 import { flavors } from "@/content/flavors";
 import { shop } from "@/content/shop";
 import { images } from "@/content/images";
@@ -58,7 +58,7 @@ export function StoreFinder() {
             onSubmit={(event) => event.preventDefault()}
             className="flex flex-col md:max-w-(--buy-card-width)"
           >
-            <label htmlFor={inputId} className="text-small text-text-muted">
+            <label htmlFor={inputId} className={fieldLabelClass}>
               {copy.search.label}
             </label>
             <input
