@@ -61,7 +61,7 @@ export function PageHeader({
   const body = (lead || children) && (
     <div className="flex flex-col items-start gap-stack">
       {lead && (
-        <p className={cn("max-w-prose text-lead text-text-muted", rise)} style={riseIndex(4)}>
+        <p className={cn("max-w-lead text-lead text-text-muted", rise)} style={riseIndex(4)}>
           {lead}
         </p>
       )}

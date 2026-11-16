@@ -77,6 +77,8 @@
   /* Breiten */
   --container-*: initial;
   --container-prose: 40rem;
+  /* Lead im Seitenkopf: schmaler als Fließtext, damit er unter der großen Headline ruhig steht */
+  --container-lead: 32rem;
   --container-content: 80rem;
 
   /* Radien */
