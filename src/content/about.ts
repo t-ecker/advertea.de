@@ -3,6 +3,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
+import { storeStats } from "./stores";
 
 export const about = {
   header: {
@@ -63,7 +64,7 @@ export const about = {
         { title: "Gegründet", text: "2023, neu ausgerichtet im Oktober 2026" },
         {
           title: "Erhältlich",
-          text: "In über 40 Städten und mehr als 600 Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke",
+          text: `In über ${storeStats.cities} Städten und mehr als ${storeStats.stores} Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke`,
         },
       ],
     },

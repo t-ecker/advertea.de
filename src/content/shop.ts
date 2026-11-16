@@ -28,12 +28,17 @@ export const shop = {
   stores: {
     id: "laeden",
     heading: ["Auch im", "Laden"],
-    lead: "Advertea steht dort, wo du sowieso einkaufst: im Supermarkt, im Bio-Markt und im Café",
+    lead: "Advertea steht dort, wo du sowieso einkaufst: im Supermarkt, im Bio-Markt, im Café und im Kiosk um die Ecke",
     search: {
       label: "Stadt oder PLZ",
       placeholder: "z. B. Stuttgart oder 74072",
     },
     count: (count: number) => (count === 1 ? "1 Laden" : `${count} Läden`),
+    // Ohne Suche: Verbreitung wie auf Über uns (storeStats)
+    total: (stores: number, cities: number) => `Mehr als ${stores} Läden in über ${cities} Städten`,
+    // So viele Treffer stehen auf einmal da (auf Höhe des Fotos), der Rest über „Weitere anzeigen“
+    pageSize: 11,
+    more: "Weitere anzeigen",
     empty: "Hier gibt es uns noch nicht. Online liefern wir überallhin",
     emptyCta: { label: "Zu den Sorten", href: "#sorten" },
     carries: "Führt",

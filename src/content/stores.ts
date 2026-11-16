@@ -1,9 +1,13 @@
 // Partner-Läden: erfunden. Der Hinweis darauf steht nur im Impressum (docs/aufbau.md → Offene
 // Punkte). Namen und Adressen sind ausgedacht, Stadt und PLZ echt, damit die Suche etwas findet.
+// Oben die von Hand gepflegten Läden (stehen zuerst in der Liste), dazu viele erzeugte in den
+// größeren Städten Deutschlands: stores.json, neu erzeugen mit `node scripts/generate-stores.mjs`.
+
+import generated from "./stores.json";
 
 export type Store = {
   name: string;
-  /** Art des Ladens (docs/marke.md: Supermarkt, Bio-Markt, Café; dazu Kiosk) */
+  /** Art des Ladens: Supermarkt, Bio-Markt, Café, Kiosk */
   kind: string;
   city: string;
   zip: string;
@@ -14,7 +18,7 @@ export type Store = {
 
 const all = ["gruentee-zitrone", "kamille-pfirsich", "mate-blutorange"] as const;
 
-export const stores: readonly Store[] = [
+const featured: readonly Store[] = [
   {
     name: "Grünkern Bio-Markt",
     kind: "Bio-Markt",
@@ -104,6 +108,18 @@ export const stores: readonly Store[] = [
     flavors: ["mate-blutorange", "kamille-pfirsich"],
   },
 ];
+
+export const stores: readonly Store[] = [...featured, ...(generated as Store[])];
+
+/** Abrunden für Aussagen wie „über 60 Städte“ und „mehr als 600 Läden“ */
+const floorTo = (value: number, step: number) => Math.floor(value / step) * step;
+const cityCount = new Set(stores.map((store) => store.city)).size;
+
+/** Verbreitung für Texte (Über uns, Shop): abgerundet, damit „über“ und „mehr als“ stimmen */
+export const storeStats = {
+  stores: floorTo(stores.length - 1, 100),
+  cities: floorTo(cityCount - 1, 10),
+};
 
 export function storesForFlavor(slug: string): readonly Store[] {
   return stores.filter((store) => store.flavors.includes(slug));

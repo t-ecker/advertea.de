@@ -12,7 +12,7 @@ import { fieldClass, fieldLabelClass } from "@/components/ui/TextField";
 import { flavors } from "@/content/flavors";
 import { shop } from "@/content/shop";
 import { images } from "@/content/images";
-import { stores } from "@/content/stores";
+import { storeStats, stores } from "@/content/stores";
 import { readSprings } from "@/lib/springs";
 import { readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -24,13 +24,16 @@ const normalize = (value: string) =>
 
 /**
  * „Auch im Laden“: Liste der Verkaufsstellen mit Suche nach Stadt oder PLZ (docs/aufbau.md).
- * Gefiltert wird im Browser, nichts wird gesendet.
+ * Gefiltert wird im Browser, nichts wird gesendet. Ohne Suche steht die Verbreitung (storeStats)
+ * da, sichtbar sind je pageSize Treffer, „Weitere anzeigen“ holt die nächsten.
  * Beim Tippen gleiten die Treffer an ihren neuen Platz (Motion layout), neue blenden von unten
  * ein. Links unter der Suche ein Foto aus dem Supermarkt mit leichtem Parallax (ab md).
  * Reduced Motion: Liste wechselt ohne Bewegung.
  */
 export function StoreFinder() {
   const [query, setQuery] = useState("");
+  // Wie viele Treffer sichtbar sind; neue Suche beginnt wieder bei einer Seite
+  const [visible, setVisible] = useState<number>(copy.pageSize);
   const inputId = useId();
   const reduced = useReducedMotion();
   const [spring] = useState(readSprings);
@@ -68,7 +71,10 @@ export function StoreFinder() {
               enterKeyHint="search"
               autoComplete="off"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setVisible(copy.pageSize);
+              }}
               placeholder={copy.search.placeholder}
               className={fieldClass}
             />
@@ -83,12 +89,12 @@ export function StoreFinder() {
 
         <div className="flex flex-col gap-4 md:col-span-6 md:col-start-7">
           <p aria-live="polite" className="text-small text-text-muted tabular-nums">
-            {copy.count(results.length)}
+            {q ? copy.count(results.length) : copy.total(storeStats.stores, storeStats.cities)}
           </p>
           {results.length > 0 ? (
             <ul className="flex flex-col border-b border-border">
               <AnimatePresence initial={false} mode="popLayout">
-                {results.map((store) => (
+                {results.slice(0, visible).map((store) => (
                   <motion.li
                     key={`${store.name}-${store.zip}`}
                     layout={!reduced}
@@ -131,7 +137,15 @@ export function StoreFinder() {
                 ))}
               </AnimatePresence>
             </ul>
-          ) : (
+          ) : null}
+          {results.length > visible && (
+            <div>
+              <Button variant="secondary" onClick={() => setVisible((n) => n + copy.pageSize)}>
+                {copy.more}
+              </Button>
+            </div>
+          )}
+          {results.length === 0 && (
             <div className="flex flex-col items-start gap-6 border-t border-border pt-6">
               <p className="max-w-prose text-lead">{copy.empty}</p>
               <Button href={copy.emptyCta.href} variant="secondary">
