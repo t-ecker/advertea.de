@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { advertisers } from "@/content/advertisers";
 import { pages } from "@/content/pages";
 import { toMetadata } from "@/lib/metadata";
-import { Figures } from "@/sections/advertisers/Figures";
 import { Formats } from "@/sections/advertisers/Formats";
 import { Model } from "@/sections/advertisers/Model";
 import { AdvertisersFaq, Closing, Process } from "@/sections/advertisers/Process";
@@ -23,7 +22,6 @@ export default function AdvertisersPage() {
           <ArrowIcon />
         </Button>
       </PageHeader>
-      <Figures />
       <Model />
       <Formats />
       <Reach />

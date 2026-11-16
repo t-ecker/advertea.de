@@ -51,22 +51,6 @@ export const advertisers = {
     lead: `Deine Marke steht auf der Rückseite der Flasche und trägt ${pricing.adShare} % ihrer Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
     cta: { label: "Kampagne zusammenstellen", href: "/werbekunden/buchen" },
   },
-  figures: {
-    heading: "Das Modell in vier Zahlen",
-    items: [
-      { value: formatPrice(pricing.adCost), label: "pro Flasche für die ganze Werbefläche" },
-      {
-        value: `${pricing.adShare} %`,
-        label: "der Herstellkosten trägt die Werbefläche",
-      },
-      // Aus dem Render ad-*: zwei Anzeigen im Werbeblock. TODO: bestätigen
-      { value: "2", label: "Anzeigen pro Flasche, mehr Platz verkaufen wir nicht" },
-      {
-        value: "0",
-        label: "Anzeigen für Alkohol, Tabak, Glücksspiel und alles, was nicht zu uns passt",
-      },
-    ],
-  },
   model: {
     id: "modell",
     heading: ["Dein Budget landet", "im Preis"],
@@ -144,7 +128,14 @@ export const advertisers = {
         text: "Online, im Supermarkt, im Bio-Markt und im Café",
       },
     ],
-    photo: images.advertisersDesk,
+    // Collage: die Rückseite in verschiedenen Alltagsmomenten (images.ts → adCollage*)
+    collage: [
+      images.advertisersDesk,
+      images.adCollageTram,
+      images.adCollageQr,
+      images.adCollageCafe,
+      images.adCollagePicnic,
+    ],
   },
   process: {
     heading: ["In vier Schritten", "auf die Flasche"],
@@ -188,7 +179,6 @@ export const advertisers = {
   },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
-    text: "Format, Sorten, Auflage, Motiv. Danach schickst du uns deine Anfrage",
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;

@@ -4,31 +4,41 @@ import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { figureClass } from "@/components/ui/Stat";
 import { advertisers } from "@/content/advertisers";
 
 const { process, faq, closing } = advertisers;
 
-/** Ablauf in vier Schritten: große Nummern, Titel und Text, ohne Linien und Kästen. */
+/**
+ * Ablauf in vier Schritten, aufgebaut wie „Fünf Dinge, die für uns gelten“ (Über uns): links die
+ * Headline (Desktop: bleibt stehen), rechts die Schritte als große Titel mit Nummer und Text.
+ * Keine Linien, keine Kästen.
+ */
 export function Process() {
   return (
     <Section>
-      <Reveal className="flex flex-col gap-stack">
-        <Heading level={2} data-reveal>
-          <Lines lines={process.heading} />
-        </Heading>
-        <ol className="grid gap-x-gutter gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {process.steps.map((step, i) => (
-            <li key={step.title} data-reveal className="flex flex-col gap-2">
-              <span aria-hidden="true" className={figureClass}>
-                {i + 1}
-              </span>
-              <h3 className="pt-2 text-body font-bold">{step.title}</h3>
-              <p className="text-small text-text-muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
+        <Reveal className="md:sticky md:top-page-top md:col-span-5">
+          <Heading level={2} size="h1" data-reveal>
+            <Lines lines={process.heading} />
+          </Heading>
+        </Reveal>
+        <Reveal className="md:col-span-7">
+          <ol className="flex flex-col gap-12 md:gap-16">
+            {process.steps.map((step, i) => (
+              <li key={step.title} data-reveal className="flex flex-col gap-3">
+                <span
+                  aria-hidden="true"
+                  className="text-lead font-bold text-text-muted tabular-nums"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-h2 font-bold text-balance">{step.title}</h3>
+                <p className="max-w-prose text-lead text-text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
     </Section>
   );
 }
@@ -53,9 +63,6 @@ export function Closing() {
         <Heading level={2} size="display" data-reveal>
           <Lines lines={closing.heading} />
         </Heading>
-        <p data-reveal className="max-w-prose text-lead text-text-muted">
-          {closing.text}
-        </p>
         <div data-reveal>
           <Button href={closing.cta.href}>
             {closing.cta.label}

@@ -150,6 +150,32 @@ export const images = {
       "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
     ratio: 4 / 3,
   },
+  // Werbekunden, „Jede Flasche ist ein Kontakt“: Collage, die Rückseite mit den Anzeigen ist
+  // in jedem Bild gut zu sehen. Verschiedene Sorten
+  adCollageTram: {
+    alt: "Junger Mann in der Straßenbahn trinkt aus einer Flasche Advertea Mate & Blutorange, die Rückseite mit den Anzeigen zeigt zum Gegenüber",
+    brief:
+      "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
+    ratio: 4 / 3,
+  },
+  adCollageQr: {
+    alt: "Nahaufnahme: Hand hält eine Flasche Advertea Kamille & Pfirsich, ein Handy scannt den QR-Code einer Anzeige auf der Rückseite",
+    brief:
+      "Querformat 4:3, Handy-Look. Nahaufnahme, eine Hand hält die Flasche mit der Rückseite zur Kamera, die andere scannt mit dem Handy den QR-Code einer Anzeige.",
+    ratio: 4 / 3,
+  },
+  adCollageCafe: {
+    alt: "Zwei Flaschen Advertea Grüntee Zitrone auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
+    brief:
+      "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Grüntee Zitrone mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
+    ratio: 1,
+  },
+  adCollagePicnic: {
+    alt: "Picknickdecke im Park von oben, mehrere Flaschen Advertea liegen und stehen mit den Anzeigen nach oben",
+    brief:
+      "Querformat 16:9, Handy-Look von oben. Picknickdecke im Park, Flaschen aller drei Sorten, einige mit der Rückseite nach oben, Snacks, Hände greifen zu.",
+    ratio: 16 / 9,
+  },
   // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
   aboutHeader: {
     src: "/images/about/regal.webp",
