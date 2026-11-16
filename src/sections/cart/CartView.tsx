@@ -13,15 +13,18 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
 import { pricing } from "@/content/pricing";
-import { cart } from "@/content/shop";
+import { cart, shop } from "@/content/shop";
 import { cn } from "@/lib/cn";
 import { useCart, useCartReady } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { readSprings } from "@/lib/springs";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
+import { suggestBundles } from "@/lib/upsell";
 import { useCartLines } from "@/lib/useCartLines";
+import { UpsellOffer } from "@/sections/shop/UpsellOffer";
 
 const { line: lineCopy, summary } = cart;
+const { upsell: upsellCopy } = shop;
 
 const BAR_PARTS = [{ key: "price", share: 100, color: "--color-chart-make" }] as const;
 
@@ -36,6 +39,8 @@ export function CartView() {
   const setQuantity = useCart((state) => state.setQuantity);
   const remove = useCart((state) => state.remove);
   const { lines, count, subtotal, deposit, total, saved, withoutAds } = useCartLines();
+  const items = useCart((state) => state.items);
+  const suggestions = suggestBundles(items);
   const [spring] = useState(readSprings);
   // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
   const [motionValues] = useState(() =>
@@ -70,82 +75,109 @@ export function CartView() {
       <PageHeader heading={cart.heading} />
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <ul className="flex flex-col border-b border-border md:col-span-7">
-            <AnimatePresence mode="popLayout">
-              {lines.map((line, i) => (
-                <motion.li
-                  key={line.key}
-                  layout
-                  initial={{ opacity: 0, y: motionValues.y }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      type: "spring",
-                      visualDuration: spring.ui * 2,
-                      bounce: spring.bounce,
-                      delay: motionValues.stagger * (i + 3),
-                    },
-                  }}
-                  exit={{ opacity: 0 }}
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
-                >
-                  <Link
-                    href={line.href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className="row-span-2 flex"
+          <div className="flex flex-col gap-section md:col-span-7">
+            <ul className="flex flex-col border-b border-border">
+              <AnimatePresence mode="popLayout">
+                {lines.map((line, i) => (
+                  <motion.li
+                    key={line.key}
+                    layout
+                    initial={{ opacity: 0, y: motionValues.y }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: {
+                        type: "spring",
+                        visualDuration: spring.ui * 2,
+                        bounce: spring.bounce,
+                        delay: motionValues.stagger * (i + 3),
+                      },
+                    }}
+                    exit={{ opacity: 0 }}
+                    className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
                   >
-                    {/* Paket: bis zu drei Flaschen leicht überlappend */}
-                    {[...new Set(line.slugs)].map((slug, j) => (
-                      <BottleStill
-                        key={slug}
-                        kind="front"
-                        slug={slug}
-                        alt=""
-                        sizes="16rem"
-                        className={cn(
-                          "h-[calc(var(--bottle-row-height)*1.4)]",
-                          j > 0 && "-ml-(--bundle-row-overlap)",
-                        )}
-                      />
-                    ))}
-                  </Link>
-                  <div className="flex min-w-0 flex-col gap-1">
                     <Link
                       href={line.href}
-                      className="text-h3 font-medium underline-offset-6 hover:underline"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="row-span-2 flex"
                     >
-                      {line.name}
+                      {/* Paket: bis zu drei Flaschen leicht überlappend */}
+                      {[...new Set(line.slugs)].map((slug, j) => (
+                        <BottleStill
+                          key={slug}
+                          kind="front"
+                          slug={slug}
+                          alt=""
+                          sizes="16rem"
+                          className={cn(
+                            "h-[calc(var(--bottle-row-height)*1.4)]",
+                            j > 0 && "-ml-(--bundle-row-overlap)",
+                          )}
+                        />
+                      ))}
                     </Link>
-                    <p className="text-small text-text-muted">
-                      {line.kind === "bundle"
-                        ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
-                        : lineCopy.each(formatPrice(line.unitPrice))}
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <Link
+                        href={line.href}
+                        className="text-h3 font-medium underline-offset-6 hover:underline"
+                      >
+                        {line.name}
+                      </Link>
+                      <p className="text-small text-text-muted">
+                        {line.kind === "bundle"
+                          ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
+                          : lineCopy.each(formatPrice(line.unitPrice))}
+                      </p>
+                    </div>
+                    <p className="text-right text-body font-bold tabular-nums">
+                      {formatPrice(line.total)}
                     </p>
-                  </div>
-                  <p className="text-right text-body font-bold tabular-nums">
-                    {formatPrice(line.total)}
-                  </p>
-                  <QuantityStepper
-                    value={line.quantity}
-                    onChange={(value) => setQuantity(line.key, value)}
-                    max={line.max}
-                    labels={lineCopy.quantity(line.name, line.kind === "bundle")}
-                    className="justify-self-start"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => remove(line.key)}
-                    aria-label={lineCopy.remove(line.name)}
-                    className="inline-flex min-h-11 items-center justify-self-end text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
-                  >
-                    {lineCopy.removeShort}
-                  </button>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ul>
+                    <QuantityStepper
+                      value={line.quantity}
+                      onChange={(value) => setQuantity(line.key, value)}
+                      max={line.max}
+                      labels={lineCopy.quantity(line.name, line.kind === "bundle")}
+                      className="justify-self-start"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => remove(line.key)}
+                      aria-label={lineCopy.remove(line.name)}
+                      className="inline-flex min-h-11 items-center justify-self-end text-small text-text-muted underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-60"
+                    >
+                      {lineCopy.removeShort}
+                    </button>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+
+            {/* Paket-Vorschläge aus dem Warenkorb (umwandeln oder aufstocken), höchstens zwei */}
+            {suggestions.length > 0 && (
+              <section
+                aria-labelledby="cart-upsell"
+                className="flex flex-col gap-5 rounded-lg bg-surface p-6"
+              >
+                <Heading level={2} size="h3" id="cart-upsell">
+                  {upsellCopy.heading}
+                </Heading>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {suggestions.map((suggestion) => (
+                    <motion.div
+                      key={suggestion.bundle.id}
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    >
+                      <UpsellOffer suggestion={suggestion} />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </section>
+            )}
+          </div>
 
           <motion.aside
             layout="position"

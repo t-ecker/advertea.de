@@ -28,6 +28,24 @@ export const shop = {
     detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
   },
+  // Paket-Vorschläge im Warenkorb und im Pop-up nach „In den Warenkorb“ (Logik: lib/upsell.ts)
+  upsell: {
+    heading: "Lohnt sich",
+    swap: (bottles: number, saving: string) =>
+      `Deine ${bottles} Flaschen als Paket. Du sparst ${saving}`,
+    upgrade: (missing: string, extra: string, perBottle: string) =>
+      `Noch ${missing} dazu, nur ${extra} mehr. Das sind ${perBottle} pro Flasche`,
+    missing: (items: readonly { name: string; quantity: number }[]) =>
+      items.map((item) => `${item.quantity} × ${item.name}`).join(" und "),
+    take: (name: string) => `${name} nehmen`,
+    taken: "Paket im Warenkorb",
+    sheet: {
+      inCart: (quantity: number, name: string) => `${quantity} × ${name} im Warenkorb`,
+      toCart: { label: "Zum Warenkorb", href: "/warenkorb" },
+      later: "Weiter einkaufen",
+      close: "Schließen",
+    },
+  },
   // Kombi-Pakete unter den Einzelflaschen (Pakete und Preise: bundles.ts)
   bundles: {
     id: "pakete",
