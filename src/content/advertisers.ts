@@ -259,7 +259,7 @@ export const booking = {
     period: (start: string, weeks: number) => `ab ${start}, ${weeks} Wochen`,
     // Vor „Anfrage senden“: nimmt die Angst, sich festzulegen
     disclaimer:
-      "Unverbindlich: Mit der Anfrage buchst du noch nichts. Format, Sorten, Auflage, Zeitraum und Motiv besprechen wir danach gemeinsam und können alles noch ändern",
+      "Deine Anfrage ist der Startpunkt: Wir melden uns mit einem Angebot und gehen Format, Sorten, Auflage, Zeitraum und Motiv gemeinsam durch. Bis zur Zusage lässt sich alles anpassen",
     cta: "Anfrage senden",
   },
   stop: {
