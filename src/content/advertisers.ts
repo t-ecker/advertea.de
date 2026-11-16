@@ -134,7 +134,7 @@ export const advertisers = {
       images.adCollageTram,
       images.adCollageQr,
       images.adCollageCafe,
-      images.adCollagePicnic,
+      images.adCollageFestival,
     ],
   },
   process: {

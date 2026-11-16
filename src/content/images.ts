@@ -170,10 +170,10 @@ export const images = {
       "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Grüntee Zitrone mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
     ratio: 1,
   },
-  adCollagePicnic: {
-    alt: "Picknickdecke im Park von oben, mehrere Flaschen Advertea liegen und stehen mit den Anzeigen nach oben",
+  adCollageFestival: {
+    alt: "Freunde auf einem Open-Air-Konzert in der Abenddämmerung halten Advertea-Flaschen hoch, die Anzeigen auf der Rückseite zeigen nach vorn",
     brief:
-      "Querformat 16:9, Handy-Look von oben. Picknickdecke im Park, Flaschen aller drei Sorten, einige mit der Rückseite nach oben, Snacks, Hände greifen zu.",
+      "Querformat 16:9, Handy-Look. Open-Air-Konzert in der Abenddämmerung, Freundesgruppe von hinten-seitlich in der Menge, Flaschen aller drei Sorten erhoben, Rückseiten mit den Anzeigen zur Kamera, Bühnenlicht im Hintergrund.",
     ratio: 16 / 9,
   },
   // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
