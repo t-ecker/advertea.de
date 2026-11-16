@@ -138,7 +138,7 @@ export const images = {
   },
   // Über uns, „Warum wir das machen“: der Moment, in dem Geld entscheidet
   aboutMission: {
-    src: "/images/about/preise-vergleichen.webp",
+    src: "/images/about/muenzen-regal.webp",
     alt: "Studentin steht mit ein paar Münzen in der Hand vor dem Saftregal und überlegt",
     brief:
       "Querformat 4:3, Handy-Look. Studentin im Supermarkt vor dem Getränkeregal, offener Geldbeutel mit ein paar Münzen in der Hand, schaut nachdenklich auf die Preisschilder. Leuchtstoffröhrenlicht, keine lesbaren Marken.",
