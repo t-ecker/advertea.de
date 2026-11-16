@@ -30,17 +30,20 @@ export function WhyAds() {
   const origin = useRef<HTMLSpanElement>(null);
   const figures = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const bracket = useRef<HTMLDivElement>(null);
 
   // Desktop: Der Inhalt steht --why-stick früher fest und ragt dadurch in den Hero. Er blendet
-  // deshalb erst ein, während die Flasche anfliegt (unsichtbar = nicht klickbar)
+  // deshalb erst ein, während die Flasche anfliegt (unsichtbar = nicht klickbar). Linie und
+  // Klammer blenden mit ein, damit sie nicht schon an der drehenden Flasche hängen
   useEffect(() => {
     const trigger = section.current;
     const block = content.current;
-    if (!trigger || !block) return;
+    const lines = bracket.current;
+    if (!trigger || !block || !lines) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 48rem) and (prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
-        block,
+        [block, lines],
         { autoAlpha: 0 },
         {
           autoAlpha: 1,
@@ -99,7 +102,10 @@ export function WhyAds() {
           </div>
         </div>
 
-        <WhyAdsBracket container={container} origin={origin} figures={figures} />
+        {/* Gleiche Box wie der Container, damit die Klammer an denselben Koordinaten misst */}
+        <div ref={bracket} className="pointer-events-none absolute inset-0">
+          <WhyAdsBracket container={container} origin={origin} figures={figures} />
+        </div>
       </div>
     </section>
   );
