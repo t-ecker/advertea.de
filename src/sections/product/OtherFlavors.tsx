@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { setCursorColor } from "@/components/ui/Cursor";
+import { useLenis } from "@/components/providers/SmoothScroll";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
@@ -17,11 +18,19 @@ import { formatPrice } from "@/lib/format";
  * „Noch nicht deins?“ am Ende der Produktseite: die zwei anderen Sorten groß nebeneinander, ohne
  * Trennlinien. Hinter jeder Flasche eine runde Fläche in ihrer Etikettfarbe. Die Flaschen schweben
  * und neigen sich beim Scrollen gegeneinander (FloatingBottle). Mit Maus hebt sich die Flasche,
- * die Fläche wächst leicht, der Cursor nimmt die Sortenfarbe an.
+ * die Fläche wächst leicht, der Cursor nimmt die Sortenfarbe an. Klick: neue Sorte beginnt oben.
  * Reduced Motion: alles steht, Hover ohne Bewegung.
  */
 export function OtherFlavors({ flavor }: { flavor: Flavor }) {
   const others = flavors.filter((other) => other.slug !== flavor.slug);
+  const lenis = useLenis();
+
+  // Neue Sorte beginnt oben: vor dem Seitenwechsel sofort nach oben springen (Lenis hält sonst
+  // die alte Position, weil die Route gleich bleibt)
+  const toTop = () => {
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+  };
 
   return (
     <Section flush className="pb-section" data-other-flavors>
@@ -41,13 +50,14 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                 href={`/shop/${other.slug}`}
                 onPointerEnter={() => setCursorColor(other.colorToken)}
                 onPointerLeave={() => setCursorColor(flavor.colorToken)}
+                onClick={toTop}
                 className="group flex flex-col items-center gap-6 text-center"
                 style={{ "--other": `var(${other.colorToken})` } as CSSProperties}
               >
-                <span className="relative flex w-full justify-center pt-6">
+                <span className="relative flex w-full justify-center pt-(--other-top-space)">
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-1/2 aspect-square w-(--other-disc-size) -translate-x-1/2 rounded-pill bg-(--other) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:scale-(--other-disc-hover-scale)"
+                    className="absolute bottom-(--other-disc-bottom) left-1/2 aspect-square w-(--other-disc-size) -translate-x-1/2 rounded-pill bg-(--other) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:scale-(--other-disc-hover-scale)"
                   />
                   <FloatingBottle
                     trigger="[data-other-flavors]"
@@ -59,8 +69,8 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                       kind="front"
                       slug={other.slug}
                       alt=""
-                      sizes="(min-width: 48rem) 30rem, 60vw"
-                      className="h-(--bottle-shelf-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
+                      sizes="(min-width: 48rem) 20rem, 45vw"
+                      className="h-(--other-bottle-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
                     />
                   </FloatingBottle>
                 </span>
