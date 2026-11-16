@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { FactList } from "@/components/ui/FactList";
+import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -32,13 +33,17 @@ export function BackSide() {
           </Reveal>
         </div>
         <div className="flex justify-center md:order-none md:col-span-4 md:col-start-9 md:block">
-          <BottleStill
-            kind="ad"
-            slug={AD_SLUG}
-            alt={back.bottleAlt}
-            sizes="(min-width: 48rem) 48rem, 34rem"
-            className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)] md:mx-auto md:h-(--bottle-hero-height)"
-          />
+          <div className="md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)]">
+            <FloatingBottle trigger="section" className="md:mx-auto md:w-fit">
+              <BottleStill
+                kind="ad"
+                slug={AD_SLUG}
+                alt={back.bottleAlt}
+                sizes="(min-width: 48rem) 48rem, 34rem"
+                className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:h-(--bottle-hero-height)"
+              />
+            </FloatingBottle>
+          </div>
         </div>
       </div>
     </Section>

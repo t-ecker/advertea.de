@@ -2,9 +2,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { Drift } from "@/components/ui/Drift";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
+import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
 import { Statement } from "@/components/ui/Statement";
 import { about } from "@/content/about";
@@ -44,11 +47,9 @@ export function Mission() {
           </p>
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7">
-          <Photo
-            image={mission.photo}
-            sizes="(min-width: 48rem) 50vw, 100vw"
-            className="rounded-lg"
-          />
+          <Parallax className="rounded-lg bg-photo-placeholder">
+            <Photo image={mission.photo} sizes="(min-width: 48rem) 50vw, 100vw" />
+          </Parallax>
         </Reveal>
       </div>
     </Section>
@@ -69,7 +70,10 @@ export function Values() {
   );
 }
 
-/** Team: vier Porträts nebeneinander (mobil zwei pro Zeile), Name und Rolle darunter. */
+/**
+ * Team: vier Porträts nebeneinander (mobil zwei pro Zeile), Name und Rolle darunter. Die Porträts
+ * wandern beim Scrollen versetzt (jedes zweite schneller), wie ein lockerer Bildstreifen.
+ */
 export function Team() {
   return (
     <Section id={team.id} className="scroll-mt-8">
@@ -82,16 +86,18 @@ export function Team() {
         </p>
         <ul className="grid grid-cols-2 gap-x-gutter gap-y-8 lg:grid-cols-4">
           {team.members.map((member, i) => (
-            <li key={i} data-reveal className="flex flex-col gap-3">
-              <Photo
-                image={member.photo}
-                sizes="(min-width: 64rem) 22vw, 50vw"
-                className="rounded-lg"
-              />
-              <p className="flex flex-col">
-                <span className="text-body font-bold">{member.name}</span>
-                <span className="text-small text-text-muted">{member.role}</span>
-              </p>
+            <li key={i} data-reveal>
+              <Drift speed={i % 2 === 0 ? 0.5 : -0.5} className="flex flex-col gap-3">
+                <Photo
+                  image={member.photo}
+                  sizes="(min-width: 64rem) 22vw, 50vw"
+                  className="rounded-lg"
+                />
+                <p className="flex flex-col">
+                  <span className="text-body font-bold">{member.name}</span>
+                  <span className="text-small text-text-muted">{member.role}</span>
+                </p>
+              </Drift>
             </li>
           ))}
         </ul>
@@ -105,7 +111,8 @@ export function AboutClosing() {
   return (
     <Section>
       <div className="flex flex-col gap-section">
-        <Reveal className="flex max-w-prose flex-col gap-3 border-t border-text pt-4">
+        <Reveal className="relative flex max-w-prose flex-col gap-3 pt-4">
+          <Rule />
           <Heading level={2} size="h3">
             {project.heading}
           </Heading>

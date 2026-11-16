@@ -53,11 +53,13 @@ export function PageHeader({
   aside,
   className,
 }: PageHeaderProps) {
-  const text = (
+  const title = (
+    <Heading level={1} size={size}>
+      <MaskedLines lines={heading} />
+    </Heading>
+  );
+  const body = (lead || children) && (
     <div className="flex flex-col items-start gap-stack">
-      <Heading level={1} size={size}>
-        <MaskedLines lines={heading} />
-      </Heading>
       {lead && (
         <p className={cn("max-w-prose text-lead text-text-muted", rise)} style={riseIndex(4)}>
           {lead}
@@ -74,14 +76,19 @@ export function PageHeader({
   return (
     <Section flush className={cn("pt-page-top pb-stack", className)}>
       {aside ? (
-        <div className="grid items-center gap-stack md:grid-cols-12 md:gap-x-gutter">
-          <div className="md:col-span-7">{text}</div>
-          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-5">
+        // Headline über die volle Breite (auch in Display-Größe ohne Umbruch), darunter Lead und Bild
+        <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
+          <div className="md:col-span-12">{title}</div>
+          <div className="md:col-span-6">{body}</div>
+          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-5 md:col-start-8">
             {aside}
           </div>
         </div>
       ) : (
-        text
+        <div className="flex flex-col items-start gap-stack">
+          {title}
+          {body}
+        </div>
       )}
     </Section>
   );
