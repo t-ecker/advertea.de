@@ -22,9 +22,7 @@ export const shop = {
     priceLabel: (price: string) => `Jede Flasche kostet ${price}`,
     perBottle: (volume: number) => `${volume} ml`,
     details: "Zur Sorte",
-    add: "In den Warenkorb",
-    added: "Im Warenkorb",
-    addLabel: (name: string) => `${name} in den Warenkorb`,
+    detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
   },
   stores: {

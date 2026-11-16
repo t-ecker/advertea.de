@@ -1,72 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { setCursorColor } from "@/components/ui/Cursor";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
-import { CheckIcon, PlusIcon } from "@/components/ui/Icons";
+import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { flavors } from "@/content/flavors";
-import { MAX_QUANTITY, shop } from "@/content/shop";
-import { useCart } from "@/lib/cart";
+import { shop } from "@/content/shop";
 import { formatPrice } from "@/lib/format";
-import { readDurationToken } from "@/lib/tokens";
 
 const { shelf } = shop;
 const DEFAULT_CURSOR = "--color-flavor-zitrone";
-
-function QuickAdd({ slug, name }: { slug: string; name: string }) {
-  const add = useCart((state) => state.add);
-  const inCart = useCart((state) => state.items[slug] ?? 0);
-  const [added, setAdded] = useState(false);
-  const timer = useRef<number>(0);
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const onAdd = () => {
-    add(slug);
-    setAdded(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(
-      () => setAdded(false),
-      readDurationToken("--dur-slow", 0.9) * 2000,
-    );
-  };
-
-  return (
-    <Button
-      variant="secondary"
-      onClick={onAdd}
-      disabled={inCart >= MAX_QUANTITY}
-      aria-label={shelf.addLabel(name)}
-      className="whitespace-nowrap"
-    >
-      <span aria-live="polite" className="inline-flex items-center gap-2">
-        {added ? (
-          <>
-            <CheckIcon className="motion-safe:animate-pop" />
-            {shelf.added}
-          </>
-        ) : (
-          <>
-            <PlusIcon />
-            {shelf.add}
-          </>
-        )}
-      </span>
-    </Button>
-  );
-}
 
 /**
  * Regal im Shop: oben der Preis als Riesenzeile (alle Sorten kosten gleich viel), davor stehen die
  * drei Flaschen auf einer Linie. Beim Laden steigen sie nacheinander hinter der Regalkante auf.
  * Danach schweben sie leicht versetzt und neigen sich beim Scrollen gegeneinander (FloatingBottle).
  * Mit Maus hebt sich die Flasche unter dem Zeiger, der Cursor-Kreis nimmt ihre Etikettfarbe an.
- * Darunter pro Sorte: Name, Geschmack, Preis und der schnelle Weg in den Warenkorb.
+ * Darunter pro Sorte: Name, Geschmack, Preis und der Weg zur Sorte (Menge wählt man dort).
  * Reduced Motion: steht sofort.
  */
 export function Shelf() {
@@ -133,7 +88,15 @@ export function Shelf() {
               </div>
               <p className="text-small text-text-muted md:hidden">{flavor.taste}</p>
               <div>
-                <QuickAdd slug={flavor.slug} name={flavor.name} />
+                <Button
+                  href={`/shop/${flavor.slug}`}
+                  variant="secondary"
+                  aria-label={shelf.detailsLabel(flavor.name)}
+                  className="group whitespace-nowrap"
+                >
+                  {shelf.details}
+                  <ArrowIcon className="size-5 transition-transform duration-(--dur-fast) ease-out motion-safe:group-hover:translate-x-1" />
+                </Button>
               </div>
             </li>
           ))}
