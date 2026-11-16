@@ -17,7 +17,7 @@ const DEFAULT_CURSOR = "--color-flavor-zitrone";
 
 /**
  * Regal im Shop: oben der Preis als Riesenzeile (alle Sorten kosten gleich viel), davor stehen die
- * drei Flaschen auf einer Linie. Beim Laden steigen sie nacheinander hinter der Regalkante auf.
+ * drei Flaschen nebeneinander, ohne Linie. Beim Laden steigen sie nacheinander von unten auf.
  * Danach schweben sie leicht versetzt und neigen sich beim Scrollen gegeneinander (FloatingBottle).
  * Mit Maus hebt sich die Flasche unter dem Zeiger, der Cursor-Kreis nimmt ihre Etikettfarbe an.
  * Darunter pro Sorte: Name, Geschmack und der Weg zur Sorte (Menge wählt man dort).
@@ -35,7 +35,7 @@ export function Shelf() {
         <span className="sr-only">{shelf.priceLabel(shelf.price)}</span>
       </p>
 
-      <ul className="relative -mt-[calc(var(--text-giant)*var(--shelf-overlap))] grid grid-cols-3 overflow-hidden border-b border-text pt-6">
+      <ul className="relative -mt-[calc(var(--text-giant)*var(--shelf-overlap))] grid grid-cols-3 overflow-hidden pt-6">
         {flavors.map((flavor, i) => (
           <li key={flavor.slug} className="flex justify-center">
             <Link
@@ -68,7 +68,7 @@ export function Shelf() {
             <li
               key={flavor.slug}
               data-reveal
-              className="flex flex-col gap-4 border-b border-border py-6 md:items-center md:border-0 md:text-center"
+              className="flex flex-col gap-4 py-6 md:items-center md:text-center"
             >
               {/* Preis steht groß über dem Regal, hier nur Name und Geschmack */}
               <div className="flex flex-col gap-1 md:items-center">
