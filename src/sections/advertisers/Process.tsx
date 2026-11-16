@@ -3,14 +3,13 @@ import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
-import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
 import { advertisers } from "@/content/advertisers";
 
 const { process, faq, closing } = advertisers;
 
-/** Ablauf in vier Schritten: nummerierte Punkte mit Linie oben, keine Kästen. */
+/** Ablauf in vier Schritten: große Nummern, Titel und Text, ohne Linien und Kästen. */
 export function Process() {
   return (
     <Section>
@@ -20,8 +19,7 @@ export function Process() {
         </Heading>
         <ol className="grid gap-x-gutter gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {process.steps.map((step, i) => (
-            <li key={step.title} data-reveal className="relative flex flex-col gap-2 pt-4">
-              <Rule />
+            <li key={step.title} data-reveal className="flex flex-col gap-2">
               <span aria-hidden="true" className={figureClass}>
                 {i + 1}
               </span>

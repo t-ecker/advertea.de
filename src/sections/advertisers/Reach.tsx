@@ -23,7 +23,7 @@ export function Reach() {
           <p data-reveal className="max-w-prose text-lead text-text-muted">
             {reach.lead}
           </p>
-          <FactList items={reach.items} columns={3} />
+          <FactList items={reach.items} columns={3} rules={false} />
         </Reveal>
 
         <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">

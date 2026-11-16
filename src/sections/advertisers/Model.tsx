@@ -3,7 +3,6 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { PriceBar } from "@/components/ui/PriceBar";
 import { Reveal } from "@/components/ui/Reveal";
-import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
 import { pricing } from "@/content/pricing";
@@ -50,9 +49,8 @@ export function Model() {
                 <div
                   key={row.key}
                   data-reveal
-                  className="relative flex items-baseline justify-between gap-4 py-4"
+                  className="flex items-baseline justify-between gap-4 py-3"
                 >
-                  <Rule muted={row.key !== "ad"} />
                   <dt className="flex items-center gap-3 text-body text-text-muted">
                     {row.key === "ad" && (
                       <span

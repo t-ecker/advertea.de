@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { CountUp } from "./CountUp";
-import { Rule } from "./Rule";
 
 export const figureClass =
   "text-(length:--text-figure) leading-(--text-figure--line-height) font-bold " +
@@ -15,14 +14,10 @@ type StatProps = {
   className?: string;
 };
 
-/** Kennzahl: Zahl groß, fett, tabular-nums, Beschriftung darunter (wie Warum Werbung). */
+/** Kennzahl: Zahl groß, fett, tabular-nums, Beschriftung darunter. Ohne Linie. */
 export function Stat({ value, label, note, className }: StatProps) {
   return (
-    <div
-      data-reveal
-      className={cn("relative flex flex-col-reverse justify-end gap-2 pt-4", className)}
-    >
-      <Rule />
+    <div data-reveal className={cn("flex flex-col-reverse justify-end gap-2", className)}>
       <dt className="text-small text-text-muted">
         {label}
         {note && <span className="block">{note}</span>}
