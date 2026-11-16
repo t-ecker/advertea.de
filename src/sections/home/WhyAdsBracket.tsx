@@ -8,7 +8,6 @@ import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { poses } from "./poses";
-import { LINE_AT } from "./WhyAdsChart";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -161,17 +160,13 @@ export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBra
       // Zeichnen, solange die Sektion feststeht (von --why-stick bis die Sektion unten endet),
       // in beide Scrollrichtungen. Beim Verlassen zieht sich alles schnell zurück
       const ease = easeFromToken("--ease-in-out");
-      // Beim ersten Zeichnen auf das Diagramm warten (gleicher Auslöser wie WhyAdsChart)
-      let first = true;
       const toggle = (on: boolean) => {
         tween?.kill();
         tween = gsap.to(tl, {
           progress: on ? 1 : 0,
           duration: readDurationToken(on ? "--dur-draw" : "--dur-erase", on ? 1.2 : 0.5),
-          delay: on && first ? LINE_AT * readDurationToken("--dur-chart", 2.6) : 0,
           ease,
         });
-        if (on) first = false;
       };
       const stick = readNumberToken("--why-stick", 0);
       const active = ScrollTrigger.create({
@@ -183,7 +178,6 @@ export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBra
       });
       // Nach Größenänderung oder beim Laden mitten in der Sektion: sofort im richtigen Zustand
       tl.progress(active.isActive ? 1 : 0);
-      if (active.isActive) first = false;
     }, el);
 
     return () => {

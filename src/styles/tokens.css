@@ -302,8 +302,6 @@
   --dur-erase: 500ms;
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
   --why-chart-width: 27.5rem;
-  /* Aufbau des Diagramms (einmal, Ablauf in WhyAdsChart) */
-  --dur-chart: 1600ms;
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */

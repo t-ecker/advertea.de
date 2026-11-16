@@ -78,7 +78,7 @@ export function WhyAds() {
             <span className="block">{whyAds.heading[1]}</span>
           </Heading>
 
-          <WhyAdsChart section={section} origin={origin} figures={figures} />
+          <WhyAdsChart origin={origin} figures={figures} />
 
           <div className="-mt-[calc(var(--spacing-stack)*0.4)] flex flex-col items-start gap-6">
             <p className="text-lead text-text-muted">
