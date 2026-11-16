@@ -438,6 +438,7 @@ export function BookingTool() {
                   </div>
                 ))}
               </dl>
+              <p className="max-w-prose text-small text-text-muted">{summary.disclaimer}</p>
               <Button
                 onClick={() => setStopped(true)}
                 disabled={chosen.length === 0}

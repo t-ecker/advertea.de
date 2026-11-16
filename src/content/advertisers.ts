@@ -257,6 +257,9 @@ export const booking = {
     flavorsMissing: "keine gewählt",
     bottles: (count: string) => `${count} Flaschen`,
     period: (start: string, weeks: number) => `ab ${start}, ${weeks} Wochen`,
+    // Vor „Anfrage senden“: nimmt die Angst, sich festzulegen
+    disclaimer:
+      "Unverbindlich: Mit der Anfrage buchst du noch nichts. Format, Sorten, Auflage, Zeitraum und Motiv besprechen wir danach gemeinsam und können alles noch ändern",
     cta: "Anfrage senden",
   },
   stop: {
