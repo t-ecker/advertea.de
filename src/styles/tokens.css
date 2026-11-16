@@ -296,10 +296,6 @@
   /* Desktop: Der Inhalt steht schon fest (und die Drehung ist fertig), wenn die Oberkante der
      Sektion bei diesem Anteil der Fensterhöhe liegt (Prozent). Kleiner = später */
   --why-stick: 25;
-  /* Linie und Klammer zeichnen sich in --dur-draw und ziehen sich beim Verlassen in --dur-erase
-     zurück. Beim ersten Mal warten sie, bis das Diagramm die gelbe Fläche zeigt */
-  --dur-draw: 1200ms;
-  --dur-erase: 500ms;
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
   --why-chart-width: 27.5rem;
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */

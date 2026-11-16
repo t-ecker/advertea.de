@@ -66,7 +66,8 @@ type WhyAdsChartProps = {
 /**
  * Donut „Preis ohne Werbung“ mit direkter Beschriftung, gelb gestreifter Werbefläche (43 %) und
  * rechts den Zahlen. Steht ohne Animation fertig da (die Aufbau-Animation wirkte im Ablauf der
- * Sektion unruhig, entfernt am 16.11.2026). Nur Linie und Klammer zeichnen sich (WhyAdsBracket).
+ * Sektion unruhig, entfernt am 16.11.2026). Linie und Klammer (WhyAdsBracket)
+ * stehen ebenfalls fertig da.
  */
 export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
   const root = useRef<HTMLDivElement>(null);

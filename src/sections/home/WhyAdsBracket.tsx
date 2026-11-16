@@ -2,11 +2,9 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useId, useRef, useState, type RefObject } from "react";
-import { easeFromToken } from "@/lib/ease";
-import { readDurationToken, readNumberToken } from "@/lib/tokens";
+import { useEffect, useState, type RefObject } from "react";
+import { readNumberToken } from "@/lib/tokens";
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { useReducedMotion } from "@/lib/useReducedMotion";
 import { poses } from "./poses";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -90,7 +88,6 @@ const round = (g: Geometry) =>
   JSON.stringify(g, (_k, v) => (typeof v === "number" ? Math.round(v) : v));
 
 type WhyAdsBracketProps = {
-  section: RefObject<HTMLElement | null>;
   container: RefObject<HTMLElement | null>;
   /** Punkt an der Außenkante der gelben Fläche im Diagramm */
   origin: RefObject<HTMLElement | null>;
@@ -100,20 +97,13 @@ type WhyAdsBracketProps = {
 
 /**
  * Sektion 2 (Desktop): geschweifte Klammer am Werbeblock der Flasche und Linie von der gelben
- * Fläche im Diagramm: waagerecht, an der Zahlenspalte nach unten, dann zur Klammerspitze. Sobald
- * die Sektion feststeht, zeichnet sich in --dur-draw erst die Linie, dann die Klammer von der Spitze
- * nach oben und unten. Beim ersten Mal wartet das, bis das Diagramm (WhyAdsChart) die gelbe Fläche
- * aufgebaut hat. Verlässt man die Sektion (in beide Richtungen), zieht sich alles in --dur-erase
- * zurück. Zeitgesteuert, nicht an den Scroll gekoppelt.
- * Linie per stroke-dashoffset, Klammer per scale über eine Maske. Reduced Motion: sofort komplett.
+ * Fläche im Diagramm: waagerecht, an der Zahlenspalte nach unten, dann zur Klammerspitze.
+ * Steht ohne Animation fertig da: Das Zeichnen beim Feststehen der Sektion wirkte ruckelig
+ * (entfernt am 16.11.2026). Gemessen wird bei Laden, Größenänderung und nach dem Laden der Schrift.
  */
-export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBracketProps) {
+export function WhyAdsBracket({ container, origin, figures }: WhyAdsBracketProps) {
   const desktop = useMediaQuery(DESKTOP);
-  const reduced = useReducedMotion();
   const [geo, setGeo] = useState<Geometry | null>(null);
-  const svg = useRef<SVGSVGElement>(null);
-  // useId enthält Doppelpunkte, die in url(#…) nicht zuverlässig funktionieren
-  const maskId = `why-brace-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   // Messen bei Laden, Größenänderung (ScrollTrigger-Refresh) und nach dem Laden der Schrift
   useEffect(() => {
@@ -135,57 +125,6 @@ export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBra
     return () => ScrollTrigger.removeEventListener("refresh", update);
   }, [desktop, container, origin, figures]);
 
-  useEffect(() => {
-    const el = svg.current;
-    const trigger = section.current;
-    if (!el || !trigger || !geo || reduced) return;
-    const q = gsap.utils.selector(el);
-    const mid = (geo.top + geo.bottom) / 2;
-    // Drehpunkte als feste SVG-Koordinaten: Elemente in <mask> haben keine messbare Box,
-    // ein Prozent-Origin würde dort an der Oberkante landen
-
-    let tween: gsap.core.Tween | null = null;
-    const ctx = gsap.context(() => {
-      // Drehpunkte vorab setzen, ohne smoothOrigin: Sonst gleicht GSAP den Wechsel des
-      // Drehpunkts mit einer Verschiebung aus, und die Klammer endet verschoben (unten fehlt)
-      const origin = (target: string, svgOrigin: string) =>
-        gsap.set(q(target), { svgOrigin, smoothOrigin: false });
-      origin("[data-open]", `${geo.right} ${mid}`);
-
-      const tl = gsap
-        .timeline({ paused: true, defaults: { ease: "none" } })
-        .fromTo(q("[data-run]"), { strokeDashoffset: 1 }, { strokeDashoffset: 1e-4, duration: 0.6 })
-        .fromTo(q("[data-open]"), { scaleY: 0 }, { scaleY: 1, duration: 0.4 });
-
-      // Zeichnen, solange die Sektion feststeht (von --why-stick bis die Sektion unten endet),
-      // in beide Scrollrichtungen. Beim Verlassen zieht sich alles schnell zurück
-      const ease = easeFromToken("--ease-in-out");
-      const toggle = (on: boolean) => {
-        tween?.kill();
-        tween = gsap.to(tl, {
-          progress: on ? 1 : 0,
-          duration: readDurationToken(on ? "--dur-draw" : "--dur-erase", on ? 1.2 : 0.5),
-          ease,
-        });
-      };
-      const stick = readNumberToken("--why-stick", 0);
-      const active = ScrollTrigger.create({
-        trigger,
-        // Knapp vor dem Feststehen, damit es sicher auslöst, wenn man genau dort anhält
-        start: `top ${stick + 1}%`,
-        end: "bottom bottom",
-        onToggle: (self) => toggle(self.isActive),
-      });
-      // Nach Größenänderung oder beim Laden mitten in der Sektion: sofort im richtigen Zustand
-      tl.progress(active.isActive ? 1 : 0);
-    }, el);
-
-    return () => {
-      tween?.kill();
-      ctx.revert();
-    };
-  }, [geo, reduced, section]);
-
   if (!desktop || !geo) return null;
 
   const { top, bottom, right, depth, start, knee } = geo;
@@ -203,11 +142,9 @@ export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBra
     `Q${stem},${bottom} ${right},${bottom}`,
   ].join(" ");
   const run = `M${start.x},${start.y} H${knee} V${mid} H${tip}`;
-  const pad = depth;
 
   return (
     <svg
-      ref={svg}
       aria-hidden="true"
       width={geo.width}
       height={geo.height}
@@ -217,21 +154,8 @@ export function WhyAdsBracket({ section, container, origin, figures }: WhyAdsBra
       strokeLinecap="round"
       style={{ strokeWidth: "var(--rule-width)" }}
     >
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse">
-          <rect
-            data-open
-            x={tip - pad}
-            y={top - pad}
-            width={depth + pad * 2}
-            height={bottom - top + pad * 2}
-            fill="white"
-            stroke="none"
-          />
-        </mask>
-      </defs>
-      <path data-run d={run} pathLength={1} strokeDasharray="1" strokeLinecap="butt" />
-      <path d={brace} mask={`url(#${maskId})`} vectorEffect="non-scaling-stroke" />
+      <path d={run} strokeLinecap="butt" />
+      <path d={brace} vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

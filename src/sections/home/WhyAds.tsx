@@ -19,9 +19,9 @@ const { text, cta } = whyAds;
 /**
  * Sektion 2. Links Headline, Donut „Preis ohne Werbung“ mit gelber Werbefläche (43 %) und den
  * Zahlen (WhyAdsChart), darunter Satz mit Link und Button. Rechts die Bühnen-Flasche mit
- * Werbefläche (Ende von hero-rise, danach Standbild ad-*). Desktop: Die Sektion hält an, das Diagramm baut sich
- * einmal auf, dann verbinden Linie und Klammer (WhyAdsBracket) die Werbefläche im Diagramm mit dem
- * Werbeblock der Flasche. Satz und Button sind sofort da.
+ * Werbefläche (Ende von hero-rise, danach Standbild ad-*). Desktop: Die Sektion hält an, Linie und Klammer
+ * (WhyAdsBracket) verbinden die Werbefläche im Diagramm mit dem Werbeblock der Flasche, beides
+ * steht ohne Animation fertig da. Satz und Button sind sofort da.
  * Mobil: Text läuft über die Flasche (data-overlap), ohne Klammer.
  */
 export function WhyAds() {
@@ -99,7 +99,7 @@ export function WhyAds() {
           </div>
         </div>
 
-        <WhyAdsBracket section={section} container={container} origin={origin} figures={figures} />
+        <WhyAdsBracket container={container} origin={origin} figures={figures} />
       </div>
     </section>
   );
