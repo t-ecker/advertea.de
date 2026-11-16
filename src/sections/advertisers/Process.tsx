@@ -59,11 +59,13 @@ export function AdvertisersFaq() {
 export function Closing() {
   return (
     <Section>
-      <Reveal className="flex flex-col items-start gap-stack">
-        <Heading level={2} size="display" data-reveal>
+      {/* Kleiner als Display, damit es nicht mit dem Schriftzug im Footer konkurriert. Button
+          rechts daneben (Desktop), damit der Block trotzdem klar als Aufforderung wirkt */}
+      <Reveal className="flex flex-col items-start gap-stack md:flex-row md:items-end md:justify-between">
+        <Heading level={2} size="h1" data-reveal>
           <Lines lines={closing.heading} />
         </Heading>
-        <div data-reveal>
+        <div data-reveal className="shrink-0">
           <Button href={closing.cta.href}>
             {closing.cta.label}
             <ArrowIcon />
