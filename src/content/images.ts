@@ -104,13 +104,12 @@ export const images = {
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
     ratio: 4 / 3,
   },
-  // Shop, „Auch im Laden“
+  // Shop, „Auch im Laden“: dasselbe Späti-Foto wie auf der Startseite, bis dort ein neues steht
   shopSupermarket: {
-    src: "/images/shop/supermarkt.webp",
-    alt: "Junger Mann greift im Supermarkt lachend nach einer Flasche Advertea im Kühlregal",
-    brief:
-      "Hochformat 3:4, Handy-Look. Supermarkt, Kühlregal offen, junger Mann greift nach einer Flasche Grüntee Zitrone und lacht in die Kamera.",
-    ratio: 3 / 4,
+    src: "/images/community/spaeti.webp",
+    alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",
+    brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
+    ratio: 4 / 5,
   },
   // Warum Werbung: der Moment, in dem der Preis zählt
   whyAdsCheckout: {
