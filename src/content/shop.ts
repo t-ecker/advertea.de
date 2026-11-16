@@ -28,9 +28,8 @@ export const shop = {
     detailsLabel: (name: string) => `Zur Sorte ${name}`,
     bottleAlt: (name: string) => `Flasche Advertea ${name}`,
   },
-  // Paket-Vorschläge im Warenkorb und im Pop-up nach „In den Warenkorb“ (Logik: lib/upsell.ts)
+  // Paket-Vorschläge beim Klick auf „Zur Kasse“ (Logik: lib/upsell.ts)
   upsell: {
-    heading: "Lohnt sich",
     swap: (bottles: number, saving: string) =>
       `Deine ${bottles} Flaschen als Paket. Du sparst ${saving}`,
     upgrade: (missing: string, extra: string, perBottle: string) =>
@@ -39,10 +38,11 @@ export const shop = {
       items.map((item) => `${item.quantity} × ${item.name}`).join(" und "),
     take: (name: string) => `${name} nehmen`,
     taken: "Paket im Warenkorb",
-    sheet: {
-      inCart: (quantity: number, name: string) => `${quantity} × ${name} im Warenkorb`,
-      toCart: { label: "Zum Warenkorb", href: "/warenkorb" },
-      later: "Weiter einkaufen",
+    // Pop-up beim Klick auf „Zur Kasse“, wenn ein Paket sich lohnt
+    checkout: {
+      title: "Kurz bevor du zahlst",
+      lead: "Mit einem Paket wird es günstiger:",
+      continue: "Weiter zur Kasse",
       close: "Schließen",
     },
   },

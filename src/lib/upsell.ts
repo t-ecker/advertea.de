@@ -3,11 +3,12 @@ import { pricing } from "@/content/pricing";
 import { useCart } from "./cart";
 
 /**
- * Paket-Vorschläge aus dem Warenkorb (Warenkorb und Pop-up auf der Produktseite).
+ * Paket-Vorschläge aus dem Warenkorb. Läuft komplett im Browser (Warenkorb im localStorage).
  * Ehrlich: nur echte Ersparnis, keine Knappheit, kein Countdown.
  * - swap: Die Flaschen für ein Paket liegen schon im Warenkorb. Als Paket sind sie günstiger.
- * - upgrade: Ein Teil des Pakets liegt im Warenkorb (mindestens ein Viertel). Die fehlenden
- *   Flaschen kosten zusammen weniger als einzeln.
+ * - upgrade: Dem Paket fehlt nur wenig (6er: 1 Flasche, 12er: 2, 24er: 4, Probierpaket: 1,
+ *   also z. B. zwei verschiedene Sorten). Die fehlenden Flaschen kosten zusammen weniger als einzeln.
+ * Nichts passiert automatisch: Der Warenkorb fragt beim Klick auf „Zur Kasse“ (CheckoutUpsell).
  */
 export type Suggestion = {
   kind: "swap" | "upgrade";
@@ -24,8 +25,10 @@ export type Suggestion = {
 };
 
 const round = (value: number) => Math.round(value * 100) / 100;
-/** Ab diesem Anteil eines Pakets im Warenkorb lohnt der Vorschlag zum Aufstocken */
-const UPGRADE_FROM = 0.25;
+/** So viele Flaschen dürfen höchstens fehlen, damit Aufstocken Sinn ergibt (15 % des Pakets, mind. 1) */
+const MISSING_SHARE = 0.15;
+const allowedMissing = (bundle: Bundle) =>
+  Math.max(1, Math.round(bottlesIn(bundle) * MISSING_SHARE));
 
 function evaluate(items: Record<string, number>, bundle: Bundle): Suggestion | null {
   const replaces: Record<string, number> = {};
@@ -48,7 +51,7 @@ function evaluate(items: Record<string, number>, bundle: Bundle): Suggestion | n
       ? { kind: "swap", bundle, replaces, missing, missingCount, amount: saving, perBottle: 0 }
       : null;
   }
-  if (have / bottlesIn(bundle) < UPGRADE_FROM) return null;
+  if (missingCount > allowedMissing(bundle)) return null;
   const extra = round(bundle.price - value);
   const perBottle = round(extra / missingCount);
   if (perBottle >= pricing.shelf) return null;
@@ -75,11 +78,6 @@ export function suggestBundles(items: Record<string, number>, limit = 2): Sugges
     if (picked.length === limit) break;
   }
   return picked;
-}
-
-/** Bester Vorschlag, der diese Sorte betrifft (Pop-up auf der Produktseite) */
-export function suggestionFor(items: Record<string, number>, slug: string): Suggestion | null {
-  return suggestBundles(items, bundles.length).find((s) => slug in s.replaces) ?? null;
 }
 
 /** Vorschlag übernehmen: ersetzte Einzelflaschen raus, Paket rein */
