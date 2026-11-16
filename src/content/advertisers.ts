@@ -7,7 +7,7 @@
 // docs/aufbau.md → Offene Punkte „Werbeformate, Reichweite, Preise“): Namen der Formate,
 // Preise pro Flasche, Mindestauflage, Laufzeiten, Auswertung per QR-Code.
 
-import { excludedExamples, excludedIndustries } from "./excluded";
+import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
 import { pricing } from "./pricing";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -65,8 +65,8 @@ export const advertisers = {
       // Aus dem Render ad-*: zwei Anzeigen im Werbeblock. TODO: bestätigen
       { value: "2", label: "Anzeigen pro Flasche, mehr Platz verkaufen wir nicht" },
       {
-        value: String(excludedIndustries.length),
-        label: "Branchen bleiben draußen, darunter Alkohol, Tabak und Glücksspiel",
+        value: "0",
+        label: "Anzeigen für Alkohol, Tabak, Glücksspiel und alles, was nicht zu uns passt",
       },
     ],
   },
@@ -133,7 +133,7 @@ export const advertisers = {
       },
       {
         title: "Kuratiert",
-        text: `Nur geprüfte Marken. ${excludedExamples} sind ausgeschlossen, dazu weitere Branchen`,
+        text: `Nur geprüfte Marken. Was unseren Werten widerspricht, kommt nicht auf die Flasche, zum Beispiel ${excludedExamplesText}`,
       },
       {
         title: "Kein Streuverlust",
@@ -190,7 +190,7 @@ export const advertisers = {
     items: [
       {
         question: "Wer darf auf der Flasche werben?",
-        answer: `Marken, die zu unseren Werten passen. Ausgeschlossen sind ${excludedIndustries.slice(0, -1).join(", ")} und ${excludedIndustries.at(-1)}. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.`,
+        answer: `Marken, die zu unseren Werten passen. Wir prüfen jede Anfrage einzeln. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.`,
       },
       {
         question: "Wie wird abgerechnet?",

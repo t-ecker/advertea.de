@@ -2,7 +2,7 @@
 // Fakten nur aus docs/marke.md und dem Etikett-Entwurf (Zutaten, Nährwerte, Pfand).
 // Das Team überarbeitet die Texte hier, nicht im JSX.
 
-import { excludedExamples } from "./excluded";
+import { excludedExamplesText } from "./excluded";
 import { images, videos } from "./images";
 
 export const home = {
@@ -92,7 +92,7 @@ export const home = {
       },
       {
         question: "Wer darf auf der Flasche werben?",
-        answer: `Nur Marken, die zu uns passen. Ausgeschlossen sind unter anderem ${excludedExamples}. Jede Anzeige ist klar als Anzeige markiert.`,
+        answer: `Nur Marken, die zu uns passen. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist klar als Anzeige markiert.`,
       },
       {
         question: "Schmeckt man die Werbung?",

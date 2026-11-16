@@ -20,7 +20,7 @@ Kurzfassung aus Lab #1 (Ziele, Zielgruppen, Personas). Lesen bei Texten, Inhalte
   - **Zugänglichkeit:** dort erhältlich, wo man ohnehin einkauft.
   - **Nachhaltigkeit:** Bio, Fairtrade, Glas, klimaneutral bis 2030.
   - **Transparenz:** Jede Flasche zeigt, wie viel die Werbung spart.
-  - **Glaubwürdige Werbung:** Nur Marken, die zu unseren Werten passen. **Ausgeschlossen: Fast Fashion, Alkohol, Tabak, E-Zigaretten, Glücksspiel, Sportwetten, fossile Energie, Waffen, Sofortkredite.** Die Liste steht zentral in `src/content/excluded.ts`. Texte nennen Beispiele und machen klar, dass es mehr als drei Branchen sind (erweitert am 16.11.2026, TODO: mit dem Team bestätigen).
+  - **Glaubwürdige Werbung:** Nur Marken, die zu unseren Werten passen. **Ausgeschlossen ist, was unseren Werten widerspricht**, zum Beispiel Fast Fashion, Alkohol, Tabak, Glücksspiel, Waffen. Die Website nennt nur Beispiele, nie eine vollständige Liste oder eine Anzahl (`src/content/excluded.ts`).
   - **Chancengleichheit:** Nachhaltige Ernährung für alle, egal wie viel jemand verdient.
 
 ## Zwei Zielgruppen

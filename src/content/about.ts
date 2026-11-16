@@ -1,7 +1,7 @@
 // Textentwürfe für /ueber-uns. Inhalt aus docs/marke.md (Vision, Mission, Werte).
 // Ton: Käufer-Bereich, locker und direkt. Das Team überarbeitet die Texte hier.
 
-import { excludedExamples } from "./excluded";
+import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
 
 export const about = {
@@ -43,7 +43,7 @@ export const about = {
       },
       {
         title: "Glaubwürdige Werbung",
-        text: `Nur Marken, die zu uns passen. ${excludedExamples} bleiben draußen, genau wie alles, was jungen Leuten schadet`,
+        text: `Nur Marken, die zu uns passen. Was unseren Werten widerspricht, bleibt draußen, zum Beispiel ${excludedExamplesText}`,
       },
       {
         title: "Chancengleichheit",

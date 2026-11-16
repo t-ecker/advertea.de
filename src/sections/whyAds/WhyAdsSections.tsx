@@ -47,7 +47,7 @@ export function BackSide() {
   );
 }
 
-/** Ausgeschlossene Branchen: große, durchgestrichene Wörter (ganze Liste aus excluded.ts). */
+/** Ausgeschlossene Branchen: große, durchgestrichene Wörter (Beispiele aus excluded.ts, keine vollständige Liste). */
 export function Excluded() {
   return (
     <Section>
@@ -62,6 +62,7 @@ export function Excluded() {
         </Reveal>
         <div className="md:col-span-6 md:col-start-7">
           <StruckList label={excluded.label} items={excluded.items} />
+          <p className="pt-stack text-lead text-text-muted">{excluded.more}</p>
         </div>
       </div>
     </Section>
