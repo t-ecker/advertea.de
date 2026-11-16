@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { readNumberToken } from "@/lib/tokens";
 
@@ -13,6 +13,7 @@ type ParallaxProps = {
   /** Faktor auf --parallax-shift (z. B. 0,5 für halben Weg, negativ für Gegenrichtung) */
   speed?: number;
   className?: string;
+  style?: CSSProperties;
 };
 
 /**
@@ -21,7 +22,7 @@ type ParallaxProps = {
  * Der Rahmen schneidet ab, Radius und Seitenverhältnis setzt die Seite über className.
  * Reduced Motion und ohne JS: Inhalt steht, ohne Vergrößerung.
  */
-export function Parallax({ children, speed = 1, className }: ParallaxProps) {
+export function Parallax({ children, speed = 1, className, style }: ParallaxProps) {
   const frame = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
 
@@ -47,7 +48,7 @@ export function Parallax({ children, speed = 1, className }: ParallaxProps) {
   }, [speed]);
 
   return (
-    <div ref={frame} className={cn("relative overflow-hidden", className)}>
+    <div ref={frame} className={cn("relative overflow-hidden", className)} style={style}>
       <div ref={inner} className="size-full will-change-transform">
         {children}
       </div>

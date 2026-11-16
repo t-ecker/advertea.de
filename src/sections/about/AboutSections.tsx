@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
@@ -25,7 +26,8 @@ export function Vision() {
 export function Mission() {
   return (
     <Section id={mission.id} className="scroll-mt-8">
-      <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
+      {/* Ab md so hoch wie der Textblock (Grid streckt beide Spalten), mobil im Seitenverhältnis */}
+      <div className="grid gap-stack md:grid-cols-12 md:items-stretch md:gap-x-gutter">
         <Reveal className="flex flex-col gap-stack md:col-span-5">
           <Heading level={2} data-reveal>
             <Lines lines={mission.heading} />
@@ -46,8 +48,11 @@ export function Mission() {
           </p>
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7">
-          <Parallax className="rounded-lg bg-photo-placeholder">
-            <Photo image={mission.photo} sizes="(min-width: 48rem) 50vw, 100vw" />
+          <Parallax
+            className="aspect-(--photo-ratio) rounded-lg bg-photo-placeholder md:aspect-auto md:h-full"
+            style={{ "--photo-ratio": mission.photo.ratio } as CSSProperties}
+          >
+            <Photo image={mission.photo} sizes="(min-width: 48rem) 50vw, 100vw" fill />
           </Parallax>
         </Reveal>
       </div>
