@@ -11,7 +11,7 @@ export const metadata = toMetadata(pages.shop);
 export default function ShopPage() {
   return (
     <>
-      <PageHeader heading={shop.header.heading} lead={shop.header.lead} />
+      <PageHeader heading={shop.header.heading} />
       <Shelf />
       <Bundles />
       <StoreFinder />

@@ -15,7 +15,6 @@ export const MAX_BUNDLES = 10;
 export const shop = {
   header: {
     heading: ["Drei Sorten", "ein Preis"],
-    lead: "Jede Flasche ist bio, fair gehandelt und kommt im Mehrweg-Glas. Den Rest der Rechnung übernimmt die Werbung auf der Rückseite",
   },
   shelf: {
     id: "sorten",
