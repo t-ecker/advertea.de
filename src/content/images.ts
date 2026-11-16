@@ -75,10 +75,11 @@ export const images = {
     // Ganzes Bild (Bibliothek und Laptop sichtbar), daher als einziger Post im Querformat
     ratio: 4 / 3,
   },
-  communityKiosk: {
-    src: "/images/community/spaeti.webp",
-    alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",
-    brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
+  communityStop: {
+    src: "/images/community/haltestelle.webp",
+    alt: "Gruppenselfie an der Straßenbahnhaltestelle bei Nacht: fünf Freunde lachen in die Kamera und halten Advertea-Flaschen hoch",
+    brief:
+      "Hochformat 4:5, Selfie mit Frontkamera und Blitz. Freundesgruppe nachts an der Haltestelle, alle schauen lachend in die Kamera und zeigen ihre Flasche.",
     ratio: 4 / 5,
   },
   // ---------- Unterseiten ----------
@@ -104,7 +105,7 @@ export const images = {
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
     ratio: 4 / 3,
   },
-  // Shop, „Auch im Laden“: dasselbe Späti-Foto wie auf der Startseite, bis dort ein neues steht
+  // Shop, „Auch im Laden“
   shopSupermarket: {
     src: "/images/community/spaeti.webp",
     alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",

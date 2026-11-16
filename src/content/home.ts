@@ -70,7 +70,7 @@ export const home = {
       {
         user: "paul.winkler",
         likes: "541",
-        image: images.communityKiosk,
+        image: images.communityStop,
       },
     ],
     likesLabel: "Likes",
