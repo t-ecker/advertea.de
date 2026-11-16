@@ -1,16 +1,16 @@
-# Produktseite: „Noch nicht deins?“ als zwei Farbfelder
+# Produktseite: andere Sorten als Riesenzeilen
 
 - Datum: 2026-11-16
 - Branch: design/unterseiten-motion
-- Betrifft: `src/sections/product/OtherFlavors.tsx`, `src/content/shop.ts` (`product.others`), `src/styles/tokens.css` (`--other-bottle-height`)
+- Betrifft: `src/sections/product/OtherFlavors.tsx`, `src/content/shop.ts` (`product.others.label`), `src/styles/tokens.css` (`--other-*`)
 
 ## Entscheidung
 
-- Am Ende der Produktseite stehen die zwei anderen Sorten als zwei Farbfelder in ihrer Etikettfarbe nebeneinander (auch bei 375 px). Jedes Feld zeigt die Flasche groß und den Sortennamen mit Pfeil, das ganze Feld ist der Link.
-- Keine Headline, nur die kleine Zeile „Noch nicht deins? Probier mal:“. Vorher standen Satz zum Alltagsfoto und „Noch nicht deins?“ als zwei Überschriften direkt untereinander.
-- Keine Trennlinien. Das weicht für diesen Block bewusst von „Linien statt Kästen“ (`docs/design.md`) ab: Die Felder sind Sortenflächen, keine Card-Liste.
+- Am Ende der Produktseite: „Oder lieber“ als leise Einleitung (text-lead, gedämpft), danach je andere Sorte eine Riesenzeile mit ihrem Namen, auf die Zeilenbreite gesetzt wie der Sortenname in der Bühne.
+- Rechts lugt die Flasche oben aus der Zeile. Mit Maus füllt sich die Zeile von unten mit der Sortenfarbe (scaleY) und die Flasche steigt heraus. Touch: Flasche lugt immer.
+- Keine Headline „Noch nicht deins?“, keine Cards, keine Trennlinien. Verworfen: Liste mit Linien (zu viele Überschriften), große Flaschen auf runder Fläche, zwei Farbfelder (wirkten billig).
 - Ein Seitenwechsel per Link beginnt immer oben (`SmoothScroll.tsx`), auch zwischen zwei Produktseiten.
 
 ## Grund
 
-Zu viele Überschriften auf engem Raum. Die Sortenfarbe trägt den Block, die Flaschen kommen stärker zur Geltung.
+Satz zum Alltagsfoto und eine zweite Headline standen direkt untereinander. Jetzt tragen die Sortennamen selbst den Block, wie in der Bühne oben, und die Sortenfarbe erscheint erst im Moment der Wahl.
