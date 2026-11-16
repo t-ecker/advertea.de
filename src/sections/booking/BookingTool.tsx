@@ -21,7 +21,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
-import { fieldClass } from "@/components/ui/TextField";
+import { fieldClass, fieldLabelClass } from "@/components/ui/TextField";
 import { adFormats, booking, circulation, durations } from "@/content/advertisers";
 import { flavors } from "@/content/flavors";
 import { useBooking, useBookingReady } from "@/lib/booking";
@@ -238,7 +238,7 @@ export function BookingTool() {
 
             <Step index={3} title={steps.period.title}>
               <label htmlFor={startId} className="flex flex-col sm:max-w-(--buy-card-width)">
-                <span className="text-small text-text-muted">{steps.period.startLabel}</span>
+                <span className={fieldLabelClass}>{steps.period.startLabel}</span>
                 <select
                   id={startId}
                   value={state.startOffset}
