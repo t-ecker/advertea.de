@@ -11,7 +11,6 @@ import {
 } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
-import { TweenNumber } from "@/components/ui/TweenNumber";
 import { Button, hoverVeil } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { DemoNotice } from "@/components/ui/DemoNotice";
@@ -20,7 +19,6 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
-import { figureClass } from "@/components/ui/Stat";
 import { fieldClass, fieldLabelClass } from "@/components/ui/TextField";
 import { adFormats, booking, circulation, durations } from "@/content/advertisers";
 import { flavors } from "@/content/flavors";
@@ -104,7 +102,6 @@ export function BookingTool() {
 
   const format = adFormats.find((item) => item.id === state.format) ?? adFormats[0];
   const chosen = flavors.filter((flavor) => state.flavors.includes(flavor.slug));
-  const total = (format?.price ?? 0) * state.quantity;
   const startLabel = months.find((month) => month.offset === state.startOffset)?.label ?? "";
 
   const onFile = (event: ChangeEvent<HTMLInputElement>) => {
@@ -349,7 +346,7 @@ export function BookingTool() {
               <p className="text-small text-text-muted">{summary.previewNote}</p>
             </div>
 
-            <dl className="flex flex-col">
+            <dl className="flex flex-col border-b border-border">
               {rows.map(([label, value]) => (
                 <div
                   key={label}
@@ -359,16 +356,6 @@ export function BookingTool() {
                   <dd className="min-w-0 truncate text-right text-body">{value}</dd>
                 </div>
               ))}
-              <div className="flex flex-col gap-1 border-t border-text py-4">
-                <dt className="text-body font-bold">{summary.total}</dt>
-                <dd aria-live="polite" className={figureClass}>
-                  <span className="sr-only">{formatPrice(total)}</span>
-                  <span aria-hidden="true">
-                    <TweenNumber value={total} format={formatPrice} />
-                  </span>
-                </dd>
-                <dd className="text-small text-text-muted">{summary.totalNote}</dd>
-              </div>
             </dl>
 
             <Button

@@ -45,9 +45,6 @@ export const circulation = { min: 5000, max: 100000, step: 1000, initial: 10000 
 // TODO: Beispielwerte für die Laufzeit in Wochen
 export const durations = [4, 8, 12] as const;
 
-const exampleRun = circulation.initial;
-const exampleFormat = adFormats[0];
-
 export const advertisers = {
   header: {
     heading: ["Werbung, die man", "in der Hand hält"],
@@ -95,7 +92,6 @@ export const advertisers = {
     heading: ["Zwei Formate", "eine Rückseite"],
     lead: "Die Werbefläche sitzt auf der Rückseite, direkt über den Nährwerten. Dort schaut hin, wer die Flasche dreht",
     priceUnit: "pro Flasche",
-    minimum: `ab ${formatNumber(circulation.min)} Flaschen`,
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
     included: {
@@ -148,20 +144,6 @@ export const advertisers = {
         text: "Online, im Supermarkt, im Bio-Markt und im Café",
       },
     ],
-    example: {
-      // Rechenbeispiel aus den Beispielpreisen oben
-      heading: "Rechenbeispiel",
-      rows: [
-        { label: "Auflage", value: `${formatNumber(exampleRun)} Flaschen` },
-        {
-          label: exampleFormat?.title ?? "",
-          value: `${formatPrice(exampleFormat?.price ?? 0)} pro Flasche`,
-        },
-        { label: "Kontakte, mindestens", value: formatNumber(exampleRun) },
-      ],
-      total: { label: "Kampagne", value: formatPrice(exampleRun * (exampleFormat?.price ?? 0)) },
-      note: "Mindestens ein Kontakt pro Flasche: die Person, die sie kauft",
-    },
     photo: images.advertisersDesk,
   },
   process: {
@@ -206,7 +188,7 @@ export const advertisers = {
   },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
-    text: "Format, Sorten, Auflage, Motiv. Der Preis rechnet sich mit",
+    text: "Format, Sorten, Auflage, Motiv. Danach schickst du uns deine Anfrage",
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;
@@ -214,7 +196,7 @@ export const advertisers = {
 export const booking = {
   header: {
     heading: ["Kampagne", "zusammenstellen"],
-    lead: "Fünf Angaben, ein Preis. Danach ist deine Anfrage fertig",
+    lead: "Fünf Angaben, dann ist deine Anfrage fertig. Den Preis für deine Kampagne schicken wir dir als Angebot",
   },
   steps: {
     format: {
@@ -265,9 +247,7 @@ export const booking = {
     flavorsMissing: "keine gewählt",
     bottles: (count: string) => `${count} Flaschen`,
     period: (start: string, weeks: number) => `ab ${start}, ${weeks} Wochen`,
-    total: "Kampagnenpreis",
-    totalNote: "zzgl. MwSt.",
-    cta: "Kampagne anfragen",
+    cta: "Anfrage senden",
   },
   stop: {
     heading: ["Hier endet", "die Demo"],

@@ -65,9 +65,6 @@ export function Formats() {
                 </li>
               ))}
             </ul>
-            <p data-reveal className="text-small text-text-muted">
-              {formats.minimum}
-            </p>
           </Reveal>
 
           <Reveal className="flex flex-col gap-6">
