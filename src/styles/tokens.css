@@ -481,6 +481,10 @@
   --sub-bottle-drift: 6;
   /* Linien (Faktenlisten, Kennzahlen) zeichnen sich von links */
   --dur-rule: 1000ms;
+  /* Über uns, Abschluss: drei Sorten als Gruppe. Äußere Flaschen kleiner und überlappend
+     (negativer Rand in Anteilen ihrer Breite) */
+  --trio-side-scale: 0.84;
+  --trio-overlap: 2.5rem;
   /* Sortenform hinter der Flasche (Produktseite): Größe relativ zur Flaschenhöhe */
   --product-shape-scale: 1.15;
 

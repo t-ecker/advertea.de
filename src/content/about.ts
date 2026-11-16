@@ -18,7 +18,7 @@ export const about = {
     heading: ["Warum wir das", "machen"],
     paragraphs: [
       "Bio ist oft das, was im Regal eine Reihe höher steht und einen Euro mehr kostet. Wer wenig Geld hat, greift daneben. Nicht aus Überzeugung, sondern weil der Monat lang ist",
-      "Wir finden: Das muss nicht so sein. Hochwertige, nachhaltige Getränke sollen dort stehen, wo man sowieso einkauft, und so viel kosten wie alles andere auch. Den Unterschied zahlt die Werbung auf der Rückseite",
+      "Wir finden: Das muss nicht so sein.\nHochwertige, nachhaltige Getränke sollen dort stehen, wo man sowieso einkauft, und so viel kosten wie alles andere auch. Den Unterschied zahlt die Werbung auf der Rückseite",
     ],
     link: { label: "So rechnet sich das", href: "/warum-werbung" },
     photo: images.aboutGroup,
@@ -53,6 +53,7 @@ export const about = {
   closing: {
     heading: ["Genug gelesen", "jetzt probieren"],
     cta: { label: "Zu den Sorten", href: "/shop" },
+    bottlesAlt: (names: readonly string[]) => `Die drei Sorten von Advertea: ${names.join(", ")}`,
     brands: {
       text: "Du vertrittst eine Marke?",
       link: { label: "Infos für Werbekunden", href: "/werbekunden" },
