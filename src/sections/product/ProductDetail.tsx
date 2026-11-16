@@ -1,21 +1,19 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { BottleStill } from "@/components/ui/BottleStill";
 import { CountUp } from "@/components/ui/CountUp";
 import { Parallax } from "@/components/ui/Parallax";
 import { Rule } from "@/components/ui/Rule";
 import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { ArrowIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
-import { flavors, type Flavor } from "@/content/flavors";
+import type { Flavor } from "@/content/flavors";
 import { product } from "@/content/shop";
 import { storesForFlavor } from "@/content/stores";
-import { formatPrice } from "@/lib/format";
 import { BuyCard } from "./BuyCard";
+import { OtherFlavors } from "./OtherFlavors";
 import { ProductStage } from "./ProductStage";
 
 const textLink =
@@ -88,11 +86,10 @@ function Stores({ flavor }: { flavor: Flavor }) {
 /**
  * Produktseite (docs/aufbau.md): links die große Flasche als Standbild vor dem Sortennamen,
  * rechts die Kauf-Card, darunter Nährwerte, Fakten und die Läden, die die Sorte führen.
- * Danach ein Foto der Sorte im Alltag und die anderen Sorten.
+ * Danach ein Foto der Sorte im Alltag und die anderen Sorten (OtherFlavors).
  * Die Etikettfarbe der Sorte ist der Akzent der Seite (--flavor) und die Cursorfarbe (Cursor.tsx).
  */
 export function ProductDetail({ flavor }: { flavor: Flavor }) {
-  const others = flavors.filter((other) => other.slug !== flavor.slug);
   const photo = product.photos[flavor.slug];
   const { facts } = product;
 
@@ -143,39 +140,7 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
         </Section>
       )}
 
-      <Section flush className="pb-section">
-        <Reveal className="grid gap-stack md:grid-cols-[1fr_2fr]">
-          <Heading level={2} data-reveal>
-            <Lines lines={product.others.heading} />
-          </Heading>
-          <ul className="flex flex-col border-b border-border">
-            {others.map((other) => (
-              <li key={other.slug} data-reveal className="border-t border-border">
-                <Link
-                  href={`/shop/${other.slug}`}
-                  className="group flex items-center gap-5 py-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
-                >
-                  <BottleStill
-                    kind="front"
-                    slug={other.slug}
-                    alt=""
-                    sizes="16rem"
-                    className="h-(--bottle-row-height) shrink-0 transition-transform duration-(--dur-base) ease-out group-hover:-rotate-[calc(var(--sub-bottle-tilt)*1deg)] motion-reduce:transition-none"
-                  />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-h3 font-medium">{other.name}</span>
-                    <span className="text-small text-text-muted">{other.taste}</span>
-                  </span>
-                  <span className="hidden text-body font-bold tabular-nums sm:block">
-                    {formatPrice(other.price)}
-                  </span>
-                  <ArrowIcon className="size-6 transition-transform duration-(--dur-fast) ease-out group-hover:translate-x-1" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Section>
+      <OtherFlavors flavor={flavor} />
     </div>
   );
 }

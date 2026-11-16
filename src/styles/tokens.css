@@ -441,6 +441,10 @@
   --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */
   --bottle-lift: -3%;
+  /* Produktseite, „Noch nicht deins?“: runde Fläche in Sortenfarbe hinter der Flasche und wie
+     stark sie beim Hover wächst */
+  --other-disc-size: calc(var(--bottle-shelf-height) * 0.62);
+  --other-disc-hover-scale: 1.06;
 
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;
