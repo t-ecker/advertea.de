@@ -41,7 +41,7 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
       role="group"
       aria-roledescription="carousel"
       aria-label={labels.group}
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("relative", className)}
     >
       <div className="overflow-hidden rounded-lg bg-photo-placeholder">
         <button
@@ -68,7 +68,8 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
         </button>
       </div>
       {total > 1 && (
-        <div className="flex justify-center gap-1">
+        /* Punkte unter dem Foto, ohne Platz zu nehmen: Text daneben richtet sich am Foto aus */
+        <div className="absolute inset-x-0 top-full flex justify-center gap-1 pt-2">
           {images.map((image, i) => (
             <button
               key={image.alt}
