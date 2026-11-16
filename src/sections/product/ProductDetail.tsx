@@ -1,48 +1,46 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CountUp } from "@/components/ui/CountUp";
 import { Parallax } from "@/components/ui/Parallax";
-import { Rule } from "@/components/ui/Rule";
-import { FactList } from "@/components/ui/FactList";
-import { Heading, Lines } from "@/components/ui/Heading";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { figureClass } from "@/components/ui/Stat";
 import type { Flavor } from "@/content/flavors";
 import { product } from "@/content/shop";
-import { storesForFlavor } from "@/content/stores";
 import { BuyCard } from "./BuyCard";
 import { OtherFlavors } from "./OtherFlavors";
 import { ProductStage } from "./ProductStage";
 
-const textLink =
-  "font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70";
-
+/**
+ * Nährwerte pro Flasche: drei große Zahlen untereinander, Einheit und Bezeichnung daneben.
+ * Darüber „Pro Flasche“ mit der Füllmenge. Die Zahlen zählen beim Hereinkommen hoch (CountUp),
+ * ein Strich in Sortenfarbe trägt den Block. Keine Linien, keine Tabelle.
+ */
 function Nutrition({ flavor }: { flavor: Flavor }) {
   const { nutrition } = product;
   const rows = [
-    [nutrition.kcal, flavor.nutrition.kcal, ""],
-    [nutrition.sugar, flavor.nutrition.sugar, " g"],
-    [nutrition.caffeine, flavor.nutrition.caffeine, " mg"],
-  ] as const;
+    { key: "kcal", value: flavor.nutrition.kcal, unit: nutrition.kcal, label: "" },
+    { key: "sugar", value: flavor.nutrition.sugar, unit: nutrition.gram, label: nutrition.sugar },
+    {
+      key: "caffeine",
+      value: flavor.nutrition.caffeine,
+      unit: nutrition.milligram,
+      label: nutrition.caffeine,
+    },
+  ];
   return (
-    <Reveal className="flex flex-col gap-4">
-      <p data-reveal className="text-small text-text-muted">
-        {nutrition.heading}
+    <Reveal className="flex flex-col gap-6 border-l-(length:--rule-width) border-(--flavor) pl-6">
+      <p data-reveal className="text-small font-medium text-text-muted">
+        {nutrition.heading(flavor.volume)}
       </p>
-      <dl className="grid grid-cols-3 gap-x-gutter">
-        {rows.map(([label, value, unit]) => (
-          <div
-            key={label}
-            data-reveal
-            className="relative flex flex-col-reverse justify-end gap-2 pt-4"
-          >
-            <Rule />
-            <dt className="text-small text-text-muted">{label}</dt>
-            <dd className={figureClass}>
-              <CountUp value={value.toLocaleString("de-DE")} />
-              <span className="text-body">{unit}</span>
+      <dl className="flex flex-col gap-3">
+        {rows.map((row) => (
+          <div key={row.key} data-reveal className="flex items-baseline gap-3">
+            <dt className="order-last text-lead text-text-muted">
+              {row.unit}
+              {row.label && <span className="text-text"> {row.label}</span>}
+            </dt>
+            <dd className="font-display text-(length:--text-nutrition) leading-none font-bold tracking-(--text-h1--letter-spacing) tabular-nums">
+              <CountUp value={row.value.toLocaleString("de-DE")} />
             </dd>
           </div>
         ))}
@@ -51,47 +49,14 @@ function Nutrition({ flavor }: { flavor: Flavor }) {
   );
 }
 
-function Stores({ flavor }: { flavor: Flavor }) {
-  const { stores: copy } = product;
-  const all = storesForFlavor(flavor.slug);
-  const shown = all.slice(0, copy.limit);
-  if (shown.length === 0) return null;
-  return (
-    <Reveal className="flex flex-col gap-6">
-      <Heading level={2} size="h3" data-reveal>
-        {copy.heading}
-      </Heading>
-      <ul className="flex flex-col border-b border-border">
-        {shown.map((store) => (
-          <li
-            key={`${store.name}-${store.zip}`}
-            data-reveal
-            className="flex items-baseline justify-between gap-4 border-t border-border py-3"
-          >
-            <span className="text-body font-medium">{store.name}</span>
-            <span className="shrink-0 text-small text-text-muted">{store.city}</span>
-          </li>
-        ))}
-      </ul>
-      <p data-reveal className="text-body text-text-muted">
-        {all.length > shown.length && `${copy.more(all.length - shown.length)}. `}
-        <Link href={copy.all.href} className={textLink}>
-          {copy.all.label}
-        </Link>
-      </p>
-    </Reveal>
-  );
-}
-
 /**
  * Produktseite (docs/aufbau.md): links die große Flasche als Standbild vor dem Sortennamen,
- * rechts die Kauf-Card, darunter Nährwerte, Fakten und die Läden, die die Sorte führen.
+ * rechts die Kauf-Card, darunter die Nährwerte pro Flasche.
  * Danach ein Foto der Sorte im Alltag und die anderen Sorten (OtherFlavors).
  * Die Etikettfarbe der Sorte ist der Akzent der Seite (--flavor) und die Cursorfarbe (Cursor.tsx).
  */
 export function ProductDetail({ flavor }: { flavor: Flavor }) {
   const photo = product.photos[flavor.slug];
-  const { facts } = product;
 
   return (
     <div style={{ "--flavor": `var(${flavor.colorToken})` } as CSSProperties}>
@@ -108,21 +73,6 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
             </div>
 
             <Nutrition flavor={flavor} />
-
-            <Reveal className="flex flex-col gap-stack">
-              <Heading level={2} data-reveal>
-                <Lines lines={facts.heading} />
-              </Heading>
-              <FactList items={facts.items} />
-              <p data-reveal className="text-lead text-text-muted">
-                {facts.why.text}{" "}
-                <Link href={facts.why.link.href} className={textLink}>
-                  {facts.why.link.label}
-                </Link>
-              </p>
-            </Reveal>
-
-            <Stores flavor={flavor} />
           </div>
         </div>
       </section>

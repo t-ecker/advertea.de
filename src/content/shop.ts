@@ -112,33 +112,12 @@ export const product = {
     saved: (amount: string) => `Dank der Werbung sparst du ${amount}`,
   },
   nutrition: {
-    heading: "Pro Flasche",
+    heading: (volume: number) => `Pro Flasche · ${volume} ml`,
     kcal: "kcal",
+    gram: "g",
+    milligram: "mg",
     sugar: "Zucker",
     caffeine: "Koffein",
-  },
-  facts: {
-    heading: ["Was drin ist", "und was nicht"],
-    items: [
-      { title: "Bio", text: "Alle Zutaten aus kontrolliert biologischem Anbau" },
-      { title: "Fairtrade", text: "Fair gehandelter Tee" },
-      { title: "Cold Brew", text: "Kalt aufgegossen statt heiß gekocht" },
-      {
-        title: "Mehrweg-Glas",
-        text: "Zurück in den Laden, wir füllen sie neu",
-      },
-    ],
-    why: {
-      text: "Und der Preis?",
-      link: { label: "So zahlt die Werbung mit", href: "/warum-werbung" },
-    },
-  },
-  stores: {
-    heading: "In diesen Läden erhältlich",
-    all: { label: "Alle Läden", href: "/shop#laeden" },
-    more: (count: number) => `und ${count} weitere`,
-    /** So viele Läden zeigt die Produktseite */
-    limit: 4,
   },
   others: {
     // Ein Satz mit den zwei anderen Sorten als Pillen: „Noch nicht deins? Probier [A] oder [B]“

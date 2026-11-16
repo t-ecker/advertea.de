@@ -120,7 +120,3 @@ export const storeStats = {
   stores: floorTo(stores.length - 1, 100),
   cities: floorTo(cityCount - 1, 10),
 };
-
-export function storesForFlavor(slug: string): readonly Store[] {
-  return stores.filter((store) => store.flavors.includes(slug));
-}
