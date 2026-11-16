@@ -26,7 +26,7 @@ export function useCartLines() {
     deposit,
     total: round(subtotal + deposit),
     /** Betrag, den die Werbung auf diesen Flaschen übernimmt */
-    saved: round(count * pricing.adPays),
+    saved: round(count * pricing.saving),
     /** Was die Flaschen ohne Werbung kosten würden */
     withoutAds: round(count * pricing.withoutAds),
   };

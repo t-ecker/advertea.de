@@ -104,7 +104,7 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
           </p>
         ) : (
           <p className="text-small text-text-muted">
-            {card.saved(formatPrice(pricing.adPays * quantity))}
+            {card.saved(formatPrice(pricing.saving * quantity))}
           </p>
         )}
       </div>

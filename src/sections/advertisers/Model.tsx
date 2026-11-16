@@ -12,9 +12,10 @@ import { cn } from "@/lib/cn";
 const { model } = advertisers;
 
 /**
- * „Dein Budget landet im Preis“: der Preis-Balken baut sich einmal auf und erklärt die Zahl,
- * um die es Werbekunden geht (Werbefläche = Anteil am Preis). Darunter die Rechnung in drei
- * Zeilen. Ruhig: kein Anhalten, kein Scrub.
+ * „Dein Budget landet im Preis“: der Balken zeigt die Herstellkosten einer Flasche, gestreift den
+ * Teil, den die Werbefläche trägt. Darunter die Rechnung in drei Zeilen, die letzte ist der
+ * Preis der Werbefläche (docs/preisrechnung.md). Die Ersparnis der Kundschaft (0,75 €) steht
+ * hier bewusst nicht. Ruhig: kein Anhalten, kein Scrub.
  */
 export function Model() {
   return (
@@ -38,7 +39,11 @@ export function Model() {
         </Reveal>
 
         <div className="flex flex-col gap-stack md:col-span-6 md:col-start-7">
-          <PriceBar parts={pricing.parts} adShare={pricing.adShareExact} label={model.barLabel} />
+          <PriceBar
+            parts={pricing.costParts}
+            adShare={pricing.adShareExact}
+            label={model.barLabel}
+          />
           <Reveal>
             <dl className="flex flex-col">
               {model.rows.map((row) => (
@@ -47,7 +52,7 @@ export function Model() {
                   data-reveal
                   className="relative flex items-baseline justify-between gap-4 py-4"
                 >
-                  <Rule muted={row.key !== "shelf"} />
+                  <Rule muted={row.key !== "ad"} />
                   <dt className="flex items-center gap-3 text-body text-text-muted">
                     {row.key === "ad" && (
                       <span
@@ -60,7 +65,7 @@ export function Model() {
                   <dd
                     className={cn(
                       "font-bold whitespace-nowrap tabular-nums",
-                      row.key === "shelf"
+                      row.key === "ad"
                         ? "text-(length:--text-figure) leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing)"
                         : "text-h3",
                     )}

@@ -8,6 +8,7 @@ Semesterprojekt (HHN, Online Marketing). Fallunternehmen GreenSip verkauft den C
 - `docs/marke.md` – Produkt, Werte, Zielgruppen (Lena, Jonas), Ton. Lesen bei Texten und Inhalten.
 - `docs/flasche.md` – Wie die Flasche technisch funktioniert (vorgerenderte Bildsequenzen). Lesen bei allem, was die Flasche betrifft.
 - `docs/design.md` – das festgelegte Design: Tokens, Bausteine für Unterseiten, Motion-Regeln. Lesen bei allem Visuellen. `DESIGN.md` im Root ist dieselbe Designwelt im Impeccable-Format.
+- `docs/preisrechnung.md` – Wie aus 0,99 € der Preis für Werbekunden (0,41 €) und die Ersparnis für Käufer (0,75 €) wird, und wer welche Zahl sieht. Lesen bei allem mit Preisen.
 - `docs/entscheidungen/` – Entscheidungen früherer Sessions. Vor dem Start die Dateinamen überfliegen und passende Einträge lesen.
 
 ## Stack

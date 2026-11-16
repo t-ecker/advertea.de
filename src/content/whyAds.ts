@@ -13,7 +13,7 @@ export const whyAdsPage = {
   story: {
     id: "rechnung",
     heading: ["Die Rechnung", "einer Flasche"],
-    barLabel: `Preis einer Flasche ohne Werbung: ${formatPrice(pricing.withoutAds)}. Davon übernimmt die Werbung ${formatPrice(pricing.adPays)}, du zahlst ${formatPrice(pricing.shelf)}.`,
+    barLabel: `Preis einer Flasche ohne Werbung: ${formatPrice(pricing.withoutAds)}. Dank der Werbung sparst du ${formatPrice(pricing.saving)} und zahlst ${formatPrice(pricing.shelf)}.`,
     steps: [
       {
         key: "without",
@@ -22,8 +22,8 @@ export const whyAdsPage = {
       },
       {
         key: "ad",
-        value: `− ${formatPrice(pricing.adPays)}`,
-        label: `übernehmen die Marken auf der Rückseite. Das sind ${pricing.adShare} %`,
+        value: `− ${formatPrice(pricing.saving)}`,
+        label: `sparst du, weil die Marken auf der Rückseite mitzahlen. Das sind ${pricing.adShare} %`,
       },
       {
         key: "shelf",

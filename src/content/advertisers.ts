@@ -19,20 +19,22 @@ export type AdFormat = {
   price: number;
 };
 
-// TODO: Formate und Preise mit dem Team festlegen. Der Preis der ganzen Fläche entspricht dem
-// Betrag, den die Werbung pro Flasche übernimmt (pricing.adPays), die halbe Fläche der Hälfte.
+// Preise aus der Rückwärtsrechnung (docs/preisrechnung.md): Die ganze Fläche deckt die Lücke
+// zwischen Herstellkosten und dem, was vom Kassenpreis ankommt (pricing.adCost, 0,41 €). Die halbe
+// Fläche kostet die Hälfte, aufgerundet. Im Werbekunden-Bereich nie die Ersparnis (0,75 €) nennen.
+// TODO: Formate mit dem Team bestätigen
 export const adFormats: readonly AdFormat[] = [
   {
     id: "half",
     title: "Halbe Fläche",
     text: "Eine von zwei Anzeigen auf der Rückseite. Die zweite gehört einer anderen geprüften Marke",
-    price: Math.ceil((pricing.adPays / 2) * 100) / 100,
+    price: Math.ceil((pricing.adCost / 2) * 100) / 100,
   },
   {
     id: "full",
     title: "Ganze Fläche",
     text: "Beide Anzeigen gehören dir: ein großes Motiv oder zwei, die zusammen erzählen",
-    price: pricing.adPays,
+    price: pricing.adCost,
   },
 ];
 
@@ -48,17 +50,17 @@ const exampleFormat = adFormats[0];
 export const advertisers = {
   header: {
     heading: ["Werbung, die man", "in der Hand hält"],
-    lead: `Deine Marke steht auf der Rückseite der Flasche und übernimmt ${pricing.adShare} % ihres Preises. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
+    lead: `Deine Marke steht auf der Rückseite der Flasche und trägt ${pricing.adShare} % ihrer Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
     cta: { label: "Kampagne zusammenstellen", href: "/werbekunden/buchen" },
   },
   figures: {
     heading: "Das Modell in vier Zahlen",
     items: [
+      { value: formatPrice(pricing.adCost), label: "pro Flasche für die ganze Werbefläche" },
       {
         value: `${pricing.adShare} %`,
-        label: "des Preises ohne Werbung übernimmt die Werbefläche",
+        label: "der Herstellkosten trägt die Werbefläche",
       },
-      { value: formatPrice(pricing.adPays), label: "pro Flasche landen direkt im Preis" },
       // Aus dem Render ad-*: zwei Anzeigen im Werbeblock. TODO: bestätigen
       { value: "2", label: "Anzeigen pro Flasche, mehr Platz verkaufen wir nicht" },
       { value: "3", label: "Branchen bleiben draußen: Fast Fashion, Alkohol, Tabak" },
@@ -68,15 +70,19 @@ export const advertisers = {
     id: "modell",
     heading: ["Dein Budget landet", "im Preis"],
     text: "Klassische Werbung kauft Aufmerksamkeit. Hier kauft sie etwas, das die Zielgruppe sofort merkt: Die Flasche wird günstiger. Auf jedem Etikett steht, wie viel die Werbung spart",
-    barLabel: `Preis einer Flasche ohne Werbung: ${formatPrice(pricing.withoutAds)}. Davon übernimmt die Werbung ${formatPrice(pricing.adPays)}, an der Kasse bleiben ${formatPrice(pricing.shelf)}.`,
+    barLabel: `Herstellung und Betrieb einer Flasche: ${formatPrice(pricing.production)}. Der Verkauf für ${formatPrice(pricing.shelf)} trägt nach Steuer und Handel ${formatPrice(pricing.fromSale)}, die Werbefläche ${formatPrice(pricing.adCost)}.`,
     rows: [
-      { key: "without", label: "Preis ohne Werbung", value: formatPrice(pricing.withoutAds) },
-      { key: "ad", label: "übernimmt die Werbefläche", value: `− ${formatPrice(pricing.adPays)}` },
       {
-        key: "shelf",
-        label: "zahlt die Kundschaft an der Kasse",
-        value: formatPrice(pricing.shelf),
+        key: "make",
+        label: "kostet eine Flasche in Herstellung und Betrieb",
+        value: formatPrice(pricing.production),
       },
+      {
+        key: "sale",
+        label: `trägt der Verkauf für ${formatPrice(pricing.shelf)} nach Steuer und Handel`,
+        value: `− ${formatPrice(pricing.fromSale)}`,
+      },
+      { key: "ad", label: "trägt die Werbefläche", value: formatPrice(pricing.adCost) },
     ],
     link: { label: "Die ganze Rechnung", href: "/warum-werbung" },
   },

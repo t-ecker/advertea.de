@@ -68,7 +68,7 @@ export const product = {
     add: "In den Warenkorb",
     added: "Liegt im Warenkorb",
     toCart: { label: "Zum Warenkorb", href: "/warenkorb" },
-    saved: (amount: string) => `Die Werbung zahlt dir ${amount} dazu`,
+    saved: (amount: string) => `Dank der Werbung sparst du ${amount}`,
     demo: "Demo-Shop: Dein Warenkorb bleibt in deinem Browser",
   },
   nutrition: {
@@ -137,7 +137,7 @@ export const cart = {
     // Kein echter Versand, also auch kein erfundener Preis
     shippingValue: "entfällt in der Demo",
     total: "Gesamt",
-    saved: (amount: string) => `Die Werbung auf deinen Flaschen übernimmt ${amount}`,
+    saved: (amount: string) => `Dank der Werbung auf deinen Flaschen sparst du ${amount}`,
     cta: { label: "Zur Kasse", href: "/checkout" },
     back: { label: "Weiter einkaufen", href: "/shop" },
   },
