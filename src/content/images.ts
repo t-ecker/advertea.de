@@ -113,13 +113,15 @@ export const images = {
     ratio: 4 / 3,
   },
   productKamilleSonntag: {
-    alt: "Junge Frau sonnt sich am Sonntagvormittag auf dem Balkon, auf dem Tisch eine Flasche Advertea Kamille & Pfirsich und ein halbes Croissant",
+    src: "/images/product/kamille-balkon.webp",
+    alt: "Junge Frau sitzt am Sonntagvormittag im Pulli in der Sonne auf dem Balkon, auf dem Tisch eine Flasche Advertea Kamille & Pfirsich und ein angebissenes Croissant",
     brief:
       "Querformat 4:3, Handy-Look. Sonntagvormittag auf einem kleinen Stadtbalkon mit Kräutern, junge Frau im Klappstuhl mit geschlossenen Augen in der Sonne, auf dem Bistrotisch Kamille & Pfirsich, Croissant, Zeitung.",
     ratio: 4 / 3,
   },
   productMateParty: {
-    alt: "Freunde feiern nachts in der WG die abgegebene Projektarbeit und halten Advertea Mate & Blutorange hoch",
+    src: "/images/product/mate-party.webp",
+    alt: "Vier Freunde feiern nachts in der WG die abgegebene Projektarbeit, eine springt jubelnd hoch, die anderen lachen und halten Advertea Mate & Blutorange in den Händen",
     brief:
       "Querformat 4:3, Handy-Look mit Blitz. Spontane WG-Party nach der Abgabe, Lichterkette, einer springt mit erhobenen Armen, mehrere Flaschen Mate & Blutorange.",
     ratio: 4 / 3,
