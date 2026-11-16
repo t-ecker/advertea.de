@@ -3,7 +3,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis, { type VirtualScrollData } from "lenis";
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -11,6 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Aktive Lenis-Instanz als kleiner externer Store, damit useLenis() neu rendert.
 let current: Lenis | null = null;
+/** Pfad, von dem aus Zurück/Vorwärts ausgelöst wurde (null = Wechsel per Link) */
+let poppedAt: string | null = null;
 const listeners = new Set<() => void>();
 
 function setCurrent(next: Lenis | null) {
@@ -49,6 +52,33 @@ export function useLenis(): Lenis | null {
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reducedMotion = useReducedMotion();
+  const pathname = usePathname();
+  // Letzter Pfad: Beim ersten Laden und Neuladen (gleicher Pfad) nichts verschieben
+  const lastPath = useRef(pathname);
+
+  // Zurück/Vorwärts im Browser: Position nicht anfassen (Browser und Next stellen sie wieder her)
+  useEffect(() => {
+    const onPop = () => {
+      poppedAt = pathname;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [pathname]);
+
+  // Neue Seite per Link beginnt oben. Lenis hält sonst die alte Position (z. B. von der langen
+  // Startseite) und man landet auf der kürzeren Seite unten. Links mit Anker (#…) springen dorthin
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (poppedAt !== null) {
+      poppedAt = null;
+      current?.resize();
+      return;
+    }
+    if (window.location.hash) return;
+    if (current) current.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
 
   useEffect(() => {
     if (reducedMotion) return;
