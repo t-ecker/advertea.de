@@ -106,7 +106,7 @@ export const home = {
       {
         question: "Was mache ich mit der leeren Flasche?",
         answer:
-          "Zurückbringen. Die Glasflasche ist Mehrweg und kommt überall dort zurück, wo du Pfand abgibst. Wir füllen sie neu.",
+          "Zurückbringen. Die Glasflasche ist Mehrweg: Gib sie im Laden beim Leergut ab, wir füllen sie neu.",
       },
       {
         question: "Wie viel Koffein steckt drin?",

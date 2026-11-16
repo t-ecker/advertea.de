@@ -69,8 +69,8 @@ export const shop = {
     // Kleine Pille mit der Flaschenzahl auf den Flaschen
     sticker: (count: number) => `${count} Flaschen`,
     forBottles: (count: number) => `für ${count} Flaschen`,
-    // Grundpreis pro Liter und Pfand-Hinweis (Preisangabenverordnung). Pfand ohne Betrag
-    meta: (perLiter: string) => `${perLiter}/l · zzgl. Pfand`,
+    // Grundpreis pro Liter (Preisangabenverordnung). Pfand erst im Warenkorb
+    meta: (perLiter: string) => `${perLiter}/l`,
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
     // Liegt das Paket im Warenkorb, wird der Button dazu

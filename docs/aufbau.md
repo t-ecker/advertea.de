@@ -98,7 +98,7 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 
 ## Warenkorb und Checkout
 
-- **Pfand** (0,15 € pro Flasche) steht nur hier, nirgends sonst auf der Website (Shop, Produktseite, Pakete, FAQ nennen keinen Pfandbetrag).
+- **Pfand** (0,15 € pro Flasche) steht nur hier, nirgends sonst auf der Website (Shop, Produktseite, Pakete und FAQ erwähnen kein Pfand, auch nicht „zzgl. Pfand“).
 
 - Warenkorb im Zustand-Store, persistiert im localStorage. Badge in der Navigation zeigt die Anzahl.
 - Der Bestellablauf läuft bis zur Zahlungsauswahl. Danach bricht er mit einem Hinweis ab, dass es sich um ein Hochschulprojekt handelt.
