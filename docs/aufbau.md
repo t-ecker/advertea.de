@@ -31,7 +31,7 @@ Unterseiten: gebaut in der Nachtschicht vom 15.11.2026 (Branch `feat/unterseiten
 
 Reihenfolge beim Bauen: Grundgerüst → Startseite → Design festgelegt (Phase 3, siehe `docs/design.md`, 13.11.2026) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
 
-**Keine 360°-Drehung per Drag**, nirgends (weder Shop, Produktseite noch Buchungstool). Die Flasche bewegt sich nur auf der Startseite, gesteuert durch den Scroll.
+**Keine 360°-Drehung per Drag**, nirgends (weder Shop, Produktseite noch Buchungstool). Drehungen und Flüge der Flasche gibt es nur auf der Startseite. Auf Unterseiten bewegt sie sich nur leicht: schweben und beim Scrollen um wenige Grad neigen (`FloatingBottle`, siehe `docs/entscheidungen/2026-11-16-unterseiten-bewegung.md`).
 
 ## Global
 
