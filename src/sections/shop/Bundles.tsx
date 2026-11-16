@@ -120,10 +120,11 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
       </div>
 
       <div className="mt-auto">
-        <p className="flex flex-wrap items-baseline gap-x-3">
+        {/* Immer eine Zeile: Paketpreis und Literpreis (Anzahl steht in Pille und Inhalt) */}
+        <p className="flex items-baseline gap-x-3 whitespace-nowrap">
           <span className={figureClass}>{formatPrice(bundle.price)}</span>
           <span className="text-body text-text-muted tabular-nums">
-            {copy.forBottles(bottles)} · {copy.meta(formatPrice(bundle.price / liters))}
+            {copy.meta(formatPrice(bundle.price / liters))}
           </span>
         </p>
       </div>
