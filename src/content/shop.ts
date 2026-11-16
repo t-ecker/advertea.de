@@ -132,11 +132,6 @@ export const product = {
     "kamille-pfirsich": [images.productKamille, images.productKamilleSonntag],
     "mate-blutorange": [images.productMate, images.productMateParty],
   } as Record<string, readonly ImageSlot[]>,
-  slider: {
-    group: "Fotos",
-    slide: (index: number, total: number) => `Foto ${index} von ${total}`,
-    next: "Nächstes Foto",
-  },
 } as const;
 
 export const cart = {

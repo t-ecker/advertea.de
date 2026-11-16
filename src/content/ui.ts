@@ -3,6 +3,12 @@ export const ui = {
   placeholderNote: "TODO: Diese Seite ist noch ein Platzhalter.",
   backHome: "Zur Startseite",
   photoPlaceholder: "Foto folgt:",
+  // Foto-Slider (PhotoSlider)
+  slider: {
+    group: "Fotos",
+    slide: (index: number, total: number) => `Foto ${index} von ${total}`,
+    next: "Nächstes Foto",
+  },
   videoPlaceholder: "Video folgt (Schwarz-Weiß, Hintergrund):",
   loader: "Flasche kommt",
   notFound: {

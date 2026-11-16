@@ -84,7 +84,6 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
             <PhotoSlider
               images={photos}
               sizes="(min-width: 48rem) 40vw, 80vw"
-              labels={product.slider}
               className="w-(--moment-photo-width) justify-self-end md:col-span-5 md:col-start-8 md:row-start-1 md:w-auto md:justify-self-stretch"
             />
             <p className="text-h2 font-bold text-balance md:col-span-6 md:col-start-2 md:row-start-1 md:text-right">

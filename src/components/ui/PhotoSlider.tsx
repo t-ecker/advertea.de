@@ -2,6 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import type { ImageSlot } from "@/content/images";
+import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { readNumberToken } from "@/lib/tokens";
 import { Photo } from "./Photo";
@@ -9,7 +10,6 @@ import { Photo } from "./Photo";
 type PhotoSliderProps = {
   images: readonly ImageSlot[];
   sizes: string;
-  labels: { group: string; slide: (index: number, total: number) => string; next: string };
   className?: string;
 };
 
@@ -18,7 +18,8 @@ type PhotoSliderProps = {
  * per Wisch (Touch). Kein automatischer Wechsel. Überblendung nur über opacity in --dur-base.
  * Seitenverhältnis vom ersten Foto. Reduced Motion: Wechsel ohne Überblendung.
  */
-export function PhotoSlider({ images, sizes, labels, className }: PhotoSliderProps) {
+export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
+  const labels = ui.slider;
   const [active, setActive] = useState(0);
   const start = useRef<number | null>(null);
   const total = images.length;
