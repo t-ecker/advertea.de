@@ -7,9 +7,7 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
-import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
-import { figureClass } from "@/components/ui/Stat";
 import { Statement } from "@/components/ui/Statement";
 import { about } from "@/content/about";
 import { flavors } from "@/content/flavors";
@@ -64,8 +62,8 @@ export function Mission() {
 }
 
 /**
- * Werte aus docs/marke.md als nummerierte Liste: links die Headline (Desktop: bleibt stehen),
- * rechts fünf Zeilen mit großer Nummer, Titel und Text. Linien zeichnen sich von links.
+ * Werte aus docs/marke.md: links die Headline (Desktop: bleibt stehen), rechts die fünf Werte
+ * als große Titel mit Text darunter. Keine Linien, keine Nummern, nur Typografie und Luft.
  */
 export function Values() {
   return (
@@ -77,24 +75,14 @@ export function Values() {
           </Heading>
         </Reveal>
         <Reveal className="md:col-span-7">
-          <ol className="flex flex-col">
-            {values.items.map((item, i) => (
-              <li
-                key={item.title}
-                data-reveal
-                className="relative grid grid-cols-[auto_1fr] gap-x-6 pt-5 pb-10 sm:gap-x-10"
-              >
-                <Rule />
-                <span aria-hidden="true" className={cn(figureClass, "text-text-muted")}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-h3 font-medium">{item.title}</h3>
-                  <p className="max-w-prose text-body text-text-muted">{item.text}</p>
-                </div>
+          <ul className="flex flex-col gap-12 md:gap-16">
+            {values.items.map((item) => (
+              <li key={item.title} data-reveal className="flex flex-col gap-3">
+                <h3 className="text-h2 font-bold text-balance">{item.title}</h3>
+                <p className="max-w-prose text-lead text-text-muted">{item.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </Reveal>
       </div>
     </Section>
