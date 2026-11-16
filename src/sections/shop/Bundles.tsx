@@ -119,13 +119,12 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
         <p className="text-small text-text-muted">{copy.contents(contents)}</p>
       </div>
 
-      <div className="mt-auto flex flex-col gap-1">
+      <div className="mt-auto">
         <p className="flex flex-wrap items-baseline gap-x-3">
           <span className={figureClass}>{formatPrice(bundle.price)}</span>
-          <span className="text-body text-text-muted">{copy.forBottles(bottles)}</span>
-        </p>
-        <p className="text-small text-text-muted tabular-nums">
-          {copy.meta(formatPrice(bundle.price / liters))}
+          <span className="text-body text-text-muted tabular-nums">
+            {copy.forBottles(bottles)} · {copy.meta(formatPrice(bundle.price / liters))}
+          </span>
         </p>
       </div>
 
