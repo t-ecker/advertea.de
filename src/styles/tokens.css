@@ -404,6 +404,8 @@
   --bottle-hero-height: min(58svh, 30rem);
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
+  /* Mobil: Flasche neben Text (Werbekunden, Warum Werbung) kleiner als auf der Produktseite */
+  --bottle-aside-scale: 0.72;
   /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */
   --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */

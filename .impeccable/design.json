@@ -110,20 +110,38 @@
         "displayName": "Display",
         "purpose": "Eine Riesenzeile pro Seite, die als Bild wirkt (Community-Zeile, Footer-Schriftzug)."
       },
-      "hero": { "displayName": "Hero", "purpose": "Hero und Headlines neben einer Grafik." },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Hero und Headlines neben einer Grafik."
+      },
       "headline": {
         "displayName": "Headline (H1)",
         "purpose": "Seitentitel der Unterseiten, große Sektions-Headlines."
       },
-      "title": { "displayName": "Title (H2)", "purpose": "Standard-Sektions-Headline." },
-      "subtitle": { "displayName": "Subtitle (H3)", "purpose": "Zwischentitel, FAQ-Fragen." },
+      "title": {
+        "displayName": "Title (H2)",
+        "purpose": "Standard-Sektions-Headline."
+      },
+      "subtitle": {
+        "displayName": "Subtitle (H3)",
+        "purpose": "Zwischentitel, FAQ-Fragen."
+      },
       "lead": {
         "displayName": "Lead",
         "purpose": "Einleitung unter Headlines, gedämpft, max. 40rem."
       },
-      "body": { "displayName": "Body", "purpose": "Fließtext, Buttons, Links." },
-      "label": { "displayName": "Label", "purpose": "Beschriftungen, Meta, Hinweise, gedämpft." },
-      "figure": { "displayName": "Kennzahl", "purpose": "Preise und Anteile, tabular-nums." }
+      "body": {
+        "displayName": "Body",
+        "purpose": "Fließtext, Buttons, Links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Beschriftungen, Meta, Hinweise, gedämpft."
+      },
+      "figure": {
+        "displayName": "Kennzahl",
+        "purpose": "Preise und Anteile, tabular-nums."
+      }
     },
     "shadows": [
       {
@@ -148,12 +166,36 @@
         "value": "cubic-bezier(0.65, 0, 0.35, 1)",
         "purpose": "Übergänge zwischen Zuständen."
       },
-      { "name": "dur-fast", "value": "150ms", "purpose": "Hover, Press." },
-      { "name": "dur-base", "value": "400ms", "purpose": "UI-Übergänge." },
-      { "name": "dur-slow", "value": "900ms", "purpose": "Text-Reveals, große Elemente." },
-      { "name": "dur-reduced", "value": "200ms", "purpose": "Überblendung bei Reduced Motion." },
-      { "name": "stagger", "value": "60ms", "purpose": "Abstand bei gestaffelten Elementen." },
-      { "name": "press-scale", "value": "0.97", "purpose": "Buttons beim Drücken." },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Hover, Press."
+      },
+      {
+        "name": "dur-base",
+        "value": "400ms",
+        "purpose": "UI-Übergänge."
+      },
+      {
+        "name": "dur-slow",
+        "value": "900ms",
+        "purpose": "Text-Reveals, große Elemente."
+      },
+      {
+        "name": "dur-reduced",
+        "value": "200ms",
+        "purpose": "Überblendung bei Reduced Motion."
+      },
+      {
+        "name": "stagger",
+        "value": "60ms",
+        "purpose": "Abstand bei gestaffelten Elementen."
+      },
+      {
+        "name": "press-scale",
+        "value": "0.97",
+        "purpose": "Buttons beim Drücken."
+      },
       {
         "name": "hover-veil",
         "value": "0.15",
@@ -161,9 +203,18 @@
       }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "40rem" },
-      { "name": "md", "value": "48rem" },
-      { "name": "lg", "value": "64rem" }
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
     ]
   },
   "components": [
@@ -227,6 +278,20 @@
       "description": "Einziger gelber Akzent in der UI: Zähler am Warenkorb.",
       "html": "<span class=\"ds-badge\">2</span>",
       "css": ".ds-badge { display: inline-grid; place-items: center; min-width: 1.25rem; padding: 0 0.375rem; border-radius: 999px; background: oklch(0.89 0.16 98); color: oklch(0.2 0.008 70); font: 700 0.875rem/1.45 Geist, ui-sans-serif, sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Price Bar",
+      "kind": "custom",
+      "description": "Preis-Balken der Unterseiten: Graustufen für die Kosten, gelb gestreifte Werbefläche über dem rechten Ende (wie der Ring der Startseite). Baut sich einmal auf oder per Scroll.",
+      "html": "<div class=\"ds-bar\"><div class=\"ds-bar-parts\"><span style=\"flex:16;background:oklch(0.76 0.012 85)\"></span><span style=\"flex:54.6;background:oklch(0.27 0.004 90)\"></span><span style=\"flex:29.4;background:oklch(0.53 0.006 85)\"></span></div><div class=\"ds-bar-ad\"></div></div>",
+      "css": ".ds-bar { position: relative; height: 6rem; width: 100%; } .ds-bar-parts { display: flex; gap: 2px; height: 100%; } .ds-bar-ad { position: absolute; top: -0.5rem; bottom: -0.5rem; right: 0; width: 43.1%; border: 2px solid oklch(0.88 0.18 95); background-image: repeating-linear-gradient(45deg, oklch(0.88 0.18 95) 0 3.6px, transparent 3.6px 9px); }"
+    },
+    {
+      "name": "Buy Card",
+      "kind": "card",
+      "description": "Die einzige gewollte Card: Kaufbereich der Produktseite auf hellem Papier mit Sorte, Preis (daneben durchgestrichen der Preis ohne Werbung), Menge und Hauptaktion.",
+      "html": "<div class=\"ds-buy\"><h1>Grüntee Zitrone</h1><p class=\"ds-buy-price\"><strong>0,99 €</strong><span>statt 1,74 € ohne Werbung</span></p><a class=\"ds-buy-btn\" href=\"#\">In den Warenkorb</a></div>",
+      "css": ".ds-buy { display: flex; flex-direction: column; gap: 1.5rem; max-width: 26rem; padding: 2rem; border-radius: 1.75rem; background: oklch(0.985 0.004 80); box-shadow: 0 1px 2px oklch(0.2 0.008 70 / 0.06), 0 2px 8px oklch(0.2 0.008 70 / 0.05); font-family: Geist, ui-sans-serif, sans-serif; color: oklch(0.2 0.008 70); } .ds-buy h1 { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; } .ds-buy-price { display: flex; align-items: baseline; gap: 0.75rem; margin: 0; border-top: 1px solid oklch(0.86 0.008 75); padding-top: 1.5rem; } .ds-buy-price strong { font-size: 2.75rem; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } .ds-buy-price span { font-size: 0.875rem; color: oklch(0.46 0.01 70); } .ds-buy-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; background: oklch(0.2 0.008 70); color: oklch(0.955 0.006 80); font-weight: 500; text-decoration: none; }"
     }
   ],
   "narrative": {

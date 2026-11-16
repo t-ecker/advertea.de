@@ -103,6 +103,24 @@ Neue Seiten setzen sich aus diesen Teilen zusammen. Erst prüfen, ob es den Baus
 | **Social-Karte**               | `<InstaPost>` für nutzergenerierte Fotos.                                                                                                                                                              |
 | **Flasche**                    | Standbilder und Sequenzen aus `public/bottle/` (siehe `docs/flasche.md`). Auf Unterseiten in der Regel Standbilder über `stillUrl`.                                                                    |
 
+Seit der Nachtschicht vom 15.11.2026 gibt es diese Bausteine fertig in `src/components/ui/` (Details: `docs/entscheidungen/2026-11-15-unterseiten-bausteine.md`):
+
+| Komponente                               | Wofür                                                                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `PageHeader`                             | Seitenkopf: h1 zweizeilig (`heading` als Array), Lead, optional Aktion. Steigt per CSS auf (`animate-rise`) |
+| `Lines` (in `Heading.tsx`)               | Feste Umbrüche aus einem Array                                                                              |
+| `Reveal`                                 | Reveal beim Reinscrollen, Kinder mit `data-reveal` gestaffelt                                               |
+| `FactList`, `Stat`, `Accordion`          | Faktenliste, Kennzahl, Akkordeon                                                                            |
+| `BottleStill`                            | Flaschen-Standbild, eng zugeschnitten; Höhe über `--bottle-*-height`                                        |
+| `PriceBar`                               | Preis-Balken in der Diagramm-Sprache der Startseite (`mode="once"` oder `"manual"` für Scroll)              |
+| `Statement`, `StruckList`                | Leitsatz, dessen Wörter sich beim Scrollen füllen; große durchgestrichene Wörter                            |
+| `TextField`, `Choice`, `QuantityStepper` | Formularfeld mit Linie, Auswahlzeile (Radio/Checkbox), Menge                                                |
+| `DemoNotice`                             | Abbruch der Demos mit Hinweis auf das Hochschulprojekt                                                      |
+| `Prose`                                  | Rechtstexte; Absätze, die mit „TODO“ beginnen, werden hervorgehoben                                         |
+| `Icons`                                  | Pfeil der Hauptaktion, Plus, Minus, Haken                                                                   |
+
+Riesenzeilen der Unterseiten: `--text-giant` (eine Zeile als Bild) und `--text-statement` (Leitsatz).
+
 **Fotos:** Handy-Look, echte Situationen, junge Leute im Alltag (Park, Fahrrad, Späti, Uni). Keine Stockfotos, keine Studio-Szenen mit Models. Formate: 4:5 hoch als Standard, 4:3 quer, wenn ein Ort mit drauf muss.
 
 ## Werbekunden-Bereich

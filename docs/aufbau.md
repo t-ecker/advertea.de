@@ -10,22 +10,24 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 | Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
 | ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
 | `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
-| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | –       | offen     |
-| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | –       | offen     |
-| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | –       | offen     |
-| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | –       | offen     |
-| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | –       | offen     |
-| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | –       | offen     |
-| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | –       | offen     |
+| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
+| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Partner-Stores    | fest      | t-ecker | Review    |
+| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
+| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
+| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
+| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
+| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
 | `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
 | `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
-| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | –       | offen     |
-| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | –       | offen     |
-| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | –       | offen     |
+| `/ueber-uns`              | Über uns / Mission | beide       | Team, Mission, Werte                               | fest      | t-ecker | Review    |
+| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
+| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
 
 **Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
 
 Optionale Funktion: **Kampagnen-Check** auf `/werbekunden` (siehe unten).
+
+Unterseiten: gebaut in der Nachtschicht vom 15.11.2026 (Branch `feat/unterseiten-nacht`), Überblick, Annahmen und benötigte Fotos in `docs/nachtschicht.md`.
 
 Reihenfolge beim Bauen: Grundgerüst → Startseite → Design festgelegt (Phase 3, siehe `docs/design.md`, 13.11.2026) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
 
@@ -144,17 +146,17 @@ Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerkl
 
 Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt annehmen.
 
-- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Bis dahin arbeiten wir mit Platzhalter-Sorten.
+- [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Die Unterseiten nutzen die drei Sorten aus `src/content/flavors.ts` (wie die Startseite)
 - [x] Desktop-Navigation → siehe „Navigation“ oben
 - [ ] Hero mobil: liegende Flasche ist im Hochformat zu klein. Variante A (diagonal, an den Ecken angeschnitten) oder B (waagerecht, größer, Deckel und Boden seitlich angeschnitten, Ausrichtung am Schriftzug bleibt; Empfehlung). Bis zur Entscheidung zeigt Mobil die verkleinerte Desktop-Variante.
 - [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [x] Pro Sorte die drei wichtigsten Nährwerte zeigen: kcal, Zucker, Koffein pro Flasche in Sektion 3 über „Zur Sorte“. Grüntee Zitrone laut Etikett: 46 kcal, 12 g Zucker, 50 mg Koffein. Sorte 2 und 3 fehlen.
-- [ ] Wortlaut des Disclaimers aus Folie 139
-- [ ] Werbeformate, Reichweite, Preise
+- [ ] Wortlaut des Disclaimers aus Folie 139. Im Impressum steht ein markierter Platzhalter (`src/content/legal.ts`)
+- [ ] Werbeformate, Reichweite, Preise. Annahme der Nachtschicht (15.11.2026): zwei Formate (halbe / ganze Fläche), Beispielpreise aus der Preisrechnung, auf der Seite als Beispiel gekennzeichnet (`src/content/advertisers.ts`)
 - [x] Zahlen für „Warum Werbung“: Werbung übernimmt 43,1 % des Preises ohne Werbung, 0,99 € an der Kasse (`src/content/priceChart.ts`). Das Etikett im Render („1,20 € weniger“) ist ein Platzhalter und muss beim neuen Render angepasst werden
-- [ ] Ablauf des Buchungstools bestätigen; Motiv-Vorschau auf einem Flaschen-Standbild oder ganz ohne?
-- [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen
+- [ ] Ablauf des Buchungstools bestätigen; Motiv-Vorschau auf einem Flaschen-Standbild oder ganz ohne? Annahme der Nachtschicht: vorgeschlagener Ablauf, Vorschau flach im Seitenverhältnis der Werbefläche neben der Flasche
+- [ ] Partner-Stores: echte oder fiktive? Wenn fiktiv, als Beispiel kennzeichnen. Annahme der Nachtschicht: fiktiv, zehn Beispiel-Läden mit Badge „Beispiel“ (`src/content/stores.ts`)
 - [ ] Position und Maße der Werbefläche auf der Flasche
-- [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du)
+- [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du). Gebaut mit Du
 - [ ] Texte für alle Sektionen: Claude Code schreibt Entwürfe im Ton aus `docs/marke.md` (keine leeren Platzhalter, keine erfundenen Zahlen). Das Team überarbeitet sie später in `src/content/`.
 - [ ] Render-Modell: Dateiformat und Programm (siehe `docs/flasche.md`)

@@ -247,6 +247,22 @@ Satt, klar, eine Hauptaktion pro Sektion.
 - **Medienkarte:** Video oder Foto mit 1,75rem Radius, Platzhalter-Fläche dahinter, kein Rand, kein Schatten.
 - **Faktenliste:** keine Karte, sondern Punkte mit 1px Tinten-Linie oben, Titel fett, Text gedämpft in Label-Größe.
 
+### Kauf-Card (Produktseite)
+
+Die einzige gewollte Card: helles Papier, 1,75rem Radius, leichter Schatten. Sorte, Preis als Kennzahl (daneben durchgestrichen der Preis ohne Werbung, Strich in der Etikettfarbe), Menge, eine Hauptaktion.
+
+### Preis-Balken
+
+Die Diagramm-Sprache der Startseite als Balken: Graustufen für die Kostenanteile, die gelb gestreifte Werbefläche liegt über dem rechten Ende und ragt leicht über den Balken hinaus. Baut sich einmal auf oder an den Scroll gekoppelt (Warum Werbung).
+
+### Formulare (Checkout, Buchung)
+
+Felder ohne Kasten: Beschriftung in Label-Größe oben, Tinten-Linie unten. Auswahl (Radio, Checkbox) als ganze Zeile mit Haarlinie oben, die gewählte Zeile bekommt eine Tinten-Linie. Schritte sind nummeriert und durch Linien getrennt.
+
+### Riesenzeile und Leitsatz (Unterseiten)
+
+Eine Zeile pro Seite, die als Bild wirkt: der Preis über dem Regal im Shop, der Sortenname hinter der Flasche, der Leitsatz auf „Über uns“, dessen Wörter sich beim Scrollen mit Tinte füllen.
+
 ### Navigation
 
 Desktop: Textlinks oben rechts in Body medium, Hover per Deckkraft, aktive Seite unterstrichen. Daneben „Shop“ als schwarze Pille. Logo „ADVERTEA“ fett oben links (auf Unterseiten). Mobil: alles in einer hellen Pille unten in der Mitte. Der Warenkorb erscheint als runder Kreis mit gelbem Zähler, sobald etwas drin ist.

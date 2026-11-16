@@ -27,7 +27,7 @@ export function Formats() {
             slug={AD_SLUG}
             alt={formats.bottleAlt}
             sizes="(min-width: 48rem) 48rem, 34rem"
-            className="h-(--bottle-hero-height) md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)]"
+            className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)] md:h-(--bottle-hero-height)"
           />
         </div>
 

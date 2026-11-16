@@ -7,8 +7,8 @@ export const ui = {
   loader: "Flasche kommt",
   notFound: {
     title: "Seite nicht gefunden",
-    heading: "Hier ist nichts.",
-    intro: "TODO: Text für die 404-Seite",
+    heading: "Hier ist nichts",
+    intro: "Diese Seite gibt es nicht. Der Tee steht woanders",
   },
   nav: {
     label: "Hauptnavigation",

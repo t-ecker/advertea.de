@@ -31,13 +31,13 @@ export function BackSide() {
             <FactList items={back.items} />
           </Reveal>
         </div>
-        <div className="order-first flex justify-center md:order-none md:col-span-4 md:col-start-9 md:block">
+        <div className="flex justify-center md:order-none md:col-span-4 md:col-start-9 md:block">
           <BottleStill
             kind="ad"
             slug={AD_SLUG}
             alt={back.bottleAlt}
             sizes="(min-width: 48rem) 48rem, 34rem"
-            className="h-(--bottle-hero-height) md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)] md:mx-auto"
+            className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)] md:mx-auto md:h-(--bottle-hero-height)"
           />
         </div>
       </div>

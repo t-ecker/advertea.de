@@ -49,8 +49,9 @@ export function StoreFinder() {
             </label>
             <input
               id={inputId}
-              type="search"
+              type="text"
               inputMode="search"
+              enterKeyHint="search"
               autoComplete="off"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
