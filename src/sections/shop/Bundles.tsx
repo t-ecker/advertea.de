@@ -8,14 +8,7 @@ import { ArrowIcon, PlusIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
-import {
-  bottlesIn,
-  bundleKey,
-  bundleSaving,
-  bundles,
-  pricePerBottle,
-  type Bundle,
-} from "@/content/bundles";
+import { bottlesIn, bundleKey, bundles, pricePerBottle, type Bundle } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
 import { shop } from "@/content/shop";
@@ -84,7 +77,7 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
       className="group flex h-full flex-col gap-5 rounded-lg bg-surface p-5 md:p-6"
       style={{ "--sticker": stickerColorOf(bundle) } as CSSProperties}
     >
-      {/* Bild: Preis pro Flasche riesig, die Flaschen stehen davor, Aufkleber mit der Anzahl */}
+      {/* Bild: Preis pro Flasche riesig, die Flaschen stehen davor, kleine Pille mit der Anzahl */}
       <div className="flex flex-col items-center gap-3">
         <div className="relative flex flex-col items-center">
           <p className="font-display text-(length:--bundle-price-size) leading-(--text-giant--line-height) font-bold tracking-(--text-giant--letter-spacing) whitespace-nowrap tabular-nums select-none">
@@ -108,10 +101,9 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
             ))}
             <span
               aria-hidden="true"
-              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 grid size-(--bundle-sticker-size) translate-x-1/2 -rotate-[calc(var(--bundle-sticker-tilt)*1deg)] place-content-center gap-0.5 rounded-full bg-(--sticker) p-(--bundle-sticker-pad) text-center text-on-flavor shadow-sm"
+              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 translate-x-1/3 rounded-pill bg-(--sticker) px-3 py-1 text-small font-bold whitespace-nowrap text-on-flavor tabular-nums"
             >
-              <span className="text-h2 leading-none font-bold tabular-nums">{bottles}</span>
-              <span className="text-small font-medium">{copy.sticker}</span>
+              {copy.sticker(bottles)}
             </span>
           </div>
         </div>
@@ -133,7 +125,7 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
           <span className="text-body text-text-muted">{copy.forBottles(bottles)}</span>
         </p>
         <p className="text-small text-text-muted tabular-nums">
-          {copy.meta(formatPrice(bundleSaving(bundle)), formatPrice(bundle.price / liters))}
+          {copy.meta(formatPrice(bundle.price / liters))}
         </p>
       </div>
 
