@@ -54,10 +54,10 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                 className="group flex flex-col items-center gap-6 text-center"
                 style={{ "--other": `var(${other.colorToken})` } as CSSProperties}
               >
-                <span className="relative flex w-full justify-center pt-(--other-top-space)">
+                <span className="relative flex w-full justify-center pt-6">
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-(--other-disc-bottom) left-1/2 aspect-square w-(--other-disc-size) -translate-x-1/2 rounded-pill bg-(--other) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:scale-(--other-disc-hover-scale)"
+                    className="absolute bottom-0 left-1/2 aspect-square w-(--other-disc-size) -translate-x-1/2 rounded-pill bg-(--other) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:scale-(--other-disc-hover-scale)"
                   />
                   <FloatingBottle
                     trigger="[data-other-flavors]"
@@ -69,8 +69,8 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                       kind="front"
                       slug={other.slug}
                       alt=""
-                      sizes="(min-width: 48rem) 20rem, 45vw"
-                      className="h-(--other-bottle-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
+                      sizes="(min-width: 48rem) 30rem, 60vw"
+                      className="h-(--bottle-shelf-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
                     />
                   </FloatingBottle>
                 </span>

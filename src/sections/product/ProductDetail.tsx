@@ -128,12 +128,13 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
       </section>
 
       {photo && (
-        <Section flush className="pb-section">
+        // Abstand oben, damit die Sortenform hinter der großen Flasche frei ausläuft
+        <Section flush className="pt-section pb-section">
           <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">
-            <Parallax className="rounded-lg bg-photo-placeholder md:col-span-7">
-              <Photo image={photo} sizes="(min-width: 48rem) 58vw, 100vw" />
+            <Parallax className="w-(--moment-photo-width) rounded-lg bg-photo-placeholder md:col-span-5 md:w-auto">
+              <Photo image={photo} sizes="(min-width: 48rem) 40vw, 80vw" />
             </Parallax>
-            <p className="text-h2 font-bold text-balance md:col-span-5">
+            <p className="text-h2 font-bold text-balance md:col-span-6 md:col-start-7">
               {product.moments[flavor.slug]}
             </p>
           </Reveal>
