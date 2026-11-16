@@ -444,8 +444,14 @@
   --bottle-lift: -3%;
   /* Produktseite: Foto der Sorte im Alltag, Breite mobil (ab md über das Raster) */
   --moment-photo-width: 80%;
-  /* Produktseite, „Noch nicht deins?“: Höhe der Flasche in den Farbfeldern */
-  --other-bottle-height: clamp(11rem, 6rem + 16vw, 24rem);
+  /* Produktseite, andere Sorten: Anteil der Zeilenbreite für den Namen (Rest: Flasche), Flaschenhöhe
+     relativ zur Schriftgröße, wie weit sie unten aus der Zeile ragt (versteckt) und beim Hover */
+  --other-name-share: 0.8;
+  --other-bottle-scale: 1.4;
+  --other-peek: 52%;
+  --other-peek-hover: 16%;
+  /* Luft über und unter dem Namen (Anteil der Schriftgröße) */
+  --other-pad: 0.18;
 
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;

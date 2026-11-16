@@ -96,8 +96,8 @@ export const product = {
     limit: 4,
   },
   others: {
-    // Kleine Zeile über den zwei Farbfeldern, keine Headline
-    label: "Noch nicht deins? Probier mal:",
+    // Leitet die zwei Riesenzeilen mit den anderen Sorten ein, liest sich mit ihnen als Satz
+    label: "Oder lieber",
   },
   bottleAlt: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
   // Ein Foto pro Sorte (Slots in images.ts)
