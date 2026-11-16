@@ -6,7 +6,8 @@ import { pages } from "@/content/pages";
 import { whyAdsPage } from "@/content/whyAds";
 import { toMetadata } from "@/lib/metadata";
 import { PriceStory } from "@/sections/whyAds/PriceStory";
-import { BackSide, Excluded, WhyAdsClosing } from "@/sections/whyAds/WhyAdsSections";
+import { BackSide, Excluded } from "@/sections/whyAds/WhyAdsSections";
+import { TryClosing } from "@/sections/shared/TryClosing";
 
 export const metadata = toMetadata(pages.whyAds);
 
@@ -26,7 +27,7 @@ export default function WhyAdsPage() {
       <PriceStory />
       <BackSide />
       <Excluded />
-      <WhyAdsClosing />
+      <TryClosing />
     </>
   );
 }

@@ -64,12 +64,4 @@ export const whyAdsPage = {
     items: ["Fast Fashion", "Alkohol", "Tabak"],
     label: "Ausgeschlossen:",
   },
-  closing: {
-    heading: ["Schmeckt nach Tee", "nicht nach Werbung"],
-    cta: { label: "Zum Shop", href: "/shop" },
-    brands: {
-      text: "Du willst mitzahlen?",
-      link: { label: "Infos für Marken", href: "/werbekunden" },
-    },
-  },
 } as const;

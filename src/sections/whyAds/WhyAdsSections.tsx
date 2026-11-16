@@ -1,17 +1,14 @@
-import Link from "next/link";
 import { BottleStill } from "@/components/ui/BottleStill";
-import { Button } from "@/components/ui/Button";
 import { FactList } from "@/components/ui/FactList";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { StruckList } from "@/components/ui/StruckList";
 import { flavors } from "@/content/flavors";
 import { whyAdsPage } from "@/content/whyAds";
 
-const { back, excluded, closing } = whyAdsPage;
+const { back, excluded } = whyAdsPage;
 const AD_SLUG = flavors[0]?.slug ?? "";
 
 /** „Dreh die Flasche um“: die Rückseite mit der Werbefläche als Standbild, daneben die Regeln. */
@@ -67,34 +64,6 @@ export function Excluded() {
           <StruckList label={excluded.label} items={excluded.items} />
         </div>
       </div>
-    </Section>
-  );
-}
-
-/** Abschluss: eine Aktion in den Shop, daneben der Hinweis für Marken. */
-export function WhyAdsClosing() {
-  return (
-    <Section>
-      <Reveal className="flex flex-col items-start gap-stack">
-        <Heading level={2} size="display" data-reveal>
-          <Lines lines={closing.heading} />
-        </Heading>
-        <div data-reveal className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button href={closing.cta.href}>
-            {closing.cta.label}
-            <ArrowIcon />
-          </Button>
-          <p className="text-body text-text-muted">
-            {closing.brands.text}{" "}
-            <Link
-              href={closing.brands.link.href}
-              className="font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
-            >
-              {closing.brands.link.label}
-            </Link>
-          </p>
-        </div>
-      </Reveal>
     </Section>
   );
 }
