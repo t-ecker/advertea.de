@@ -34,7 +34,7 @@ export function WhyAds() {
 
   // Desktop: Der Inhalt steht --why-stick früher fest und ragt dadurch in den Hero. Er blendet
   // deshalb erst ein, während die Flasche anfliegt (unsichtbar = nicht klickbar), und am Ende der
-  // Sektion genauso wieder aus. Linie und Klammer blenden mit, damit sie nicht an der drehenden
+  // Sektion kurz vor der nächsten wieder aus. Linie und Klammer blenden mit, damit sie nicht an der drehenden
   // Flasche hängen
   useEffect(() => {
     const trigger = section.current;
@@ -56,8 +56,9 @@ export function WhyAds() {
           scrollTrigger: { trigger, start: "top 50%", end: `top ${stick}%`, scrub: true },
         },
       );
-      // Spiegelbildlich am Ende: Kurz bevor die Sektion losgelassen wird, blenden Text, Diagramm,
-      // Linie und Klammer wieder aus, bevor die Flasche zur nächsten Sektion dreht
+      // Spiegelbildlich am Ende, aber spät: erst wenn die nächste Sektion fast da ist (Unterkante
+      // der Sektion bei --why-fade-out-end Prozent der Fensterhöhe)
+      const fadeOutEnd = readNumberToken("--why-fade-out-end", 35);
       gsap.fromTo(
         targets,
         { autoAlpha: 1 },
@@ -67,8 +68,8 @@ export function WhyAds() {
           immediateRender: false,
           scrollTrigger: {
             trigger,
-            start: `bottom ${100 + fade}%`,
-            end: "bottom bottom",
+            start: `bottom ${fadeOutEnd + fade}%`,
+            end: `bottom ${fadeOutEnd}%`,
             scrub: true,
           },
         },
