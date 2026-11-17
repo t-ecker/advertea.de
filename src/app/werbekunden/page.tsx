@@ -22,11 +22,12 @@ export default function AdvertisersPage() {
       <PageHeader
         heading={header.heading}
         lead={header.lead}
+        asideFit
         aside={
-          // Schräg erst ab md: mobil füllt das Foto die Breite, gedreht gäbe es seitliches Scrollen
-          <div className="md:rotate-[calc(var(--advertisers-photo-tilt)*1deg)]">
-            <Parallax className="rounded-lg bg-photo-placeholder">
-              <Photo image={header.photo} sizes="(min-width: 48rem) 40vw, 100vw" priority />
+          // Desktop: so hoch wie Headline und Lead, schräg erst ab md (mobil gäbe es seitliches Scrollen)
+          <div className="md:absolute md:inset-0 md:rotate-[calc(var(--advertisers-photo-tilt)*1deg)]">
+            <Parallax className="aspect-4/3 rounded-lg bg-photo-placeholder md:aspect-auto md:h-full">
+              <Photo image={header.photo} fill sizes="(min-width: 48rem) 40vw, 100vw" priority />
             </Parallax>
           </div>
         }

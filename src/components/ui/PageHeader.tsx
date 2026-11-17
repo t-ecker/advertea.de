@@ -13,6 +13,11 @@ type PageHeaderProps = {
   children?: ReactNode;
   /** Bild, Flasche oder Grafik rechts (Desktop) bzw. unter dem Text (mobil) */
   aside?: ReactNode;
+  /**
+   * Desktop: Bild nur so hoch wie Headline und Lead (statt eigenem Seitenverhältnis), der Kopf
+   * wird dadurch flacher. Das Bild in `aside` füllt dann seine Zelle (absolute inset-0).
+   */
+  asideFit?: boolean;
   className?: string;
 };
 
@@ -51,6 +56,7 @@ export function PageHeader({
   size = "h1",
   children,
   aside,
+  asideFit = false,
   className,
 }: PageHeaderProps) {
   const title = (
@@ -79,12 +85,22 @@ export function PageHeader({
         // Links Headline und Lead, rechts das Bild, beide oben bündig. Mobil steht das Bild darunter.
         // Headline mit Bild höchstens h1, sonst bricht sie in acht Spalten um. Ab lg ist die
         // Textspalte so breit wie die Headline, das Bild nimmt den ganzen Rest.
-        <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter lg:grid-cols-[auto_minmax(0,1fr)]">
+        <div
+          className={cn(
+            "grid gap-stack md:grid-cols-12 md:gap-x-gutter lg:grid-cols-[auto_minmax(0,1fr)]",
+            asideFit ? "md:items-stretch" : "items-start",
+          )}
+        >
           <div className="flex flex-col gap-stack md:col-span-8 lg:col-auto">
             {title}
             {body}
           </div>
-          <div className="motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-4 lg:col-auto">
+          <div
+            className={cn(
+              "motion-safe:animate-unveil motion-safe:[animation-delay:calc(var(--stagger)*3)] md:col-span-4 lg:col-auto",
+              asideFit && "md:relative",
+            )}
+          >
             {aside}
           </div>
         </div>

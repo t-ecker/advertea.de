@@ -181,8 +181,8 @@ export const images = {
   advertisersHeader: {
     alt: "Marketingleiter eines nachhaltigen Mode-Labels hält im Büro eine Flasche Advertea hoch, auf der Rückseite die Anzeige seines Labels",
     brief:
-      "Hochformat 4:5, natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
-    ratio: 4 / 5,
+      "Querformat 4:3 (wird im Kopf auf die Höhe des Textes zugeschnitten, Hauptmotiv mittig), natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
+    ratio: 4 / 3,
   },
   // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke. Platzhalter
   advertisersClosing: {
