@@ -513,8 +513,6 @@
   --references-caps-tracking: 0.12em;
   /* Luft im Ticker zwischen den beiden Linien */
   --references-pad-y: clamp(1.5rem, 1rem + 2vw, 3rem);
-  /* Gelb gestreifte Leisten über und unter dem Ticker (Muster der Werbefläche) */
-  --references-stripe-height: 0.75rem;
 
   /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
   --advertisers-photo-tilt: -3;

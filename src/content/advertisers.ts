@@ -150,22 +150,23 @@ export const advertisers = {
   },
   process: {
     heading: ["In vier Schritten", "auf die Flasche"],
+    // Wie das Buchungstool (docs/aufbau.md): Anfrage → Prüfung und Angebot → Druck → Verkauf
     steps: [
       {
-        title: "Format und Auflage wählen",
-        text: "Halbe oder ganze Fläche, Sorten, Stückzahl, Zeitraum",
+        title: "Kampagne zusammenstellen",
+        text: "Im Buchungstool wählst du Format, Sorten, Auflage und Zeitraum und lädst dein Motiv hoch",
       },
       {
-        title: "Motiv hochladen",
-        text: "Du gestaltest selbst. Die Maße bekommst du mit der Buchung",
+        title: "Prüfung und Angebot",
+        text: "Wir prüfen, ob Marke und Motiv zu unseren Werten passen, und schicken dir ein Angebot mit Preis",
       },
       {
-        title: "Werte-Check",
-        text: "Wir prüfen Marke und Motiv. Passt es nicht zu uns, sagen wir ab",
+        title: "Druck und Abfüllung",
+        text: "Nach deinem Okay drucken wir die Etiketten. Deine Anzeige kommt auf die nächste Abfüllung",
       },
       {
-        title: "Abfüllen und ausliefern",
-        text: "Deine Anzeige geht mit der nächsten Abfüllung in den Handel",
+        title: "Im Regal und online",
+        text: "Die Flaschen werden im gebuchten Zeitraum bundesweit verkauft, im Handel und in unserem Shop",
       },
     ],
   },
@@ -197,7 +198,7 @@ export const advertisers = {
   // im Impressum, wie bei den Partner-Läden).
   // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
   references: {
-    heading: ["Werben schon", "auf der Flasche"],
+    heading: ["Diese Marken", "zahlen schon mit"],
     brands: [
       { name: "faden & co", mark: "none", look: "lower" },
       { name: "Nordgrat", mark: "peak", look: "caps" },
