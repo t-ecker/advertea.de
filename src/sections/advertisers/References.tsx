@@ -48,8 +48,8 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 
 /**
  * Referenzkunden über dem Abschluss (CTA zum Buchungstool), der große Social Proof der Seite:
- * Headline wie die anderen Sektionen, darunter über die volle Breite ein Laufband mit großen
- * Wortmarken der erfundenen Marken.
+ * Headline mittig, darunter über die volle Breite ein Laufband mit großen Wortmarken der
+ * erfundenen Marken, zwischen zwei Linien wie ein Ticker.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
  * Reduced Motion: Band steht still.
@@ -58,12 +58,12 @@ export function References() {
   return (
     <Section bleed aria-labelledby="references-heading">
       <div className="flex flex-col gap-stack">
-        <Reveal className="mx-auto w-full max-w-content">
+        <Reveal className="mx-auto w-full max-w-content text-center">
           <Heading level={2} size="h1" id="references-heading" data-reveal>
             <Lines lines={references.heading} />
           </Heading>
         </Reveal>
-        <div className="group overflow-hidden mask-x-from-90% mask-x-to-100%">
+        <div className="group overflow-hidden border-y border-text mask-x-from-90% mask-x-to-100% py-(--references-pad-y)">
           <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee motion-safe:[animation-direction:reverse]">
             {[0, 1].map((copy) => (
               <ul

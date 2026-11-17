@@ -505,10 +505,14 @@
   --why-ads-photo-tilt: 3;
   /* Werben, Ablauf: Kreis um die Schrittnummer, die Linie verbindet die Mitten */
   --step-dot-size: 3rem;
+  /* Abstand der Spalten der Zeitleiste (Desktop), die Linie überbrückt ihn */
+  --step-gap: 2rem;
 
   /* Werben, Referenzkunden: Abstand zwischen den Wortmarken, Laufweite der Versal-Marken */
   --references-gap: clamp(3rem, 2rem + 5vw, 7rem);
   --references-caps-tracking: 0.12em;
+  /* Luft im Ticker zwischen den beiden Linien */
+  --references-pad-y: clamp(1.5rem, 1rem + 2vw, 3rem);
 
   /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
   --advertisers-photo-tilt: -3;

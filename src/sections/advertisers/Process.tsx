@@ -10,19 +10,19 @@ import { ProcessSteps } from "./ProcessSteps";
 const { process, faq, closing } = advertisers;
 
 /**
- * Ablauf in vier Schritten: links die Headline (Desktop: bleibt stehen), rechts die Schritte mit
- * Nummer im Kreis. Eine Linie verbindet die Kreise und zeichnet sich beim Scrollen (ProcessSteps).
+ * Ablauf in vier Schritten: Headline oben, darunter die Schritte als Zeitleiste über die volle
+ * Breite (Desktop waagerecht, mobil senkrecht). Die Linie zeichnet sich beim Scrollen (ProcessSteps).
  */
 export function Process() {
   return (
     <Section>
-      <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
-        <Reveal className="md:sticky md:top-page-top md:col-span-5">
+      <div className="flex flex-col gap-section">
+        <Reveal>
           <Heading level={2} size="h1" data-reveal>
             <Lines lines={process.heading} />
           </Heading>
         </Reveal>
-        <Reveal className="md:col-span-7">
+        <Reveal>
           <ProcessSteps steps={process.steps} />
         </Reveal>
       </div>
@@ -30,25 +30,32 @@ export function Process() {
   );
 }
 
-/** Kurze Fragen von Werbekunden (Akkordeon wie das FAQ der Startseite). */
+/**
+ * Kurze Fragen von Werbekunden: schmale Lesespalte in der Mitte, Headline darüber. Bricht bewusst
+ * aus dem Raster „Headline links, Inhalt rechts“ der übrigen Sektionen aus.
+ */
 export function AdvertisersFaq() {
   return (
     <Section>
-      <div className="grid gap-stack md:grid-cols-[1fr_2fr]">
-        <Heading level={2}>{faq.heading}</Heading>
+      <div className="mx-auto flex max-w-prose flex-col gap-stack">
+        <Heading level={2} className="text-center">
+          {faq.heading}
+        </Heading>
         <Accordion name="advertisers-faq" items={faq.items} />
       </div>
     </Section>
   );
 }
 
-/** Abschluss: eine Aktion, zum Buchungstool. */
+/**
+ * Abschluss: eine Aktion, zum Buchungstool. Zentriert und groß als Schlusspunkt der Seite.
+ * Display-Größe wie der Seitenkopf, der Footer-Schriftzug darunter bleibt trotzdem größer.
+ */
 export function Closing() {
   return (
     <Section>
-      {/* Kleiner als Display, damit es nicht mit dem Schriftzug im Footer konkurriert */}
-      <Reveal className="flex flex-col items-start gap-stack">
-        <Heading level={2} size="h1" data-reveal>
+      <Reveal className="flex flex-col items-center gap-stack text-center">
+        <Heading level={2} size="display" data-reveal className="text-balance">
           <Lines lines={closing.heading} />
         </Heading>
         <div data-reveal>

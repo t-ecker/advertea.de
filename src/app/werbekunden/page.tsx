@@ -36,9 +36,10 @@ export default function AdvertisersPage() {
           <ArrowIcon />
         </Button>
       </PageHeader>
+      {/* Erst „warum die Flasche“ (Fotos, ohne Gelb), dann Preis und Formate mit der Etikettfarbe */}
+      <Reach />
       <Model />
       <Formats />
-      <Reach />
       <Process />
       <AdvertisersFaq />
       <References />
