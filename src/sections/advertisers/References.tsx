@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -47,9 +48,33 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 }
 
 /**
+ * Gelb gestreifte Leiste in der Sprache der Werbefläche (wie im Preis-Balken): Die Marken im
+ * Ticker belegen genau diese Fläche. Muster in Etikettfarbe, kein Verlauf, keine volle Fläche.
+ */
+function AdStripes() {
+  const id = `ref-stripes-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  return (
+    <svg aria-hidden="true" className="block h-(--references-stripe-height) w-full">
+      <defs>
+        <pattern
+          id={id}
+          width="9"
+          height="9"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="3.6" height="9" fill="var(--color-chart-ad)" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
+/**
  * Referenzkunden über dem Abschluss (CTA zum Buchungstool), der große Social Proof der Seite:
  * Headline mittig, darunter über die volle Breite ein Laufband mit großen Wortmarken der
- * erfundenen Marken, zwischen zwei Linien wie ein Ticker.
+ * erfundenen Marken, zwischen zwei gelb gestreiften Leisten (AdStripes) wie ein Ticker.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
  * Reduced Motion: Band steht still.
@@ -63,29 +88,33 @@ export function References() {
             <Lines lines={references.heading} />
           </Heading>
         </Reveal>
-        <div className="group overflow-hidden border-y border-text mask-x-from-90% mask-x-to-100% py-(--references-pad-y)">
-          <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee motion-safe:[animation-direction:reverse]">
-            {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                aria-hidden={copy === 1 || undefined}
-                className="flex shrink-0 items-center gap-(--references-gap) pr-(--references-gap)"
-              >
-                {references.brands.map((brand) => (
-                  <li
-                    key={brand.name}
-                    className={cn(
-                      "flex items-center gap-[0.3em] text-h1 whitespace-nowrap",
-                      looks[brand.look],
-                    )}
-                  >
-                    <Mark kind={brand.mark} />
-                    {brand.name}
-                  </li>
-                ))}
-              </ul>
-            ))}
+        <div>
+          <AdStripes />
+          <div className="group overflow-hidden mask-x-from-90% mask-x-to-100% py-(--references-pad-y)">
+            <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee motion-safe:[animation-direction:reverse]">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-hidden={copy === 1 || undefined}
+                  className="flex shrink-0 items-center gap-(--references-gap) pr-(--references-gap)"
+                >
+                  {references.brands.map((brand) => (
+                    <li
+                      key={brand.name}
+                      className={cn(
+                        "flex items-center gap-[0.3em] text-h1 whitespace-nowrap",
+                        looks[brand.look],
+                      )}
+                    >
+                      <Mark kind={brand.mark} />
+                      {brand.name}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
           </div>
+          <AdStripes />
         </div>
       </div>
     </Section>

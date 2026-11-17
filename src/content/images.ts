@@ -184,6 +184,13 @@ export const images = {
       "Hochformat 4:5, natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
     ratio: 4 / 5,
   },
+  // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke. Platzhalter
+  advertisersClosing: {
+    alt: "Kühlregal mit einer Reihe Advertea-Flaschen von hinten, jede mit einer anderen Anzeige, in der Mitte eine Lücke",
+    brief:
+      "Hochformat 4:5, realistisch, Handy-Look. Kühlregal in einem Bio-Supermarkt, leicht schräg fotografiert. Eine Reihe Advertea-Flaschen steht mit der Rückseite nach vorn, jede mit einer anderen Anzeige (erfundene Marken, farbige Motive, gut erkennbar). In der Mitte der Reihe fehlt eine Flasche: eine sichtbare Lücke. Kühles Licht des Regals, Rest der Regalreihe unscharf.",
+    ratio: 4 / 5,
+  },
   aboutHeader: {
     src: "/images/about/regal.webp",
     alt: "Hand nimmt im Supermarkt eine Flasche Advertea Grüntee Zitrone für 0,99 € aus dem Regal, ein Fach darüber stehen Säfte für 3,49 € und 4,29 €",

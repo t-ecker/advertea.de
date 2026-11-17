@@ -2,6 +2,8 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { Parallax } from "@/components/ui/Parallax";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
@@ -30,17 +32,12 @@ export function Process() {
   );
 }
 
-/**
- * Kurze Fragen von Werbekunden: schmale Lesespalte in der Mitte, Headline darüber. Bricht bewusst
- * aus dem Raster „Headline links, Inhalt rechts“ der übrigen Sektionen aus.
- */
+/** Kurze Fragen von Werbekunden (Akkordeon wie das FAQ der Startseite), Headline links. */
 export function AdvertisersFaq() {
   return (
     <Section>
-      <div className="mx-auto flex max-w-prose flex-col gap-stack">
-        <Heading level={2} className="text-center">
-          {faq.heading}
-        </Heading>
+      <div className="grid gap-stack md:grid-cols-[1fr_2fr]">
+        <Heading level={2}>{faq.heading}</Heading>
         <Accordion name="advertisers-faq" items={faq.items} />
       </div>
     </Section>
@@ -48,23 +45,30 @@ export function AdvertisersFaq() {
 }
 
 /**
- * Abschluss: eine Aktion, zum Buchungstool. Zentriert und groß als Schlusspunkt der Seite.
- * Display-Größe wie der Seitenkopf, der Footer-Schriftzug darunter bleibt trotzdem größer.
+ * Abschluss: eine Aktion, zum Buchungstool. Links groß die Aufforderung, rechts ein Foto: das
+ * Kühlregal mit Rückseiten voller Anzeigen und einer Lücke, dem Platz für die eigene Marke.
  */
 export function Closing() {
   return (
     <Section>
-      <Reveal className="flex flex-col items-center gap-stack text-center">
-        <Heading level={2} size="display" data-reveal className="text-balance">
-          <Lines lines={closing.heading} />
-        </Heading>
-        <div data-reveal>
-          <Button href={closing.cta.href}>
-            {closing.cta.label}
-            <ArrowIcon />
-          </Button>
+      <div className="grid items-center gap-section md:grid-cols-12 md:gap-x-gutter">
+        <Reveal className="flex flex-col items-start gap-stack md:col-span-7">
+          <Heading level={2} size="display" data-reveal>
+            <Lines lines={closing.heading} />
+          </Heading>
+          <div data-reveal>
+            <Button href={closing.cta.href}>
+              {closing.cta.label}
+              <ArrowIcon />
+            </Button>
+          </div>
+        </Reveal>
+        <div className="md:col-span-5">
+          <Parallax className="rounded-lg bg-photo-placeholder">
+            <Photo image={closing.photo} sizes="(min-width: 48rem) 40vw, 100vw" />
+          </Parallax>
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

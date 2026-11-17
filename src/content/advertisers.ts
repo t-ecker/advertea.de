@@ -213,6 +213,7 @@ export const advertisers = {
   },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
+    photo: images.advertisersClosing,
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;
