@@ -211,7 +211,7 @@ export const advertisers = {
   // im Impressum, wie bei den Partner-Läden). Passen zu den Branchen in reach.fits.
   // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
   references: {
-    label: "Werben schon auf der Flasche",
+    heading: ["Werben schon", "auf der Flasche"],
     brands: [
       { name: "faden & co", mark: "none", look: "lower" },
       { name: "Nordgrat", mark: "peak", look: "caps" },

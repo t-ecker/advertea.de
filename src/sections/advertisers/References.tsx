@@ -1,3 +1,5 @@
+import { Heading, Lines } from "@/components/ui/Heading";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
 import { cn } from "@/lib/cn";
@@ -45,16 +47,22 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 }
 
 /**
- * Referenzkunden als Laufband über dem Abschluss (CTA zum Buchungstool): erfundene Marken als Wortmarken in Grau.
+ * Referenzkunden über dem Abschluss (CTA zum Buchungstool), der große Social Proof der Seite:
+ * Headline wie die anderen Sektionen, darunter über die volle Breite ein Laufband mit großen
+ * Wortmarken der erfundenen Marken.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
  * Läuft andersherum als das Branchen-Band in der Reichweite. Reduced Motion: Band steht still.
  */
 export function References() {
   return (
-    <Section flush aria-label={references.label}>
-      <div className="flex flex-col gap-6">
-        <p className="text-small text-text-muted">{references.label}</p>
+    <Section bleed aria-labelledby="references-heading">
+      <div className="flex flex-col gap-stack">
+        <Reveal className="mx-auto w-full max-w-content">
+          <Heading level={2} size="h1" id="references-heading" data-reveal>
+            <Lines lines={references.heading} />
+          </Heading>
+        </Reveal>
         <div className="group overflow-hidden mask-x-from-90% mask-x-to-100%">
           <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee motion-safe:[animation-direction:reverse]">
             {[0, 1].map((copy) => (
@@ -67,7 +75,7 @@ export function References() {
                   <li
                     key={brand.name}
                     className={cn(
-                      "flex items-center gap-[0.3em] text-h3 whitespace-nowrap text-text-muted",
+                      "flex items-center gap-[0.3em] text-h1 whitespace-nowrap",
                       looks[brand.look],
                     )}
                   >
