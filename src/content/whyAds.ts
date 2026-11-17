@@ -36,7 +36,7 @@ export const whyAdsPage = {
   back: {
     id: "rueckseite",
     heading: ["Dreh die Flasche", "einfach um"],
-    lead: "Vorne steht, was drin ist. Hinten steht, wer mitzahlt. Mehr Werbung gibt es nicht: keine Banner, keine Pop-ups, keine Daten von dir",
+    lead: "Vorne steht, was drin ist. Hinten steht, wer mitzahlt",
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen und dem Hinweis, dass die Werbung den Preis senkt",
     items: [
@@ -47,10 +47,6 @@ export const whyAdsPage = {
       {
         title: "Das Rezept bleibt gleich",
         text: "Egal wer gerade wirbt: Im Glas ändert sich nichts. Nur das Etikett auf der Rückseite wechselt",
-      },
-      {
-        title: "Kein Kleingedrucktes",
-        text: "Du kaufst eine Flasche Tee. Kein Abo, kein Konto, keine App",
       },
       {
         title: "Bio bleibt bio",
