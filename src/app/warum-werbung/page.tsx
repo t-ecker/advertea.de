@@ -18,12 +18,15 @@ export default function WhyAdsPage() {
         heading={whyAdsPage.header.heading}
         lead={whyAdsPage.header.lead}
         size="display"
+        asideFit
         aside={
-          // Schräg erst ab md: mobil füllt das Foto die Breite, gedreht gäbe es seitliches Scrollen
-          <div className="md:rotate-[calc(var(--why-ads-photo-tilt)*1deg)]">
-            <Parallax className="rounded-lg bg-photo-placeholder">
+          // Desktop: so hoch wie Headline und Lead (Flasche und Bon liegen in der Bildmitte),
+          // schräg erst ab md (mobil gäbe es seitliches Scrollen)
+          <div className="md:absolute md:inset-0 md:rotate-[calc(var(--why-ads-photo-tilt)*1deg)]">
+            <Parallax className="aspect-4/3 rounded-lg bg-photo-placeholder md:aspect-auto md:h-full">
               <Photo
                 image={images.whyAdsCheckout}
+                fill
                 sizes="(min-width: 48rem) 40vw, 100vw"
                 priority
               />
