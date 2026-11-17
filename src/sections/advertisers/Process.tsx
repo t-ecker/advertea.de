@@ -42,11 +42,7 @@ export function AdvertisersFaq() {
   );
 }
 
-/**
- * Abschluss: eine Aktion, zum Buchungstool. Darunter ein Laufband mit Branchen, die zur
- * Zielgruppe passen (überregionale Marken). Der Inhalt liegt doppelt, damit das Band nahtlos
- * läuft; die Kopie ist für Screenreader versteckt. Reduced Motion: Band steht still.
- */
+/** Abschluss: eine Aktion, zum Buchungstool. */
 export function Closing() {
   return (
     <Section>
@@ -62,29 +58,6 @@ export function Closing() {
           </Button>
         </div>
       </Reveal>
-      <div className="mt-section flex flex-col gap-4">
-        <p className="text-small text-text-muted">{closing.fitsLabel}</p>
-        <div className="overflow-hidden mask-x-from-90% mask-x-to-100%">
-          <div className="flex w-max motion-safe:animate-marquee">
-            {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                aria-hidden={copy === 1 || undefined}
-                className="flex shrink-0 items-baseline"
-              >
-                {closing.fits.map((fit) => (
-                  <li key={fit} className="flex items-baseline text-h2 font-bold whitespace-nowrap">
-                    {fit}
-                    <span aria-hidden="true" className="px-[0.5em] text-text-muted">
-                      ·
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
     </Section>
   );
 }

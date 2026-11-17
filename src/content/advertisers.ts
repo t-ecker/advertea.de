@@ -139,6 +139,20 @@ export const advertisers = {
         text: `Online und in über ${storeStats.cities} Städten im Handel. Darum passen digitale und überregionale Marken am besten, ein einzelner Laden erreicht seine Kundschaft woanders besser`,
       },
     ],
+    // Laufband: Marken, die zur Zielgruppe passen (überregional, keine einzelnen Läden)
+    fitsLabel: "Passt zum Beispiel:",
+    fits: [
+      "Nachhaltige Mode",
+      "Outdoor-Marken",
+      "Fahrrad-Hersteller",
+      "Naturkosmetik",
+      "Streaming",
+      "Hörbuch-Apps",
+      "Carsharing",
+      "Ökostrom",
+      "Second-Hand-Plattformen",
+      "Sportschuhe",
+    ],
     // Collage: die Rückseite in verschiedenen Alltagsmomenten (images.ts → adCollage*)
     collage: [
       images.advertisersDesk,
@@ -194,7 +208,7 @@ export const advertisers = {
     ],
   },
   // Laufband unter dem Kopf: Marken, die schon auf der Flasche werben. Alle erfunden (Hinweis nur
-  // im Impressum, wie bei den Partner-Läden). Passen zu den Branchen unten in closing.fits.
+  // im Impressum, wie bei den Partner-Läden). Passen zu den Branchen in reach.fits.
   // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
   references: {
     label: "Werben schon auf der Flasche",
@@ -213,20 +227,6 @@ export const advertisers = {
   },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
-    // Laufband: Marken, die zur Zielgruppe passen (überregional, keine einzelnen Läden)
-    fitsLabel: "Passt zum Beispiel:",
-    fits: [
-      "Nachhaltige Mode",
-      "Outdoor-Marken",
-      "Fahrrad-Hersteller",
-      "Naturkosmetik",
-      "Streaming",
-      "Hörbuch-Apps",
-      "Carsharing",
-      "Ökostrom",
-      "Second-Hand-Plattformen",
-      "Sportschuhe",
-    ],
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;

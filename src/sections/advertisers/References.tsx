@@ -48,7 +48,7 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
  * Referenzkunden als Laufband über dem Abschluss (CTA zum Buchungstool): erfundene Marken als Wortmarken in Grau.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
- * Läuft andersherum als das Branchen-Band im Abschluss. Reduced Motion: Band steht still.
+ * Läuft andersherum als das Branchen-Band in der Reichweite. Reduced Motion: Band steht still.
  */
 export function References() {
   return (

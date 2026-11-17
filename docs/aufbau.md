@@ -114,7 +114,7 @@ Erklärt ausführlich, wie die Werbung auf der Flasche den Preis senkt. Ziel des
 
 ### Infos (`/werbekunden`)
 
-Kopf mit Foto (Platzhalter: Marketingleiter eines Mode-Labels mit seiner Anzeige, leicht schräg), Werbeformate mit Preis pro Flasche, Reichweite mit Collage der Rückseite im Alltag, Ablauf (Nummern in Kreisen, Linie zeichnet sich beim Scrollen, Kreise füllen sich gelb), FAQ, Laufband mit erfundenen Referenzkunden (Wortmarken, Hinweis im Impressum), CTA zum Buchungstool mit Laufband passender Branchen (überregionale Marken, keine einzelnen Läden). Flasche hier sparsam einsetzen. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
+Kopf mit Foto (Platzhalter: Marketingleiter eines Mode-Labels mit seiner Anzeige, leicht schräg), Werbeformate mit Preis pro Flasche, Reichweite (Fakten, darunter Laufband passender Branchen: digitale und überregionale Marken, weil die Flaschen bundesweit verkauft werden) mit Collage der Rückseite im Alltag, Ablauf (Nummern in Kreisen, Linie zeichnet sich beim Scrollen, Kreise füllen sich gelb), FAQ, Laufband mit erfundenen Referenzkunden (Wortmarken, Hinweis im Impressum), CTA zum Buchungstool. Flasche hier sparsam einsetzen. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
 
 **Optional – Kampagnen-Check:** nur, wenn am Ende noch Zeit ist. Kurzes Formular (max. 5 Felder, z. B. Branche, Region, Zeitraum, Budgetrahmen, Kampagnenziel), das sofort eine Schätzung anzeigt (Flaschen, Kontakte). Demo, nichts wird gesendet.
 
