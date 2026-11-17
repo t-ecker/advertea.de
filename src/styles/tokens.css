@@ -543,6 +543,17 @@
   /* Sortenform hinter der Flasche (Produktseite): Größe relativ zur Flaschenhöhe */
   --product-shape-scale: 1.15;
 
+  /* „In den Warenkorb“: Haken bleibt so lange stehen, bevor „Warenkorb ansehen“ kommt.
+     Plus dreht sich beim Wechsel zum Haken (Grad), Text gleitet um diesen Anteil seiner Höhe,
+     Pfeil rückt aus dieser Verschiebung nach (Prozent seiner Breite) */
+  --dur-added-hold: 900ms;
+  --added-icon-turn: 90;
+  --added-text-shift: 70;
+  --added-arrow-shift: -60;
+  /* Zähler im Warenkorb-Icon hüpft einmal, wenn etwas dazukommt */
+  --cart-bump-scale: 1.35;
+  --cart-bump-delay: 250ms;
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -587,5 +598,9 @@
     --parallax-shift: 0;
     --sub-bottle-tilt: 0;
     --sub-bottle-drift: 0;
+    --added-icon-turn: 0;
+    --added-text-shift: 0;
+    --added-arrow-shift: 0;
+    --cart-bump-scale: 1;
   }
 }

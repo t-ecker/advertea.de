@@ -73,6 +73,7 @@ export const shop = {
     meta: (perLiter: string) => `${perLiter}/l`,
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
+    added: "Liegt im Warenkorb",
     // Liegt das Paket im Warenkorb, wird der Button dazu
     viewCart: { label: "Warenkorb ansehen", href: "/warenkorb" },
   },

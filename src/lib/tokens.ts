@@ -16,3 +16,16 @@ export function readDurationToken(name: `--${string}`, fallback: number): number
   if (!Number.isFinite(value)) return fallback;
   return raw.endsWith("ms") ? value / 1000 : value;
 }
+
+/** Easing-Token als Bézier-Array (für Motion/GSAP), z. B. --ease-out → [0.22, 1, 0.36, 1]. */
+export function readEaseToken(
+  name: `--${string}`,
+  fallback: [number, number, number, number],
+): [number, number, number, number] {
+  const values = readToken(name)
+    .match(/-?[\d.]+/g)
+    ?.map(Number);
+  return values?.length === 4 && values.every(Number.isFinite)
+    ? [values[0]!, values[1]!, values[2]!, values[3]!]
+    : fallback;
+}

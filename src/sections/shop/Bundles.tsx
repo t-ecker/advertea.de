@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
-import { Button } from "@/components/ui/Button";
+import { AddToCartButton } from "@/components/ui/AddToCartButton";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { ArrowIcon, PlusIcon } from "@/components/ui/Icons";
+import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { bottlesIn, bundleKey, bundles, pricePerBottle, type Bundle } from "@/content/bundles";
@@ -25,33 +25,26 @@ const bottleSlugs = (bundle: Bundle) => {
   return slugs.length >= 3 ? slugs.slice(0, 3) : [first, first, first];
 };
 
-/** „In den Warenkorb“; liegt das Paket im Warenkorb, wird der Button zu „Warenkorb ansehen“ */
+/** „In den Warenkorb“; liegt das Paket im Warenkorb, wird der Button zu „Warenkorb ansehen“.
+ * Beim Hinzufügen laufen die Sorten des Pakets nacheinander in den Button */
 function AddBundle({ bundle }: { bundle: Bundle }) {
   const key = bundleKey(bundle.id);
   const add = useCart((state) => state.add);
   const inCart = useCart((state) => state.items[key] ?? 0);
   const ready = useCartReady();
-
-  if (ready && inCart > 0) {
-    return (
-      <Button href={copy.viewCart.href} className="w-full whitespace-nowrap">
-        <span className="inline-flex items-center gap-2 motion-safe:animate-rise">
-          {copy.viewCart.label}
-          <ArrowIcon />
-        </span>
-      </Button>
-    );
-  }
+  const fills = [...new Set(bundle.contents.map((item) => item.slug))].map(
+    (slug) => `var(${getFlavor(slug)?.colorToken ?? "--color-accent"})`,
+  );
 
   return (
-    <Button
-      onClick={() => add(key)}
-      aria-label={copy.addLabel(bundle.name)}
-      className="w-full whitespace-nowrap"
-    >
-      <PlusIcon />
-      {copy.add}
-    </Button>
+    <AddToCartButton
+      labels={{ add: copy.add, added: copy.added, view: copy.viewCart }}
+      fills={fills}
+      onAdd={() => add(key)}
+      inCart={ready && inCart > 0}
+      ariaLabel={copy.addLabel(bundle.name)}
+      className="w-full"
+    />
   );
 }
 

@@ -1,15 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, animate, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hoverVeil } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
-import { selectCartCount, useCart } from "@/lib/cart";
+import { selectCartCount, useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
 import { readSprings } from "@/lib/springs";
+import { readDurationToken, readEaseToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const { nav } = ui;
@@ -42,7 +43,8 @@ function CartIcon() {
  * Navigation auf allen Seiten (docs/aufbau.md → Navigation).
  * Mobil: schwebende Pille unten mittig. Ab md: oben rechts, bündig mit --spacing-gutter.
  * Logo oben links nur auf Unterseiten; auf der Startseite übernimmt die Flasche diese Rolle.
- * Warenkorb erst ab 1 Artikel im DOM. Reduced Motion: Einblenden nur über Opacity.
+ * Warenkorb erst ab 1 Artikel im DOM. Kommt etwas dazu, hüpft der Zähler einmal (nicht beim
+ * Lesen aus dem localStorage). Reduced Motion: Einblenden nur über Opacity, kein Hüpfen.
  */
 export function SiteNav() {
   const pathname = usePathname();
@@ -53,6 +55,27 @@ export function SiteNav() {
   useEffect(() => {
     void useCart.persist.rehydrate();
   }, []);
+
+  const ready = useCartReady();
+  const badge = useRef<HTMLSpanElement>(null);
+  const previous = useRef({ count, ready });
+
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = { count, ready };
+    if (!ready || !before.ready || count <= before.count || !badge.current) return;
+    const bump = readNumberToken("--cart-bump-scale", 1.35);
+    if (bump === 1) return;
+    void animate(
+      badge.current,
+      { scale: [1, bump, 1] },
+      {
+        duration: readDurationToken("--dur-base", 0.4),
+        delay: readDurationToken("--cart-bump-delay", 0.25),
+        ease: readEaseToken("--ease-out", [0.22, 1, 0.36, 1]),
+      },
+    );
+  }, [count, ready]);
 
   const hidden = reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6 };
   const shown = reduced ? { opacity: 1 } : { opacity: 1, scale: 1 };
@@ -117,6 +140,7 @@ export function SiteNav() {
               >
                 <CartIcon />
                 <span
+                  ref={badge}
                   aria-hidden="true"
                   className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-small font-bold text-on-accent tabular-nums"
                 >
