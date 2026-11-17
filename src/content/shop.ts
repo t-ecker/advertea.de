@@ -34,19 +34,32 @@ export const shop = {
   },
   // Paket-Vorschläge beim Klick auf „Zur Kasse“ (Logik: lib/upsell.ts)
   upsell: {
-    swap: (bottles: number, saving: string) =>
-      `Deine ${bottles} Flaschen als Paket. Du sparst ${saving}`,
-    upgrade: (missing: string, extra: string, perBottle: string) =>
-      `Noch ${missing} dazu, nur ${extra} mehr. Das sind ${perBottle} pro Flasche`,
-    missing: (items: readonly { name: string; quantity: number }[]) =>
-      items.map((item) => `${item.quantity} × ${item.name}`).join(" und "),
-    take: (name: string) => `${name} nehmen`,
-    taken: "Paket im Warenkorb",
+    // Bis zum nächsten vollen Pack fehlen 1–2 Flaschen
+    fill: {
+      title: (bottles: number, freeShipping: boolean) =>
+        freeShipping ? "Versand kostenlos" : `Alle ${bottles} Flaschen zum Pack-Preis`,
+      more: (missing: number, packs: string, extra: string) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann zählen alle als ${packs}. Zusammen nur ${extra} mehr`,
+      less: (missing: number, amount: string, freeShipping: boolean) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt${freeShipping ? ", weil der Versand wegfällt" : ""}`,
+      legend: "Welche Sorte?",
+      take: (missing: number, name: string) => `${missing} × ${name} dazu`,
+    },
+    // Einzelflaschen werden zum Probierpaket
+    trial: {
+      swap: (saving: string) => `Je eine Flasche jeder Sorte als Paket. Du sparst ${saving}`,
+      upgrade: (name: string, extra: string) =>
+        `Noch ${name} dazu, nur ${extra} mehr. Dann hast du alle drei Sorten als Paket`,
+      take: (name: string) => `${name} nehmen`,
+    },
+    taken: "Liegt im Warenkorb",
     // Pop-up beim Klick auf „Zur Kasse“, wenn ein Paket sich lohnt
     checkout: {
       title: "Kurz bevor du zahlst",
-      lead: "Mit einem Paket wird es günstiger:",
+      lead: "So wird deine Bestellung günstiger:",
       continue: "Weiter zur Kasse",
+      // Solange kein Vorschlag angenommen ist: ablehnen als Nebenaktion
+      skip: "Nein danke, zur Kasse",
       close: "Schließen",
     },
   },
@@ -73,6 +86,10 @@ export const shop = {
     meta: (perLiter: string) => `${perLiter}/l`,
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
+    added: "Liegt im Warenkorb",
+    // Sortenwahl bei Sixpack, Kiste und Kasten
+    flavorLegend: (name: string) => `Sorte für ${name}`,
+    mixed: "Gemischt",
     // Liegt das Paket im Warenkorb, wird der Button dazu
     viewCart: { label: "Warenkorb ansehen", href: "/warenkorb" },
   },
@@ -87,9 +104,11 @@ export const shop = {
     count: (count: number) => (count === 1 ? "1 Laden" : `${count} Läden`),
     // Ohne Suche: Verbreitung wie auf Über uns (storeStats)
     total: (stores: number, cities: number) => `Mehr als ${stores} Läden in über ${cities} Städten`,
-    // So viele Treffer stehen auf einmal da (auf Höhe des Fotos), der Rest über „Weitere anzeigen“
-    pageSize: 11,
-    more: "Weitere anzeigen",
+    // So viele Treffer stehen auf einer Seite, die Pfeile blättern (die Liste wird ersetzt)
+    pageSize: 6,
+    page: (page: number, pages: number) => `Seite ${page} von ${pages}`,
+    prev: "Vorherige Läden",
+    next: "Nächste Läden",
     empty: "Hier gibt es uns noch nicht. Online liefern wir überallhin",
     emptyCta: { label: "Zu den Sorten", href: "#sorten" },
     carries: "Führt",
@@ -164,9 +183,23 @@ export const cart = {
   summary: {
     heading: "Summe",
     subtotal: "Zwischensumme",
+    // Volle Packs aus allen Einzelflaschen, z. B. „Mengenrabatt (12er + 6er)“ (content/bundles.ts)
+    discount: (packs: string) => `Mengenrabatt (${packs})`,
+    discountValue: (amount: string) => `−${amount}`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
-    shippingValue: "kostenlos",
+    shippingFree: "kostenlos",
+    // Fortschritt über der Summe (CartProgress): erst bis zum kostenlosen Versand, dann bis zum
+    // nächsten vollen Pack. Ehrlich: nur Hinweis, kein Countdown
+    progress: {
+      shipping: (missing: number, alsoPack: boolean) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} bis zum kostenlosen Versand${alsoPack ? " und zum 6er-Preis" : ""}`,
+      pack: (missing: number, packs: string) =>
+        `Versand kostenlos. Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`}, dann zählen alle als ${packs}`,
+      done: "Versand kostenlos, alle Flaschen zum Pack-Preis",
+      doneShipping: "Versand kostenlos",
+      label: (count: number, goal: number) => `${count} von ${goal} Flaschen`,
+    },
     total: "Gesamt",
     saved: (amount: string) => `Dank der Werbung auf deinen Flaschen sparst du ${amount}`,
     cta: { label: "Zur Kasse", href: "/checkout" },
@@ -207,7 +240,7 @@ export const checkout = {
           text: "Im Partner-Laden deiner Wahl, ohne Karton",
         },
       ],
-      price: "kostenlos",
+      free: "kostenlos",
     },
     payment: {
       title: "Wie zahlst du?",

@@ -86,7 +86,7 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 ## Shop (`/shop`)
 
 - Übersicht aller Geschmacksrichtungen. Jede Sorte führt zur Produktseite.
-- **Kombi-Pakete** unter den Sorten: horizontale Reihe mit Pfeilen (Probierpaket, Sixpack, 12er-Kisten, 24er-Kasten), günstiger als einzeln. Ein Paket ist ein eigener Posten im Warenkorb (`src/content/bundles.ts`).
+- **Pakete** unter den Sorten: horizontale Reihe mit Pfeilen. Probierpaket (fester Preis, eigener Posten im Warenkorb) und Sixpack, Kiste, Großer Kasten (6, 12, 24 Flaschen) mit Sortenwahl inkl. „Gemischt“. Die Packs legen Einzelflaschen in den Warenkorb; der Preis kommt über den **Mengenrabatt**: die Einzelflaschen (Sorten egal) werden zu vollen 24ern, 12ern und 6ern zusammengefasst, nur volle Packs sind günstiger, der Rest kostet 0,99 € (7 Flaschen = 6er + 1 einzeln). Im Warenkorb steht der Rabatt als Abzug unter der Zwischensumme. Versand kostenlos ab 6 Flaschen (inkl. Sonderpakete), darunter 3,90 €; Abholen im Laden immer kostenlos. Über der Summe zeigt ein Fortschrittsbalken, wie viele Flaschen bis zum kostenlosen Versand bzw. bis zum nächsten vollen Pack fehlen (`src/sections/cart/CartProgress.tsx`). Vor der Kasse schlägt ein Dialog vor, bis zum nächsten vollen Pack aufzufüllen (höchstens 2 Flaschen fehlen) oder Einzelflaschen zum Probierpaket zu machen (`src/content/bundles.ts`, `src/lib/upsell.ts`).
 - Pro Sorte: Standbild der Flasche, Name, Preis, Schnell-„In den Warenkorb“.
 - **Partner-Store-Finder:** Bereich „Auch im Laden“ mit Liste der Verkaufsstellen (Name, Stadt, Adresse) und Suche nach Stadt oder PLZ. Daten in `src/content/stores.ts`. Karte optional.
 
@@ -114,7 +114,7 @@ Erklärt ausführlich, wie die Werbung auf der Flasche den Preis senkt. Ziel des
 
 ### Infos (`/werbekunden`)
 
-Werbeformate mit Preis pro Flasche, Reichweite mit Collage der Rückseite im Alltag, Ablauf, FAQ, CTA zum Buchungstool. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
+Reihenfolge: Kopf mit Foto (Marketingleiter eines Mode-Labels mit seiner Anzeige, leicht schräg) → Reichweite (Fakten, u. a. „Bundesweit, nicht um die Ecke“: digitale und überregionale Marken passen am besten; Collage der Rückseite im Alltag) → Modell (Preisbalken, hier zum ersten Mal Gelb) → Werbeformate mit Preis pro Flasche → Ablauf als Zeitleiste wie das Buchungstool: zusammenstellen, Prüfung und Angebot, Druck und Abfüllung, im Regal und online (Desktop waagerecht, mobil senkrecht; Linie zeichnet sich beim Scrollen, Kreise füllen sich schwarz) → FAQ (Headline links, Akkordeon rechts) → Referenzkunden (erfunden, Hinweis im Impressum): Headline mittig („Diese Marken zahlen schon mit“), große Wortmarken als Ticker zwischen zwei feinen Linien → Abschluss: links groß die Aufforderung mit CTA zum Buchungstool, rechts Foto (Kühlregal mit Anzeigen und einer Lücke). Die Sektionen unterscheiden sich bewusst im Aufbau. Flasche hier sparsam einsetzen. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
 
 **Optional – Kampagnen-Check:** nur, wenn am Ende noch Zeit ist. Kurzes Formular (max. 5 Felder, z. B. Branche, Region, Zeitraum, Budgetrahmen, Kampagnenziel), das sofort eine Schätzung anzeigt (Flaschen, Kontakte). Demo, nichts wird gesendet.
 

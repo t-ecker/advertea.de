@@ -12,6 +12,7 @@ import { PriceBar } from "@/components/ui/PriceBar";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
+import { packsLabel } from "@/content/bundles";
 import { pricing } from "@/content/pricing";
 import { cart } from "@/content/shop";
 import { cn } from "@/lib/cn";
@@ -20,6 +21,7 @@ import { formatPrice } from "@/lib/format";
 import { readSprings } from "@/lib/springs";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useCartLines } from "@/lib/useCartLines";
+import { CartProgress } from "./CartProgress";
 import { CheckoutUpsell } from "./CheckoutUpsell";
 
 const { line: lineCopy, summary } = cart;
@@ -36,7 +38,20 @@ export function CartView() {
   const ready = useCartReady();
   const setQuantity = useCart((state) => state.setQuantity);
   const remove = useCart((state) => state.remove);
-  const { lines, count, subtotal, deposit, total, saved, withoutAds } = useCartLines();
+  const {
+    lines,
+    count,
+    itemsTotal,
+    subtotal,
+    discount,
+    packsUsed,
+    deposit,
+    shipping,
+    loose,
+    total,
+    saved,
+    withoutAds,
+  } = useCartLines();
 
   const [spring] = useState(readSprings);
   // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
@@ -72,7 +87,10 @@ export function CartView() {
       <PageHeader heading={cart.heading} />
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <ul className="flex flex-col border-b border-border md:col-span-7">
+          {/* Subgrid: Die Bildspalte ist in allen Zeilen so breit wie das breiteste Bild (Paket),
+              damit Namen, Preise und Mengen links bündig stehen. self-start: nicht auf die Höhe der
+              Summe strecken */}
+          <ul className="grid grid-cols-[auto_1fr_auto] content-start gap-x-5 self-start border-b border-border md:col-span-7">
             <AnimatePresence mode="popLayout">
               {lines.map((line, i) => (
                 <motion.li
@@ -90,7 +108,7 @@ export function CartView() {
                     },
                   }}
                   exit={{ opacity: 0 }}
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
+                  className="col-span-3 grid grid-cols-subgrid items-center gap-y-3 border-t border-border py-5"
                 >
                   <Link
                     href={line.href}
@@ -120,7 +138,7 @@ export function CartView() {
                     >
                       {line.name}
                     </Link>
-                    <p className="text-small text-text-muted">
+                    <p className="text-small text-text-muted tabular-nums">
                       {line.kind === "bundle"
                         ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
                         : lineCopy.each(formatPrice(line.unitPrice))}
@@ -158,6 +176,8 @@ export function CartView() {
               {summary.heading}
             </Heading>
 
+            <CartProgress count={count} loose={loose} />
+
             <div className="flex flex-col gap-4">
               <PriceBar
                 parts={BAR_PARTS}
@@ -176,9 +196,17 @@ export function CartView() {
             <dl className="flex flex-col border-b border-border">
               {(
                 [
-                  [summary.subtotal, formatPrice(subtotal)],
+                  [summary.subtotal, formatPrice(itemsTotal)],
+                  ...(discount > 0
+                    ? [
+                        [
+                          summary.discount(packsLabel(packsUsed)),
+                          summary.discountValue(formatPrice(discount)),
+                        ] as const,
+                      ]
+                    : []),
                   [summary.deposit(count), formatPrice(deposit)],
-                  [summary.shipping, summary.shippingValue],
+                  [summary.shipping, shipping > 0 ? formatPrice(shipping) : summary.shippingFree],
                 ] as const
               ).map(([label, value]) => (
                 <div

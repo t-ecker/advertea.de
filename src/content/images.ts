@@ -152,31 +152,59 @@ export const images = {
   },
   // Werbekunden, „Jede Flasche ist ein Kontakt“: Collage, die Rückseite mit den Anzeigen ist
   // in jedem Bild gut zu sehen. Verschiedene Sorten
+  // Straßenbahn und Café: Gesichter bewusst über den Augen abgeschnitten, die Flasche zählt
   adCollageTram: {
-    alt: "Junger Mann in der Straßenbahn trinkt aus einer Flasche Advertea Mate & Blutorange, die Rückseite mit den Anzeigen zeigt zum Gegenüber",
+    src: "/images/advertisers/collage-strassenbahn.webp",
+    alt: "Junger Mann am Fenster der Straßenbahn hält eine Flasche Advertea Mate & Blutorange, die Rückseite mit den Anzeigen zeigt zur Kamera",
     brief:
-      "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
-    ratio: 4 / 3,
+      "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt Mate Blutorange, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
+    ratio: 1448 / 756,
   },
   adCollageQr: {
-    alt: "Nahaufnahme: Hand hält eine Flasche Advertea Kamille & Pfirsich, ein Handy scannt den QR-Code einer Anzeige auf der Rückseite",
+    src: "/images/advertisers/collage-qr.webp",
+    alt: "Nahaufnahme: Hand hält eine Flasche Advertea Grüntee Zitrone, ein Handy scannt den QR-Code der Anzeige von Restlos auf der Rückseite",
     brief:
       "Querformat 4:3, Handy-Look. Nahaufnahme, eine Hand hält die Flasche mit der Rückseite zur Kamera, die andere scannt mit dem Handy den QR-Code einer Anzeige.",
     ratio: 4 / 3,
   },
   adCollageCafe: {
-    alt: "Zwei Flaschen Advertea Grüntee Zitrone auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
+    src: "/images/advertisers/collage-cafe.webp",
+    alt: "Zwei Flaschen Advertea Kamille Pfirsich auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
     brief:
-      "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Grüntee Zitrone mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
-    ratio: 1,
+      "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Kamille Pfirsich mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
+    ratio: 1254 / 994,
   },
   adCollageFestival: {
-    alt: "Freunde auf einem Open-Air-Konzert in der Abenddämmerung halten Advertea-Flaschen hoch, die Anzeigen auf der Rückseite zeigen nach vorn",
+    src: "/images/advertisers/collage-festival.webp",
+    alt: "Freunde auf einem Open-Air-Konzert in der Abenddämmerung halten drei Flaschen Advertea hoch, die Anzeigen auf der Rückseite zeigen nach vorn",
     brief:
       "Querformat 16:9, Handy-Look. Open-Air-Konzert in der Abenddämmerung, Freundesgruppe von hinten-seitlich in der Menge, Flaschen aller drei Sorten erhoben, Rückseiten mit den Anzeigen zur Kamera, Bühnenlicht im Hintergrund.",
-    ratio: 16 / 9,
+    ratio: 1672 / 941,
   },
-  // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
+  // Werben, Kopf: realistisch, aus Sicht der Marke (Jonas, docs/marke.md)
+  advertisersHeader: {
+    src: "/images/advertisers/kopf.webp",
+    alt: "Marketingleiter eines nachhaltigen Mode-Labels hält im Büro eine Flasche Advertea Mate & Blutorange hoch, auf der Rückseite die Anzeige seines Labels faden & co.",
+    brief:
+      "Querformat 4:3 (wird im Kopf auf die Höhe des Textes zugeschnitten, Hauptmotiv mittig), natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea Mate Blutorange mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
+    ratio: 4 / 3,
+  },
+  // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke
+  advertisersClosing: {
+    src: "/images/advertisers/regal.webp",
+    alt: "Kühlregal mit einer Reihe Advertea-Flaschen von hinten, jede mit einer anderen Anzeige, in der Mitte eine Lücke",
+    brief:
+      "Hochformat 4:5, realistisch, Handy-Look. Kühlregal in einem Bio-Supermarkt, leicht schräg fotografiert. Eine Reihe Advertea-Flaschen steht mit der Rückseite nach vorn, jede mit einer anderen Anzeige (erfundene Marken, farbige Motive, gut erkennbar). In der Mitte der Reihe fehlt eine Flasche: eine sichtbare Lücke. Kühles Licht des Regals, Rest der Regalreihe unscharf.",
+    ratio: 4 / 5,
+  },
+  // Warum Werbung, „Nicht jede Marke darf mitzahlen“: Prüfung vor dem Druck
+  whyAdsReview: {
+    src: "/images/why-ads/pruefung.webp",
+    alt: "Zwei Probedrucke des Etiketts auf einem Schreibtisch: Nordgrat und Leselaut sind abgehakt, eine Vodka-Anzeige ist durchgestrichen, daneben ein Haftzettel „Passt nicht zu uns“",
+    brief:
+      "Querformat 4:3, von schräg oben. Zwei gedruckte Probedrucke des Etiketts auf einem Holztisch, links freigegebene Anzeigen mit Haken, rechts eine Anzeige aus einer ausgeschlossenen Branche durchgestrichen, Haftzettel „Passt nicht zu uns“.",
+    ratio: 4 / 3,
+  },
   aboutHeader: {
     src: "/images/about/regal.webp",
     alt: "Hand nimmt im Supermarkt eine Flasche Advertea Grüntee Zitrone für 0,99 € aus dem Regal, ein Fach darüber stehen Säfte für 3,49 € und 4,29 €",

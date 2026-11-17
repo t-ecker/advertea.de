@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { AddToCartButton } from "@/components/ui/AddToCartButton";
 import { Heading } from "@/components/ui/Heading";
-import { ArrowIcon } from "@/components/ui/Icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { figureClass } from "@/components/ui/Stat";
 import type { Flavor } from "@/content/flavors";
@@ -17,8 +16,8 @@ const { card } = product;
 /**
  * Kauf-Card der Produktseite (die einzige gewollte Card, CLAUDE.md): Sorte, Preis, Menge,
  * „In den Warenkorb“. Der Preis ohne Werbung steht durchgestrichen daneben; der Strich zeichnet
- * sich einmal (scale). Nach dem Hinzufügen verschwinden Mengenauswahl und Hinweis, der Button wird
- * zu „Warenkorb ansehen“.
+ * sich einmal (scale). Nach dem Hinzufügen bestätigt der Button (AddToCartButton), dann verschwinden
+ * Mengenauswahl und Hinweis, und er wird zu „Warenkorb ansehen“.
  */
 export function BuyCard({ flavor }: { flavor: Flavor }) {
   const add = useCart((state) => state.add);
@@ -32,7 +31,6 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
   const onAdd = () => {
     add(flavor.slug, Math.min(quantity, room));
     setQuantity(1);
-    setJustAdded(true);
   };
 
   return (
@@ -77,25 +75,16 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
             labels={card.quantity}
           />
         )}
-        {justAdded ? (
-          <Button href={card.viewCart.href} className="flex-1 whitespace-nowrap">
-            <span key="view" className="inline-flex items-center gap-2 motion-safe:animate-rise">
-              {card.viewCart.label}
-              <ArrowIcon />
-            </span>
-          </Button>
-        ) : (
-          <Button onClick={onAdd} disabled={room === 0} className="flex-1 whitespace-nowrap">
-            {card.add}
-            <ArrowIcon />
-          </Button>
-        )}
+        <AddToCartButton
+          labels={{ add: card.add, added: card.added, view: card.viewCart }}
+          fills={["var(--flavor)"]}
+          onAdd={onAdd}
+          onView={() => setJustAdded(true)}
+          disabled={room === 0}
+          className="flex-1"
+        />
       </div>
 
-      {/* Bestätigung nur für Screenreader, sichtbar bleibt allein der Button */}
-      <p aria-live="polite" className="sr-only">
-        {justAdded ? card.added : ""}
-      </p>
       {!justAdded && (
         <p className="text-small text-text-muted">
           {card.saved(formatPrice(pricing.saving * quantity))}

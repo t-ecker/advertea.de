@@ -2,48 +2,37 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { Parallax } from "@/components/ui/Parallax";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
+import { ProcessSteps } from "./ProcessSteps";
 
 const { process, faq, closing } = advertisers;
 
 /**
- * Ablauf in vier Schritten, aufgebaut wie „Fünf Dinge, die für uns gelten“ (Über uns): links die
- * Headline (Desktop: bleibt stehen), rechts die Schritte als große Titel mit Nummer und Text.
- * Keine Linien, keine Kästen.
+ * Ablauf in vier Schritten: Headline oben, darunter die Schritte als Zeitleiste über die volle
+ * Breite (Desktop waagerecht, mobil senkrecht). Die Linie zeichnet sich beim Scrollen (ProcessSteps).
  */
 export function Process() {
   return (
     <Section>
-      <div className="grid items-start gap-stack md:grid-cols-12 md:gap-x-gutter">
-        <Reveal className="md:sticky md:top-page-top md:col-span-5">
+      <div className="flex flex-col gap-section">
+        <Reveal>
           <Heading level={2} size="h1" data-reveal>
             <Lines lines={process.heading} />
           </Heading>
         </Reveal>
-        <Reveal className="md:col-span-7">
-          <ol className="flex flex-col gap-12 md:gap-16">
-            {process.steps.map((step, i) => (
-              <li key={step.title} data-reveal className="flex flex-col gap-3">
-                <span
-                  aria-hidden="true"
-                  className="text-lead font-bold text-text-muted tabular-nums"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-h2 font-bold text-balance">{step.title}</h3>
-                <p className="max-w-prose text-lead text-text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+        <Reveal>
+          <ProcessSteps steps={process.steps} />
         </Reveal>
       </div>
     </Section>
   );
 }
 
-/** Kurze Fragen von Werbekunden (Akkordeon wie das FAQ der Startseite). */
+/** Kurze Fragen von Werbekunden (Akkordeon wie das FAQ der Startseite), Headline links. */
 export function AdvertisersFaq() {
   return (
     <Section>
@@ -55,22 +44,31 @@ export function AdvertisersFaq() {
   );
 }
 
-/** Abschluss: eine Aktion, zum Buchungstool. */
+/**
+ * Abschluss: eine Aktion, zum Buchungstool. Links groß die Aufforderung, rechts ein Foto: das
+ * Kühlregal mit Rückseiten voller Anzeigen und einer Lücke, dem Platz für die eigene Marke.
+ */
 export function Closing() {
   return (
     <Section>
-      {/* Kleiner als Display, damit es nicht mit dem Schriftzug im Footer konkurriert */}
-      <Reveal className="flex flex-col items-start gap-stack">
-        <Heading level={2} size="h1" data-reveal>
-          <Lines lines={closing.heading} />
-        </Heading>
-        <div data-reveal>
-          <Button href={closing.cta.href}>
-            {closing.cta.label}
-            <ArrowIcon />
-          </Button>
+      <div className="grid items-center gap-section md:grid-cols-12 md:gap-x-gutter">
+        <Reveal className="flex flex-col items-start gap-stack md:col-span-7">
+          <Heading level={2} size="display" data-reveal>
+            <Lines lines={closing.heading} />
+          </Heading>
+          <div data-reveal>
+            <Button href={closing.cta.href}>
+              {closing.cta.label}
+              <ArrowIcon />
+            </Button>
+          </div>
+        </Reveal>
+        <div className="md:col-span-5">
+          <Parallax className="rounded-lg bg-photo-placeholder">
+            <Photo image={closing.photo} sizes="(min-width: 48rem) 40vw, 100vw" />
+          </Parallax>
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

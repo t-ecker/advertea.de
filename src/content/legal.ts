@@ -37,7 +37,7 @@ export const imprint = {
     {
       heading: "Bilder und Inhalte",
       paragraphs: [
-        "Die Flaschen sind Renderings. Fotos können mit KI erzeugt sein. Die gezeigten Instagram-Beiträge, Partner-Läden, Preise für Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
+        "Die Flaschen sind Renderings. Fotos können mit KI erzeugt sein. Die gezeigten Instagram-Beiträge, Partner-Läden, Referenzkunden, Preise für Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
       ],
     },
   ] satisfies ProseBlock[],

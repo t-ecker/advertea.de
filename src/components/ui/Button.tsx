@@ -26,6 +26,10 @@ const base =
   `${hoverVeil} active:scale-(--press-scale) ` +
   "disabled:pointer-events-none disabled:opacity-40";
 
+/** Klassen eines Buttons, für Elemente, die selbst animieren (z. B. AddToCartButton) */
+export const buttonClass = (variant: Variant = "primary", className?: string) =>
+  cn(base, variantClass[variant], className);
+
 type CommonProps = {
   variant?: Variant;
   className?: string;
@@ -42,7 +46,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 export function Button(props: ButtonProps) {
   const { variant = "primary", className, children } = props;
-  const classes = cn(base, variantClass[variant], className);
+  const classes = buttonClass(variant, className);
 
   if (props.href !== undefined) {
     const { variant: _v, className: _c, children: _ch, ...linkProps } = props;

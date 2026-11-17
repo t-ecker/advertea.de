@@ -10,6 +10,7 @@
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
 import { pricing } from "./pricing";
+import { storeStats } from "./stores";
 import { formatNumber, formatPrice } from "@/lib/format";
 
 export type AdFormat = {
@@ -55,6 +56,7 @@ export const durations = [4, 8, 12] as const;
 
 export const advertisers = {
   header: {
+    photo: images.advertisersHeader,
     heading: ["Werbung, die man", "in der Hand hält"],
     lead: `Deine Marke steht auf der Rückseite der Flasche und trägt ${pricing.adShare} % ihrer Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
     cta: { label: "Kampagne zusammenstellen", href: "/werbekunden/buchen" },
@@ -132,8 +134,9 @@ export const advertisers = {
         text: "Deine Anzeige ist der Grund für den Preis. Das steht auf jedem Etikett",
       },
       {
-        title: "Dort, wo eingekauft wird",
-        text: "Online, im Supermarkt, im Bio-Markt und im Café",
+        // Flaschen gehen bundesweit raus: Marken, die man überall kaufen oder online nutzen kann
+        title: "Bundesweit, nicht um die Ecke",
+        text: `Online und in über ${storeStats.cities} Städten im Handel. Darum passen digitale und überregionale Marken am besten, ein einzelner Laden erreicht seine Kundschaft woanders besser`,
       },
     ],
     // Collage: die Rückseite in verschiedenen Alltagsmomenten (images.ts → adCollage*)
@@ -147,22 +150,23 @@ export const advertisers = {
   },
   process: {
     heading: ["In vier Schritten", "auf die Flasche"],
+    // Wie das Buchungstool (docs/aufbau.md): Anfrage → Prüfung und Angebot → Druck → Verkauf
     steps: [
       {
-        title: "Format und Auflage wählen",
-        text: "Halbe oder ganze Fläche, Sorten, Stückzahl, Zeitraum",
+        title: "Kampagne zusammenstellen",
+        text: "Im Buchungstool wählst du Format, Sorten, Auflage und Zeitraum und lädst dein Motiv hoch",
       },
       {
-        title: "Motiv hochladen",
-        text: "Du gestaltest selbst. Die Maße bekommst du mit der Buchung",
+        title: "Prüfung und Angebot",
+        text: "Wir prüfen, ob Marke und Motiv zu uns passen, und schicken dir ein Angebot mit Preis",
       },
       {
-        title: "Werte-Check",
-        text: "Wir prüfen Marke und Motiv. Passt es nicht zu uns, sagen wir ab",
+        title: "Druck und Abfüllung",
+        text: "Sagt dir das Angebot zu, drucken wir die Etiketten. Deine Anzeige kommt auf die nächste Abfüllung",
       },
       {
-        title: "Abfüllen und ausliefern",
-        text: "Deine Anzeige geht mit der nächsten Abfüllung in den Handel",
+        title: "Im Regal und online",
+        text: "Die Flaschen werden im gebuchten Zeitraum bundesweit verkauft, im Handel und in unserem Shop",
       },
     ],
   },
@@ -172,6 +176,11 @@ export const advertisers = {
       {
         question: "Wer darf auf der Flasche werben?",
         answer: `Marken, die zu unseren Werten passen. Wir prüfen jede Anfrage einzeln. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.`,
+      },
+      {
+        question: "Lohnt sich das für ein lokales Geschäft?",
+        answer:
+          "Eher nicht. Eine Flasche aus deiner Auflage kann in Hamburg genauso landen wie in München, du kannst nicht steuern, in welcher Stadt sie verkauft wird. Am meisten bringt die Anzeige Marken, die man überall kaufen oder online nutzen kann: Apps, Online-Shops, Streaming, überregionale Labels.",
       },
       {
         question: "Wie wird abgerechnet?",
@@ -185,8 +194,27 @@ export const advertisers = {
       },
     ],
   },
+  // Laufband unter dem Kopf: Marken, die schon auf der Flasche werben. Alle erfunden (Hinweis nur
+  // im Impressum, wie bei den Partner-Läden).
+  // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
+  references: {
+    heading: ["Diese Marken", "zahlen schon mit"],
+    brands: [
+      { name: "faden & co", mark: "none", look: "lower" },
+      { name: "Nordgrat", mark: "peak", look: "caps" },
+      { name: "Speiche", mark: "ring", look: "bold" },
+      { name: "mild.", mark: "none", look: "lower" },
+      { name: "Leselaut", mark: "wave", look: "italic" },
+      { name: "Zweitstück", mark: "none", look: "bold" },
+      { name: "Hellwerk", mark: "sun", look: "caps" },
+      { name: "flimmer", mark: "ring", look: "lower" },
+      { name: "Laufwerk", mark: "none", look: "italic" },
+      { name: "anders mobil", mark: "peak", look: "bold" },
+    ],
+  },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
+    photo: images.advertisersClosing,
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;

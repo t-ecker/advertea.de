@@ -1,6 +1,7 @@
 // Textentwürfe für /warum-werbung (vertieft Sektion 2 der Startseite). Ton: Käufer, locker und
 // direkt, nie entschuldigend (docs/marke.md). Zahlen nur aus priceChart.ts über pricing.ts.
 
+import { images } from "./images";
 import { excludedExamples } from "./excluded";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
@@ -36,7 +37,7 @@ export const whyAdsPage = {
   back: {
     id: "rueckseite",
     heading: ["Dreh die Flasche", "einfach um"],
-    lead: "Vorne steht, was drin ist. Hinten steht, wer mitzahlt. Mehr Werbung gibt es nicht: keine Banner, keine Pop-ups, keine Daten von dir",
+    lead: "Vorne steht, was drin ist. Hinten steht, wer mitzahlt",
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen und dem Hinweis, dass die Werbung den Preis senkt",
     items: [
@@ -49,10 +50,6 @@ export const whyAdsPage = {
         text: "Egal wer gerade wirbt: Im Glas ändert sich nichts. Nur das Etikett auf der Rückseite wechselt",
       },
       {
-        title: "Kein Kleingedrucktes",
-        text: "Du kaufst eine Flasche Tee. Kein Abo, kein Konto, keine App",
-      },
-      {
         title: "Bio bleibt bio",
         text: "Die Werbung senkt den Preis, nicht den Anspruch: Bio, Fairtrade, Mehrweg-Glas",
       },
@@ -63,6 +60,7 @@ export const whyAdsPage = {
     lead: "Wir prüfen jede Marke, bevor sie auf die Flasche kommt. Was unseren Werten widerspricht, bleibt draußen, egal was es bietet",
     // docs/marke.md → Werte → Glaubwürdige Werbung
     items: excludedExamples,
+    photo: images.whyAdsReview,
     label: "Ausgeschlossen, zum Beispiel:",
     more: "… und alles andere, was nicht zu uns passt",
   },

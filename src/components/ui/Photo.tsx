@@ -13,6 +13,9 @@ type PhotoProps = {
   className?: string;
 };
 
+/** Fotos mit Personen: höhere Qualität als der Next-Standard (75), siehe next.config.ts */
+const PHOTO_QUALITY = 90;
+
 /**
  * Foto über next/image. Fehlt `src`, zeigt sie einen Platzhalter mit der Bildbeschreibung,
  * damit klar ist, welches Foto hier hingehört.
@@ -29,6 +32,7 @@ export function Photo({ image, fill = false, sizes = "100vw", priority, classNam
           fill
           sizes={sizes}
           priority={priority}
+          quality={PHOTO_QUALITY}
           className="object-cover"
         />
       </div>

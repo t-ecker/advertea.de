@@ -1,6 +1,13 @@
 "use client";
 
-import { bundleKey, bundles, bottlesIn } from "@/content/bundles";
+import {
+  bundleKey,
+  bundles,
+  bottlesIn,
+  looseTotal,
+  packsFor,
+  shippingFor,
+} from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
 import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
@@ -24,7 +31,12 @@ export type CartLine = {
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
-/** Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. */
+/**
+ * Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. Die Zeilen rechnen mit dem
+ * Einzelpreis. Der Mengenrabatt (volle 6er, 12er, 24er aus allen Einzelflaschen,
+ * content/bundles.ts) gilt nicht für einzelne Sorten, sondern für die Packs quer über die Sorten.
+ * Deshalb steht er als eigener Abzug unter der Zwischensumme.
+ */
 export function useCartLines() {
   const items = useCart((state) => state.items);
 
@@ -59,17 +71,35 @@ export function useCartLines() {
 
   /** Flaschen insgesamt (Pfand, Ersparnis) */
   const count = lines.reduce((sum, line) => sum + line.quantity * line.bottlesEach, 0);
-  const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0));
+  /** Summe der Zeilen ohne Mengenrabatt */
+  const itemsTotal = round(lines.reduce((sum, line) => sum + line.total, 0));
+
+  // Mengenrabatt: Einzelflaschen einzeln gegen volle Packs + Rest
+  const loose = flavorLines.reduce((sum, line) => sum + line.quantity, 0);
+  const looseRegular = flavorLines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
+  const discount = Math.max(0, round(looseRegular - looseTotal(loose)));
+  /** Volle Packs, die der Mengenrabatt zählt (leer unter 6 Flaschen) */
+  const packsUsed = packsFor(loose).used;
+  /** Was die Waren kosten, Mengenrabatt abgezogen, ohne Pfand */
+  const subtotal = round(itemsTotal - discount);
   const deposit = round(count * pricing.deposit);
+  /** Versand Standard (Abholen im Laden ist kostenlos, das rechnet der Checkout ab) */
+  const shipping = shippingFor(count);
   const withoutAds = round(count * pricing.withoutAds);
 
   return {
     lines,
     count,
+    itemsTotal,
     subtotal,
+    discount,
+    packsUsed,
     deposit,
-    total: round(subtotal + deposit),
-    /** Ersparnis gegenüber dem Preis ohne Werbung (bei Paketen inklusive Paketrabatt) */
+    shipping,
+    /** Einzelflaschen (für den Fortschritt zum nächsten vollen Pack) */
+    loose,
+    total: round(subtotal + deposit + shipping),
+    /** Ersparnis gegenüber dem Preis ohne Werbung (inklusive Paket- und Mengenrabatt) */
     saved: round(withoutAds - subtotal),
     /** Was die Flaschen ohne Werbung kosten würden */
     withoutAds,

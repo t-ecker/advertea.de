@@ -159,6 +159,15 @@
     }
   }
 
+  /* Laufband (Werben, Abschluss): Inhalt liegt doppelt, eine Hälfte weit = nahtlos */
+  --animate-marquee: marquee var(--dur-marquee) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -193,6 +202,8 @@
   --dur-slow: 900ms;
   --dur-reduced: 200ms;
   --stagger: 60ms;
+  /* Laufband: eine Runde, langsam genug zum Lesen */
+  --dur-marquee: 40s;
 
   /* Fokus-Ring */
   --focus-width: 2px;
@@ -486,6 +497,26 @@
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;
 
+  /* Shop, „Auch im Laden“: Foto rechts, leicht schräg (Grad) */
+  --store-photo-tilt: 3;
+  /* Über uns, Kopf: Foto gegen den Uhrzeigersinn, die linke untere Ecke ragt in die freie Fläche */
+  --about-photo-tilt: -3;
+  /* Warum Werbung, Kopf: andersrum gekippt als Über uns */
+  --why-ads-photo-tilt: 3;
+  /* Werben, Ablauf: Kreis um die Schrittnummer, die Linie verbindet die Mitten */
+  --step-dot-size: 3rem;
+  /* Abstand der Spalten der Zeitleiste (Desktop), die Linie überbrückt ihn */
+  --step-gap: 2rem;
+
+  /* Werben, Referenzkunden: Abstand zwischen den Wortmarken, Laufweite der Versal-Marken */
+  --references-gap: clamp(3rem, 2rem + 5vw, 7rem);
+  --references-caps-tracking: 0.12em;
+  /* Luft im Ticker zwischen den beiden Linien */
+  --references-pad-y: clamp(1.5rem, 1rem + 2vw, 3rem);
+
+  /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
+  --advertisers-photo-tilt: -3;
+
   /* Preis-Balken (Warum Werbung, Werbekunden): Höhe, Streifen der Werbefläche wie im Diagramm
      der Startseite (9er-Raster, 3,6 breit, 45° gedreht) */
   --price-bar-height: clamp(4.5rem, 3rem + 5vw, 7.5rem);
@@ -543,6 +574,17 @@
   /* Sortenform hinter der Flasche (Produktseite): Größe relativ zur Flaschenhöhe */
   --product-shape-scale: 1.15;
 
+  /* „In den Warenkorb“: Haken bleibt so lange stehen, bevor „Warenkorb ansehen“ kommt.
+     Plus dreht sich beim Wechsel zum Haken (Grad), Text gleitet um diesen Anteil seiner Höhe,
+     Pfeil rückt aus dieser Verschiebung nach (Prozent seiner Breite) */
+  --dur-added-hold: 900ms;
+  --added-icon-turn: 90;
+  --added-text-shift: 70;
+  --added-arrow-shift: -60;
+  /* Zähler im Warenkorb-Icon hüpft einmal, wenn etwas dazukommt */
+  --cart-bump-scale: 1.35;
+  --cart-bump-delay: 250ms;
+
   /* Lenis: Anteil pro Frame, mit dem der Scroll dem Ziel folgt (0–1) */
   --scroll-lerp: 0.1;
 }
@@ -587,5 +629,9 @@
     --parallax-shift: 0;
     --sub-bottle-tilt: 0;
     --sub-bottle-drift: 0;
+    --added-icon-turn: 0;
+    --added-text-shift: 0;
+    --added-arrow-shift: 0;
+    --cart-bump-scale: 1;
   }
 }
