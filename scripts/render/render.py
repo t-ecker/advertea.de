@@ -958,6 +958,22 @@ def mode_sorten_ext():
     log('sorten-ext fertig')
 
 
+def mode_sorten_ad():
+    """Werbeseite wie ad-gruentee-zitrone: Pose letztes hero-rise-Frame (Spin -120,2°, Rise 0, Tilt 0), Grau.
+    -> renders/stills/ad-<sorte>.png (1440 x 1920) und renders/stills-hd/ad-<sorte>.png (2160 x 2880)."""
+    rig, liq, cube, zc, solver, calib, motion = scene_prepare()
+    for key in FLAVORS:
+        use_flavor(key, liq, cube, load_flavor_calib(key, calib))
+        for res, sub in ((TURN_RES, 'stills'), (TB_HD, 'stills-hd')):
+            p = '%s/%s/ad-%s.png' % (OUT, sub, key)
+            if os.path.exists(p) and os.path.getsize(p) > 0:
+                continue
+            S.frame_set(N_RISE)
+            plate_gray()
+            progress2('ad-%s-%s' % (key, sub), 1, render_to2(p, *res, region(*res)))
+    log('sorten-ad fertig')
+
+
 if MODE == 'bake':
     mode_bake()
 elif MODE == 'step0':
@@ -978,3 +994,5 @@ elif MODE == 'tb-ext-bake':
     mode_tb_ext_bake()
 elif MODE == 'sorten-ext':
     mode_sorten_ext()
+elif MODE == 'sorten-ad':
+    mode_sorten_ad()

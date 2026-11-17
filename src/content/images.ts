@@ -155,7 +155,7 @@ export const images = {
   adCollageTram: {
     alt: "Junger Mann in der Straßenbahn trinkt aus einer Flasche Advertea Mate & Blutorange, die Rückseite mit den Anzeigen zeigt zum Gegenüber",
     brief:
-      "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
+      "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt Mate Blutorange, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
     ratio: 4 / 3,
   },
   adCollageQr: {
@@ -167,7 +167,7 @@ export const images = {
   adCollageCafe: {
     alt: "Zwei Flaschen Advertea Grüntee Zitrone auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
     brief:
-      "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Grüntee Zitrone mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
+      "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Kamille Pfirsich mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
     ratio: 1,
   },
   adCollageFestival: {
@@ -181,7 +181,7 @@ export const images = {
   advertisersHeader: {
     alt: "Marketingleiter eines nachhaltigen Mode-Labels hält im Büro eine Flasche Advertea hoch, auf der Rückseite die Anzeige seines Labels",
     brief:
-      "Querformat 4:3 (wird im Kopf auf die Höhe des Textes zugeschnitten, Hauptmotiv mittig), natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
+      "Querformat 4:3 (wird im Kopf auf die Höhe des Textes zugeschnitten, Hauptmotiv mittig), natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea Mate Blutorange mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
     ratio: 4 / 3,
   },
   // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke. Platzhalter
