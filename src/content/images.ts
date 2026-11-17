@@ -165,7 +165,7 @@ export const images = {
     ratio: 4 / 3,
   },
   adCollageCafe: {
-    alt: "Zwei Flaschen Advertea Grüntee Zitrone auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
+    alt: "Zwei Flaschen Advertea Kamille Pfirsich auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
     brief:
       "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Kamille Pfirsich mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
     ratio: 1,
