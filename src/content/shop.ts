@@ -184,6 +184,9 @@ export const cart = {
   summary: {
     heading: "Summe",
     subtotal: "Zwischensumme",
+    // Mengenrabatt ist schon in den Zeilen abgezogen, hier nur, wie viel er spart
+    discount: (size: number) => `Mengenrabatt (${size}er-Preis)`,
+    discountValue: (amount: string) => `${amount} gespart`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
     shippingValue: "kostenlos",

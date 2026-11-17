@@ -82,6 +82,13 @@ export function useCartLines() {
   /** Flaschen insgesamt (Pfand, Ersparnis) */
   const count = lines.reduce((sum, line) => sum + line.quantity * line.bottlesEach, 0);
   const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0));
+  /** Was der Mengenrabatt spart (steckt schon in den Zeilen und in subtotal) */
+  const discount = round(
+    lines.reduce(
+      (sum, line) => sum + (line.regularPrice ? line.regularPrice * line.quantity - line.total : 0),
+      0,
+    ),
+  );
   const deposit = round(count * pricing.deposit);
   const withoutAds = round(count * pricing.withoutAds);
 
@@ -89,6 +96,8 @@ export function useCartLines() {
     lines,
     count,
     subtotal,
+    discount,
+    tier,
     deposit,
     total: round(subtotal + deposit),
     /** Ersparnis gegenüber dem Preis ohne Werbung (inklusive Paket- und Mengenrabatt) */
