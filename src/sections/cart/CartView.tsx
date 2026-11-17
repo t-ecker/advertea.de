@@ -21,6 +21,7 @@ import { formatPrice } from "@/lib/format";
 import { readSprings } from "@/lib/springs";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useCartLines } from "@/lib/useCartLines";
+import { CartProgress } from "./CartProgress";
 import { CheckoutUpsell } from "./CheckoutUpsell";
 
 const { line: lineCopy, summary } = cart;
@@ -45,6 +46,8 @@ export function CartView() {
     discount,
     packsUsed,
     deposit,
+    shipping,
+    loose,
     total,
     saved,
     withoutAds,
@@ -173,6 +176,8 @@ export function CartView() {
               {summary.heading}
             </Heading>
 
+            <CartProgress count={count} loose={loose} />
+
             <div className="flex flex-col gap-4">
               <PriceBar
                 parts={BAR_PARTS}
@@ -201,7 +206,7 @@ export function CartView() {
                       ]
                     : []),
                   [summary.deposit(count), formatPrice(deposit)],
-                  [summary.shipping, summary.shippingValue],
+                  [summary.shipping, shipping > 0 ? formatPrice(shipping) : summary.shippingFree],
                 ] as const
               ).map(([label, value]) => (
                 <div

@@ -106,6 +106,19 @@ export const cartPrice = (items: Record<string, number>) =>
       looseTotal(looseBottles(items)),
   );
 
+/**
+ * Versand: kostenlos ab freeFrom Flaschen (Einzelflaschen und Sonderpakete zusammen), darunter
+ * cost. Ein Karton kostet uns mehr, als wir an wenigen Flaschen verdienen (docs/preisrechnung.md).
+ * Abholen im Laden ist immer kostenlos.
+ */
+export const shippingRule = { freeFrom: 6, cost: 3.9 } as const;
+export const shippingFor = (bottles: number) =>
+  bottles === 0 || bottles >= shippingRule.freeFrom ? 0 : shippingRule.cost;
+
+/** Preis der Bestellung ohne Pfand: Warenkorb + Versand (Standard) */
+export const orderPrice = (items: Record<string, number>) =>
+  round(cartPrice(items) + shippingFor(cartBottles(items)));
+
 /** Flaschen im ganzen Warenkorb */
 export const cartBottles = (items: Record<string, number>) =>
   looseBottles(items) +

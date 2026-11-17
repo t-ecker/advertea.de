@@ -1,11 +1,12 @@
 import {
   bundleKey,
   bundles,
-  cartPrice,
+  cartBottles,
   looseBottles,
-  looseTotal,
+  orderPrice,
   packsFor,
   packsLabel,
+  shippingFor,
   type Bundle,
 } from "@/content/bundles";
 import { flavors } from "@/content/flavors";
@@ -20,7 +21,8 @@ import { useCart } from "./cart";
  *   fehlen höchstens MAX_FILL Flaschen. Sorte wählbar.
  * - trial: Einzelflaschen werden zum Probierpaket, entweder direkt günstiger (alle drei Sorten
  *   liegen drin) oder mit einer fehlenden Sorte für weniger als den Einzelpreis.
- * Jede zusätzliche Flasche muss weniger kosten als einzeln (0,99 €).
+ * Jede zusätzliche Flasche muss weniger kosten als einzeln (0,99 €). Gerechnet wird mit Versand:
+ * Wer dadurch die Versandgrenze erreicht (content/bundles.ts), spart den Versand mit.
  */
 export type Suggestion =
   | {
@@ -30,6 +32,8 @@ export type Suggestion =
       bottles: number;
       /** Die vollen Packs danach als Text, z. B. „12er + 6er“ */
       packs: string;
+      /** Damit erreicht der Warenkorb die Versandgrenze */
+      freeShipping: boolean;
       /** Fehlende Flaschen bis zur Stufe */
       missing: number;
       /** Sorten, von denen noch so viele in den Warenkorb passen; die erste ist vorausgewählt */
@@ -62,7 +66,11 @@ function fill(items: Record<string, number>): Suggestion | null {
     .find((n) => packsFor(loose + n).rest === 0);
   if (!missing) return null;
   const bottles = loose + missing;
-  const delta = round(looseTotal(bottles) - looseTotal(loose));
+  const slug = flavors[0]?.slug ?? "";
+  // Mit Versand: Wer dadurch die Versandgrenze erreicht, spart auch den Versand
+  const delta = round(
+    orderPrice({ ...items, [slug]: (items[slug] ?? 0) + missing }) - orderPrice(items),
+  );
   if (delta / missing >= pricing.shelf) return null;
   // Vorauswahl: die Sorte, die schon am meisten im Warenkorb liegt
   const slugs = flavors
@@ -71,7 +79,18 @@ function fill(items: Record<string, number>): Suggestion | null {
     .map((flavor) => flavor.slug);
   if (slugs.length === 0) return null;
   const packs = packsLabel(packsFor(bottles).used);
-  return { kind: "fill", id: `fill-${bottles}`, bottles, packs, missing, slugs, delta };
+  const all = cartBottles(items);
+  const freeShipping = shippingFor(all) > 0 && shippingFor(all + missing) === 0;
+  return {
+    kind: "fill",
+    id: `fill-${bottles}`,
+    bottles,
+    packs,
+    freeShipping,
+    missing,
+    slugs,
+    delta,
+  };
 }
 
 function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null {
@@ -84,7 +103,7 @@ function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null
 
   const next = { ...items, [key]: (items[key] ?? 0) + 1 };
   for (const slug of replaces) next[slug] = (next[slug] ?? 0) - 1;
-  const delta = round(cartPrice(next) - cartPrice(items));
+  const delta = round(orderPrice(next) - orderPrice(items));
   const valid = missing.length === 0 ? delta < 0 : delta < pricing.shelf;
   return valid
     ? { kind: "trial", id: `trial-${bundle.id}`, bundle, replaces, missing, delta }

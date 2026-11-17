@@ -1,6 +1,13 @@
 "use client";
 
-import { bundleKey, bundles, bottlesIn, looseTotal, packsFor } from "@/content/bundles";
+import {
+  bundleKey,
+  bundles,
+  bottlesIn,
+  looseTotal,
+  packsFor,
+  shippingFor,
+} from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
 import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
@@ -76,6 +83,8 @@ export function useCartLines() {
   /** Was die Waren kosten, Mengenrabatt abgezogen, ohne Pfand */
   const subtotal = round(itemsTotal - discount);
   const deposit = round(count * pricing.deposit);
+  /** Versand Standard (Abholen im Laden ist kostenlos, das rechnet der Checkout ab) */
+  const shipping = shippingFor(count);
   const withoutAds = round(count * pricing.withoutAds);
 
   return {
@@ -86,7 +95,10 @@ export function useCartLines() {
     discount,
     packsUsed,
     deposit,
-    total: round(subtotal + deposit),
+    shipping,
+    /** Einzelflaschen (für den Fortschritt zum nächsten vollen Pack) */
+    loose,
+    total: round(subtotal + deposit + shipping),
     /** Ersparnis gegenüber dem Preis ohne Werbung (inklusive Paket- und Mengenrabatt) */
     saved: round(withoutAds - subtotal),
     /** Was die Flaschen ohne Werbung kosten würden */

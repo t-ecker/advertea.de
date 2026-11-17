@@ -36,11 +36,12 @@ export const shop = {
   upsell: {
     // Bis zum nächsten vollen Pack fehlen 1–2 Flaschen
     fill: {
-      title: (bottles: number) => `Alle ${bottles} Flaschen zum Pack-Preis`,
+      title: (bottles: number, freeShipping: boolean) =>
+        freeShipping ? "Versand kostenlos" : `Alle ${bottles} Flaschen zum Pack-Preis`,
       more: (missing: number, packs: string, extra: string) =>
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann zählen alle als ${packs}. Zusammen nur ${extra} mehr`,
-      less: (missing: number, amount: string) =>
-        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt`,
+      less: (missing: number, amount: string, freeShipping: boolean) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt${freeShipping ? ", weil der Versand wegfällt" : ""}`,
       legend: "Welche Sorte?",
       take: (missing: number, name: string) => `${missing} × ${name} dazu`,
     },
@@ -187,7 +188,18 @@ export const cart = {
     discountValue: (amount: string) => `−${amount}`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
-    shippingValue: "kostenlos",
+    shippingFree: "kostenlos",
+    // Fortschritt über der Summe (CartProgress): erst bis zum kostenlosen Versand, dann bis zum
+    // nächsten vollen Pack. Ehrlich: nur Hinweis, kein Countdown
+    progress: {
+      shipping: (missing: number, alsoPack: boolean) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} bis zum kostenlosen Versand${alsoPack ? " und zum 6er-Preis" : ""}`,
+      pack: (missing: number, packs: string) =>
+        `Versand kostenlos. Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`}, dann zählen alle als ${packs}`,
+      done: "Versand kostenlos, alle Flaschen zum Pack-Preis",
+      doneShipping: "Versand kostenlos",
+      label: (count: number, goal: number) => `${count} von ${goal} Flaschen`,
+    },
     total: "Gesamt",
     saved: (amount: string) => `Dank der Werbung auf deinen Flaschen sparst du ${amount}`,
     cta: { label: "Zur Kasse", href: "/checkout" },
@@ -228,7 +240,7 @@ export const checkout = {
           text: "Im Partner-Laden deiner Wahl, ohne Karton",
         },
       ],
-      price: "kostenlos",
+      free: "kostenlos",
     },
     payment: {
       title: "Wie zahlst du?",
