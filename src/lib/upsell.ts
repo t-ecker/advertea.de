@@ -1,90 +1,113 @@
-import { bundleKey, bundles, bottlesIn, type Bundle } from "@/content/bundles";
+import {
+  bundleKey,
+  bundles,
+  cartPrice,
+  looseBottles,
+  looseTotal,
+  nextTier,
+  type Bundle,
+  type Pack,
+} from "@/content/bundles";
+import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
+import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
 import { useCart } from "./cart";
 
 /**
- * Paket-Vorschläge aus dem Warenkorb. Läuft komplett im Browser (Warenkorb im localStorage).
- * Ehrlich: nur echte Ersparnis, keine Knappheit, kein Countdown.
- * - swap: Die Flaschen für ein Paket liegen schon im Warenkorb. Als Paket sind sie günstiger.
- * - upgrade: Dem Paket fehlt nur wenig (6er: 1 Flasche, 12er: 2, 24er: 4, Probierpaket: 1,
- *   also z. B. zwei verschiedene Sorten). Die fehlenden Flaschen kosten zusammen weniger als einzeln.
- * Nichts passiert automatisch: Der Warenkorb fragt beim Klick auf „Zur Kasse“ (CheckoutUpsell).
+ * Vorschläge beim Klick auf „Zur Kasse“ (CheckoutUpsell). Läuft komplett im Browser.
+ * Ehrlich: nur echte Ersparnis, keine Knappheit, kein Countdown, nichts passiert ohne Klick.
+ * - fill: Bis zur nächsten Stufe des Mengenrabatts (6, 12, 24 Flaschen) fehlen höchstens
+ *   MAX_FILL Flaschen. Dann gilt der günstigere Preis für alle Einzelflaschen. Sorte wählbar.
+ * - trial: Einzelflaschen werden zum Probierpaket, entweder direkt günstiger (alle drei Sorten
+ *   liegen drin) oder mit einer fehlenden Sorte für weniger als den Einzelpreis.
+ * Jede zusätzliche Flasche muss weniger kosten als einzeln (0,99 €).
  */
-export type Suggestion = {
-  kind: "swap" | "upgrade";
-  bundle: Bundle;
-  /** Einzelflaschen, die das Paket ersetzt (pro Sorte) */
-  replaces: Record<string, number>;
-  /** Fehlende Flaschen pro Sorte (nur upgrade) */
-  missing: Record<string, number>;
-  missingCount: number;
-  /** swap: Ersparnis; upgrade: Aufpreis gegenüber dem Warenkorb */
-  amount: number;
-  /** upgrade: Aufpreis pro zusätzlicher Flasche */
-  perBottle: number;
-};
+export type Suggestion =
+  | {
+      kind: "fill";
+      id: string;
+      tier: Pack;
+      /** Fehlende Flaschen bis zur Stufe */
+      missing: number;
+      /** Sorten, von denen noch so viele in den Warenkorb passen; die erste ist vorausgewählt */
+      slugs: readonly string[];
+      /** Preisänderung des Warenkorbs (negativ = günstiger) */
+      delta: number;
+    }
+  | {
+      kind: "trial";
+      id: string;
+      bundle: Bundle;
+      /** Sorten, die aus dem Warenkorb ins Paket wandern */
+      replaces: readonly string[];
+      /** Sorte, die dazukommt (keine = reines Umwandeln) */
+      missing: readonly string[];
+      delta: number;
+    };
+
+/** Höchstens so viele Flaschen dürfen bis zur nächsten Stufe fehlen */
+const MAX_FILL = 2;
 
 const round = (value: number) => Math.round(value * 100) / 100;
-/** So viele Flaschen dürfen höchstens fehlen, damit Aufstocken Sinn ergibt (15 % des Pakets, mind. 1) */
-const MISSING_SHARE = 0.15;
-const allowedMissing = (bundle: Bundle) =>
-  Math.max(1, Math.round(bottlesIn(bundle) * MISSING_SHARE));
 
-function evaluate(items: Record<string, number>, bundle: Bundle): Suggestion | null {
-  const replaces: Record<string, number> = {};
-  const missing: Record<string, number> = {};
-  let have = 0;
-  let missingCount = 0;
-  for (const { slug, quantity } of bundle.contents) {
-    const inCart = Math.min(items[slug] ?? 0, quantity);
-    if (inCart > 0) replaces[slug] = inCart;
-    if (quantity > inCart) missing[slug] = quantity - inCart;
-    have += inCart;
-    missingCount += quantity - inCart;
-  }
-  if (have === 0) return null;
-  const value = have * pricing.shelf;
-
-  if (missingCount === 0) {
-    const saving = round(value - bundle.price);
-    return saving > 0
-      ? { kind: "swap", bundle, replaces, missing, missingCount, amount: saving, perBottle: 0 }
-      : null;
-  }
-  if (missingCount > allowedMissing(bundle)) return null;
-  const extra = round(bundle.price - value);
-  const perBottle = round(extra / missingCount);
-  if (perBottle >= pricing.shelf) return null;
-  return { kind: "upgrade", bundle, replaces, missing, missingCount, amount: extra, perBottle };
+function fill(items: Record<string, number>): Suggestion | null {
+  const loose = looseBottles(items);
+  const tier = nextTier(loose);
+  if (!tier || loose === 0) return null;
+  const missing = tier.size - loose;
+  if (missing > MAX_FILL) return null;
+  const delta = round(looseTotal(tier.size) - looseTotal(loose));
+  if (delta / missing >= pricing.shelf) return null;
+  // Vorauswahl: die Sorte, die schon am meisten im Warenkorb liegt
+  const slugs = flavors
+    .filter((flavor) => (items[flavor.slug] ?? 0) + missing <= MAX_QUANTITY)
+    .sort((a, b) => (items[b.slug] ?? 0) - (items[a.slug] ?? 0))
+    .map((flavor) => flavor.slug);
+  if (slugs.length === 0) return null;
+  return { kind: "fill", id: `fill-${tier.id}`, tier, missing, slugs, delta };
 }
 
-/** Beste Vorschläge zuerst: Umwandeln vor Aufstocken, dann größte Ersparnis bzw. wenig fehlt */
+function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null {
+  const key = bundleKey(bundle.id);
+  if ((items[key] ?? 0) >= MAX_BUNDLES) return null;
+  const slugs = bundle.contents.map((item) => item.slug);
+  const replaces = slugs.filter((slug) => (items[slug] ?? 0) > 0);
+  const missing = slugs.filter((slug) => (items[slug] ?? 0) === 0);
+  if (missing.length > 1 || replaces.length < 2) return null;
+
+  const next = { ...items, [key]: (items[key] ?? 0) + 1 };
+  for (const slug of replaces) next[slug] = (next[slug] ?? 0) - 1;
+  const delta = round(cartPrice(next) - cartPrice(items));
+  const valid = missing.length === 0 ? delta < 0 : delta < pricing.shelf;
+  return valid
+    ? { kind: "trial", id: `trial-${bundle.id}`, bundle, replaces, missing, delta }
+    : null;
+}
+
+/** Beste Vorschläge zuerst: was direkt spart, dann der kleinste Aufpreis pro neuer Flasche */
 export function suggestBundles(items: Record<string, number>, limit = 2): Suggestion[] {
-  const all = bundles
-    .map((bundle) => evaluate(items, bundle))
+  return [fill(items), ...bundles.map((bundle) => trial(items, bundle))]
     .filter((s): s is Suggestion => s !== null)
-    .sort((a, b) => {
-      if (a.kind !== b.kind) return a.kind === "swap" ? -1 : 1;
-      if (a.kind === "swap") return b.amount - a.amount;
-      return a.missingCount - b.missingCount || a.perBottle - b.perBottle;
-    });
-  // Zwei Vorschläge sollen sich keine Flaschen teilen
-  const picked: Suggestion[] = [];
-  for (const suggestion of all) {
-    const overlaps = picked.some((p) =>
-      Object.keys(p.replaces).some((s) => s in suggestion.replaces),
-    );
-    if (!overlaps) picked.push(suggestion);
-    if (picked.length === limit) break;
-  }
-  return picked;
+    .sort((a, b) => score(a) - score(b))
+    .slice(0, limit);
 }
 
-/** Vorschlag übernehmen: ersetzte Einzelflaschen raus, Paket rein */
-export function applySuggestion(suggestion: Suggestion) {
+/** Flaschen, die ein Vorschlag dazubringt */
+export const addedBottles = (s: Suggestion) => (s.kind === "fill" ? s.missing : s.missing.length);
+
+/** Kleiner ist besser: Ersparnis (negativ) oder Aufpreis pro neuer Flasche */
+const score = (s: Suggestion) => {
+  const added = addedBottles(s);
+  return added === 0 ? s.delta - pricing.shelf : s.delta / added;
+};
+
+/** Vorschlag übernehmen. fill: so viele Flaschen der gewählten Sorte dazu */
+export function applySuggestion(suggestion: Suggestion, slug?: string) {
   const { items, setQuantity, add } = useCart.getState();
-  for (const [slug, quantity] of Object.entries(suggestion.replaces)) {
-    setQuantity(slug, (items[slug] ?? 0) - quantity);
+  if (suggestion.kind === "fill") {
+    add(slug ?? suggestion.slugs[0] ?? "", suggestion.missing);
+    return;
   }
+  for (const replaced of suggestion.replaces) setQuantity(replaced, (items[replaced] ?? 0) - 1);
   add(bundleKey(suggestion.bundle.id));
 }

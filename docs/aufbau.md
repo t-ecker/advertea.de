@@ -86,7 +86,7 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 ## Shop (`/shop`)
 
 - Übersicht aller Geschmacksrichtungen. Jede Sorte führt zur Produktseite.
-- **Kombi-Pakete** unter den Sorten: horizontale Reihe mit Pfeilen (Probierpaket, Sixpack, 12er-Kisten, 24er-Kasten), günstiger als einzeln. Ein Paket ist ein eigener Posten im Warenkorb (`src/content/bundles.ts`).
+- **Pakete** unter den Sorten: horizontale Reihe mit Pfeilen. Probierpaket (fester Preis, eigener Posten im Warenkorb) und Sixpack, Kiste, Großer Kasten (6, 12, 24 Flaschen) mit Sortenwahl inkl. „Gemischt“. Die Packs legen Einzelflaschen in den Warenkorb; der Preis kommt über den **Mengenrabatt**: ab 6, 12, 24 Einzelflaschen (Sorten egal) gilt der Pack-Preis pro Flasche für alle. Vor der Kasse schlägt ein Dialog vor, bis zur nächsten Stufe aufzufüllen (höchstens 2 Flaschen fehlen) oder Einzelflaschen zum Probierpaket zu machen (`src/content/bundles.ts`, `src/lib/upsell.ts`).
 - Pro Sorte: Standbild der Flasche, Name, Preis, Schnell-„In den Warenkorb“.
 - **Partner-Store-Finder:** Bereich „Auch im Laden“ mit Liste der Verkaufsstellen (Name, Stadt, Adresse) und Suche nach Stadt oder PLZ. Daten in `src/content/stores.ts`. Karte optional.
 

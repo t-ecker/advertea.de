@@ -3,6 +3,14 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { bundleKey, bundles } from "@/content/bundles";
+import { flavors } from "@/content/flavors";
+
+/** Gültige Schlüssel: Sorten und Sonderpakete. Alte Pakete aus früheren Versionen fallen raus */
+const validKeys = new Set([
+  ...flavors.map((flavor) => flavor.slug),
+  ...bundles.map((bundle) => bundleKey(bundle.id)),
+]);
 
 /**
  * Warenkorb (Demo, nur im localStorage des Besuchers, docs/aufbau.md → Warenkorb und Checkout).
@@ -38,7 +46,19 @@ export const useCart = create<CartState>()(
       clear: () => set({ items: {} }),
     }),
     // Erst nach dem Hydrieren lesen (rehydrate im Client), sonst weicht das Server-HTML ab
-    { name: "advertea-cart", skipHydration: true },
+    {
+      name: "advertea-cart",
+      skipHydration: true,
+      merge: (persisted, current) => {
+        const items = (persisted as Partial<CartState> | undefined)?.items ?? {};
+        return {
+          ...current,
+          items: Object.fromEntries(
+            Object.entries(items).filter(([key, quantity]) => validKeys.has(key) && quantity > 0),
+          ),
+        };
+      },
+    },
   ),
 );
 

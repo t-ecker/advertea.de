@@ -36,7 +36,8 @@ export function CartView() {
   const ready = useCartReady();
   const setQuantity = useCart((state) => state.setQuantity);
   const remove = useCart((state) => state.remove);
-  const { lines, count, subtotal, deposit, total, saved, withoutAds } = useCartLines();
+  const { lines, count, subtotal, discount, tier, deposit, total, saved, withoutAds } =
+    useCartLines();
 
   const [spring] = useState(readSprings);
   // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
@@ -178,7 +179,10 @@ export function CartView() {
             <dl className="flex flex-col border-b border-border">
               {(
                 [
-                  [summary.subtotal, formatPrice(subtotal)],
+                  [summary.subtotal, formatPrice(subtotal + discount)],
+                  ...(discount > 0 && tier
+                    ? [[summary.discount(tier.size), `−${formatPrice(discount)}`] as const]
+                    : []),
                   [summary.deposit(count), formatPrice(deposit)],
                   [summary.shipping, summary.shippingValue],
                 ] as const

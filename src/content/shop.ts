@@ -34,18 +34,28 @@ export const shop = {
   },
   // Paket-Vorschläge beim Klick auf „Zur Kasse“ (Logik: lib/upsell.ts)
   upsell: {
-    swap: (bottles: number, saving: string) =>
-      `Deine ${bottles} Flaschen als Paket. Du sparst ${saving}`,
-    upgrade: (missing: string, extra: string, perBottle: string) =>
-      `Noch ${missing} dazu, nur ${extra} mehr. Das sind ${perBottle} pro Flasche`,
-    missing: (items: readonly { name: string; quantity: number }[]) =>
-      items.map((item) => `${item.quantity} × ${item.name}`).join(" und "),
-    take: (name: string) => `${name} nehmen`,
-    taken: "Paket im Warenkorb",
+    // Bis zur nächsten Stufe des Mengenrabatts fehlen 1–2 Flaschen
+    fill: {
+      title: (size: number) => `${size}er-Preis für alle Flaschen`,
+      more: (missing: number, size: number, perBottle: string, extra: string) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann kostet jede deiner ${size} Flaschen nur ${perBottle}. Zusammen nur ${extra} mehr`,
+      less: (missing: number, amount: string) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt`,
+      legend: "Welche Sorte?",
+      take: (missing: number, name: string) => `${missing} × ${name} dazu`,
+    },
+    // Einzelflaschen werden zum Probierpaket
+    trial: {
+      swap: (saving: string) => `Je eine Flasche jeder Sorte als Paket. Du sparst ${saving}`,
+      upgrade: (name: string, extra: string) =>
+        `Noch ${name} dazu, nur ${extra} mehr. Dann hast du alle drei Sorten als Paket`,
+      take: (name: string) => `${name} nehmen`,
+    },
+    taken: "Liegt im Warenkorb",
     // Pop-up beim Klick auf „Zur Kasse“, wenn ein Paket sich lohnt
     checkout: {
       title: "Kurz bevor du zahlst",
-      lead: "Mit einem Paket wird es günstiger:",
+      lead: "So wird deine Bestellung günstiger:",
       continue: "Weiter zur Kasse",
       close: "Schließen",
     },
@@ -74,6 +84,9 @@ export const shop = {
     add: "In den Warenkorb",
     addLabel: (name: string) => `${name} in den Warenkorb`,
     added: "Liegt im Warenkorb",
+    // Sortenwahl bei Sixpack, Kiste und Kasten
+    flavorLegend: (name: string) => `Sorte für ${name}`,
+    mixed: "Gemischt",
     // Liegt das Paket im Warenkorb, wird der Button dazu
     viewCart: { label: "Warenkorb ansehen", href: "/warenkorb" },
   },
@@ -165,6 +178,8 @@ export const cart = {
   summary: {
     heading: "Summe",
     subtotal: "Zwischensumme",
+    // Ab 6 Einzelflaschen, Sorten egal (content/bundles.ts)
+    discount: (size: number) => `Mengenrabatt (${size}er-Preis)`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
     shippingValue: "kostenlos",

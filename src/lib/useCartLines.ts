@@ -1,6 +1,6 @@
 "use client";
 
-import { bundleKey, bundles, bottlesIn } from "@/content/bundles";
+import { bundleKey, bundles, bottlesIn, looseTotal, tierFor } from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
 import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
@@ -24,7 +24,11 @@ export type CartLine = {
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
-/** Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. */
+/**
+ * Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. Zeilen rechnen mit dem
+ * Einzelpreis; der Mengenrabatt (ab 6, 12, 24 Einzelflaschen, content/bundles.ts) steht als
+ * eigener Betrag und ist in subtotal schon abgezogen.
+ */
 export function useCartLines() {
   const items = useCart((state) => state.items);
 
@@ -59,7 +63,14 @@ export function useCartLines() {
 
   /** Flaschen insgesamt (Pfand, Ersparnis) */
   const count = lines.reduce((sum, line) => sum + line.quantity * line.bottlesEach, 0);
-  const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0));
+  const loose = lines
+    .filter((line) => line.kind === "flavor")
+    .reduce((sum, line) => sum + line.quantity, 0);
+  const looseRegular = round(loose * pricing.shelf);
+  /** Mengenrabatt auf die Einzelflaschen und die Stufe (Pack), nach der er sich richtet */
+  const discount = round(looseRegular - looseTotal(loose));
+  const tier = tierFor(loose);
+  const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0) - discount);
   const deposit = round(count * pricing.deposit);
   const withoutAds = round(count * pricing.withoutAds);
 
@@ -67,9 +78,11 @@ export function useCartLines() {
     lines,
     count,
     subtotal,
+    discount,
+    tier,
     deposit,
     total: round(subtotal + deposit),
-    /** Ersparnis gegenüber dem Preis ohne Werbung (bei Paketen inklusive Paketrabatt) */
+    /** Ersparnis gegenüber dem Preis ohne Werbung (inklusive Paket- und Mengenrabatt) */
     saved: round(withoutAds - subtotal),
     /** Was die Flaschen ohne Werbung kosten würden */
     withoutAds,
