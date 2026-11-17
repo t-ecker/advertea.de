@@ -490,6 +490,8 @@
   --store-photo-tilt: 3;
   /* Über uns, Kopf: Foto gegen den Uhrzeigersinn, die linke untere Ecke ragt in die freie Fläche */
   --about-photo-tilt: -3;
+  /* Warum Werbung, Kopf: andersrum gekippt als Über uns */
+  --why-ads-photo-tilt: 3;
 
   /* Preis-Balken (Warum Werbung, Werbekunden): Höhe, Streifen der Werbefläche wie im Diagramm
      der Startseite (9er-Raster, 3,6 breit, 45° gedreht) */

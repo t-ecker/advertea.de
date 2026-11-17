@@ -19,9 +19,16 @@ export default function WhyAdsPage() {
         lead={whyAdsPage.header.lead}
         size="display"
         aside={
-          <Parallax className="rounded-lg bg-photo-placeholder">
-            <Photo image={images.whyAdsCheckout} sizes="(min-width: 48rem) 40vw, 100vw" priority />
-          </Parallax>
+          // Schräg erst ab md: mobil füllt das Foto die Breite, gedreht gäbe es seitliches Scrollen
+          <div className="md:rotate-[calc(var(--why-ads-photo-tilt)*1deg)]">
+            <Parallax className="rounded-lg bg-photo-placeholder">
+              <Photo
+                image={images.whyAdsCheckout}
+                sizes="(min-width: 48rem) 40vw, 100vw"
+                priority
+              />
+            </Parallax>
+          </div>
         }
       />
       <PriceStory />
