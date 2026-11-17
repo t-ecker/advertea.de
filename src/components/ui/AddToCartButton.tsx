@@ -66,7 +66,8 @@ function readMotion() {
  * „In den Warenkorb“ mit Bestätigung: Die Sortenfarbe läuft von links in den Button, das Plus
  * dreht sich weg und der Haken zeichnet sich, „Liegt im Warenkorb“ gleitet ein. Nach
  * --dur-added-hold wird der Button zu „Warenkorb ansehen“, die Farbe blendet aus, der Pfeil
- * rückt nach. Ändert sich dabei die Breite (Produktseite), gleitet der Button per layout mit.
+ * rückt nach. „Warenkorb ansehen“ ist eine Nebenaktion: umrandet wie das Warenkorb-Icon in der
+ * Navigation statt schwarz gefüllt. Ändert sich dabei die Breite (Produktseite), gleitet der Button per layout mit.
  * Reduced Motion: nur Überblendungen in --dur-reduced.
  */
 export function AddToCartButton({
@@ -139,7 +140,10 @@ export function AddToCartButton({
           layoutId={layoutId}
           transition={spring}
           style={style}
-          className={buttonClass("primary", cn("overflow-hidden whitespace-nowrap", className))}
+          className={buttonClass(
+            "secondary",
+            cn("overflow-hidden border-text whitespace-nowrap", className),
+          )}
         >
           {fromAdded && lastFill && (
             <motion.span

@@ -72,7 +72,9 @@ export function CartView() {
       <PageHeader heading={cart.heading} />
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <ul className="flex flex-col border-b border-border md:col-span-7">
+          {/* Subgrid: Die Bildspalte ist in allen Zeilen so breit wie das breiteste Bild (Paket),
+              damit Namen, Preise und Mengen links bündig stehen */}
+          <ul className="grid grid-cols-[auto_1fr_auto] gap-x-5 border-b border-border md:col-span-7">
             <AnimatePresence mode="popLayout">
               {lines.map((line, i) => (
                 <motion.li
@@ -90,7 +92,7 @@ export function CartView() {
                     },
                   }}
                   exit={{ opacity: 0 }}
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-3 border-t border-border py-5"
+                  className="col-span-3 grid grid-cols-subgrid items-center gap-y-3 border-t border-border py-5"
                 >
                   <Link
                     href={line.href}
