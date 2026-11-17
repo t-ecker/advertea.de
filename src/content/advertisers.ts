@@ -186,6 +186,24 @@ export const advertisers = {
       },
     ],
   },
+  // Laufband unter dem Kopf: Marken, die schon auf der Flasche werben. Alle erfunden (Hinweis nur
+  // im Impressum, wie bei den Partner-Läden). Passen zu den Branchen unten in closing.fits.
+  // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
+  references: {
+    label: "Werben schon auf der Flasche",
+    brands: [
+      { name: "faden & co", mark: "none", look: "lower" },
+      { name: "Nordgrat", mark: "peak", look: "caps" },
+      { name: "Speiche", mark: "ring", look: "bold" },
+      { name: "mild.", mark: "none", look: "lower" },
+      { name: "Leselaut", mark: "wave", look: "italic" },
+      { name: "Zweitstück", mark: "none", look: "bold" },
+      { name: "Hellwerk", mark: "sun", look: "caps" },
+      { name: "flimmer", mark: "ring", look: "lower" },
+      { name: "Laufwerk", mark: "none", look: "italic" },
+      { name: "anders mobil", mark: "peak", look: "bold" },
+    ],
+  },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
     // Laufband: Marken, die zur Zielgruppe passen (überregional, keine einzelnen Läden)

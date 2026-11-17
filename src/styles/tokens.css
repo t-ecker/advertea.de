@@ -506,6 +506,10 @@
   /* Werben, Ablauf: Kreis um die Schrittnummer, die Linie verbindet die Mitten */
   --step-dot-size: 3rem;
 
+  /* Werben, Referenzkunden: Abstand zwischen den Wortmarken, Laufweite der Versal-Marken */
+  --references-gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  --references-caps-tracking: 0.12em;
+
   /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
   --advertisers-photo-tilt: -3;
 

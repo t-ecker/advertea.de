@@ -10,6 +10,7 @@ import { Formats } from "@/sections/advertisers/Formats";
 import { Model } from "@/sections/advertisers/Model";
 import { AdvertisersFaq, Closing, Process } from "@/sections/advertisers/Process";
 import { Reach } from "@/sections/advertisers/Reach";
+import { References } from "@/sections/advertisers/References";
 
 export const metadata = toMetadata(pages.advertisers);
 
@@ -40,6 +41,7 @@ export default function AdvertisersPage() {
       <Reach />
       <Process />
       <AdvertisersFaq />
+      <References />
       <Closing />
     </>
   );
