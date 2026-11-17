@@ -177,6 +177,13 @@ export const images = {
     ratio: 16 / 9,
   },
   // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
+  // Werben, Kopf: realistisch, aus Sicht der Marke. Platzhalter, bis das Foto da ist
+  advertisersHeader: {
+    alt: "Inhaberin eines kleinen Fahrradladens hält im Laden eine Flasche Advertea hoch, auf der Rückseite ihre eigene Anzeige",
+    brief:
+      "Hochformat 4:5, natürliches Licht, realistisch, kein Studio-Look. Inhaberin eines kleinen Fahrradladens (Ende 20) steht zwischen Rädern und Werkbank und hält stolz eine Flasche Advertea mit der Rückseite zur Kamera: oben ihre Anzeige mit Laden-Logo, gut lesbar. Leichtes Lachen, Blick auf die Flasche, Hintergrund unscharf.",
+    ratio: 4 / 5,
+  },
   aboutHeader: {
     src: "/images/about/regal.webp",
     alt: "Hand nimmt im Supermarkt eine Flasche Advertea Grüntee Zitrone für 0,99 € aus dem Regal, ein Fach darüber stehen Säfte für 3,49 € und 4,29 €",

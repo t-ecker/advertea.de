@@ -55,6 +55,7 @@ export const durations = [4, 8, 12] as const;
 
 export const advertisers = {
   header: {
+    photo: images.advertisersHeader,
     heading: ["Werbung, die man", "in der Hand hält"],
     lead: `Deine Marke steht auf der Rückseite der Flasche und trägt ${pricing.adShare} % ihrer Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
     cta: { label: "Kampagne zusammenstellen", href: "/werbekunden/buchen" },

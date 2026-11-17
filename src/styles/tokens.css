@@ -492,6 +492,8 @@
   --about-photo-tilt: -3;
   /* Warum Werbung, Kopf: andersrum gekippt als Über uns */
   --why-ads-photo-tilt: 3;
+  /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
+  --advertisers-photo-tilt: -3;
 
   /* Preis-Balken (Warum Werbung, Werbekunden): Höhe, Streifen der Werbefläche wie im Diagramm
      der Startseite (9er-Raster, 3,6 breit, 45° gedreht) */
