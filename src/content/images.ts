@@ -177,11 +177,11 @@ export const images = {
     ratio: 16 / 9,
   },
   // Über uns, Seitenkopf: Preis oder Nachhaltigkeit in einem Bild
-  // Werben, Kopf: realistisch, aus Sicht der Marke. Platzhalter, bis das Foto da ist
+  // Werben, Kopf: realistisch, aus Sicht der Marke (Jonas, docs/marke.md). Platzhalter
   advertisersHeader: {
-    alt: "Inhaberin eines kleinen Fahrradladens hält im Laden eine Flasche Advertea hoch, auf der Rückseite ihre eigene Anzeige",
+    alt: "Marketingleiter eines nachhaltigen Mode-Labels hält im Büro eine Flasche Advertea hoch, auf der Rückseite die Anzeige seines Labels",
     brief:
-      "Hochformat 4:5, natürliches Licht, realistisch, kein Studio-Look. Inhaberin eines kleinen Fahrradladens (Ende 20) steht zwischen Rädern und Werkbank und hält stolz eine Flasche Advertea mit der Rückseite zur Kamera: oben ihre Anzeige mit Laden-Logo, gut lesbar. Leichtes Lachen, Blick auf die Flasche, Hintergrund unscharf.",
+      "Hochformat 4:5, natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
     ratio: 4 / 5,
   },
   aboutHeader: {

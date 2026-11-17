@@ -159,6 +159,15 @@
     }
   }
 
+  /* Laufband (Werben, Abschluss): Inhalt liegt doppelt, eine Hälfte weit = nahtlos */
+  --animate-marquee: marquee var(--dur-marquee) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -193,6 +202,8 @@
   --dur-slow: 900ms;
   --dur-reduced: 200ms;
   --stagger: 60ms;
+  /* Laufband: eine Runde, langsam genug zum Lesen */
+  --dur-marquee: 40s;
 
   /* Fokus-Ring */
   --focus-width: 2px;
@@ -492,6 +503,9 @@
   --about-photo-tilt: -3;
   /* Warum Werbung, Kopf: andersrum gekippt als Über uns */
   --why-ads-photo-tilt: 3;
+  /* Werben, Ablauf: Kreis um die Schrittnummer, die Linie verbindet die Mitten */
+  --step-dot-size: 3rem;
+
   /* Werben, Kopf: wie Über uns gegen den Uhrzeigersinn */
   --advertisers-photo-tilt: -3;
 

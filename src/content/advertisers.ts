@@ -188,6 +188,20 @@ export const advertisers = {
   },
   closing: {
     heading: ["Stell deine Kampagne", "zusammen"],
+    // Laufband: Marken, die zur Zielgruppe passen (überregional, keine einzelnen Läden)
+    fitsLabel: "Passt zum Beispiel:",
+    fits: [
+      "Nachhaltige Mode",
+      "Outdoor-Marken",
+      "Fahrrad-Hersteller",
+      "Naturkosmetik",
+      "Streaming",
+      "Hörbuch-Apps",
+      "Carsharing",
+      "Ökostrom",
+      "Second-Hand-Plattformen",
+      "Sportschuhe",
+    ],
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
   },
 } as const;

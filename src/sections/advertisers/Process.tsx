@@ -5,13 +5,13 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { advertisers } from "@/content/advertisers";
+import { ProcessSteps } from "./ProcessSteps";
 
 const { process, faq, closing } = advertisers;
 
 /**
- * Ablauf in vier Schritten, aufgebaut wie „Fünf Dinge, die für uns gelten“ (Über uns): links die
- * Headline (Desktop: bleibt stehen), rechts die Schritte als große Titel mit Nummer und Text.
- * Keine Linien, keine Kästen.
+ * Ablauf in vier Schritten: links die Headline (Desktop: bleibt stehen), rechts die Schritte mit
+ * Nummer im Kreis. Eine Linie verbindet die Kreise und zeichnet sich beim Scrollen (ProcessSteps).
  */
 export function Process() {
   return (
@@ -23,20 +23,7 @@ export function Process() {
           </Heading>
         </Reveal>
         <Reveal className="md:col-span-7">
-          <ol className="flex flex-col gap-12 md:gap-16">
-            {process.steps.map((step, i) => (
-              <li key={step.title} data-reveal className="flex flex-col gap-3">
-                <span
-                  aria-hidden="true"
-                  className="text-lead font-bold text-text-muted tabular-nums"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-h2 font-bold text-balance">{step.title}</h3>
-                <p className="max-w-prose text-lead text-text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps steps={process.steps} />
         </Reveal>
       </div>
     </Section>
@@ -55,7 +42,11 @@ export function AdvertisersFaq() {
   );
 }
 
-/** Abschluss: eine Aktion, zum Buchungstool. */
+/**
+ * Abschluss: eine Aktion, zum Buchungstool. Darunter ein Laufband mit Branchen, die zur
+ * Zielgruppe passen (überregionale Marken). Der Inhalt liegt doppelt, damit das Band nahtlos
+ * läuft; die Kopie ist für Screenreader versteckt. Reduced Motion: Band steht still.
+ */
 export function Closing() {
   return (
     <Section>
@@ -71,6 +62,29 @@ export function Closing() {
           </Button>
         </div>
       </Reveal>
+      <div className="mt-section flex flex-col gap-4">
+        <p className="text-small text-text-muted">{closing.fitsLabel}</p>
+        <div className="overflow-hidden mask-x-from-90% mask-x-to-100%">
+          <div className="flex w-max motion-safe:animate-marquee">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                aria-hidden={copy === 1 || undefined}
+                className="flex shrink-0 items-baseline"
+              >
+                {closing.fits.map((fit) => (
+                  <li key={fit} className="flex items-baseline text-h2 font-bold whitespace-nowrap">
+                    {fit}
+                    <span aria-hidden="true" className="px-[0.5em] text-text-muted">
+                      ·
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }
