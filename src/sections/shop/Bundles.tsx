@@ -294,10 +294,14 @@ export function Bundles() {
           </div>
         </div>
 
+        {/* data-lenis-prevent-horizontal: Seitliches Wischen (Trackpad) scrollt die Reihe nativ,
+            Lenis übernimmt nur senkrechtes Scrollen. overscroll-x-contain: am Ende der Reihe
+            nicht an die Seite oder die Browser-Zurück-Geste weitergeben */}
         <ul
           ref={track}
           data-reveal
-          className="-mx-gutter flex snap-x snap-mandatory scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto px-gutter pb-2 [&::-webkit-scrollbar]:hidden"
+          data-lenis-prevent-horizontal
+          className="-mx-gutter flex snap-x snap-mandatory scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 [&::-webkit-scrollbar]:hidden"
         >
           {bundles.map((bundle) => (
             <li key={bundle.id} className="w-(--bundle-card-width) shrink-0 snap-start">

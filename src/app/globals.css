@@ -9,6 +9,8 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* Nichts darf die Seite seitlich verschiebbar machen (z. B. Wischen in der Paketreihe) */
+    overflow-x: clip;
   }
 
   body {

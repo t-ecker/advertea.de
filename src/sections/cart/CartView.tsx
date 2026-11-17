@@ -74,8 +74,9 @@ export function CartView() {
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
           {/* Subgrid: Die Bildspalte ist in allen Zeilen so breit wie das breiteste Bild (Paket),
-              damit Namen, Preise und Mengen links bündig stehen */}
-          <ul className="grid grid-cols-[auto_1fr_auto] gap-x-5 border-b border-border md:col-span-7">
+              damit Namen, Preise und Mengen links bündig stehen. self-start: nicht auf die Höhe der
+              Summe strecken */}
+          <ul className="grid grid-cols-[auto_1fr_auto] content-start gap-x-5 self-start border-b border-border md:col-span-7">
             <AnimatePresence mode="popLayout">
               {lines.map((line, i) => (
                 <motion.li
