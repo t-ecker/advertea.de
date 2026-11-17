@@ -964,7 +964,7 @@ def mode_sorten_ad():
     rig, liq, cube, zc, solver, calib, motion = scene_prepare()
     for key in FLAVORS:
         use_flavor(key, liq, cube, load_flavor_calib(key, calib))
-        for res, sub in ((TURN_RES, 'stills'), (TB_HD, 'stills-hd')):
+        for res, sub in ((TURN_RES, 'stills'),):   # nur 1440 x 1920 (keine HD-Version nötig)
             p = '%s/%s/ad-%s.png' % (OUT, sub, key)
             if os.path.exists(p) and os.path.getsize(p) > 0:
                 continue

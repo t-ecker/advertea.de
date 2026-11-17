@@ -1,4 +1,5 @@
 import { BottleStill } from "@/components/ui/BottleStill";
+import { Photo } from "@/components/ui/Photo";
 import { FactList } from "@/components/ui/FactList";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
 import { Heading, Lines } from "@/components/ui/Heading";
@@ -47,7 +48,10 @@ export function BackSide() {
   );
 }
 
-/** Ausgeschlossene Branchen: große, durchgestrichene Wörter (Beispiele aus excluded.ts, keine vollständige Liste). */
+/**
+ * Ausgeschlossene Branchen: große, durchgestrichene Wörter (Beispiele aus excluded.ts, keine
+ * vollständige Liste). Links unter dem Text ein Foto der Prüfung (Probedrucke mit Haken und Strich).
+ */
 export function Excluded() {
   return (
     <Section>
@@ -59,6 +63,14 @@ export function Excluded() {
           <p data-reveal className="max-w-prose text-lead text-text-muted">
             {excluded.lead}
           </p>
+          {/* Die Prüfung vor dem Druck: freigegeben links, abgelehnt rechts */}
+          <div data-reveal className="pt-stack">
+            <Photo
+              image={excluded.photo}
+              sizes="(min-width: 48rem) 40vw, 100vw"
+              className="overflow-hidden rounded-lg"
+            />
+          </div>
         </Reveal>
         <div className="md:col-span-6 md:col-start-7">
           <StruckList label={excluded.label} items={excluded.items} />

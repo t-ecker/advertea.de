@@ -1,6 +1,7 @@
 // Textentwürfe für /warum-werbung (vertieft Sektion 2 der Startseite). Ton: Käufer, locker und
 // direkt, nie entschuldigend (docs/marke.md). Zahlen nur aus priceChart.ts über pricing.ts.
 
+import { images } from "./images";
 import { excludedExamples } from "./excluded";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
@@ -59,6 +60,7 @@ export const whyAdsPage = {
     lead: "Wir prüfen jede Marke, bevor sie auf die Flasche kommt. Was unseren Werten widerspricht, bleibt draußen, egal was es bietet",
     // docs/marke.md → Werte → Glaubwürdige Werbung
     items: excludedExamples,
+    photo: images.whyAdsReview,
     label: "Ausgeschlossen, zum Beispiel:",
     more: "… und alles andere, was nicht zu uns passt",
   },
