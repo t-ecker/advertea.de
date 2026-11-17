@@ -60,10 +60,10 @@ export function StoreFinder() {
           </p>
         </Reveal>
 
-        <div className="mx-auto w-3/4 max-w-(--buy-card-width) md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:w-full md:self-center">
+        <div className="mx-auto w-5/6 max-w-(--buy-card-width) md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:w-full md:max-w-none md:self-center md:pl-gutter">
           <Photo
             image={images.shopSupermarket}
-            sizes="(min-width: 48rem) 26rem, 75vw"
+            sizes="(min-width: 48rem) 45vw, 85vw"
             className="rotate-[calc(var(--store-photo-tilt)*1deg)] overflow-hidden rounded-lg"
           />
         </div>
