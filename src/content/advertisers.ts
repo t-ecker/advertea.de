@@ -10,6 +10,7 @@
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
 import { pricing } from "./pricing";
+import { storeStats } from "./stores";
 import { formatNumber, formatPrice } from "@/lib/format";
 
 export type AdFormat = {
@@ -133,8 +134,9 @@ export const advertisers = {
         text: "Deine Anzeige ist der Grund für den Preis. Das steht auf jedem Etikett",
       },
       {
-        title: "Dort, wo eingekauft wird",
-        text: "Online, im Supermarkt, im Bio-Markt und im Café",
+        // Flaschen gehen bundesweit raus: Marken, die man überall kaufen oder online nutzen kann
+        title: "Bundesweit, nicht um die Ecke",
+        text: `Online und in über ${storeStats.cities} Städten im Handel. Darum passen digitale und überregionale Marken am besten, ein einzelner Laden erreicht seine Kundschaft woanders besser`,
       },
     ],
     // Collage: die Rückseite in verschiedenen Alltagsmomenten (images.ts → adCollage*)
@@ -173,6 +175,11 @@ export const advertisers = {
       {
         question: "Wer darf auf der Flasche werben?",
         answer: `Marken, die zu unseren Werten passen. Wir prüfen jede Anfrage einzeln. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist auf der Flasche klar als Werbung gekennzeichnet.`,
+      },
+      {
+        question: "Lohnt sich das für ein lokales Geschäft?",
+        answer:
+          "Eher nicht. Eine Flasche aus deiner Auflage kann in Hamburg genauso landen wie in München, du kannst nicht steuern, in welcher Stadt sie verkauft wird. Am meisten bringt die Anzeige Marken, die man überall kaufen oder online nutzen kann: Apps, Online-Shops, Streaming, überregionale Labels.",
       },
       {
         question: "Wie wird abgerechnet?",
