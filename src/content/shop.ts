@@ -103,9 +103,11 @@ export const shop = {
     count: (count: number) => (count === 1 ? "1 Laden" : `${count} Läden`),
     // Ohne Suche: Verbreitung wie auf Über uns (storeStats)
     total: (stores: number, cities: number) => `Mehr als ${stores} Läden in über ${cities} Städten`,
-    // So viele Treffer stehen auf einmal da (auf Höhe des Fotos), der Rest über „Weitere anzeigen“
-    pageSize: 11,
-    more: "Weitere anzeigen",
+    // So viele Treffer stehen auf einer Seite, die Pfeile blättern (die Liste wird ersetzt)
+    pageSize: 6,
+    page: (page: number, pages: number) => `Seite ${page} von ${pages}`,
+    prev: "Vorherige Läden",
+    next: "Nächste Läden",
     empty: "Hier gibt es uns noch nicht. Online liefern wir überallhin",
     emptyCta: { label: "Zu den Sorten", href: "#sorten" },
     carries: "Führt",

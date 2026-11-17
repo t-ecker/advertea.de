@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { ArrowIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -22,17 +23,17 @@ const normalize = (value: string) =>
   value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 
 /**
- * „Auch im Laden“: Liste der Verkaufsstellen mit Suche nach Stadt oder PLZ (docs/aufbau.md).
- * Gefiltert wird im Browser, nichts wird gesendet. Ohne Suche steht die Verbreitung (storeStats)
- * da, sichtbar sind je pageSize Treffer, „Weitere anzeigen“ holt die nächsten.
- * Beim Tippen gleiten die Treffer an ihren neuen Platz (Motion layout), neue blenden von unten
- * ein. Links unter der Suche ein Foto aus dem Späti (ab md), ganz sichtbar, ohne Parallax.
- * Reduced Motion: Liste wechselt ohne Bewegung.
+ * „Auch im Laden“: Verkaufsstellen mit Suche nach Stadt oder PLZ (docs/aufbau.md).
+ * Gefiltert wird im Browser, nichts wird gesendet. Links Titel, Suche und eine kompakte Liste
+ * mit Seiten: Die Pfeile neben der Trefferzahl ersetzen die Liste, sie wächst nicht nach unten.
+ * Die Pfeile stehen über der Liste, damit sie beim Blättern nicht springen. Rechts das Foto aus
+ * dem Späti, leicht schräg (--store-photo-tilt); mobil zwischen Text und Suche.
+ * Neue Einträge blenden von unten ein. Reduced Motion: Liste wechselt ohne Bewegung.
  */
 export function StoreFinder() {
   const [query, setQuery] = useState("");
-  // Wie viele Treffer sichtbar sind; neue Suche beginnt wieder bei einer Seite
-  const [visible, setVisible] = useState<number>(copy.pageSize);
+  // Aktuelle Seite (ab 0); neue Suche beginnt wieder vorn
+  const [page, setPage] = useState(0);
   const inputId = useId();
   const reduced = useReducedMotion();
   const [spring] = useState(readSprings);
@@ -43,19 +44,32 @@ export function StoreFinder() {
   const results = q
     ? stores.filter((store) => normalize(store.city).includes(q) || store.zip.startsWith(q))
     : stores;
+  const pages = Math.max(1, Math.ceil(results.length / copy.pageSize));
+  const current = Math.min(page, pages - 1);
+  const shown = results.slice(current * copy.pageSize, (current + 1) * copy.pageSize);
 
   return (
     <Section id={copy.id} className="scroll-mt-8">
       <div className="grid gap-stack md:grid-cols-12 md:gap-x-gutter">
-        <Reveal className="flex flex-col gap-stack md:col-span-5">
+        <Reveal className="flex flex-col gap-stack md:col-span-6 md:row-start-1">
           <Heading level={2} size="h1" data-reveal>
             <Lines lines={copy.heading} />
           </Heading>
           <p data-reveal className="max-w-prose text-lead text-text-muted">
             {copy.lead}
           </p>
+        </Reveal>
+
+        <div className="mx-auto w-3/4 max-w-(--buy-card-width) md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:w-full md:self-center">
+          <Photo
+            image={images.shopSupermarket}
+            sizes="(min-width: 48rem) 26rem, 75vw"
+            className="rotate-[calc(var(--store-photo-tilt)*1deg)] overflow-hidden rounded-lg"
+          />
+        </div>
+
+        <div className="flex flex-col gap-4 md:col-span-6 md:row-start-2">
           <form
-            data-reveal
             role="search"
             onSubmit={(event) => event.preventDefault()}
             className="flex flex-col md:max-w-(--buy-card-width)"
@@ -72,28 +86,49 @@ export function StoreFinder() {
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
-                setVisible(copy.pageSize);
+                setPage(0);
               }}
               placeholder={copy.search.placeholder}
               className={fieldClass}
             />
           </form>
-          {/* Ohne Parallax, damit das ganze Foto samt Oberkante zu sehen ist */}
-          <Photo
-            image={images.shopSupermarket}
-            sizes="(min-width: 48rem) 26rem, 100vw"
-            className="hidden max-w-(--buy-card-width) overflow-hidden rounded-lg md:block"
-          />
-        </Reveal>
 
-        <div className="flex flex-col gap-4 md:col-span-6 md:col-start-7">
-          <p aria-live="polite" className="text-small text-text-muted tabular-nums">
-            {q ? copy.count(results.length) : copy.total(storeStats.stores, storeStats.cities)}
-          </p>
+          <div className="flex min-h-11 items-center justify-between gap-4 md:min-h-12">
+            <p aria-live="polite" className="text-small text-text-muted tabular-nums">
+              {q ? copy.count(results.length) : copy.total(storeStats.stores, storeStats.cities)}
+              {pages > 1 && <span className="sr-only">, {copy.page(current + 1, pages)}</span>}
+            </p>
+            {pages > 1 && (
+              <div className="flex shrink-0 items-center gap-3">
+                <span aria-hidden="true" className="text-small text-text-muted tabular-nums">
+                  {current + 1}/{pages}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage(current - 1)}
+                  disabled={current === 0}
+                  aria-label={copy.prev}
+                  className={arrow}
+                >
+                  <ArrowIcon className="size-4 rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPage(current + 1)}
+                  disabled={current === pages - 1}
+                  aria-label={copy.next}
+                  className={arrow}
+                >
+                  <ArrowIcon className="size-4" />
+                </button>
+              </div>
+            )}
+          </div>
+
           {results.length > 0 ? (
             <ul className="flex flex-col border-b border-border">
               <AnimatePresence initial={false} mode="popLayout">
-                {results.slice(0, visible).map((store) => (
+                {shown.map((store) => (
                   <motion.li
                     key={`${store.name}-${store.zip}`}
                     layout={!reduced}
@@ -105,14 +140,10 @@ export function StoreFinder() {
                       visualDuration: spring.ui,
                       bounce: spring.bounce,
                     }}
-                    className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-border py-4"
+                    className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-t border-border py-3"
                   >
-                    <p className="text-body font-bold">{store.name}</p>
-                    <p className="text-small text-text-muted">{store.kind}</p>
-                    <p className="text-small text-text-muted">
-                      {store.address}, {store.zip} {store.city}
-                    </p>
-                    <p className="flex items-center justify-end gap-1.5">
+                    <p className="text-small font-bold">{store.name}</p>
+                    <p className="row-span-2 flex items-center justify-end gap-1.5">
                       <span className="sr-only">
                         {copy.carries}:{" "}
                         {flavors
@@ -127,24 +158,19 @@ export function StoreFinder() {
                             key={flavor.slug}
                             aria-hidden="true"
                             title={flavor.name}
-                            className="size-3 rounded-full"
+                            className="size-2.5 rounded-full"
                             style={{ backgroundColor: `var(${flavor.colorToken})` }}
                           />
                         ))}
+                    </p>
+                    <p className="text-small text-text-muted">
+                      {store.address}, {store.zip} {store.city} · {store.kind}
                     </p>
                   </motion.li>
                 ))}
               </AnimatePresence>
             </ul>
-          ) : null}
-          {results.length > visible && (
-            <div>
-              <Button variant="secondary" onClick={() => setVisible((n) => n + copy.pageSize)}>
-                {copy.more}
-              </Button>
-            </div>
-          )}
-          {results.length === 0 && (
+          ) : (
             <div className="flex flex-col items-start gap-6 border-t border-border pt-6">
               <p className="max-w-prose text-lead">{copy.empty}</p>
               <Button href={copy.emptyCta.href} variant="secondary">
@@ -157,3 +183,6 @@ export function StoreFinder() {
     </Section>
   );
 }
+
+const arrow =
+  "grid size-11 place-items-center rounded-full border border-text transition-[opacity,scale] duration-(--dur-fast) ease-out active:scale-(--press-scale) disabled:pointer-events-none disabled:opacity-30 md:size-12";

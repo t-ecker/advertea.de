@@ -486,6 +486,9 @@
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;
 
+  /* Shop, „Auch im Laden“: Foto rechts, leicht schräg (Grad) */
+  --store-photo-tilt: 3;
+
   /* Preis-Balken (Warum Werbung, Werbekunden): Höhe, Streifen der Werbefläche wie im Diagramm
      der Startseite (9er-Raster, 3,6 breit, 45° gedreht) */
   --price-bar-height: clamp(4.5rem, 3rem + 5vw, 7.5rem);
