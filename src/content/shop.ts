@@ -57,6 +57,8 @@ export const shop = {
       title: "Kurz bevor du zahlst",
       lead: "So wird deine Bestellung günstiger:",
       continue: "Weiter zur Kasse",
+      // Solange kein Vorschlag angenommen ist: ablehnen als Nebenaktion
+      skip: "Nein danke, zur Kasse",
       close: "Schließen",
     },
   },

@@ -238,10 +238,19 @@ export function Bundles() {
     const el = track.current;
     if (!el) return;
     update();
+    // Trackpad: Jedes Wisch-Ereignis mit waagrechtem Anteil gehört der Reihe, auch schräge.
+    // Sonst nimmt Lenis es als senkrecht, verhindert es und die Reihe bewegt sich nicht
+    const wheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > 0) {
+        (event as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true;
+      }
+    };
     el.addEventListener("scroll", update, { passive: true });
+    el.addEventListener("wheel", wheel, { passive: true });
     window.addEventListener("resize", update);
     return () => {
       el.removeEventListener("scroll", update);
+      el.removeEventListener("wheel", wheel);
       window.removeEventListener("resize", update);
     };
   }, [update]);
@@ -294,13 +303,12 @@ export function Bundles() {
           </div>
         </div>
 
-        {/* data-lenis-prevent-horizontal: Seitliches Wischen (Trackpad) scrollt die Reihe nativ,
-            Lenis übernimmt nur senkrechtes Scrollen. overscroll-x-contain: am Ende der Reihe
-            nicht an die Seite oder die Browser-Zurück-Geste weitergeben */}
+        {/* Wischen mit waagrechtem Anteil scrollt die Reihe nativ (wheel-Listener oben), rein
+            senkrechtes Scrollen übernimmt Lenis. overscroll-x-contain: am Ende der Reihe nicht an
+            die Seite oder die Browser-Zurück-Geste weitergeben */}
         <ul
           ref={track}
           data-reveal
-          data-lenis-prevent-horizontal
           className="-mx-gutter flex snap-x snap-mandatory scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 [&::-webkit-scrollbar]:hidden"
         >
           {bundles.map((bundle) => (

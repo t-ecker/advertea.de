@@ -57,10 +57,17 @@ export function CheckoutUpsell({ href, label }: { href: string; label: string })
           .map((offer) => (
             <UpsellOffer key={offer.id} suggestion={offer} onTaken={() => setTaken(offer.id)} />
           ))}
-        <Button href={href} className="w-full">
-          {copy.continue}
-          <ArrowIcon />
-        </Button>
+        {/* Immer nur eine Hauptaktion: erst der Vorschlag, nach dem Annehmen die Kasse */}
+        {taken === null ? (
+          <Button href={href} variant="secondary" className="w-full">
+            {copy.skip}
+          </Button>
+        ) : (
+          <Button href={href} className="w-full">
+            {copy.continue}
+            <ArrowIcon />
+          </Button>
+        )}
       </Dialog>
     </>
   );

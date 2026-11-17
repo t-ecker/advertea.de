@@ -4,7 +4,7 @@ import { useState } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { FlavorPicker } from "@/components/ui/FlavorPicker";
-import { CheckIcon } from "@/components/ui/Icons";
+import { CheckIcon, PlusIcon } from "@/components/ui/Icons";
 import { packPerBottle } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
 import { shop } from "@/content/shop";
@@ -100,13 +100,13 @@ export function UpsellOffer({
           </p>
         ) : (
           <Button
-            variant="secondary"
             onClick={() => {
               applySuggestion(suggestion, slug);
               setTaken(true);
               onTaken?.();
             }}
           >
+            <PlusIcon />
             {take}
           </Button>
         )}
