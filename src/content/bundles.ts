@@ -1,8 +1,11 @@
 // Pakete und Mengenrabatt. Der Rabatt geht von unserer Marge ab, nicht von der Werbung:
 // Die Rechnung 0,99 € pro Flasche (docs/preisrechnung.md) bleibt gleich.
 //
-// Mengenrabatt: Ab 6, 12 und 24 Flaschen (Sorten egal) gilt für alle Einzelflaschen der Preis pro
-// Flasche des passenden Packs (packs). Die Packs im Shop legen nur Einzelflaschen in den Warenkorb.
+// Mengenrabatt: Einzelflaschen (Sorten egal) werden zu vollen Packs zusammengefasst, erst 24er,
+// dann 12er, dann 6er (packs). Nur volle Packs sind günstiger, was übrig bleibt, kostet den
+// Einzelpreis: 7 Flaschen = ein 6er + eine einzeln, 18 = ein 12er + ein 6er. Weil größere Packs
+// pro Flasche günstiger sind, ist diese Aufteilung immer die billigste.
+// Die Packs im Shop legen nur Einzelflaschen in den Warenkorb.
 // Sonderpakete (bundles, z. B. Probierpaket) haben einen festen Preis, sind ein eigener Posten
 // (Schlüssel `paket-<id>`) und zählen nicht zum Mengenrabatt. Pfand immer pro Flasche.
 
@@ -65,22 +68,31 @@ export const bottlesIn = (bundle: Bundle) =>
 /** Preis pro Flasche im Paket */
 export const pricePerBottle = (bundle: Bundle) => round(bundle.price / bottlesIn(bundle));
 
-/** Preis pro Flasche eines Packs (exakt, für die Rechnung) */
-const exactPerBottle = (pack: Pack) => pack.price / pack.size;
 /** Preis pro Flasche eines Packs, gerundet zum Anzeigen */
-export const packPerBottle = (pack: Pack) => round(exactPerBottle(pack));
+export const packPerBottle = (pack: Pack) => round(pack.price / pack.size);
 
-/** Stufe des Mengenrabatts für so viele Einzelflaschen (undefined unter 6) */
-export const tierFor = (bottles: number) =>
-  [...packs].reverse().find((pack) => bottles >= pack.size);
+/** Volle Packs in so vielen Einzelflaschen (größte zuerst) und was einzeln übrig bleibt */
+export const packsFor = (bottles: number) => {
+  let rest = bottles;
+  const used: { pack: Pack; count: number }[] = [];
+  for (const pack of [...packs].reverse()) {
+    const count = Math.floor(rest / pack.size);
+    if (count > 0) used.push({ pack, count });
+    rest -= count * pack.size;
+  }
+  return { used, rest };
+};
 
-/** Nächste Stufe über dieser Menge */
-export const nextTier = (bottles: number) => packs.find((pack) => bottles < pack.size);
+/** Volle Packs als kurzer Text, z. B. „12er + 6er“ oder „2 × 24er“ */
+export const packsLabel = (used: readonly { pack: Pack; count: number }[]) =>
+  used.map(({ pack, count }) => `${count > 1 ? `${count} × ` : ""}${pack.size}er`).join(" + ");
 
-/** Preis für so viele Einzelflaschen mit Mengenrabatt */
+/** Preis für so viele Einzelflaschen mit Mengenrabatt: volle Packs + Rest zum Einzelpreis */
 export const looseTotal = (bottles: number) => {
-  const tier = tierFor(bottles);
-  return round(bottles * (tier ? exactPerBottle(tier) : pricing.shelf));
+  const { used, rest } = packsFor(bottles);
+  return round(
+    used.reduce((sum, { pack, count }) => sum + pack.price * count, 0) + rest * pricing.shelf,
+  );
 };
 
 /** Einzelflaschen im Warenkorb (ohne Sonderpakete) */

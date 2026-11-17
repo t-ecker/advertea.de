@@ -5,7 +5,6 @@ import { BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { FlavorPicker } from "@/components/ui/FlavorPicker";
 import { CheckIcon, PlusIcon } from "@/components/ui/Icons";
-import { packPerBottle } from "@/content/bundles";
 import { getFlavor } from "@/content/flavors";
 import { shop } from "@/content/shop";
 import { cn } from "@/lib/cn";
@@ -20,12 +19,12 @@ const colorOf = (slug: string) => `var(${getFlavor(slug)?.colorToken ?? "--color
 /** Titel, Satz und Button-Text zum Vorschlag */
 function describe(suggestion: Suggestion, slug: string) {
   if (suggestion.kind === "fill") {
-    const { tier, missing, delta } = suggestion;
+    const { bottles, packs, missing, delta } = suggestion;
     return {
-      title: copy.fill.title(tier.size),
+      title: copy.fill.title(bottles),
       text:
         delta > 0
-          ? copy.fill.more(missing, tier.size, formatPrice(packPerBottle(tier)), formatPrice(delta))
+          ? copy.fill.more(missing, packs, formatPrice(delta))
           : copy.fill.less(missing, formatPrice(-delta)),
       take: copy.fill.take(missing, nameOf(slug)),
     };

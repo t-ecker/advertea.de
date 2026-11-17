@@ -34,11 +34,11 @@ export const shop = {
   },
   // Paket-Vorschläge beim Klick auf „Zur Kasse“ (Logik: lib/upsell.ts)
   upsell: {
-    // Bis zur nächsten Stufe des Mengenrabatts fehlen 1–2 Flaschen
+    // Bis zum nächsten vollen Pack fehlen 1–2 Flaschen
     fill: {
-      title: (size: number) => `${size}er-Preis für alle Flaschen`,
-      more: (missing: number, size: number, perBottle: string, extra: string) =>
-        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann kostet jede deiner ${size} Flaschen nur ${perBottle}. Zusammen nur ${extra} mehr`,
+      title: (bottles: number) => `Alle ${bottles} Flaschen zum Pack-Preis`,
+      more: (missing: number, packs: string, extra: string) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann zählen alle als ${packs}. Zusammen nur ${extra} mehr`,
       less: (missing: number, amount: string) =>
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt`,
       legend: "Welche Sorte?",
@@ -178,17 +178,13 @@ export const cart = {
     removeShort: "Entfernen",
     each: (price: string) => `${price} pro Flasche`,
     eachBundle: (price: string, bottles: number) => `${price} pro Paket, ${bottles} Flaschen`,
-    // Mengenrabatt ab 6, 12, 24 Einzelflaschen, Sorten egal (content/bundles.ts)
-    tier: (size: number) => `${size}er-Preis`,
-    eachTierLabel: (price: string, regular: string, size: number) =>
-      `${price} pro Flasche statt ${regular}, ${size}er-Preis`,
   },
   summary: {
     heading: "Summe",
     subtotal: "Zwischensumme",
-    // Mengenrabatt ist schon in den Zeilen abgezogen, hier nur, wie viel er spart
-    discount: (size: number) => `Mengenrabatt (${size}er-Preis)`,
-    discountValue: (amount: string) => `${amount} gespart`,
+    // Volle Packs aus allen Einzelflaschen, z. B. „Mengenrabatt (12er + 6er)“ (content/bundles.ts)
+    discount: (packs: string) => `Mengenrabatt (${packs})`,
+    discountValue: (amount: string) => `−${amount}`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
     shippingValue: "kostenlos",

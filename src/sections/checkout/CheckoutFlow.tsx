@@ -11,7 +11,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
 import { TextField } from "@/components/ui/TextField";
-import { checkout } from "@/content/shop";
+import { packsLabel } from "@/content/bundles";
+import { cart, checkout } from "@/content/shop";
 import { useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
@@ -141,7 +142,7 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
 export function CheckoutFlow() {
   const ready = useCartReady();
   const clear = useCart((state) => state.clear);
-  const { lines, total } = useCartLines();
+  const { lines, total, discount, packsUsed } = useCartLines();
   const [step, setStep] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [address, setAddress] = useState(EMPTY_ADDRESS);
@@ -313,6 +314,14 @@ export function CheckoutFlow() {
                   <span className="text-body tabular-nums">{formatPrice(line.total)}</span>
                 </li>
               ))}
+              {discount > 0 && (
+                <li className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+                  <span className="text-body">{cart.summary.discount(packsLabel(packsUsed))}</span>
+                  <span className="text-body tabular-nums">
+                    {cart.summary.discountValue(formatPrice(discount))}
+                  </span>
+                </li>
+              )}
               <li className="flex items-baseline justify-between gap-4 border-t border-text py-4">
                 <span className="text-body font-bold">{summary.total}</span>
                 <span className={figureClass}>{formatPrice(total)}</span>

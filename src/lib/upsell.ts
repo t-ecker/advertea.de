@@ -4,9 +4,9 @@ import {
   cartPrice,
   looseBottles,
   looseTotal,
-  nextTier,
+  packsFor,
+  packsLabel,
   type Bundle,
-  type Pack,
 } from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
@@ -16,8 +16,8 @@ import { useCart } from "./cart";
 /**
  * Vorschläge beim Klick auf „Zur Kasse“ (CheckoutUpsell). Läuft komplett im Browser.
  * Ehrlich: nur echte Ersparnis, keine Knappheit, kein Countdown, nichts passiert ohne Klick.
- * - fill: Bis zur nächsten Stufe des Mengenrabatts (6, 12, 24 Flaschen) fehlen höchstens
- *   MAX_FILL Flaschen. Dann gilt der günstigere Preis für alle Einzelflaschen. Sorte wählbar.
+ * - fill: Bis zum nächsten vollen Pack (alle Einzelflaschen in 6er, 12er, 24er, nichts übrig)
+ *   fehlen höchstens MAX_FILL Flaschen. Sorte wählbar.
  * - trial: Einzelflaschen werden zum Probierpaket, entweder direkt günstiger (alle drei Sorten
  *   liegen drin) oder mit einer fehlenden Sorte für weniger als den Einzelpreis.
  * Jede zusätzliche Flasche muss weniger kosten als einzeln (0,99 €).
@@ -26,7 +26,10 @@ export type Suggestion =
   | {
       kind: "fill";
       id: string;
-      tier: Pack;
+      /** Einzelflaschen danach, alle in vollen Packs */
+      bottles: number;
+      /** Die vollen Packs danach als Text, z. B. „12er + 6er“ */
+      packs: string;
       /** Fehlende Flaschen bis zur Stufe */
       missing: number;
       /** Sorten, von denen noch so viele in den Warenkorb passen; die erste ist vorausgewählt */
@@ -52,11 +55,14 @@ const round = (value: number) => Math.round(value * 100) / 100;
 
 function fill(items: Record<string, number>): Suggestion | null {
   const loose = looseBottles(items);
-  const tier = nextTier(loose);
-  if (!tier || loose === 0) return null;
-  const missing = tier.size - loose;
-  if (missing > MAX_FILL) return null;
-  const delta = round(looseTotal(tier.size) - looseTotal(loose));
+  if (loose === 0) return null;
+  // Kleinste Menge darüber, bei der keine Flasche einzeln übrig bleibt
+  const missing = [...Array(MAX_FILL).keys()]
+    .map((i) => i + 1)
+    .find((n) => packsFor(loose + n).rest === 0);
+  if (!missing) return null;
+  const bottles = loose + missing;
+  const delta = round(looseTotal(bottles) - looseTotal(loose));
   if (delta / missing >= pricing.shelf) return null;
   // Vorauswahl: die Sorte, die schon am meisten im Warenkorb liegt
   const slugs = flavors
@@ -64,7 +70,8 @@ function fill(items: Record<string, number>): Suggestion | null {
     .sort((a, b) => (items[b.slug] ?? 0) - (items[a.slug] ?? 0))
     .map((flavor) => flavor.slug);
   if (slugs.length === 0) return null;
-  return { kind: "fill", id: `fill-${tier.id}`, tier, missing, slugs, delta };
+  const packs = packsLabel(packsFor(bottles).used);
+  return { kind: "fill", id: `fill-${bottles}`, bottles, packs, missing, slugs, delta };
 }
 
 function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null {

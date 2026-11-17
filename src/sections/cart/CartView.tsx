@@ -12,6 +12,7 @@ import { PriceBar } from "@/components/ui/PriceBar";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
+import { packsLabel } from "@/content/bundles";
 import { pricing } from "@/content/pricing";
 import { cart } from "@/content/shop";
 import { cn } from "@/lib/cn";
@@ -36,8 +37,18 @@ export function CartView() {
   const ready = useCartReady();
   const setQuantity = useCart((state) => state.setQuantity);
   const remove = useCart((state) => state.remove);
-  const { lines, count, subtotal, discount, tier, deposit, total, saved, withoutAds } =
-    useCartLines();
+  const {
+    lines,
+    count,
+    itemsTotal,
+    subtotal,
+    discount,
+    packsUsed,
+    deposit,
+    total,
+    saved,
+    withoutAds,
+  } = useCartLines();
 
   const [spring] = useState(readSprings);
   // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
@@ -125,30 +136,9 @@ export function CartView() {
                       {line.name}
                     </Link>
                     <p className="text-small text-text-muted tabular-nums">
-                      {line.kind === "bundle" ? (
-                        lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
-                      ) : line.regularPrice && line.tierSize ? (
-                        <>
-                          <span className="sr-only">
-                            {lineCopy.eachTierLabel(
-                              formatPrice(line.unitPrice),
-                              formatPrice(line.regularPrice),
-                              line.tierSize,
-                            )}
-                          </span>
-                          {/* Mengenrabatt: Pack-Preis, darunter durchgestrichen der Einzelpreis */}
-                          <span aria-hidden="true">
-                            <span className="font-medium text-text">
-                              {lineCopy.each(formatPrice(line.unitPrice))}
-                            </span>{" "}
-                            <span className="line-through">{formatPrice(line.regularPrice)}</span>
-                            {" · "}
-                            {lineCopy.tier(line.tierSize)}
-                          </span>
-                        </>
-                      ) : (
-                        lineCopy.each(formatPrice(line.unitPrice))
-                      )}
+                      {line.kind === "bundle"
+                        ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
+                        : lineCopy.each(formatPrice(line.unitPrice))}
                     </p>
                   </div>
                   <p className="text-right text-body font-bold tabular-nums">
@@ -201,12 +191,11 @@ export function CartView() {
             <dl className="flex flex-col border-b border-border">
               {(
                 [
-                  [summary.subtotal, formatPrice(subtotal)],
-                  // Steckt schon in der Zwischensumme, deshalb „gespart“ statt Minus
-                  ...(discount > 0 && tier
+                  [summary.subtotal, formatPrice(itemsTotal)],
+                  ...(discount > 0
                     ? [
                         [
-                          summary.discount(tier.size),
+                          summary.discount(packsLabel(packsUsed)),
                           summary.discountValue(formatPrice(discount)),
                         ] as const,
                       ]
