@@ -52,7 +52,7 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
  * Wortmarken der erfundenen Marken.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
- * Läuft andersherum als das Branchen-Band in der Reichweite. Reduced Motion: Band steht still.
+ * Reduced Motion: Band steht still.
  */
 export function References() {
   return (

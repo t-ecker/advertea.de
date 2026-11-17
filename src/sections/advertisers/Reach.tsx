@@ -9,8 +9,7 @@ import { cn } from "@/lib/cn";
 const { reach } = advertisers;
 
 /**
- * Reichweite: Argumente als Faktenliste, darunter ein Laufband mit passenden Branchen (Inhalt
- * doppelt für die nahtlose Schleife, Kopie für Screenreader versteckt), dann eine Collage: die Rückseite mit den Anzeigen
+ * Reichweite: Argumente als Faktenliste, darunter eine Collage: die Rückseite mit den Anzeigen
  * in verschiedenen Alltagsmomenten und auf verschiedenen Sorten.
  * Keine Gesamtpreise für Kampagnen (die gibt es nur auf Anfrage).
  */
@@ -39,33 +38,6 @@ export function Reach() {
             {reach.lead}
           </p>
           <FactList items={reach.items} columns={3} rules={false} />
-          {/* Branchen, die passen: überregional (siehe „Bundesweit“), Laufband, Reduced Motion still */}
-          <div data-reveal className="flex flex-col gap-4">
-            <p className="text-small text-text-muted">{reach.fitsLabel}</p>
-            <div className="overflow-hidden mask-x-from-90% mask-x-to-100%">
-              <div className="flex w-max motion-safe:animate-marquee">
-                {[0, 1].map((copy) => (
-                  <ul
-                    key={copy}
-                    aria-hidden={copy === 1 || undefined}
-                    className="flex shrink-0 items-baseline"
-                  >
-                    {reach.fits.map((fit) => (
-                      <li
-                        key={fit}
-                        className="flex items-baseline text-h2 font-bold whitespace-nowrap"
-                      >
-                        {fit}
-                        <span aria-hidden="true" className="px-[0.5em] text-text-muted">
-                          ·
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            </div>
-          </div>
         </Reveal>
 
         {/* Collage: groß links das Schreibtischbild, rechts und darunter weitere Momente */}
