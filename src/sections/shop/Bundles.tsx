@@ -217,7 +217,8 @@ function PackCard({ pack }: { pack: Pack }) {
  * Pakete unter den Einzelflaschen: Probierpaket (fester Preis) und die Packs 6, 12, 24 mit
  * Sortenwahl (Mengenrabatt). Eine horizontale Reihe, durch die man mit den Pfeilen
  * klickt (Touch und Trackpad: auch wischen). Das Mausrad scrollt die Seite normal weiter.
- * Pakete rasten ein (scroll-snap). Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
+ * Auf Touch rasten Pakete ein (scroll-snap). Mit Maus und Trackpad nicht: Dort zog das Einrasten
+ * kurze Wischer zurück auf dieselbe Karte. Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
  * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab und wird
  * danach zu „Warenkorb ansehen“.
  * Reduced Motion: Reihe springt statt zu gleiten, Hover ohne Bewegung.
@@ -255,15 +256,21 @@ export function Bundles() {
     };
   }, [update]);
 
+  // Pfeile springen auf den Anfang der nächsten bzw. vorigen Karte (bündig mit dem Seitenrand)
   const step = (direction: 1 | -1) => {
     const el = track.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    el.scrollBy({
-      left: direction * (first.offsetWidth + gap),
-      behavior: reduced ? "auto" : "smooth",
-    });
+    if (!el) return;
+    const start =
+      el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
+    const offsets = [...el.children].map(
+      (card) => (card as HTMLElement).getBoundingClientRect().left - start,
+    );
+    const target =
+      direction === 1
+        ? offsets.find((offset) => offset > 1)
+        : offsets.findLast((offset) => offset < -1);
+    if (target === undefined) return;
+    el.scrollBy({ left: target, behavior: reduced ? "auto" : "smooth" });
   };
 
   const arrow =
@@ -309,7 +316,7 @@ export function Bundles() {
         <ul
           ref={track}
           data-reveal
-          className="-mx-gutter flex snap-x snap-mandatory scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 [&::-webkit-scrollbar]:hidden"
+          className="-mx-gutter flex scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory [&::-webkit-scrollbar]:hidden"
         >
           {bundles.map((bundle) => (
             <li key={bundle.id} className="w-(--bundle-card-width) shrink-0 snap-start">

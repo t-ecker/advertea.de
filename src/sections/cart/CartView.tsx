@@ -36,8 +36,7 @@ export function CartView() {
   const ready = useCartReady();
   const setQuantity = useCart((state) => state.setQuantity);
   const remove = useCart((state) => state.remove);
-  const { lines, count, subtotal, discount, tier, deposit, total, saved, withoutAds } =
-    useCartLines();
+  const { lines, count, subtotal, deposit, total, saved, withoutAds } = useCartLines();
 
   const [spring] = useState(readSprings);
   // Zeilen fahren beim Laden gestaffelt ein (nach den Zeilen des Seitenkopfs)
@@ -124,10 +123,31 @@ export function CartView() {
                     >
                       {line.name}
                     </Link>
-                    <p className="text-small text-text-muted">
-                      {line.kind === "bundle"
-                        ? lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
-                        : lineCopy.each(formatPrice(line.unitPrice))}
+                    <p className="text-small text-text-muted tabular-nums">
+                      {line.kind === "bundle" ? (
+                        lineCopy.eachBundle(formatPrice(line.unitPrice), line.bottlesEach)
+                      ) : line.regularPrice && line.tierSize ? (
+                        <>
+                          <span className="sr-only">
+                            {lineCopy.eachTierLabel(
+                              formatPrice(line.unitPrice),
+                              formatPrice(line.regularPrice),
+                              line.tierSize,
+                            )}
+                          </span>
+                          {/* Mengenrabatt: Pack-Preis, darunter durchgestrichen der Einzelpreis */}
+                          <span aria-hidden="true">
+                            <span className="font-medium text-text">
+                              {lineCopy.each(formatPrice(line.unitPrice))}
+                            </span>{" "}
+                            <span className="line-through">{formatPrice(line.regularPrice)}</span>
+                            {" · "}
+                            {lineCopy.tier(line.tierSize)}
+                          </span>
+                        </>
+                      ) : (
+                        lineCopy.each(formatPrice(line.unitPrice))
+                      )}
                     </p>
                   </div>
                   <p className="text-right text-body font-bold tabular-nums">
@@ -180,10 +200,7 @@ export function CartView() {
             <dl className="flex flex-col border-b border-border">
               {(
                 [
-                  [summary.subtotal, formatPrice(subtotal + discount)],
-                  ...(discount > 0 && tier
-                    ? [[summary.discount(tier.size), `−${formatPrice(discount)}`] as const]
-                    : []),
+                  [summary.subtotal, formatPrice(subtotal)],
                   [summary.deposit(count), formatPrice(deposit)],
                   [summary.shipping, summary.shippingValue],
                 ] as const

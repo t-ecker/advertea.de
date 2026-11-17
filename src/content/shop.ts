@@ -176,12 +176,14 @@ export const cart = {
     removeShort: "Entfernen",
     each: (price: string) => `${price} pro Flasche`,
     eachBundle: (price: string, bottles: number) => `${price} pro Paket, ${bottles} Flaschen`,
+    // Mengenrabatt ab 6, 12, 24 Einzelflaschen, Sorten egal (content/bundles.ts)
+    tier: (size: number) => `${size}er-Preis`,
+    eachTierLabel: (price: string, regular: string, size: number) =>
+      `${price} pro Flasche statt ${regular}, ${size}er-Preis`,
   },
   summary: {
     heading: "Summe",
     subtotal: "Zwischensumme",
-    // Ab 6 Einzelflaschen, Sorten egal (content/bundles.ts)
-    discount: (size: number) => `Mengenrabatt (${size}er-Preis)`,
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
     shippingValue: "kostenlos",

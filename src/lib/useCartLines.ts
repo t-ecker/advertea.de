@@ -1,6 +1,6 @@
 "use client";
 
-import { bundleKey, bundles, bottlesIn, looseTotal, tierFor } from "@/content/bundles";
+import { bundleKey, bundles, bottlesIn, tierFor } from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 import { pricing } from "@/content/pricing";
 import { MAX_BUNDLES, MAX_QUANTITY } from "@/content/shop";
@@ -17,6 +17,10 @@ export type CartLine = {
   quantity: number;
   max: number;
   unitPrice: number;
+  /** Einzelpreis ohne Mengenrabatt (nur gesetzt, wenn der Rabatt greift) */
+  regularPrice?: number;
+  /** Stufe des Mengenrabatts in Flaschen (6, 12, 24), wenn er greift */
+  tierSize?: number;
   /** Flaschen pro Stück (1 bei einer Sorte) */
   bottlesEach: number;
   total: number;
@@ -25,9 +29,9 @@ export type CartLine = {
 const round = (value: number) => Math.round(value * 100) / 100;
 
 /**
- * Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. Zeilen rechnen mit dem
- * Einzelpreis; der Mengenrabatt (ab 6, 12, 24 Einzelflaschen, content/bundles.ts) steht als
- * eigener Betrag und ist in subtotal schon abgezogen.
+ * Zeilen und Summen des Warenkorbs: erst die Sorten, dann die Pakete. Greift der Mengenrabatt
+ * (ab 6, 12, 24 Einzelflaschen, content/bundles.ts), rechnen die Sorten-Zeilen direkt mit dem
+ * Pack-Preis pro Flasche.
  */
 export function useCartLines() {
   const items = useCart((state) => state.items);
@@ -57,20 +61,27 @@ export function useCartLines() {
     total: 0,
   }));
 
+  // Mengenrabatt: Einzelflaschen kosten so viel wie im passenden Pack, direkt in der Zeile
+  const loose = flavorLines.reduce((sum, line) => sum + line.quantity, 0);
+  const tier = tierFor(loose);
+  const discounted = (line: CartLine): CartLine =>
+    tier && line.kind === "flavor"
+      ? {
+          ...line,
+          unitPrice: tier.price / tier.size,
+          regularPrice: line.unitPrice,
+          tierSize: tier.size,
+        }
+      : line;
+
   const lines = [...flavorLines, ...bundleLines]
     .filter((line) => line.quantity > 0)
+    .map(discounted)
     .map((line) => ({ ...line, total: round(line.unitPrice * line.quantity) }));
 
   /** Flaschen insgesamt (Pfand, Ersparnis) */
   const count = lines.reduce((sum, line) => sum + line.quantity * line.bottlesEach, 0);
-  const loose = lines
-    .filter((line) => line.kind === "flavor")
-    .reduce((sum, line) => sum + line.quantity, 0);
-  const looseRegular = round(loose * pricing.shelf);
-  /** Mengenrabatt auf die Einzelflaschen und die Stufe (Pack), nach der er sich richtet */
-  const discount = round(looseRegular - looseTotal(loose));
-  const tier = tierFor(loose);
-  const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0) - discount);
+  const subtotal = round(lines.reduce((sum, line) => sum + line.total, 0));
   const deposit = round(count * pricing.deposit);
   const withoutAds = round(count * pricing.withoutAds);
 
@@ -78,8 +89,6 @@ export function useCartLines() {
     lines,
     count,
     subtotal,
-    discount,
-    tier,
     deposit,
     total: round(subtotal + deposit),
     /** Ersparnis gegenüber dem Preis ohne Werbung (inklusive Paket- und Mengenrabatt) */
