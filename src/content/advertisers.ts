@@ -158,11 +158,11 @@ export const advertisers = {
       },
       {
         title: "Prüfung und Angebot",
-        text: "Wir prüfen, ob Marke und Motiv zu unseren Werten passen, und schicken dir ein Angebot mit Preis",
+        text: "Wir prüfen, ob Marke und Motiv zu uns passen, und schicken dir ein Angebot mit Preis",
       },
       {
         title: "Druck und Abfüllung",
-        text: "Nach deinem Okay drucken wir die Etiketten. Deine Anzeige kommt auf die nächste Abfüllung",
+        text: "Sagt dir das Angebot zu, drucken wir die Etiketten. Deine Anzeige kommt auf die nächste Abfüllung",
       },
       {
         title: "Im Regal und online",
