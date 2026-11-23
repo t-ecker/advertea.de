@@ -221,6 +221,8 @@
   /* Abstand der mobilen Navigations-Pille zum unteren Rand, über dem Home-Indicator */
   /* Unsichtbare Vergrößerung der Tippfläche kleiner Bedienelemente auf 44 px */
   --tap-extend: 0.375rem;
+  /* Mobil: Weg, den der Warenkorb-Knopf beim Erscheinen aus der Pille nach rechts gleitet (px) */
+  --nav-cart-detach: -24;
   --nav-pill-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
   /* Hover auf Buttons: Deckkraft des hellen Schleiers über dem Button */
   --hover-veil: 0.15;

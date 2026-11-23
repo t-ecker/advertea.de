@@ -11,6 +11,7 @@ import { selectCartCount, useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
 import { readSprings } from "@/lib/springs";
 import { readDurationToken, readEaseToken, readNumberToken } from "@/lib/tokens";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const { nav } = ui;
@@ -45,6 +46,9 @@ function CartIcon() {
  * Logo oben links nur auf Unterseiten; auf der Startseite übernimmt die Flasche diese Rolle.
  * Warenkorb erst ab 1 Artikel im DOM. Kommt etwas dazu, hüpft der Zähler einmal (nicht beim
  * Lesen aus dem localStorage). Reduced Motion: Einblenden nur über Opacity, kein Hüpfen.
+ * Mobil steht der Warenkorb als eigener runder Knopf rechts neben der Pille (wie das Schließen-X
+ * neben einem Suchfeld bei Apple): Er löst sich aus der Pille, die Pille gleitet zur Seite, beide
+ * zusammen bleiben mittig. Ohne Warenkorb steht die Pille allein in der Mitte.
  */
 export function SiteNav() {
   const pathname = usePathname();
@@ -77,8 +81,14 @@ export function SiteNav() {
     );
   }, [count, ready]);
 
-  const hidden = reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6 };
-  const shown = reduced ? { opacity: 1 } : { opacity: 1, scale: 1 };
+  const desktop = useMediaQuery("(min-width: 48rem)");
+  const [detach] = useState(() => readNumberToken("--nav-cart-detach", -24));
+  // Mobil kommt der Knopf aus der Pille heraus (von links), Desktop wächst er an Ort und Stelle
+  const hidden = reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, x: desktop ? 0 : detach };
+  const shown = reduced ? { opacity: 1 } : { opacity: 1, scale: 1, x: 0 };
+  const transition = reduced
+    ? { duration: spring.ui }
+    : { type: "spring" as const, visualDuration: spring.ui, bounce: spring.bounce };
 
   return (
     <header>
@@ -94,30 +104,37 @@ export function SiteNav() {
       <nav
         aria-label={nav.label}
         className={cn(
-          "fixed bottom-(--nav-pill-bottom) left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-pill border border-border bg-surface p-1.5 pl-3",
-          "md:absolute md:top-6 md:right-gutter md:bottom-auto md:left-auto md:translate-x-0 md:gap-8 md:border-0 md:bg-transparent md:p-0",
+          "fixed bottom-(--nav-pill-bottom) left-1/2 z-20 flex -translate-x-1/2 items-center gap-2",
+          "md:absolute md:top-6 md:right-gutter md:bottom-auto md:left-auto md:translate-x-0 md:gap-8",
         )}
       >
-        {nav.links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive(pathname, link.href) ? "page" : undefined}
-            className={cn(textLink, "whitespace-nowrap")}
-          >
-            {link.label}
-          </Link>
-        ))}
-        <Link
-          href={nav.shop.href}
-          aria-current={isActive(pathname, nav.shop.href) ? "page" : undefined}
-          className={cn(
-            hoverVeil,
-            "ml-1 inline-flex min-h-11 items-center rounded-pill bg-text px-5 text-body font-medium text-bg transition-[scale,opacity] duration-(--dur-fast) ease-out active:scale-(--press-scale) md:ml-0 md:min-h-12 md:px-6",
-          )}
+        {/* Pille (mobil). Ab md lösen sich Pille und Knopf auf (contents), alles steht in einer Reihe */}
+        <motion.div
+          layout={!desktop && !reduced}
+          transition={transition}
+          className="flex items-center gap-1 rounded-pill border border-border bg-surface p-1.5 pl-3 md:contents"
         >
-          {nav.shop.label}
-        </Link>
+          {nav.links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(pathname, link.href) ? "page" : undefined}
+              className={cn(textLink, "whitespace-nowrap")}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href={nav.shop.href}
+            aria-current={isActive(pathname, nav.shop.href) ? "page" : undefined}
+            className={cn(
+              hoverVeil,
+              "ml-1 inline-flex min-h-11 items-center rounded-pill bg-text px-5 text-body font-medium text-bg transition-[scale,opacity] duration-(--dur-fast) ease-out active:scale-(--press-scale) md:ml-0 md:min-h-12 md:px-6",
+            )}
+          >
+            {nav.shop.label}
+          </Link>
+        </motion.div>
         <AnimatePresence initial={false}>
           {count > 0 && (
             <motion.div
@@ -125,12 +142,8 @@ export function SiteNav() {
               initial={hidden}
               animate={shown}
               exit={hidden}
-              transition={
-                reduced
-                  ? { duration: spring.ui }
-                  : { type: "spring", visualDuration: spring.ui, bounce: spring.bounce }
-              }
-              className="md:-ml-5"
+              transition={transition}
+              className="rounded-full border border-border bg-surface p-1.5 md:-ml-5 md:border-0 md:bg-transparent md:p-0"
             >
               <Link
                 href={nav.cart.href}
