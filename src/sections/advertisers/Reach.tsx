@@ -1,5 +1,6 @@
-import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { MarkedList } from "@/components/ui/MarkedList";
+import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -9,7 +10,8 @@ import { cn } from "@/lib/cn";
 const { reach } = advertisers;
 
 /**
- * Reichweite: Argumente als Faktenliste, darunter eine Collage: die Rückseite mit den Anzeigen
+ * Reichweite: Argumente als Liste mit Markern in Sortenfarben (wie „Fünf Dinge“ auf Über uns),
+ * darunter eine Collage mit leichter Parallaxe: die Rückseite mit den Anzeigen
  * in verschiedenen Alltagsmomenten und auf verschiedenen Sorten.
  * Keine Gesamtpreise für Kampagnen (die gibt es nur auf Anfrage).
  */
@@ -37,22 +39,26 @@ export function Reach() {
           <p data-reveal className="max-w-prose text-lead text-text-muted">
             {reach.lead}
           </p>
-          <FactList items={reach.items} columns={3} rules={false} />
+        </Reveal>
+        {/* Gehört zum Text darüber: nur Block-Abstand statt Sektions-Abstand */}
+        <Reveal className="-mt-[calc(var(--spacing-section)-var(--spacing-stack))]">
+          <MarkedList items={reach.items} grid />
         </Reveal>
 
         {/* Collage: groß links das Schreibtischbild, rechts und darunter weitere Momente */}
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-gutter">
           {reach.collage.map((image, i) => (
-            <div
-              key={image.alt}
-              data-reveal
-              className={cn("relative overflow-hidden rounded-lg bg-photo-placeholder", tiles[i])}
-            >
-              <Photo
-                image={image}
-                fill
-                sizes={i === 0 ? "(min-width: 48rem) 58vw, 100vw" : "(min-width: 48rem) 42vw, 50vw"}
-              />
+            <div key={image.alt} data-reveal className={cn("relative", tiles[i])}>
+              {/* Eigenes Element für Parallaxe und Sammelkarten-Effekt: data-reveal bewegt das äußere */}
+              <Parallax speed={0.6} className="absolute! inset-0 rounded-lg bg-photo-placeholder">
+                <Photo
+                  image={image}
+                  fill
+                  sizes={
+                    i === 0 ? "(min-width: 48rem) 58vw, 100vw" : "(min-width: 48rem) 42vw, 50vw"
+                  }
+                />
+              </Parallax>
             </div>
           ))}
         </Reveal>

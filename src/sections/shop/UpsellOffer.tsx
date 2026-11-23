@@ -25,18 +25,26 @@ function describe(suggestion: Suggestion, slug: string) {
       text:
         delta > 0
           ? copy.fill.more(missing, packs, formatPrice(delta))
-          : copy.fill.less(missing, formatPrice(-delta), freeShipping),
-      take: copy.fill.take(missing, nameOf(slug)),
+          : delta === 0
+            ? copy.fill.free(missing)
+            : copy.fill.less(missing, formatPrice(-delta), freeShipping),
+      take: copy.fill.take(missing),
+      takeLabel: copy.fill.takeLabel(missing, nameOf(slug)),
     };
   }
   const { bundle, missing, delta } = suggestion;
   const added = missing[0];
   return {
     title: bundle.name,
-    text: added
-      ? copy.trial.upgrade(nameOf(added), formatPrice(delta))
-      : copy.trial.swap(formatPrice(-delta)),
+    text: !added
+      ? copy.trial.swap(formatPrice(-delta))
+      : delta > 0
+        ? copy.trial.upgrade(nameOf(added), formatPrice(delta))
+        : delta === 0
+          ? copy.trial.upgradeFree(nameOf(added))
+          : copy.trial.upgradeLess(nameOf(added), formatPrice(-delta)),
     take: copy.trial.take(bundle.name),
+    takeLabel: undefined,
   };
 }
 
@@ -55,7 +63,7 @@ export function UpsellOffer({
 }) {
   const [taken, setTaken] = useState(false);
   const [slug, setSlug] = useState(suggestion.kind === "fill" ? (suggestion.slugs[0] ?? "") : "");
-  const { title, text, take } = describe(suggestion, slug);
+  const { title, text, take, takeLabel } = describe(suggestion, slug);
   const slugs =
     suggestion.kind === "fill"
       ? [slug]
@@ -104,6 +112,8 @@ export function UpsellOffer({
               setTaken(true);
               onTaken?.();
             }}
+            aria-label={takeLabel}
+            className="whitespace-nowrap"
           >
             <PlusIcon />
             {take}

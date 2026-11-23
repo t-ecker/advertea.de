@@ -36,6 +36,16 @@ export function setScrollInputFilter(filter: ((data: VirtualScrollData) => boole
   inputFilter = filter;
 }
 
+/**
+ * Sofort nach ganz oben, z. B. wenn ein Button die Ansicht wechselt, ohne die Seite zu wechseln
+ * (Anfrage senden, Bestellung abschicken). Geht über Lenis, sonst zieht Lenis die alte
+ * Position zurück. Ohne Lenis (Reduced Motion) nativ.
+ */
+export function scrollToTop() {
+  if (current) current.scrollTo(0, { immediate: true, force: true });
+  else window.scrollTo(0, 0);
+}
+
 /** Lenis-Instanz für scrollTo o. Ä. null bei Reduced Motion und vor dem Mount. */
 export function useLenis(): Lenis | null {
   return useSyncExternalStore(

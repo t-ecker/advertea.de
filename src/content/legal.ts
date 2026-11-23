@@ -1,11 +1,20 @@
-// Impressum und Datenschutz. ENTWURF der Nachtschicht (15.11.2026), kein geprüfter Rechtstext.
-// Absätze, die mit „TODO“ beginnen, sind markierte Platzhalter: Die Seite zeigt sie hervorgehoben.
-// Nichts davon ist erfunden: Pflichtangaben (Name, Anschrift, Kontakt) und der Disclaimer aus
-// Folie 139 fehlen noch und müssen vom Team eingetragen werden (docs/aufbau.md → Offene Punkte).
+// Impressum, Datenschutz und AGB. Kein geprüfter Rechtstext (Stand 23.11.2026).
+// Name im Impressum ist ein Muster (Max Mustermann).
+// Der Disclaimer steht im Wortlaut von Folie 139.
 // Die Datenschutzerklärung beschreibt nur, was die Seite wirklich tut: Hosting bei Vercel,
 // Schrift lokal über next/font, localStorage, keine Cookies, keine Analytics, kein Backend.
 
 import type { ProseBlock } from "@/components/ui/Prose";
+import { shippingRule } from "./bundles";
+import { pricing } from "./pricing";
+import { site } from "./site";
+import { formatPrice as price } from "@/lib/format";
+
+/** Verantwortliche Person (Muster) mit Anschrift über die Hochschule */
+const responsible = [
+  "Max Mustermann (Projektteam Advertea)",
+  "c/o Hochschule Heilbronn, Max-Planck-Straße 39, 74081 Heilbronn",
+];
 
 export const imprint = {
   heading: ["Impressum"],
@@ -13,13 +22,11 @@ export const imprint = {
   blocks: [
     {
       heading: "Angaben gemäß § 5 DDG",
-      paragraphs: [
-        "TODO: Vor- und Nachname sowie ladungsfähige Anschrift der verantwortlichen Person eintragen",
-      ],
+      paragraphs: responsible,
     },
     {
       heading: "Kontakt",
-      paragraphs: ["TODO: E-Mail-Adresse eintragen"],
+      paragraphs: [`E-Mail: ${site.email}`],
     },
     {
       heading: "Hochschulprojekt",
@@ -29,15 +36,33 @@ export const imprint = {
       ],
     },
     {
+      // Wortlaut aus Folie 139 (Lab #3), nicht umformulieren
       heading: "Disclaimer",
       paragraphs: [
-        "TODO: Wortlaut des Disclaimers aus Folie 139 hier einfügen. Dieser Absatz ist ein Platzhalter und ersetzt den Disclaimer nicht",
+        "Bei der vorliegenden Website handelt es sich um ein ausschließlich zu Lehr- und Übungszwecken im Rahmen eines Hochschullabors zum Thema Online Marketing erstelltes studentisches Projekt. Die Inhalte dieser Website, einschließlich der dargestellten Firma, des Firmennamens, der Produkte, Dienstleistungen, Preise, Adressen, Kundendaten und weiterer Informationen, sind vollständig fiktiv.",
+        "Ein tatsächlicher Geschäftsbetrieb findet nicht statt. Insbesondere können über diese Website keine rechtsverbindlichen Bestellungen getätigt oder sonstige Verträge abgeschlossen werden. Die Darstellung erfolgt rein zu didaktischen Zwecken ohne kommerzielle Absicht.",
+        "Der verwendete Firmenname wurde exemplarisch und unabhängig von bestehenden Unternehmen gewählt. Sollte ein reales Unternehmen mit identischer oder ähnlicher Firma existieren, besteht keinerlei rechtlicher, wirtschaftlicher oder inhaltlicher Zusammenhang. Es liegt weder eine wettbewerbsrechtlich relevante Nutzung (§§ 3, 4 Nr. 1 UWG) noch eine markenmäßige Verwendung im Sinne des § 14 MarkenG vor. Die Nutzung erfolgt ohne die Absicht, bestehende Namens-, Marken- oder Kennzeichenrechte Dritter zu verletzen.",
+        "Diese Website ist nur temporär öffentlich zugänglich und dient ausschließlich der Lehre im Hochschulkontext.",
+        "Für Rückfragen oder Hinweise wenden Sie sich bitte an den verantwortlichen Hochschullehrenden gemäß § 5 Abs. 1 Nr. 2 TMG: manuel.kern@hs-heilbronn.de",
       ],
     },
     {
-      heading: "Bilder und Inhalte",
+      // Kennzeichnung nach EU AI Act Art. 50. Im Footer steht der allgemeine Hinweis, hier die Details
+      id: "ki",
+      heading: "Unsere Ideen, mit KI umgesetzt",
       paragraphs: [
-        "Die Flaschen sind Renderings. Fotos können mit KI erzeugt sein. Die gezeigten Instagram-Beiträge, Partner-Läden, Referenzkunden, Preise für Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
+        "Die Ideen sind von uns: Marke, Produkt, Bildideen und Design hat unser Team entwickelt. Umgesetzt haben wir viele davon mit KI",
+        "Die Fotos hat ChatGPT von OpenAI nach unseren Vorgaben erzeugt. Jedes trägt unten rechts den Hinweis „KI-Bild“, die Bildbeschreibung für Screenreader beginnt mit „KI-generiert“",
+        "Die Flaschen-Renderings und das Etikett hat Claude von Anthropic erzeugt",
+        "Code und Texte sind mit Claude entstanden. Wir haben alles geprüft und verantworten es",
+        "Das Video im Abschnitt Nachhaltigkeit auf der Startseite ist eine echte Aufnahme aus einer Stock-Datenbank",
+      ],
+    },
+    {
+      heading: "Erfundene Beispiele",
+      paragraphs: [
+        "Die gezeigten Instagram-Beiträge, Partner-Läden, Referenzkunden, Preise für Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
+        "Im Shop steht das Pfand erst im Warenkorb. In einem echten Shop müsste es nach der Preisangabenverordnung direkt neben dem Preis stehen. Für die Demo haben wir das bewusst vereinfacht",
       ],
     },
   ] satisfies ProseBlock[],
@@ -49,16 +74,14 @@ export const privacy = {
   blocks: [
     {
       heading: "Verantwortlich",
-      paragraphs: [
-        "TODO: Name, Anschrift und E-Mail-Adresse der verantwortlichen Person eintragen (wie im Impressum)",
-      ],
+      paragraphs: [...responsible, `E-Mail: ${site.email}`],
     },
     {
       heading: "Hosting",
       paragraphs: [
         "Die Website liegt bei Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Wenn du eine Seite aufrufst, verarbeitet Vercel technisch nötige Daten, um sie auszuliefern: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem. Diese Daten können in Server-Protokollen gespeichert und in den USA verarbeitet werden",
         "Rechtsgrundlage ist unser berechtigtes Interesse, die Website sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO)",
-        "TODO: Auftragsverarbeitungsvertrag mit Vercel und Grundlage der Übermittlung in die USA prüfen und hier nennen",
+        "Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO), er ist Teil der Nutzungsbedingungen von Vercel. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO)",
       ],
     },
     {
@@ -90,7 +113,8 @@ export const privacy = {
     {
       heading: "Links zu anderen Seiten",
       paragraphs: [
-        "Die Seite verlinkt auf Instagram. Erst wenn du den Link anklickst, gelten die Datenschutzbestimmungen des Anbieters. Vorher werden keine Daten dorthin übertragen",
+        "Die Seite verlinkt auf Instagram und LinkedIn. Erst wenn du einen Link anklickst, gelten die Datenschutzbestimmungen des Anbieters. Vorher werden keine Daten dorthin übertragen",
+        "Schreibst du uns eine E-Mail, nutzen wir deine Adresse und Nachricht nur, um zu antworten, und löschen sie danach (Art. 6 Abs. 1 lit. b und f DSGVO)",
       ],
     },
     {
@@ -101,10 +125,64 @@ export const privacy = {
     },
     {
       heading: "Stand",
+      paragraphs: ["November 2026"],
+    },
+  ] satisfies ProseBlock[],
+} as const;
+
+// AGB: fiktiv wie die ganze Seite. Kurz, mit den Regeln, die der Shop wirklich zeigt
+// (Pfand, Versandgrenze, Abholung), damit Shop und AGB zusammenpassen.
+export const terms = {
+  heading: ["AGB"],
+  lead: "Allgemeine Geschäftsbedingungen. Fiktiv wie das ganze Projekt, denn hier kommt kein Vertrag zustande",
+  blocks: [
+    {
+      heading: "Vorab",
       paragraphs: [
-        "November 2026",
-        "TODO: Entwurf. Vor dem Livegang von einer verantwortlichen Person prüfen lassen",
+        "Advertea ist ein Hochschulprojekt (siehe Impressum). Diese AGB zeigen, wie sie in einem echten Shop aussehen könnten. Sie gelten für keinen Vertrag, weil Shop und Buchungstool vor dem Abschluss enden",
       ],
+    },
+    {
+      heading: "1. Geltung",
+      paragraphs: [
+        "Diese Bedingungen gelten für Bestellungen von Verbraucherinnen und Verbrauchern im Online-Shop von Advertea, betrieben von der GreenSip GmbH (fiktiv). Für Werbekunden gilt ein eigenes Angebot",
+      ],
+    },
+    {
+      heading: "2. Bestellung und Vertrag",
+      paragraphs: [
+        "Die Produkte im Shop sind kein bindendes Angebot. Mit dem Klick auf „Zahlungspflichtig bestellen“ gibst du ein Angebot ab. Der Vertrag kommt zustande, wenn wir die Bestellung per E-Mail bestätigen",
+        "Im Demo-Shop gibt es diesen Klick nicht: Der Checkout endet vor der Zahlung",
+      ],
+    },
+    {
+      heading: "3. Preise und Pfand",
+      paragraphs: [
+        `Alle Preise enthalten die gesetzliche Mehrwertsteuer. Auf jede Mehrweg-Glasflasche kommt ein Pfand von ${price(pricing.deposit)}. Du bekommst es zurück, wenn du die Flasche bei einem Händler mit Mehrweg-Rücknahme abgibst`,
+      ],
+    },
+    {
+      heading: "4. Versand und Abholung",
+      paragraphs: [
+        `Wir liefern innerhalb Deutschlands. Ab ${shippingRule.freeFrom} Flaschen ist der Versand kostenlos, darunter kostet er ${price(shippingRule.cost)}. Abholen in einem Partnerladen ist immer kostenlos`,
+      ],
+    },
+    {
+      heading: "5. Widerruf",
+      paragraphs: [
+        "Du kannst den Vertrag innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt mit dem Tag, an dem du die Ware erhältst. Eine formlose Nachricht genügt",
+        "Ausgeschlossen ist der Widerruf bei Lebensmitteln, deren Siegel du nach der Lieferung geöffnet hast",
+      ],
+    },
+    {
+      heading: "6. Zahlung",
+      paragraphs: [
+        "Bezahlt wird bei der Bestellung über die im Checkout angebotenen Zahlungsarten. In der Demo ist keine Zahlung möglich",
+      ],
+    },
+    {
+      heading: "7. Kontakt",
+      paragraphs: [`Fragen zur Bestellung beantworten wir unter ${site.email}`],
     },
   ] satisfies ProseBlock[],
 } as const;

@@ -20,7 +20,9 @@ import {
   bundles,
   MIXED,
   packContents,
+  packFreeBottles,
   packPerBottle,
+  packPercentOff,
   packs,
   pricePerBottle,
   type Bundle,
@@ -37,6 +39,9 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 const { bundles: copy } = shop;
 
 type Contents = readonly { slug: string; quantity: number }[];
+
+/** A/B-Test der Pakete über /shop?v=b (docs/entscheidungen/2026-11-23-ab-test-pakete.md) */
+export type BundleVariant = "a" | "b";
 
 const colorOf = (slug: string) => `var(${getFlavor(slug)?.colorToken ?? "--color-accent"})`;
 
@@ -68,12 +73,15 @@ function BundleCard({
   contents,
   price,
   perBottle,
+  sticker,
   children,
 }: {
   name: string;
   contents: Contents;
   price: number;
   perBottle: number;
+  /** Text der Pille auf den Flaschen, sonst die Flaschenzahl */
+  sticker?: string;
   children: ReactNode;
 }) {
   const bottles = contents.reduce((sum, item) => sum + item.quantity, 0);
@@ -107,11 +115,8 @@ function BundleCard({
                 )}
               />
             ))}
-            <span
-              aria-hidden="true"
-              className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 translate-x-1/3 rounded-pill bg-(--sticker) px-3 py-1 text-small font-bold whitespace-nowrap text-on-flavor tabular-nums"
-            >
-              {copy.sticker(bottles)}
+            <span className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 translate-x-1/3 rounded-pill bg-(--sticker) px-3 py-1 text-small font-bold whitespace-nowrap text-on-flavor tabular-nums">
+              {sticker ?? copy.sticker(bottles)}
             </span>
           </div>
         </div>
@@ -180,7 +185,7 @@ const pickerOptions: FlavorOption[] = [
  * Pack (6, 12, 24) mit Sortenwahl. Legt Einzelflaschen in den Warenkorb, der Preis kommt über den
  * Mengenrabatt (content/bundles.ts). Nach einem Sortenwechsel steht wieder „In den Warenkorb“.
  */
-function PackCard({ pack }: { pack: Pack }) {
+function PackCard({ pack, variant }: { pack: Pack; variant: BundleVariant }) {
   const [choice, setChoice] = useState(pack.size >= 24 ? MIXED : (flavors[0]?.slug ?? MIXED));
   const add = useCart((state) => state.add);
   const items = useCart((state) => state.items);
@@ -193,6 +198,9 @@ function PackCard({ pack }: { pack: Pack }) {
       contents={contents}
       price={pack.price}
       perBottle={packPerBottle(pack)}
+      sticker={
+        variant === "b" ? copy.stickerB(packFreeBottles(pack)) : copy.stickerA(packPercentOff(pack))
+      }
     >
       <FlavorPicker
         legend={copy.flavorLegend(pack.name)}
@@ -221,9 +229,11 @@ function PackCard({ pack }: { pack: Pack }) {
  * kurze Wischer zurück auf dieselbe Karte. Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
  * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab und wird
  * danach zu „Warenkorb ansehen“.
+ * A/B-Test: Die Pille auf den Packs zeigt die Ersparnis als Prozent (A, Standard) oder als
+ * Gratis-Flaschen (B, /shop?v=b). Preise sind in beiden Varianten gleich.
  * Reduced Motion: Reihe springt statt zu gleiten, Hover ohne Bewegung.
  */
-export function Bundles() {
+export function Bundles({ variant = "a" }: { variant?: BundleVariant }) {
   const track = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -277,7 +287,7 @@ export function Bundles() {
     "grid size-11 place-items-center rounded-full border border-text transition-[opacity,scale] duration-(--dur-fast) ease-out active:scale-(--press-scale) disabled:pointer-events-none disabled:opacity-30 md:size-12";
 
   return (
-    <Section id={copy.id} flush className="scroll-mt-8 pb-section">
+    <Section id={copy.id} flush className="scroll-mt-8 pb-section max-md:pt-section">
       <Reveal className="flex flex-col gap-stack">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Heading level={2} data-reveal>
@@ -312,11 +322,12 @@ export function Bundles() {
 
         {/* Wischen mit waagrechtem Anteil scrollt die Reihe nativ (wheel-Listener oben), rein
             senkrechtes Scrollen übernimmt Lenis. overscroll-x-contain: am Ende der Reihe nicht an
-            die Seite oder die Browser-Zurück-Geste weitergeben */}
+            die Seite oder die Browser-Zurück-Geste weitergeben. relative: auch absolut gesetzte
+            Inhalte (sr-only) bleiben in der Reihe, sonst wird die Seite mobil breiter */}
         <ul
           ref={track}
           data-reveal
-          className="-mx-gutter flex scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory [&::-webkit-scrollbar]:hidden"
+          className="relative -mx-gutter flex scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory [&::-webkit-scrollbar]:hidden"
         >
           {bundles.map((bundle) => (
             <li key={bundle.id} className="w-(--bundle-card-width) shrink-0 snap-start">
@@ -325,7 +336,7 @@ export function Bundles() {
           ))}
           {packs.map((pack) => (
             <li key={pack.id} className="w-(--bundle-card-width) shrink-0 snap-start">
-              <PackCard pack={pack} />
+              <PackCard pack={pack} variant={variant} />
             </li>
           ))}
         </ul>

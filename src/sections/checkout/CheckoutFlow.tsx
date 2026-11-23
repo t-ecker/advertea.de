@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToTop } from "@/components/providers/SmoothScroll";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
@@ -76,25 +77,18 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
   return (
     <section aria-label={checkout.stepLabel(index + 1, STEP_KEYS.length)} className="relative py-6">
       {/* Fortschritt: Haarlinie immer, Tinten-Linie zeichnet sich, sobald der Schritt dran ist */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />
+      {/* Keine Linie über dem ersten Schritt: der Seitenkopf trennt schon */}
+      {index > 0 && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />}
       <span
         aria-hidden="true"
         className={cn(
           "absolute inset-x-0 top-0 h-px origin-left bg-text transition-transform duration-(--dur-rule) ease-out motion-reduce:transition-none",
+          index === 0 && "hidden",
           isOpen || isDone ? "scale-x-100" : "scale-x-0",
           isDone && "bg-text-muted",
         )}
       />
       <div className="flex items-baseline gap-4">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "w-8 shrink-0 text-h3 font-bold tabular-nums",
-            !isOpen && "text-text-muted",
-          )}
-        >
-          {index + 1}
-        </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Heading
             ref={heading}
@@ -116,11 +110,17 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
             {checkout.edit}
           </button>
         )}
+        {/* Klein und gedämpft wie im Buchungstool, nur solange der Schritt nicht erledigt ist */}
+        {!isDone && (
+          <span aria-hidden="true" className="shrink-0 text-small text-text-muted tabular-nums">
+            {index + 1}/{STEP_KEYS.length}
+          </span>
+        )}
       </div>
       {isOpen && (
         <form
           onSubmit={submit}
-          className="flex flex-col items-start gap-stack pt-6 pl-0 motion-safe:animate-rise sm:pl-12"
+          className="flex flex-col items-start gap-stack pt-6 motion-safe:animate-rise"
         >
           {children}
           <Button type="submit">
@@ -161,7 +161,7 @@ export function CheckoutFlow() {
 
   useEffect(() => {
     if (!stopped) return;
-    window.scrollTo({ top: 0 });
+    scrollToTop();
     notice.current
       ?.querySelector<HTMLElement>("[data-demo-notice]")
       ?.focus({ preventScroll: true });
@@ -206,7 +206,10 @@ export function CheckoutFlow() {
     );
   }
 
-  const field = (key: AddressField, props: { type?: string; className?: string } = {}) => (
+  const field = (
+    key: AddressField,
+    props: { type?: string; inputMode?: "numeric"; className?: string } = {},
+  ) => (
     <TextField
       key={key}
       name={key}
@@ -227,7 +230,7 @@ export function CheckoutFlow() {
       <PageHeader heading={checkout.heading} lead={checkout.lead} />
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <div className="flex flex-col border-b border-border md:col-span-7">
+          <div className="flex flex-col md:col-span-7">
             <Step
               index={0}
               current={step}
@@ -242,7 +245,7 @@ export function CheckoutFlow() {
                 {field("lastName", { className: "col-span-2 sm:col-span-1" })}
                 {field("email", { type: "email", className: "col-span-2" })}
                 {field("street", { className: "col-span-2" })}
-                {field("zip", { className: "col-span-1" })}
+                {field("zip", { inputMode: "numeric", className: "col-span-1" })}
                 {field("city", { className: "col-span-1" })}
               </div>
             </Step>
@@ -256,7 +259,7 @@ export function CheckoutFlow() {
               onSubmit={() => setStep(2)}
               submitLabel={checkout.next}
             >
-              <fieldset className="flex w-full flex-col border-b border-border">
+              <fieldset className="flex w-full flex-col">
                 <legend className="sr-only">{steps.shipping.title}</legend>
                 {steps.shipping.options.map((option) => (
                   <Choice
@@ -289,7 +292,7 @@ export function CheckoutFlow() {
               onSubmit={() => setStopped(true)}
               submitLabel={steps.payment.submit}
             >
-              <fieldset className="flex w-full flex-col border-b border-border">
+              <fieldset className="flex w-full flex-col">
                 <legend className="sr-only">{steps.payment.title}</legend>
                 {steps.payment.options.map((option) => (
                   <Choice
@@ -315,10 +318,7 @@ export function CheckoutFlow() {
             </Heading>
             <ul className="flex flex-col">
               {lines.map((line) => (
-                <li
-                  key={line.key}
-                  className="flex items-baseline justify-between gap-4 border-t border-border py-3"
-                >
+                <li key={line.key} className="flex items-baseline justify-between gap-4 py-2">
                   <span className="text-body">
                     <span className="font-bold tabular-nums">{line.quantity} ×</span> {line.name}
                   </span>
@@ -326,20 +326,20 @@ export function CheckoutFlow() {
                 </li>
               ))}
               {discount > 0 && (
-                <li className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+                <li className="flex items-baseline justify-between gap-4 py-2">
                   <span className="text-body">{cart.summary.discount(packsLabel(packsUsed))}</span>
                   <span className="text-body tabular-nums">
                     {cart.summary.discountValue(formatPrice(discount))}
                   </span>
                 </li>
               )}
-              <li className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <li className="flex items-baseline justify-between gap-4 py-2">
                 <span className="text-body">{cart.summary.shipping}</span>
                 <span className="text-body tabular-nums">
                   {shippingCost > 0 ? formatPrice(shippingCost) : cart.summary.shippingFree}
                 </span>
               </li>
-              <li className="flex items-baseline justify-between gap-4 border-t border-text py-4">
+              <li className="mt-2 flex items-baseline justify-between gap-4 border-t border-text pt-4">
                 <span className="text-body font-bold">{summary.total}</span>
                 <span className={figureClass}>{formatPrice(total)}</span>
               </li>

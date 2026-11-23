@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type PointerEvent } from "react";
+import { TiltBottle } from "@/components/ui/TiltCard";
 import { home } from "@/content/home";
 import { readSprings } from "@/lib/springs";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -79,16 +80,19 @@ export function HeroBottle({ className }: { className?: string }) {
             className="absolute top-full left-1/2 aspect-(--hero-shadow-contact-ratio) w-(--hero-shadow-contact-width) -translate-1/2 bg-[radial-gradient(closest-side,var(--color-text),transparent)] opacity-(--hero-shadow-contact-opacity) blur-(--hero-shadow-contact-blur)"
           />
         </span>
-        <Image
-          data-hero-image
-          src={bottle}
-          alt=""
-          preload
-          fetchPriority="high"
-          sizes="88vw"
-          className="relative h-auto w-full select-none"
-          draggable={false}
-        />
+        {/* Minimaler Maus-Effekt (liegende Flasche: Drehpunkt in der Mitte, halbe Stärke) */}
+        <TiltBottle origin="50% 50%" strength={0.5} className="relative">
+          <Image
+            data-hero-image
+            src={bottle}
+            alt=""
+            preload
+            fetchPriority="high"
+            sizes="88vw"
+            className="relative h-auto w-full select-none"
+            draggable={false}
+          />
+        </TiltBottle>
         {fine && (
           <motion.span
             aria-hidden="true"

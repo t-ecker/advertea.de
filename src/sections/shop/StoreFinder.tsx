@@ -4,11 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
-import { ArrowIcon } from "@/components/ui/Icons";
+import { ArrowIcon, SearchIcon } from "@/components/ui/Icons";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { fieldClass, fieldLabelClass } from "@/components/ui/TextField";
 import { flavors } from "@/content/flavors";
 import { shop } from "@/content/shop";
 import { images } from "@/content/images";
@@ -61,11 +61,11 @@ export function StoreFinder() {
         </Reveal>
 
         <div className="mx-auto w-5/6 max-w-(--buy-card-width) md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:w-full md:max-w-none md:self-center md:pl-gutter">
-          <Photo
-            image={images.shopSupermarket}
-            sizes="(min-width: 48rem) 45vw, 85vw"
-            className="rotate-[calc(var(--store-photo-tilt)*1deg)] overflow-hidden rounded-lg"
-          />
+          <div className="rotate-[calc(var(--store-photo-tilt)*1deg)]">
+            <TiltCard className="relative overflow-hidden rounded-lg">
+              <Photo image={images.shopSupermarket} sizes="(min-width: 48rem) 45vw, 85vw" />
+            </TiltCard>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 md:col-span-6 md:row-start-2">
@@ -74,23 +74,27 @@ export function StoreFinder() {
             onSubmit={(event) => event.preventDefault()}
             className="flex flex-col md:max-w-(--buy-card-width)"
           >
-            <label htmlFor={inputId} className={fieldLabelClass}>
+            <label htmlFor={inputId} className="pb-2 text-body font-bold">
               {copy.search.label}
             </label>
-            <input
-              id={inputId}
-              type="text"
-              inputMode="search"
-              enterKeyHint="search"
-              autoComplete="off"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(0);
-              }}
-              placeholder={copy.search.placeholder}
-              className={fieldClass}
-            />
+            {/* Deutlich als Suchfeld: Pille mit Rahmen, Fläche und Lupe */}
+            <div className="relative">
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
+              <input
+                id={inputId}
+                type="text"
+                inputMode="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setPage(0);
+                }}
+                placeholder={copy.search.placeholder}
+                className="h-(--search-height) w-full rounded-pill border border-text bg-surface pr-5 pl-12 text-body shadow-md placeholder:text-text-muted focus-visible:outline-offset-4"
+              />
+            </div>
           </form>
 
           <div className="flex min-h-11 items-center justify-between gap-4 md:min-h-12">

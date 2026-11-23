@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { MarkedList, markerClass, markerColor } from "@/components/ui/MarkedList";
 import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -63,7 +64,8 @@ export function Mission() {
 
 /**
  * Werte aus docs/marke.md: links die Headline (Desktop: bleibt stehen), rechts die fünf Werte
- * als große Titel mit Text darunter. Keine Linien, keine Nummern, nur Typografie und Luft.
+ * als große Titel mit Text darunter. Jeder Titel trägt einen Marker in einer Sortenfarbe (der
+ * Reihe nach), mobil stehen die Werte abwechselnd links und rechts. Keine Linien, keine Nummern.
  */
 export function Values() {
   return (
@@ -75,14 +77,7 @@ export function Values() {
           </Heading>
         </Reveal>
         <Reveal className="md:col-span-7">
-          <ul className="flex flex-col gap-12 md:gap-16">
-            {values.items.map((item) => (
-              <li key={item.title} data-reveal className="flex flex-col gap-3">
-                <h3 className="text-h2 font-bold text-balance">{item.title}</h3>
-                <p className="max-w-prose text-lead text-text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <MarkedList items={values.items} />
         </Reveal>
       </div>
     </Section>
@@ -90,8 +85,8 @@ export function Values() {
 }
 
 /**
- * Firmeninfos: der Firmensitz groß mit den Fakten daneben. Keine Namen, keine Porträts.
- * Mobil untereinander.
+ * Firmeninfos: der Firmensitz groß, daneben die Headline und ein Satz, in dem Jahr, Städte und
+ * Läden einen Marker in Sortenfarbe tragen (wie die Werte), darunter Sitz und Kontakt. Keine Namen, keine Porträts.
  */
 export function Company() {
   const { location } = company;
@@ -107,7 +102,18 @@ export function Company() {
           <Heading level={2} data-reveal>
             <Lines lines={company.heading} />
           </Heading>
-          <FactList items={location.facts} columns={1} rules={false} />
+          <p data-reveal className="text-h3 font-bold text-balance">
+            {location.story.map((part, k) =>
+              "mark" in part ? (
+                <span key={k} className={markerClass} style={markerColor(Math.floor(k / 2))}>
+                  {part.mark}
+                </span>
+              ) : (
+                <span key={k}>{part.text}</span>
+              ),
+            )}
+          </p>
+          <FactList items={location.facts} rules={false} />
         </Reveal>
       </div>
     </Section>

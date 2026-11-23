@@ -74,7 +74,7 @@ export function FormatBottle({ slug, alt, shares, labels }: FormatBottleProps) {
           slug={slug}
           alt={alt}
           sizes="(min-width: 48rem) 48rem, 34rem"
-          className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:h-(--bottle-hero-height)"
+          className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:h-(--bottle-aside-height)"
         />
         <div
           aria-hidden="true"

@@ -18,6 +18,7 @@ import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { easeFromToken } from "@/lib/ease";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { FLAVOR_EVENT } from "./FlavorShape";
 import { mixPose, poses, type Pose } from "./poses";
@@ -125,8 +126,8 @@ const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home
 
 /**
  * Bühne und Scroll-Choreografie der Startseite (docs/aufbau.md, docs/flasche.md).
- * Desktop: Flasche rechts fixiert. Mobil: Flasche klebt oben, Text scrollt darüber und die
- * Flasche tritt zurück. Beim Laden stellt eine Hand die Flasche an ihre aktuelle Position
+ * Desktop: Flasche rechts fixiert. Mobil: keine Bühne und keine Sequenzen, die Sektionen zeigen
+ * eigene Standbilder (CornerBottle, FlavorSlider). Beim Laden stellt eine Hand die Flasche an ihre aktuelle Position
  * (intro-place), der Rest der Seite liegt so lange unter einem hellen Overlay.
  * Reduced Motion: kein Intro, Standbilder mit kurzer Überblendung.
  */
@@ -148,15 +149,17 @@ export function HomeScroll({ children }: { children: ReactNode }) {
   /** Scrollposition, an der Sektion 2 steht (Ende des Flugs). Dort bremst ein langer Scroll ab */
   const whyStop = useRef<number | null>(null);
   const sizes = useDisplaySizes(root, stageBox);
+  // Sequenzen nur laden, wo es die Bühne gibt
+  const desktop = useMediaQuery(DESKTOP);
 
   const introSeq = useFrameSequence("intro-place", { enabled: INTRO_ENABLED && !reduced });
   const heroRise = useFrameSequence("hero-rise", {
-    enabled: !reduced && sizes !== null,
+    enabled: desktop && !reduced && sizes !== null,
     displayWidth: sizes?.flight,
   });
   const flightSequences = useMemo(() => ({ "hero-rise": heroRise }), [heroRise]);
   const rest = {
-    enabled: loadRest && sizes !== null,
+    enabled: desktop && loadRest && sizes !== null,
     displayWidth: sizes?.stage,
     stillOnly: reduced,
   };
@@ -196,6 +199,9 @@ export function HomeScroll({ children }: { children: ReactNode }) {
 
     mm.add({ desktop: DESKTOP, mobile: `not all and ${DESKTOP}` }, (context) => {
       const desktop = Boolean(context.conditions?.desktop);
+      // Mobil gibt es keine Bühne: Jede Sektion zeigt ihre eigene Flasche als Standbild
+      // (CornerBottle, FlavorSlider), siehe docs/entscheidungen/2026-11-23-mobil-startseite.md
+      if (!desktop) return;
       const arrive = desktop ? "top top" : "top 45%";
       const heroTilt = readNumberToken("--stage-hero-tilt", 0);
       const heroShift = desktop ? 0 : readNumberToken("--stage-hero-shift-mobile", 0);
@@ -210,24 +216,6 @@ export function HomeScroll({ children }: { children: ReactNode }) {
           rotation: pose.rotation,
           opacity: pose.opacity,
         });
-
-      // Mobil: Flasche tritt zurück, solange Text darüber liegt
-      if (!desktop) {
-        let overlapping = 0;
-        el.querySelectorAll<HTMLElement>("[data-overlap]").forEach((block) => {
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: block,
-              start: "top 45%",
-              end: "bottom top",
-              onToggle: (self) => {
-                overlapping += self.isActive ? 1 : -1;
-                stageBox.current?.toggleAttribute("data-receded", overlapping > 0);
-              },
-            }),
-          );
-        });
-      }
 
       const cleanup = () => {
         gsap.set([track, poseEl, spinEl, heroText, flightEl], {
@@ -783,7 +771,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
         <div
           ref={stageBox}
           data-stage-box
-          className="sticky top-0 h-[45dvh] origin-top transition-[scale,opacity] duration-(--dur-base) ease-out data-receded:scale-(--stage-recede-scale) data-receded:opacity-(--stage-recede-opacity) md:ml-[50%] md:h-dvh md:w-1/2 md:p-gutter"
+          className="sticky top-0 hidden h-dvh md:ml-[50%] md:block md:w-1/2 md:p-gutter"
         >
           <div ref={poseBox} className="size-full">
             <div ref={spinBox} data-stage-spin className="size-full">
@@ -802,7 +790,7 @@ export function HomeScroll({ children }: { children: ReactNode }) {
       <div
         ref={flightBox}
         aria-hidden="true"
-        className="pointer-events-none invisible fixed top-0 left-0 z-10"
+        className="pointer-events-none invisible fixed top-0 left-0 z-10 max-md:hidden"
       >
         <BottleStage
           ref={flightStage}

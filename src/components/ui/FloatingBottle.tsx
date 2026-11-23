@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { readNumberToken } from "@/lib/tokens";
+import { TiltBottle } from "./TiltCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,7 +26,8 @@ type FloatingBottleProps = {
  * - Schweben im Stand: CSS-Animation mit den Werten der Bühne (--stage-float-*).
  * - Beim Durchscrollen neigt sich die Flasche um --sub-bottle-tilt und wandert um
  *   --sub-bottle-drift (an den Scroll gekoppelt).
- * Zwei Ebenen, damit sich die Transforms nicht überschreiben.
+ * - Mit der Maus neigt sie sich zum Zeiger (TiltBottle, Sammelkarten-Effekt).
+ * Drei Ebenen, damit sich die Transforms nicht überschreiben.
  * Reduced Motion: beide Werte sind 0, die Flasche steht.
  */
 export function FloatingBottle({
@@ -66,12 +68,14 @@ export function FloatingBottle({
 
   return (
     <div ref={outer} className={cn("origin-bottom will-change-transform", className)}>
-      <div
-        className="motion-safe:animate-float"
-        style={{ animationDelay: `calc(var(--dur-float) * ${-phase})` }}
-      >
-        {children}
-      </div>
+      <TiltBottle>
+        <div
+          className="motion-safe:animate-float"
+          style={{ animationDelay: `calc(var(--dur-float) * ${-phase})` }}
+        >
+          {children}
+        </div>
+      </TiltBottle>
     </div>
   );
 }

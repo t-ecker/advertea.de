@@ -7,7 +7,7 @@
 
 ## Entscheidung
 
-- Mengenrabatt auf Einzelflaschen, Sorten egal, nur für volle Packs: Die Flaschen werden zu 24ern (19,99 €), 12ern (10,49 €) und 6ern (5,49 €) zusammengefasst, der Rest kostet 0,99 € einzeln. 7 Flaschen = 6er + 1 einzeln, 18 = 12er + 6er. Zeilen im Warenkorb zeigen den Einzelpreis, darunter der Abzug „Mengenrabatt (12er + 6er)“, auch im Checkout. (Anfangs galt der Pack-Preis ab 6 für alle Flaschen; dann wäre die 7. Flasche auch rabattiert, obwohl sie zu keinem Pack gehört.)
+- Mengenrabatt auf Einzelflaschen, Sorten egal, nur für volle Packs: Die Flaschen werden zu 24ern (19,99 €), 12ern (10,49 €) und 6ern (5,49 €) (Preise seit 23.11.2026: 19,80 €, 9,90 €, 4,95 €, siehe 2026-11-23-ab-test-pakete.md) zusammengefasst, der Rest kostet 0,99 € einzeln. 7 Flaschen = 6er + 1 einzeln, 18 = 12er + 6er. Zeilen im Warenkorb zeigen den Einzelpreis, darunter der Abzug „Mengenrabatt (12er + 6er)“, auch im Checkout. (Anfangs galt der Pack-Preis ab 6 für alle Flaschen; dann wäre die 7. Flasche auch rabattiert, obwohl sie zu keinem Pack gehört.)
 - Shop: Probierpaket bleibt als Sonderpaket (2,79 €, eigener Posten, zählt nicht zum Mengenrabatt). Sixpack, Kiste und Großer Kasten mit Sortenwahl (drei Sorten oder „Gemischt“, Farbpunkte) legen Einzelflaschen in den Warenkorb. Sixpack Zitrone, Lernnacht- und Feierabend-Kiste fallen weg; alte Schlüssel im localStorage werden beim Laden entfernt.
 - Upsell vor der Kasse (höchstens zwei Vorschläge, nach Annehmen bleibt nur dieser stehen):
   - Auffüllen: höchstens 2 Flaschen, bis keine Flasche mehr einzeln übrig bleibt (4 → 6er, 16 → 12er + 6er). Bei 23 Flaschen ist eine mehr sogar billiger (24er), dann sagt der Dialog das. Sorte wählbar, vorausgewählt die häufigste.

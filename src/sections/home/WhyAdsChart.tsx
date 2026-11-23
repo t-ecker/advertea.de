@@ -1,6 +1,9 @@
 "use client";
 
 import { useId, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
+import { SpinStill } from "@/components/ui/SpinStill";
+import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
 import { priceChart as chart, type PriceSegment } from "@/content/priceChart";
 import { cn } from "@/lib/cn";
@@ -77,9 +80,12 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
   const dim = (key: PriceSegment["key"]) => active !== null && active !== key;
 
   return (
-    <div ref={root} className="flex items-stretch gap-5">
+    // Mobil: Donut über die volle Breite (Labels bleiben im Bild), die gelbe Fläche ist im
+    // Diagramm beschriftet (43 %). Darunter links groß nur 0,99 €, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop).
+    // Sie ragt nach unten neben „Klingt zu gut?“ und den Button (WhyAds). Tablet (md): Donut oben, 43 % und 0,99 € nebeneinander darunter. Ab lg: Zahlen-Spalte rechts, Labels ragen links über die Textkante
+    <div ref={root} className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-5">
       <div
-        className="relative ml-[calc(var(--why-chart-width)*var(--why-chart-shift))] aspect-(--why-chart-ratio) w-(--why-chart-width) shrink-0"
+        className="relative mx-auto aspect-(--why-chart-ratio) w-(--why-chart-width-mobile) max-w-(--why-chart-width) shrink-0 lg:mx-0 lg:ml-10 lg:w-(--why-chart-width) min-[90rem]:ml-[calc(var(--why-chart-width)*var(--why-chart-shift))]"
         style={
           {
             "--why-chart-ratio": `${view.width} / ${view.height}`,
@@ -141,6 +147,14 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
               className="pointer-events-none"
             />
           ))}
+          {/* Mobil: Linie zur Beschriftung der gelben Fläche */}
+          <path
+            d={chart.ad.leader}
+            fill="none"
+            stroke="var(--color-text)"
+            strokeWidth="1.2"
+            className="md:hidden"
+          />
           {chart.segments.map((seg) => (
             <path
               key={seg.key}
@@ -175,6 +189,23 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
           </p>
         ))}
 
+        {/* Mobil: Beschriftung der gelben Fläche. Hebt sich leicht ab: dunkle Schrift, Zahl größer
+            und gelb unterstrichen wie die Fläche */}
+        <p
+          aria-hidden="true"
+          style={{
+            right: `${(((view.x + view.width - chart.ad.labelBox.x) / view.width) * 100).toFixed(3)}%`,
+            top: py(chart.ad.labelBox.y),
+          }}
+          className="absolute text-right text-small font-medium whitespace-nowrap text-text md:hidden"
+        >
+          <span className="block">{copy.adLabel}</span>
+          <span className="block text-h3 font-bold tabular-nums underline decoration-(--color-chart-ad) decoration-[0.2em] underline-offset-[0.12em]">
+            {chart.ad.display}
+            {chart.ad.unit}
+          </span>
+        </p>
+
         <p
           aria-hidden="true"
           data-center
@@ -196,11 +227,32 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         />
       </div>
 
-      <div ref={figures} aria-hidden="true" className="relative w-(--why-figure-width) shrink-0">
+      <div
+        ref={figures}
+        aria-hidden="true"
+        className="relative flex flex-col gap-6 pt-(--why-ad-text-offset) pr-(--why-ad-bottle-space) md:grid md:grid-cols-2 md:gap-x-gutter md:pt-0 md:pr-0 lg:block lg:w-(--why-figure-width) lg:shrink-0"
+      >
+        <ScrollDrift side={1} className="pointer-events-none absolute inset-0 md:hidden">
+          <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt)">
+            <SpinStill
+              kind="ad"
+              slug={flavors[0]?.slug ?? ""}
+              sizes="120vw"
+              className="h-full drop-shadow-md"
+              // Dreht sich beim Hereinscrollen zur Werbefläche hin (Anfang von turn-front)
+              sequence="turn-front"
+              anchor="start"
+              range={0.2}
+              direction="in"
+              start="top bottom"
+              end="center center"
+            />
+          </div>
+        </ScrollDrift>
         <div
           data-ad-text
           style={{ bottom: `calc(${100 - Number.parseFloat(py(cy))}% + var(--spacing) * 3)` }}
-          className="absolute inset-x-0"
+          className="max-md:hidden lg:absolute lg:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             <span data-count>{chart.ad.display}</span>
@@ -211,7 +263,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         <div
           data-you
           style={{ top: `calc(${py(cy)} + var(--spacing) * 5.5)` }}
-          className="absolute inset-x-0"
+          className="lg:absolute lg:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             {chart.price}

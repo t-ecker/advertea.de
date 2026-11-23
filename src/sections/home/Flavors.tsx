@@ -2,7 +2,9 @@ import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
+import { FlavorFacts } from "./FlavorFacts";
 import { FlavorShape } from "./FlavorShape";
+import { FlavorSlider } from "./FlavorSlider";
 
 const { flavors: content } = home;
 
@@ -12,7 +14,8 @@ const { flavors: content } = home;
  * Bühnen-Flasche landet beim Hereinscrollen in ihrem Kern.
  * Desktop: Die Sektion hält an, die Panels liegen übereinander, HomeScroll setzt data-active.
  * Der Text wechselt sofort, die Form blendet in Farbe und Charakter über.
- * Mobil: Wisch mit Scroll-Snap, die Flasche klebt oben. Reduced Motion: Panels untereinander.
+ * Mobil: eigener Slider (FlavorSlider) mit stehender Flasche und Infos, ohne Form und Bühne.
+ * Reduced Motion (Desktop): Panels untereinander.
  */
 export function Flavors() {
   return (
@@ -26,7 +29,8 @@ export function Flavors() {
       <h2 id="flavors-heading" className="sr-only">
         {content.heading}
       </h2>
-      <div className="relative motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:overflow-hidden">
+      <FlavorSlider className="md:hidden" />
+      <div className="relative max-md:hidden motion-safe:md:sticky motion-safe:md:top-0 motion-safe:md:h-dvh motion-safe:md:overflow-hidden">
         {/* Flüssige Form: gehört zur Sektion, die Flasche (Bühne) landet beim Scrollen darauf */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <FlavorShape flavors={flavors} />
@@ -60,23 +64,7 @@ export function Flavors() {
                 <p className="max-w-prose text-body text-text-muted md:text-lead">
                   {flavor.description}
                 </p>
-                <dl className="flex gap-7">
-                  {(
-                    [
-                      ["kcal", flavor.nutrition.kcal, ""],
-                      ["sugar", flavor.nutrition.sugar, " g"],
-                      ["caffeine", flavor.nutrition.caffeine, " mg"],
-                    ] as const
-                  ).map(([key, value, unit]) => (
-                    <div key={key} className="flex flex-col-reverse">
-                      <dt className="text-small text-text-muted">{content.nutrition[key]}</dt>
-                      <dd className="text-body font-bold tabular-nums md:text-h3">
-                        {value.toLocaleString("de-DE")}
-                        {unit}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                <FlavorFacts flavor={flavor} />
                 <Button href={`/shop/${flavor.slug}`}>
                   {content.linkLabel}
                   <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">

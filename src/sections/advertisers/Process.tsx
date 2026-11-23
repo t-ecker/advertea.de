@@ -47,6 +47,7 @@ export function AdvertisersFaq() {
 /**
  * Abschluss: eine Aktion, zum Buchungstool. Links groß die Aufforderung, rechts ein Foto: das
  * Kühlregal mit Rückseiten voller Anzeigen und einer Lücke, dem Platz für die eigene Marke.
+ * Unter dem Button die Kontakt-Adresse für Marken, die erst sprechen wollen.
  */
 export function Closing() {
   return (
@@ -62,6 +63,15 @@ export function Closing() {
               <ArrowIcon />
             </Button>
           </div>
+          <p data-reveal className="text-small text-text-muted">
+            {closing.contact.text}{" "}
+            <a
+              href={`mailto:${closing.contact.email}`}
+              className="font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
+            >
+              {closing.contact.email}
+            </a>
+          </p>
         </Reveal>
         <div className="md:col-span-5">
           <Parallax className="rounded-lg bg-photo-placeholder">

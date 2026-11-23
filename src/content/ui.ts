@@ -3,6 +3,12 @@ export const ui = {
   placeholderNote: "TODO: Diese Seite ist noch ein Platzhalter.",
   backHome: "Zur Startseite",
   photoPlaceholder: "Foto folgt:",
+  // KI-Kennzeichnung an Fotos (AiBadge). Erste Ebene immer sichtbar, zweite beim Hover
+  ai: {
+    badge: "KI-Bild",
+    detail: "Unsere Idee, mit KI umgesetzt (ChatGPT)",
+    altPrefix: "KI-generiert:",
+  },
   // Foto-Slider (PhotoSlider)
   slider: {
     group: "Fotos",
@@ -11,6 +17,13 @@ export const ui = {
   },
   videoPlaceholder: "Video folgt (Schwarz-Weiß, Hintergrund):",
   loader: "Flasche kommt",
+  // Fehlerseiten (app/error.tsx, app/global-error.tsx)
+  error: {
+    title: "Fehler",
+    heading: "Da ist was verschüttet",
+    intro: "Beim Laden dieser Seite ist etwas schiefgegangen. Versuch es einfach noch mal",
+    retry: "Nochmal versuchen",
+  },
   notFound: {
     title: "Seite nicht gefunden",
     heading: "Hier ist nichts",
@@ -28,11 +41,17 @@ export const ui = {
   },
   footer: {
     label: "Weitere Seiten",
-    // Kleiner Hinweis für Werbekunden neben den Links
-    brands: {
-      text: "Deine Marke auf unserer Flasche?",
-      cta: { label: "Als Marke werben", href: "/werbekunden" },
-    },
+    // Zwei gleich starke Wege: Kaufen und Werben
+    paths: [
+      {
+        lines: ["Bio-Tee", "unter 1 €"],
+        cta: { label: "Zum Shop", href: "/shop" },
+      },
+      {
+        lines: ["Deine Marke auf", "unserer Flasche?"],
+        cta: { label: "Als Marke werben", href: "/werbekunden" },
+      },
+    ],
     groups: [
       {
         title: "Entdecken",
@@ -43,14 +62,31 @@ export const ui = {
         ],
       },
       {
+        title: "Für Marken",
+        links: [
+          { label: "Werben", href: "/werbekunden" },
+          { label: "Kampagne buchen", href: "/werbekunden/buchen" },
+        ],
+      },
+      {
         title: "Rechtliches",
         links: [
           { label: "Impressum", href: "/impressum" },
           { label: "Datenschutz", href: "/datenschutz" },
+          { label: "AGB", href: "/agb" },
         ],
       },
     ],
-    note: "Hochschulprojekt der HHN. Shop und Buchung sind Demos.",
+    contact: {
+      title: "Kontakt",
+      socialLabel: (name: string) => `Advertea auf ${name}`,
+    },
+    note: "Hochschulprojekt der HHN.",
+    // Allgemeiner KI-Hinweis, Details im Impressum
+    ai: {
+      text: "Unsere Ideen, mit KI umgesetzt: Fotos, Flaschen und Etiketten sind KI-generiert.",
+      link: { label: "Wie genau", href: "/impressum#ki" },
+    },
   },
   bottle: {
     sequenceLabel: "Advertea-Flasche",

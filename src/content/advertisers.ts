@@ -9,6 +9,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
+import { site } from "./site";
 import { pricing } from "./pricing";
 import { storeStats } from "./stores";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -88,30 +89,29 @@ export const advertisers = {
     priceUnit: "pro Flasche",
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
-    included: {
-      heading: "In jedem Format",
-      // TODO: Leistungen bestätigen (QR-Code steht im Render, Auswertung ist Annahme)
+    // Tipps für gute Anzeigen (Empfehlungen, keine Pflicht)
+    tips: {
+      heading: "Tipps für deine Anzeige",
       items: [
         {
           title: "QR-Code",
-          text: "Jede Anzeige trägt einen eigenen Code. So wird Offline messbar",
+          text: "Mit einem eigenen Code siehst du, wie oft deine Anzeige gescannt wird. So wird Offline messbar",
         },
         {
-          title: "Werte-Check",
-          text: "Wir prüfen jede Marke und jedes Motiv, bevor es auf die Flasche kommt",
+          title: "Ein Anreiz",
+          text: "Ein Rabattcode oder ein Gratis-Test gibt einen Grund, jetzt zu scannen statt irgendwann",
         },
         {
-          title: "Preis-Hinweis",
-          text: "Unter den Anzeigen steht, dass die Werbung den Preis senkt",
+          title: "Kurz und klar",
+          text: "Deine Anzeige wird nebenbei gesehen, beim Trinken. Ein klarer Satz und ein Bild wirken mehr als viel Text",
         },
-        { title: "Alle Kanäle", text: "Online-Shop, Supermarkt, Bio-Markt und Café" },
       ],
     },
   },
   reach: {
     id: "reichweite",
     heading: ["Jede Flasche", "ist ein Kontakt"],
-    lead: "Kein Feed, kein Überspringen, kein Adblocker. Die Anzeige steht so lange auf dem Schreibtisch, bis die Flasche leer ist",
+    lead: "Kein Feed, kein Überspringen, kein Adblocker. Die Anzeige steht so lange auf dem Schreibtisch, bis die Flasche leer ist, und ist überall sichtbar, wo getrunken wird",
     items: [
       {
         title: "Zielgruppe",
@@ -198,7 +198,7 @@ export const advertisers = {
   // im Impressum, wie bei den Partner-Läden).
   // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
   references: {
-    heading: ["Diese Marken", "zahlen schon mit"],
+    heading: ["Diese Marken", "werben schon"],
     brands: [
       { name: "faden & co", mark: "none", look: "lower" },
       { name: "Nordgrat", mark: "peak", look: "caps" },
@@ -216,6 +216,8 @@ export const advertisers = {
     heading: ["Stell deine Kampagne", "zusammen"],
     photo: images.advertisersClosing,
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
+    // Kontakt für Marken, die erst sprechen wollen
+    contact: { text: "Lieber erst sprechen? Schreib uns an", email: site.email },
   },
 } as const;
 

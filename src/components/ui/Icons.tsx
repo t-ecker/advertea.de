@@ -44,3 +44,80 @@ export function CloseIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Instagram (Umriss, wie im Insta-Post) */
+export function InstagramIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={cn(base, className)}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** LinkedIn („in“ im abgerundeten Quadrat, als Umriss passend zu Instagram) */
+export function LinkedInIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={cn(base, className)}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <path d="M8 10.5V16M8 7.75v.01M11.5 16v-5.5m0 2.25c0-1.5 1-2.25 2.25-2.25S16 11.25 16 12.75V16" />
+    </svg>
+  );
+}
+
+/** Briefumschlag für die Kontakt-Adresse */
+export function MailIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={cn(base, className)}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    >
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+/** Lupe für Suchfelder */
+export function SearchIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn(base, className)} aria-hidden="true" fill="none">
+      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+      <path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Pfeil nach unten für Auswahlfelder */
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn(base, className)} aria-hidden="true" fill="none">
+      <path
+        d="m6 9 6 6 6-6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

@@ -5,6 +5,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images, videos } from "./images";
+import { site } from "./site";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
 
@@ -22,6 +23,8 @@ export const home = {
     chart: {
       center: ["Preis ohne", "Werbung"],
       ad: "übernehmen die Marken auf deiner Flasche",
+      // Mobil: Beschriftung der gelben Fläche im Diagramm
+      adLabel: "Zahlen die Marken",
       you: "zahlst du für den Rest",
       // Für Screenreader (role="img")
       label:
@@ -39,6 +42,14 @@ export const home = {
     linkLabel: "Zur Sorte",
     // Nährwerte pro Flasche, über dem Button
     nutrition: { kcal: "kcal", sugar: "Zucker", caffeine: "Koffein" },
+    // Mobil: Slider durch die Sorten
+    slider: {
+      label: "Sorten",
+      slide: (index: number, total: number) => `${index} von ${total}`,
+      prev: "Vorherige Sorte",
+      next: "Nächste Sorte",
+      goTo: (name: string) => `Zu ${name}`,
+    },
   },
   sustainability: {
     id: "nachhaltigkeit",
@@ -81,8 +92,8 @@ export const home = {
     // Aktion unter der Collage (Demo: kein echter Gutschein)
     offer:
       "Poste unsere Flasche auf Instagram, verlink uns und hol dir 25 % auf deine nächste Bestellung.",
-    // TODO: echten Instagram-Account eintragen
-    cta: { label: "Folg uns auf Instagram", href: "https://www.instagram.com/advertea" },
+    // Adresse aus site.ts (TODO dort: echten Account eintragen)
+    cta: { label: "Folg uns auf Instagram", href: site.social[0].href },
   },
   faq: {
     id: "faq",

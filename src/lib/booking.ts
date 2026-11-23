@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { circulation, durations, type AdFormat } from "@/content/advertisers";
+import { adFormats, circulation, durations, type AdFormat } from "@/content/advertisers";
 import { flavors } from "@/content/flavors";
 
 /**
@@ -52,7 +52,40 @@ export const useBooking = create<BookingState>()(
       setWeeks: (weeks) => set({ weeks }),
       reset: () => set(initial),
     }),
-    { name: "advertea-booking", skipHydration: true },
+    {
+      name: "advertea-booking",
+      skipHydration: true,
+      // Gespeicherte Auswahl prüfen: Alte oder kaputte Werte (andere Version, von Hand geändert)
+      // dürfen das Buchungstool nicht abstürzen lassen, ungültige Felder fallen auf den Start zurück
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<Record<keyof typeof initial, unknown>>;
+        const slugs = new Set(flavors.map((flavor) => flavor.slug));
+        const savedFlavors = Array.isArray(saved.flavors)
+          ? saved.flavors.filter(
+              (slug): slug is string => typeof slug === "string" && slugs.has(slug),
+            )
+          : null;
+        const { quantity, startOffset, weeks, format } = saved;
+        return {
+          ...current,
+          format: adFormats.some((f) => f.id === format)
+            ? (format as AdFormat["id"])
+            : current.format,
+          flavors: savedFlavors && savedFlavors.length > 0 ? savedFlavors : current.flavors,
+          quantity:
+            typeof quantity === "number" &&
+            quantity >= circulation.min &&
+            quantity <= circulation.max
+              ? quantity
+              : current.quantity,
+          startOffset:
+            typeof startOffset === "number" && Number.isInteger(startOffset) && startOffset >= 1
+              ? startOffset
+              : current.startOffset,
+          weeks: durations.some((d) => d === weeks) ? (weeks as number) : current.weeks,
+        };
+      },
+    },
   ),
 );
 

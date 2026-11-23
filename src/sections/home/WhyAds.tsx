@@ -22,7 +22,7 @@ const { text, cta } = whyAds;
  * Werbefläche (Ende von hero-rise, danach Standbild ad-*). Desktop: Die Sektion hält an, Linie und Klammer
  * (WhyAdsBracket) verbinden die Werbefläche im Diagramm mit dem Werbeblock der Flasche, beides
  * steht ohne Animation fertig da. Satz und Button sind sofort da.
- * Mobil: Text läuft über die Flasche (data-overlap), ohne Klammer.
+ * Mobil: ohne Flasche und ohne Klammer, Donut gestapelt (WhyAdsChart).
  */
 export function WhyAds() {
   const section = useRef<HTMLElement>(null);
@@ -91,7 +91,6 @@ export function WhyAds() {
       >
         <div
           ref={content}
-          data-overlap
           className="pointer-events-auto flex w-fit flex-col gap-[calc(var(--spacing-stack)*1.75)]"
         >
           <Heading level={2} className="text-hero">
@@ -101,7 +100,8 @@ export function WhyAds() {
 
           <WhyAdsChart origin={origin} figures={figures} />
 
-          <div className="-mt-[calc(var(--spacing-stack)*0.4)] flex flex-col items-start gap-6">
+          {/* Mobil: in der linken Spalte unter 0,99 €, rechts daneben steht die Werbeseite der Flasche */}
+          <div className="-mt-[calc(var(--spacing-stack)*0.4)] flex flex-col items-start gap-6 max-md:-mt-[calc(var(--spacing-stack)*0.75)] max-md:pr-(--why-ad-bottle-space)">
             <p className="text-lead text-text-muted">
               {text.lead}{" "}
               <Link
@@ -111,7 +111,10 @@ export function WhyAds() {
                 {text.link.label}
               </Link>
             </p>
-            <Button href={cta.href}>
+            <Button
+              href={cta.href}
+              className="max-md:min-h-10 max-md:gap-1.5 max-md:px-4 max-md:text-small"
+            >
               {cta.label}
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">
                 <path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" />

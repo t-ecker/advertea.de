@@ -9,7 +9,8 @@ import { cn } from "@/lib/cn";
  * breit, 12,71–88,80 % hoch) plus etwas Luft für den Schatten. Bei neuen Renders neu messen.
  */
 const STILL = { width: 1440, height: 1920 };
-const BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
+export const BOTTLE_BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
+const BOX = BOTTLE_BOX;
 const boxWidth = BOX.right - BOX.left;
 const boxHeight = BOX.bottom - BOX.top;
 
@@ -19,7 +20,8 @@ export const boxY = (imagePercent: number) => ((imagePercent - BOX.top) / boxHei
 /** Seitenverhältnis der zugeschnittenen Flasche (Breite / Höhe), ca. 1 : 3 */
 export const BOTTLE_RATIO = (boxWidth * STILL.width) / (boxHeight * STILL.height);
 
-const imageStyle: CSSProperties = {
+/** Lage des ganzen Standbilds im Zuschnitt (auch für Sequenz-Frames im selben Format) */
+export const imageStyle: CSSProperties = {
   width: `${(100 / boxWidth) * 100}%`,
   height: "auto",
   left: `${(-BOX.left / boxWidth) * 100}%`,
@@ -33,6 +35,11 @@ type BottleStillProps = {
   /** Breite des Bildes (nicht der Flasche): ca. das Dreifache der sichtbaren Flaschenbreite */
   sizes: string;
   priority?: boolean;
+  /**
+   * Sofort laden, ohne Preload im Head (Bild nur mobil sichtbar, z. B. Hero-Flasche mobil):
+   * vermeidet die LCP-Warnung, ohne dass Desktop das Bild vorab lädt
+   */
+  eager?: boolean;
   className?: string;
   /** Zweites Standbild, das einmal weich darüber einblendet (z. B. flavor über front) */
   overlayKind?: StillKind;
@@ -48,6 +55,7 @@ export function BottleStill({
   alt,
   sizes,
   priority,
+  eager,
   className,
   overlayKind,
 }: BottleStillProps) {
@@ -63,6 +71,8 @@ export function BottleStill({
         height={STILL.height}
         sizes={sizes}
         priority={priority}
+        loading={eager ? "eager" : undefined}
+        fetchPriority={eager ? "high" : undefined}
         className="absolute max-w-none select-none"
         style={imageStyle}
         draggable={false}

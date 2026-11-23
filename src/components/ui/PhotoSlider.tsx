@@ -6,6 +6,7 @@ import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { TiltCard } from "./TiltCard";
 import { Photo } from "./Photo";
 
 type PhotoSliderProps = {
@@ -65,7 +66,9 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="overflow-hidden rounded-lg bg-photo-placeholder">
+      {/* clip-path zusätzlich zu overflow-hidden: Beim Überblenden bekommt das Foto eine eigene
+          Ebene, dann ignorieren manche Browser die Rundung, und das Foto wäre eckig */}
+      <TiltCard className="relative overflow-hidden rounded-lg bg-photo-placeholder [clip-path:inset(0_round_var(--radius-lg))]">
         <button
           type="button"
           onClick={() => go(active + 1)}
@@ -88,7 +91,7 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
             </div>
           ))}
         </button>
-      </div>
+      </TiltCard>
       {total > 1 && (
         /* Punkte unter dem Foto, ohne Platz zu nehmen: Text daneben richtet sich am Foto aus */
         <div className="absolute inset-x-0 top-full flex justify-center gap-1 pt-2">

@@ -47,6 +47,8 @@
   --text-hero: clamp(2.5rem, 0.6rem + 3.5vw, 4.5rem);
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.035em;
+  /* Mobil: Hero-Zeile 1 so groß, dass „unter 1 €“ die Breite füllt */
+  --text-hero-mobile: 19vw;
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.035em;
@@ -65,11 +67,16 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.45;
   --text-small--letter-spacing: 0.005em;
+  /* Kleinste Stufe, nur für Kennzeichnungen auf Bildern (KI-Badge) */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--letter-spacing: 0.01em;
 
   /* Abstände: Basis-Skala (p-4 = 1rem) plus Sektions- und Rand-Abstände */
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
+  /* Mobil etwas enger (375 px: ca. 66 px statt 78 px), ab ca. 1200 px wie vorher */
+  --spacing-section: clamp(4rem, 2rem + 9vw, 11rem);
   --spacing-stack: clamp(1.5rem, 1rem + 2vw, 3rem);
   /* Unterseiten: Abstand über dem Seitenkopf (Platz für Logo und Navigation) */
   --spacing-page-top: clamp(7rem, 5.5rem + 6vw, 12rem);
@@ -211,6 +218,12 @@
 
   /* Press-Feedback */
   --press-scale: 0.97;
+  /* Abstand der mobilen Navigations-Pille zum unteren Rand, über dem Home-Indicator */
+  /* Unsichtbare Vergrößerung der Tippfläche kleiner Bedienelemente auf 44 px */
+  --tap-extend: 0.375rem;
+  /* Mobil: Weg, den der Warenkorb-Knopf beim Erscheinen aus der Pille nach rechts gleitet (px) */
+  --nav-cart-detach: -24;
+  --nav-pill-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
   /* Hover auf Buttons: Deckkraft des hellen Schleiers über dem Button */
   --hover-veil: 0.15;
 
@@ -249,9 +262,40 @@
   --spring-bounce: 0;
   --spring-ui-duration: 0.3;
 
-  /* Flaschen-Bühne mobil: Flasche tritt zurück, wenn Text darüber scrollt */
-  --stage-recede-scale: 0.86;
-  --stage-recede-opacity: 0.28;
+  /* Suchfeld „Auch im Laden“: Höhe der Pille */
+  --search-height: 3.5rem;
+  /* Shop mobil: nicht gewählte Flaschen im Regal treten zurück */
+  --shelf-idle-opacity: 0.9;
+  /* Shop mobil: gewählte Flasche hebt sich */
+  --shelf-active-lift: 0.75rem;
+  /* Mobil: Flasche geneigt am rechten Rand neben Text (SideBottle). Höhe, Neigung, Überstand über
+     den Rand, Platz rechts für den Text daneben */
+  --side-bottle-height: min(54svh, 24rem);
+  --side-bottle-tilt: 12deg;
+  --side-bottle-right: -1rem;
+  --side-bottle-space: 36%;
+  /* Mobil: Flaschen schweben beim Scrollen so weit (px) von ihrer Seite herein und hinaus */
+  --bottle-drift: 36;
+  /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als
+     Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben). Der Schriftzug
+     ADVERTEA muss ganz im Bild bleiben, der Deckel darf rechts angeschnitten sein */
+  /* Höhe des Hero mobil: endet kurz unter dem sichtbaren Flaschenende, Sektion 2 folgt direkt */
+  --hero-height-mobile: 92svh;
+  --diagonal-bottle-x: 67%;
+  --diagonal-bottle-y: 66%;
+  --diagonal-bottle-height: min(95svh, 44rem);
+  --diagonal-bottle-tilt: 60deg;
+  /* Mobil, Nachhaltigkeit: wie der Hero gespiegelt (CornerBottle "diagonal-left"). Rückseite
+     schräg oben links, Deckel links oben außerhalb, Boden mit den Siegeln zur Mitte. Mitte der
+     Flasche (top ab Sektionsoberkante), Länge, Drehung gegen den Uhrzeigersinn. Die Headline
+     steht rechts daneben, --sustain-bottle-space hält darunter Platz frei */
+  --diagonal-left-x: 20%;
+  --diagonal-left-top: calc(var(--spacing-section) + 29svh);
+  --diagonal-left-height: min(102svh, 48rem);
+  --diagonal-left-tilt: -52deg;
+  --sustain-bottle-space: 57svh;
+  /* Sorten-Slider mobil: Höhe der stehenden Flasche (die Form dahinter richtet sich danach) */
+  --flavor-slide-bottle: min(36svh, 19rem);
 
   /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
   --stage-hero-tilt: -9;
@@ -313,14 +357,35 @@
      also kurz bevor die nächste Sektion da ist. Kleiner = später */
   --why-fade-out-end: 70;
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
-  --why-chart-width: 27.5rem;
+  /* Tablet: Diagramm und Zahlen-Spalte teilen sich die halbe Breite neben der Bühne, deshalb
+     schrumpft das Diagramm unter ca. 1400 px Fensterbreite mit */
+  --why-chart-width: clamp(
+    14rem,
+    calc(50vw - 2 * var(--spacing-gutter) - var(--why-figure-width) - 2rem),
+    27.5rem
+  );
+  /* Mobil: schmaler als die Spalte, damit die außen stehenden Labels nicht abgeschnitten werden */
+  --why-chart-width-mobile: 83%;
+  /* Mobil: Werbeseite der Flasche rechts neben 43 % und 0,99 €. Höhe, Neigung (Deckel nach
+     rechts), Überstand über den rechten Rand, Platz rechts neben der linken Spalte (Zahlen, Satz,
+     Button) */
+  --why-ad-bottle-height: min(46svh, 21rem);
+  --why-ad-bottle-tilt: 12deg;
+  --why-ad-bottle-right: calc(var(--spacing-gutter) * -1 - 1rem);
+  --why-ad-bottle-space: 34%;
+  /* Linke Spalte (0,99 €, Satz, Button, zusammen ca. --why-ad-text-height) mittig zur Flasche */
+  --why-ad-text-height: 13rem;
+  --why-ad-text-offset: max(
+    0px,
+    calc((var(--why-ad-bottle-height) - var(--why-ad-text-height)) / 2)
+  );
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */
   --scroll-stop-gap: 200ms;
   /* Längster Halt: danach scrollt auch ein noch laufender Trackpad-Schwung weiter */
   --scroll-stop-max: 900ms;
-  --why-figure-width: 12.5rem;
+  --why-figure-width: clamp(8.5rem, 4rem + 6vw, 12.5rem);
   --text-figure: clamp(2.25rem, 1.5rem + 1.6vw, 2.75rem);
   --text-figure--line-height: 1;
   --text-figure--letter-spacing: -0.04em;
@@ -356,15 +421,20 @@
   /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
      steht in Community.tsx als Vielfaches der Postbreite W. Ein Post ist 1,25 W + 1,75rem hoch.
      Mobil 2 × 2 versetzt: 1,84 W breit, 2,71 W + 1,75rem hoch. W ist so groß wie möglich,
-     begrenzt durch Breite und Höhe (Reserve für Navigation und Drehung). */
+     begrenzt durch Breite und Höhe. Unten reserviert: Aktionstext (bis 3 Zeilen) und Button
+     (--community-cta-reserve) über der Navigation; oben und dazwischen je 1rem Luft.
+     Auf kurzen Handys (iPhone SE) werden die Posts dadurch kleiner, auf langen bleibt die Breite
+     die Grenze. */
+  --community-cta-reserve: 16rem;
   --community-post-width: min(
     calc((100vw - 2 * var(--spacing-gutter)) / 1.95),
-    calc((100svh - 11.75rem) / 2.71)
+    calc((100svh - var(--community-cta-reserve) - 2rem - 1.75rem) / 2.71)
   );
   --community-collage-width: calc(var(--community-post-width) * 1.84);
   --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
-  /* Mobil: Collage nach oben versetzt, damit Aktionstext und Button darunter Platz haben */
-  --community-collage-lift: 5rem;
+  /* Mobil: Collage etwas unter der Mitte des Raums über dem reservierten Bereich, damit sie am
+     Ende die Headline dahinter ganz verdeckt */
+  --community-collage-lift: calc(var(--community-cta-reserve) / 2 - 2rem);
 
   /* Footer: Schriftzug über die volle Breite (8 Buchstaben), unten leicht angeschnitten */
   --text-footer-mark: calc((100vw - 2 * var(--spacing-gutter)) * 0.198);
@@ -447,6 +517,8 @@
   --bottle-hero-height: min(58svh, 30rem);
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
+  /* KI-Badge auf Fotos: Breite des Satzes, der beim Hover darunter erscheint */
+  --ai-detail-width: 13rem;
   /* Warenkorb: Flaschen eines Pakets überlappen so weit */
   --bundle-row-overlap: 1.25rem;
   /* Shop, Kombi-Pakete: Breite eines Pakets in der Reihe, Flaschenhöhe, Überlappung, kleinere
@@ -472,12 +544,16 @@
   --dialog-enter-scale: 0.96;
   /* Mobil: Flasche neben Text (Werbekunden, Warum Werbung) kleiner als auf der Produktseite */
   --bottle-aside-scale: 0.72;
+  /* Flasche in einer schmalen Spalte (Desktop, 4 von 12 Spalten): nie breiter als die Spalte,
+     auf Tablets also kleiner als --bottle-hero-height */
+  --bottle-aside-height: min(
+    var(--bottle-hero-height),
+    calc((100vw - 2 * var(--spacing-gutter)) * 0.75)
+  );
   /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */
   --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */
   --bottle-lift: -3%;
-  /* Produktseite: Foto der Sorte im Alltag, Breite mobil (ab md über das Raster) */
-  --moment-photo-width: 80%;
   /* Produktseite, andere Sorten als Pillen im Satz: Pillenhöhe, Flaschenhöhe (ragt oben und unten
      heraus), Platz links für die Flasche, Neigung der Flasche (Grad) in Ruhe und beim Hover */
   --other-pill-height: 1.55em;
@@ -493,6 +569,8 @@
   --other-pill-pad: 0.75em;
   --other-gap-x: 0.4em;
   --other-gap-y: 0.9em;
+  /* Mobil: Zeilen stehen untereinander, mehr Luft dazwischen */
+  --other-gap-y-mobile: 1.4em;
 
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;
@@ -561,6 +639,20 @@
   --unveil-scale: 0.92;
   /* Parallax von Fotos: Verschiebung in Prozent der Bildhöhe, nach oben und unten */
   --parallax-shift: 9;
+  /* Sammelkarten-Effekt (TiltCard) mit der Maus: Kippen in Grad, Anheben, Perspektive in px,
+     Gegenlauf des Fotos in Prozent, Lichtfleck (Größe relativ zur Karte, Deckkraft) */
+  --tilt-max: 7;
+  --tilt-lift: 1.02;
+  --tilt-perspective: 900;
+  --tilt-depth: 3;
+  --tilt-glare-size: 70%;
+  --tilt-glare-opacity: 0.35;
+  /* Flaschen (TiltBottle): bewusst minimal. Neigung und Mitdrehen in Grad, Folgen in Prozent
+     der Größe, Anheben */
+  --tilt-bottle-lean: 1.5;
+  --tilt-bottle-turn: 4;
+  --tilt-bottle-follow: 1;
+  --tilt-bottle-lift: 1.01;
   /* Flasche auf Unterseiten: Neigung (Grad) und Weg (Prozent der Höhe), an den Scroll gekoppelt.
      Bewusst klein, die großen Drehungen gehören der Startseite */
   --sub-bottle-tilt: 5;
@@ -616,7 +708,6 @@
     --stagger: 0ms;
     --press-scale: 1;
     --cursor-press-scale: 1;
-    --stage-recede-scale: 1;
     --stage-hero-tilt: 0;
     --stage-lean-max: 0;
     --stage-float-y: 0;

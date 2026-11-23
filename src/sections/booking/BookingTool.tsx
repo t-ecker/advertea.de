@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToTop } from "@/components/providers/SmoothScroll";
 import {
   useEffect,
   useId,
@@ -15,7 +16,7 @@ import { Button, hoverVeil } from "@/components/ui/Button";
 import { Choice } from "@/components/ui/Choice";
 import { DemoNotice } from "@/components/ui/DemoNotice";
 import { Heading } from "@/components/ui/Heading";
-import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
+import { ArrowIcon, CheckIcon, ChevronDownIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
@@ -36,18 +37,25 @@ type Motif = { url: string; name: string; width: number; height: number };
 /** Zugeschnittene Fassung, gilt nur für das Format, für das sie geschnitten wurde */
 type Cropped = { url: string; width: number; height: number; format: string };
 
+/** Anzahl der Schritte im Buchungstool (Anzeige „1/4“) */
+const STEP_COUNT = 4;
+
+/**
+ * Ein Schritt: Titel links, klein und gedämpft rechts daneben „1/4“ zur Orientierung.
+ * Getrennt durch eine Linie oben, ohne große Nummer.
+ */
 function Step({ index, title, children }: { index: number; title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-4 gap-y-6 border-t border-text py-8 sm:grid-cols-[auto_1fr]">
-      <span aria-hidden="true" className="w-8 text-h3 font-bold tabular-nums">
-        {index}
-      </span>
-      <div className="flex min-w-0 flex-col gap-6">
+    <section className="flex flex-col gap-6 border-t border-text py-8">
+      <div className="flex items-baseline justify-between gap-4">
         <Heading level={2} size="h3">
           {title}
         </Heading>
-        {children}
+        <span aria-hidden="true" className="text-small text-text-muted tabular-nums">
+          {index}/{STEP_COUNT}
+        </span>
       </div>
+      {children}
     </section>
   );
 }
@@ -92,7 +100,7 @@ export function BookingTool() {
 
   useEffect(() => {
     if (!stopped) return;
-    window.scrollTo({ top: 0 });
+    scrollToTop();
     notice.current
       ?.querySelector<HTMLElement>("[data-demo-notice]")
       ?.focus({ preventScroll: true });
@@ -152,7 +160,9 @@ export function BookingTool() {
 
   const onCrop = async () => {
     if (!motif || !format) return;
-    const result = await cropToFormat(motif.url, format);
+    // Sehr große Dateien kann der Browser manchmal nicht zuschneiden: Hinweis statt Absturz
+    const result = await cropToFormat(motif.url, format).catch(() => null);
+    if (!result) return setFileError(steps.motif.unreadable);
     setCropped({ ...result, format: format.id });
     showPreview();
   };
@@ -210,7 +220,7 @@ export function BookingTool() {
           <div className="flex flex-col md:col-span-6">
             <div className="flex flex-col border-b border-text">
               <Step index={1} title={steps.format.title}>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="sr-only">{steps.format.title}</legend>
                   {adFormats.map((item) => (
                     <Choice
@@ -340,7 +350,7 @@ export function BookingTool() {
                 </div>
               </Step>
               <Step index={3} title={steps.flavors.title}>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="pb-3 text-small text-text-muted">
                     {steps.flavors.flavorsLegend}
                   </legend>
@@ -392,20 +402,24 @@ export function BookingTool() {
               <Step index={4} title={steps.period.title}>
                 <label htmlFor={startId} className="flex flex-col sm:max-w-(--buy-card-width)">
                   <span className={fieldLabelClass}>{steps.period.startLabel}</span>
-                  <select
-                    id={startId}
-                    value={state.startOffset}
-                    onChange={(event) => state.setStartOffset(Number(event.target.value))}
-                    className={cn(fieldClass, "cursor-pointer")}
-                  >
-                    {months.map((month) => (
-                      <option key={month.offset} value={month.offset}>
-                        {month.label}
-                      </option>
-                    ))}
-                  </select>
+                  {/* Ohne Browser-Stil (Safari rundet sonst die Ecken), eigener Pfeil rechts */}
+                  <span className="relative">
+                    <select
+                      id={startId}
+                      value={state.startOffset}
+                      onChange={(event) => state.setStartOffset(Number(event.target.value))}
+                      className={cn(fieldClass, "cursor-pointer appearance-none pr-8")}
+                    >
+                      {months.map((month) => (
+                        <option key={month.offset} value={month.offset}>
+                          {month.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2" />
+                  </span>
                 </label>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="pb-3 text-small text-text-muted">
                     {steps.period.durationLegend}
                   </legend>

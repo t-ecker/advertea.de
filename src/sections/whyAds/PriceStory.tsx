@@ -125,13 +125,14 @@ export function PriceStory() {
             </dl>
           </div>
 
-          <ol className="grid md:grid-cols-3 md:gap-x-gutter">
+          {/* Mobil: gemeinsames Raster (subgrid), damit Zahlen und Texte aller Zeilen bündig stehen */}
+          <ol className="grid grid-cols-[auto_1fr] gap-x-5 md:grid-cols-3 md:gap-x-gutter">
             {story.steps.map((item) => (
               <li
                 key={item.key}
                 data-story-step={item.key}
                 className={cn(
-                  "relative grid grid-cols-[auto_1fr] items-baseline gap-x-5 border-t border-border py-3 md:flex md:flex-col md:gap-2 md:py-5",
+                  "relative col-span-2 grid grid-cols-subgrid items-center border-t border-border py-3 md:col-span-1 md:flex md:flex-col md:gap-2 md:py-5",
                 )}
               >
                 {item.key === "shelf" && (
@@ -141,7 +142,7 @@ export function PriceStory() {
                     className="absolute inset-x-0 -top-px h-(--rule-width) origin-left bg-text"
                   />
                 )}
-                <span className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) whitespace-nowrap tabular-nums md:text-h1">
+                <span className="text-right text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) whitespace-nowrap tabular-nums md:text-left md:text-h1">
                   {item.value}
                 </span>
                 <span className="text-small text-text-muted md:max-w-[28ch] md:text-body">
