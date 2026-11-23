@@ -79,8 +79,8 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
   const dim = (key: PriceSegment["key"]) => active !== null && active !== key;
 
   return (
-    // Mobil: Donut über die volle Breite (Labels bleiben im Bild), darunter links 43 % und 0,99 €
-    // untereinander, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop).
+    // Mobil: Donut über die volle Breite (Labels bleiben im Bild), die gelbe Fläche ist im
+    // Diagramm beschriftet (43 %). Darunter links groß nur 0,99 €, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop).
     // Sie ragt nach unten neben „Klingt zu gut?“ und den Button (WhyAds). Ab md: Zahlen-Spalte rechts, Labels ragen links über die Textkante
     <div ref={root} className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-5">
       <div
@@ -146,6 +146,14 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
               className="pointer-events-none"
             />
           ))}
+          {/* Mobil: Linie zur Beschriftung der gelben Fläche */}
+          <path
+            d={chart.ad.leader}
+            fill="none"
+            stroke="var(--color-text)"
+            strokeWidth="1.2"
+            className="md:hidden"
+          />
           {chart.segments.map((seg) => (
             <path
               key={seg.key}
@@ -179,6 +187,22 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
             <span className="block text-body font-bold text-text tabular-nums">{seg.display}</span>
           </p>
         ))}
+
+        {/* Mobil: Beschriftung der gelben Fläche, so unauffällig wie die anderen Labels */}
+        <p
+          aria-hidden="true"
+          style={{
+            right: `${(((view.x + view.width - chart.ad.labelBox.x) / view.width) * 100).toFixed(3)}%`,
+            top: py(chart.ad.labelBox.y),
+          }}
+          className="absolute text-right text-small whitespace-nowrap text-text-muted md:hidden"
+        >
+          <span className="block">{copy.adLabel}</span>
+          <span className="block text-body font-bold text-text tabular-nums">
+            {chart.ad.display}
+            {chart.ad.unit}
+          </span>
+        </p>
 
         <p
           aria-hidden="true"
@@ -218,7 +242,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         <div
           data-ad-text
           style={{ bottom: `calc(${100 - Number.parseFloat(py(cy))}% + var(--spacing) * 3)` }}
-          className="md:absolute md:inset-x-0"
+          className="max-md:hidden md:absolute md:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             <span data-count>{chart.ad.display}</span>

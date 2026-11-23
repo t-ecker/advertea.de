@@ -64,8 +64,17 @@ export const priceChart = {
       labelBox: { x: 188, y: 309, align: "right" },
     },
   ] satisfies PriceSegment[],
-  /** Werbeanteil am Preis ohne Werbung */
-  ad: { share: 43.1, display: 43, unit: " %" },
+  /**
+   * Werbeanteil am Preis ohne Werbung. leader/labelBox: nur mobil, Beschriftung der gelben Fläche
+   * über dem Donut (Linie vom oberen Ende der Fläche nach oben). Desktop: Spalte mit Klammer
+   */
+  ad: {
+    share: 43.1,
+    display: 43,
+    unit: " %",
+    leader: "M363 271 V 232 H 330",
+    labelBox: { x: 324, y: 220, align: "right" },
+  },
   /** Preis an der Kasse */
   price: "0,99 €",
 } as const;

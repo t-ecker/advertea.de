@@ -23,6 +23,8 @@ export const home = {
     chart: {
       center: ["Preis ohne", "Werbung"],
       ad: "übernehmen die Marken auf deiner Flasche",
+      // Mobil: Beschriftung der gelben Fläche im Diagramm
+      adLabel: "Zahlen die Marken",
       you: "zahlst du für den Rest",
       // Für Screenreader (role="img")
       label:

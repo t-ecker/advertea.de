@@ -343,14 +343,14 @@
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
   --why-chart-width: 27.5rem;
   /* Mobil: schmaler als die Spalte, damit die außen stehenden Labels nicht abgeschnitten werden */
-  --why-chart-width-mobile: 86%;
+  --why-chart-width-mobile: 83%;
   /* Mobil: Werbeseite der Flasche rechts neben 43 % und 0,99 €. Höhe, Neigung (Deckel nach
      rechts), Überstand über den rechten Rand, Platz rechts neben der linken Spalte (Zahlen, Satz,
      Button) */
-  --why-ad-bottle-height: min(54svh, 24rem);
+  --why-ad-bottle-height: min(46svh, 21rem);
   --why-ad-bottle-tilt: 12deg;
   --why-ad-bottle-right: calc(var(--spacing-gutter) * -1 - 1rem);
-  --why-ad-bottle-space: 36%;
+  --why-ad-bottle-space: 34%;
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */
