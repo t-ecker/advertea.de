@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
-import { BottleStill } from "@/components/ui/BottleStill";
+import { useEffect, useRef, useState } from "react";
+import { BOTTLE_RATIO, BottleStill } from "@/components/ui/BottleStill";
 import { Button } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { flavors } from "@/content/flavors";
@@ -9,6 +9,7 @@ import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { FlavorFacts } from "./FlavorFacts";
+import { FLAVOR_EVENT, FlavorShape } from "./FlavorShape";
 
 const { flavors: content } = home;
 const { slider } = content;
@@ -18,8 +19,9 @@ const arrowClass =
   "transition-[scale,opacity] duration-(--dur-fast) ease-out active:scale-(--press-scale) disabled:pointer-events-none disabled:opacity-0";
 
 /**
- * Sektion 3 mobil: ein Slider, in dem jede Sorte oben ihre stehende Flasche (vor einem Kreis in
- * der Sortenfarbe) und unten ihre Infos hat. Wischen (Scroll-Snap) oder die Pfeile neben der
+ * Sektion 3 mobil: ein Slider, in dem jede Sorte oben ihre stehende Flasche und unten ihre Infos
+ * hat. Hinter der Flasche liegt fest die flüssige Form von Desktop (FlavorShape, auf Touch ohne
+ * Schnitt); sie wechselt mit der Sorte Farbe und Charakter, die Flaschen gleiten darüber. Wischen (Scroll-Snap) oder die Pfeile neben der
  * Flasche wechseln beides zusammen, die Punkte darunter springen direkt zu einer Sorte.
  * Die Flasche steht still, nur der Slider bewegt sich. Reduced Motion: Springen ohne Gleiten.
  */
@@ -28,6 +30,12 @@ export function FlavorSlider({ className }: { className?: string }) {
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   const total = flavors.length;
+  const anchor = useRef<HTMLDivElement>(null);
+
+  // Form hinter der Flasche zur gewählten Sorte wechseln
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(FLAVOR_EVENT, { detail: active }));
+  }, [active]);
 
   const goTo = (index: number) => {
     const el = track.current;
@@ -47,13 +55,25 @@ export function FlavorSlider({ className }: { className?: string }) {
       role="group"
       aria-roledescription="carousel"
       aria-label={slider.label}
-      className={cn("relative pt-section pb-section", className)}
+      className={cn("relative pt-section pb-[calc(var(--spacing-section)*1.75)]", className)}
     >
       <p aria-hidden="true" className="px-gutter pb-6 text-body font-bold">
         {content.heading}
       </p>
 
       <div className="relative">
+        {/* Form: fest hinter der Flasche, ausgerichtet an einer unsichtbaren Flasche in der Mitte */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-(--flavor-slide-bottle)"
+        >
+          <div
+            ref={anchor}
+            className="invisible absolute top-0 left-1/2 h-full -translate-x-1/2"
+            style={{ aspectRatio: BOTTLE_RATIO }}
+          />
+          <FlavorShape flavors={flavors} anchor={anchor} />
+        </div>
         <button
           type="button"
           aria-label={slider.prev}
@@ -84,13 +104,8 @@ export function FlavorSlider({ className }: { className?: string }) {
               aria-roledescription="slide"
               aria-label={slider.slide(index + 1, total)}
               className="w-full shrink-0 snap-center"
-              style={{ "--flavor": `var(${flavor.colorToken})` } as CSSProperties}
             >
               <div className="relative flex h-(--flavor-slide-bottle) items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="absolute size-(--flavor-slide-disc) rounded-full bg-(--flavor)"
-                />
                 <BottleStill
                   kind={flavor.stageStill === "flavor" ? "flavor" : "front"}
                   slug={flavor.slug}

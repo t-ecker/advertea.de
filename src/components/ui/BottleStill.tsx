@@ -9,7 +9,8 @@ import { cn } from "@/lib/cn";
  * breit, 12,71–88,80 % hoch) plus etwas Luft für den Schatten. Bei neuen Renders neu messen.
  */
 const STILL = { width: 1440, height: 1920 };
-const BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
+export const BOTTLE_BOX = { left: 32.6, right: 67.4, top: 11.7, bottom: 90.2 };
+const BOX = BOTTLE_BOX;
 const boxWidth = BOX.right - BOX.left;
 const boxHeight = BOX.bottom - BOX.top;
 

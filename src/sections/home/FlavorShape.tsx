@@ -1,7 +1,8 @@
 "use client";
 
 import { gsap } from "gsap";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
+import { BOTTLE_BOX } from "@/components/ui/BottleStill";
 import type { Flavor } from "@/content/flavors";
 import {
   SHAPE,
@@ -28,6 +29,9 @@ const DESKTOP = "(min-width: 48rem)";
  */
 const STILL = { width: 1440, height: 1920, cx: 720, cy: 975.5 };
 const FIT = (0.6 * 700) / STILL.width;
+/** Zuschnitt von BottleStill als Anteil der Standbildhöhe (Mobil: anchor) */
+const BOX_TOP = BOTTLE_BOX.top / 100;
+const BOX_BOTTOM = BOTTLE_BOX.bottom / 100;
 const ANCHOR = { x: SHAPE.cx, y: SHAPE.cy - 440 + 158.24 + STILL.cy * FIT };
 
 const CORE = 5;
@@ -63,7 +67,17 @@ function tokenRgb(name: `--${string}`): [number, number, number] {
  * Das Canvas-Zeichnen ist eine Ausnahme von „nur transform und opacity“
  * (docs/entscheidungen/2026-11-11-sorten-form-canvas.md).
  */
-export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
+export function FlavorShape({
+  flavors,
+  anchor,
+}: {
+  flavors: readonly Flavor[];
+  /**
+   * Mobil (FlavorSlider): Element in Größe und Lage der stehenden Flasche (wie BottleStill
+   * zugeschnitten). Ohne anchor richtet sich die Form an der Bühne aus (Desktop).
+   */
+  anchor?: RefObject<HTMLElement | null>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sprayRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
@@ -155,12 +169,48 @@ export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
 
     // Größe und Lage: Flasche in der Bühne (Standbild per contain, dann Pose „flavors“), relativ
     // zu dieser Ebene. Beide kleben oben, wenn die Sektion feststeht (mobil: Sektion oben)
+    // Canvas-Auflösung nach place (Form-Fläche und Sektion)
+    const sizeCanvases = () => {
+      spray.width = Math.round(place.width * place.dpr);
+      spray.height = Math.round(place.height * place.dpr);
+      canvas.width = Math.round(SHAPE.width * place.unit * place.dpr);
+      canvas.height = Math.round(SHAPE.height * place.unit * place.dpr);
+      ctx.setTransform(canvas.width / SHAPE.width, 0, 0, canvas.height / SHAPE.height, 0, 0);
+      if (!running) render();
+    };
+
     const layout = () => {
+      const own = box.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const target = anchor?.current;
+      if (target) {
+        // Zugeschnittene Flasche (BottleStill): Box = Standbild-Zeilen BOX_TOP bis BOX_BOTTOM
+        const rect = target.getBoundingClientRect();
+        const k = rect.height / (STILL.height * (BOX_BOTTOM - BOX_TOP));
+        const bx = rect.left - own.left + rect.width / 2;
+        const by = rect.top - own.top + (STILL.cy - STILL.height * BOX_TOP) * k;
+        const unit = (k / FIT) * shapeScale();
+        Object.assign(place, {
+          left: bx - ANCHOR.x * unit,
+          top: by - ANCHOR.y * unit,
+          unit,
+          width: own.width,
+          height: own.height,
+          dpr,
+        });
+        Object.assign(canvas.style, {
+          left: `${place.left}px`,
+          top: `${place.top}px`,
+          width: `${SHAPE.width * unit}px`,
+          height: `${SHAPE.height * unit}px`,
+        });
+        sizeCanvases();
+        return;
+      }
       const stage = document.querySelector<HTMLElement>("[data-stage-box]");
       if (!stage) return;
       const desktop = window.matchMedia(DESKTOP).matches;
       const pose = poses(desktop, 0, 0).flavors;
-      const own = box.getBoundingClientRect();
       const rect = stage.getBoundingClientRect();
       const style = getComputedStyle(stage);
       const pl = Number.parseFloat(style.paddingLeft);
@@ -180,7 +230,6 @@ export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
       const unit = ((k * pose.scale) / FIT) * shapeScale();
       const cw = SHAPE.width * unit;
       const ch = SHAPE.height * unit;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
       Object.assign(place, {
         left: bx - ANCHOR.x * unit,
         top: by - ANCHOR.y * unit,
@@ -195,12 +244,7 @@ export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
         width: `${cw}px`,
         height: `${ch}px`,
       });
-      spray.width = Math.round(own.width * dpr);
-      spray.height = Math.round(own.height * dpr);
-      canvas.width = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
-      ctx.setTransform(canvas.width / SHAPE.width, 0, 0, canvas.height / SHAPE.height, 0, 0);
-      if (!running) render();
+      sizeCanvases();
     };
 
     // Brocken gehört zum Feld, solange er ganz in der Form-Fläche liegt
@@ -493,7 +537,7 @@ export function FlavorShape({ flavors }: { flavors: readonly Flavor[] }) {
       window.removeEventListener(FLAVOR_EVENT, onFlavor);
       setRunning(false);
     };
-  }, [flavors, reduced]);
+  }, [flavors, reduced, anchor]);
 
   return (
     <>

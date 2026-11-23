@@ -261,20 +261,20 @@
   --spring-ui-duration: 0.3;
 
   /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als
-     Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben) */
-  --diagonal-bottle-x: 55%;
-  --diagonal-bottle-y: 82%;
-  --diagonal-bottle-height: min(74svh, 34rem);
-  --diagonal-bottle-tilt: 50deg;
-  /* Mobil, neben einer Headline (CornerBottle "top-right"): Höhe, Neigung, wie weit sie über den
-     Rand hinausragt (Anteil ihrer Breite/Höhe) */
-  --corner-bottle-height: min(46svh, 22rem);
-  --corner-bottle-tilt: 14deg;
-  --corner-bottle-out-x: 24%;
-  --corner-bottle-out-y: 30%;
-  /* Sorten-Slider mobil: Höhe der stehenden Flasche, Kreis in Sortenfarbe dahinter */
-  --flavor-slide-bottle: min(38svh, 20rem);
-  --flavor-slide-disc: min(34svh, 17rem);
+     Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben). Der Schriftzug
+     ADVERTEA muss ganz im Bild bleiben, der Deckel darf rechts angeschnitten sein */
+  --diagonal-bottle-x: 67%;
+  --diagonal-bottle-y: 71%;
+  --diagonal-bottle-height: min(95svh, 44rem);
+  --diagonal-bottle-tilt: 60deg;
+  /* Mobil, Nachhaltigkeit: Rückseite stark vergrößert, Fokus auf den Siegeln (unten auf dem
+     Etikett, ca. 85 % der Flaschenhöhe). Breite der Flasche, Neigung. Der Ausschnitt ist so hoch,
+     dass die Siegel und der Flaschenboden darin stehen, oben blendet die Flasche weich aus */
+  --sustain-closeup-width: min(135vw, 34rem);
+  --sustain-closeup-tilt: -8deg;
+  --sustain-closeup-height: calc(var(--sustain-closeup-width) * 0.45 + 11rem);
+  /* Sorten-Slider mobil: Höhe der stehenden Flasche (die Form dahinter richtet sich danach) */
+  --flavor-slide-bottle: min(36svh, 19rem);
 
   /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
   --stage-hero-tilt: -9;
