@@ -206,7 +206,10 @@ export function CheckoutFlow() {
     );
   }
 
-  const field = (key: AddressField, props: { type?: string; className?: string } = {}) => (
+  const field = (
+    key: AddressField,
+    props: { type?: string; inputMode?: "numeric"; className?: string } = {},
+  ) => (
     <TextField
       key={key}
       name={key}
@@ -242,7 +245,7 @@ export function CheckoutFlow() {
                 {field("lastName", { className: "col-span-2 sm:col-span-1" })}
                 {field("email", { type: "email", className: "col-span-2" })}
                 {field("street", { className: "col-span-2" })}
-                {field("zip", { className: "col-span-1" })}
+                {field("zip", { inputMode: "numeric", className: "col-span-1" })}
                 {field("city", { className: "col-span-1" })}
               </div>
             </Step>

@@ -81,7 +81,8 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
           onAdd={onAdd}
           onView={() => setJustAdded(true)}
           disabled={room === 0}
-          className="flex-1"
+          // Mindestbreite = Inhalt: auf schmalen Handys rutscht der Button unter die Menge
+          className="flex-1 basis-52"
         />
       </div>
 
