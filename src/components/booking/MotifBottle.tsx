@@ -74,6 +74,8 @@ export function MotifBottle({ format, motifUrl, alt, emptyLabel, className }: Mo
         slug="gruentee-zitrone"
         alt=""
         sizes="(min-width: 48rem) 40rem, 90vw"
+        // Desktop: größtes Element beim Laden (LCP), deshalb sofort laden
+        eager
         className="h-full"
       />
       <div

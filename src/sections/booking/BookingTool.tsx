@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToTop } from "@/components/providers/SmoothScroll";
 import {
   useEffect,
   useId,
@@ -99,7 +100,7 @@ export function BookingTool() {
 
   useEffect(() => {
     if (!stopped) return;
-    window.scrollTo({ top: 0 });
+    scrollToTop();
     notice.current
       ?.querySelector<HTMLElement>("[data-demo-notice]")
       ?.focus({ preventScroll: true });

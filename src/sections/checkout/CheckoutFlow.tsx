@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToTop } from "@/components/providers/SmoothScroll";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
@@ -161,7 +162,7 @@ export function CheckoutFlow() {
 
   useEffect(() => {
     if (!stopped) return;
-    window.scrollTo({ top: 0 });
+    scrollToTop();
     notice.current
       ?.querySelector<HTMLElement>("[data-demo-notice]")
       ?.focus({ preventScroll: true });
