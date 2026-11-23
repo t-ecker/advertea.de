@@ -20,7 +20,8 @@ export const boxY = (imagePercent: number) => ((imagePercent - BOX.top) / boxHei
 /** Seitenverhältnis der zugeschnittenen Flasche (Breite / Höhe), ca. 1 : 3 */
 export const BOTTLE_RATIO = (boxWidth * STILL.width) / (boxHeight * STILL.height);
 
-const imageStyle: CSSProperties = {
+/** Lage des ganzen Standbilds im Zuschnitt (auch für Sequenz-Frames im selben Format) */
+export const imageStyle: CSSProperties = {
   width: `${(100 / boxWidth) * 100}%`,
   height: "auto",
   left: `${(-BOX.left / boxWidth) * 100}%`,

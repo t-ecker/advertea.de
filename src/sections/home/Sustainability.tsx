@@ -21,7 +21,19 @@ export function Sustainability() {
       data-scene="sustainability"
       className="relative z-20 scroll-mt-8 md:z-0 md:h-(--sustain-height)"
     >
-      <CornerBottle kind="back" slug={flavors.at(-1)?.slug ?? ""} placement="diagonal-left" />
+      <CornerBottle
+        kind="back"
+        slug={flavors.at(-1)?.slug ?? ""}
+        placement="diagonal-left"
+        // Dreht sich beim Hereinscrollen zu den Siegeln hin (Ende von turn-back)
+        spin={{
+          sequence: "turn-back",
+          range: 0.2,
+          direction: "in",
+          start: "top bottom",
+          end: "center center",
+        }}
+      />
       <div className="relative z-10 flex flex-col px-gutter py-section md:sticky md:top-0 md:min-h-dvh md:w-1/2 md:justify-center md:py-16 md:pl-(--flavor-inset)">
         <div data-sustain-text className="flex max-w-(--sustain-width) flex-col gap-stack">
           <Heading

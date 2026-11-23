@@ -44,7 +44,14 @@ export function Hero() {
           <ArrowIcon />
         </Button>
       </div>
-      <CornerBottle kind="front" slug={flavors[0]?.slug ?? ""} placement="diagonal" eager />
+      <CornerBottle
+        // flavor: letztes Frame von turn-front, damit die Drehung nahtlos startet
+        kind="flavor"
+        slug={flavors[0]?.slug ?? ""}
+        placement="diagonal"
+        eager
+        spin={{ sequence: "turn-front", range: 0.25, start: 0, end: "bottom top" }}
+      />
     </section>
   );
 }

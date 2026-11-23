@@ -1,6 +1,7 @@
 import type { StillKind } from "@/components/bottle/sequences";
 import { BottleStill } from "@/components/ui/BottleStill";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
+import { SpinStill, type SpinStillProps } from "@/components/ui/SpinStill";
 import { cn } from "@/lib/cn";
 
 type CornerBottleProps = {
@@ -13,6 +14,8 @@ type CornerBottleProps = {
   placement: "diagonal" | "diagonal-left";
   /** Sofort laden (Hero: größtes Element beim Laden, LCP) */
   eager?: boolean;
+  /** Dreht sich beim Scrollen ein Stück auf der Stelle (SpinStill) */
+  spin?: Pick<SpinStillProps, "sequence" | "range" | "direction" | "start" | "end">;
   className?: string;
 };
 
@@ -34,21 +37,32 @@ const placementSizes = { diagonal: "220vw", "diagonal-left": "240vw" } as const;
  * ihrer Seite herein und hinaus (ScrollDrift, Reduced Motion: steht).
  * Werte: --diagonal-bottle-*, --diagonal-left-*.
  */
-export function CornerBottle({ kind, slug, placement, eager, className }: CornerBottleProps) {
+export function CornerBottle({ kind, slug, placement, eager, spin, className }: CornerBottleProps) {
   return (
     <ScrollDrift
       side={placement === "diagonal-left" ? -1 : 1}
       className="pointer-events-none absolute inset-0 md:hidden"
     >
       <div aria-hidden="true" className={cn("absolute", placementClass[placement], className)}>
-        <BottleStill
-          kind={kind}
-          slug={slug}
-          alt=""
-          sizes={placementSizes[placement]}
-          eager={eager}
-          className="h-full drop-shadow-md"
-        />
+        {spin ? (
+          <SpinStill
+            kind={kind}
+            slug={slug}
+            sizes={placementSizes[placement]}
+            eager={eager}
+            className="h-full drop-shadow-md"
+            {...spin}
+          />
+        ) : (
+          <BottleStill
+            kind={kind}
+            slug={slug}
+            alt=""
+            sizes={placementSizes[placement]}
+            eager={eager}
+            className="h-full drop-shadow-md"
+          />
+        )}
       </div>
     </ScrollDrift>
   );
