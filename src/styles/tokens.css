@@ -265,8 +265,9 @@
   /* Suchfeld „Auch im Laden“: Höhe der Pille */
   --search-height: 3.5rem;
   /* Shop mobil: nicht gewählte Flaschen im Regal treten zurück */
-  --shelf-idle-opacity: 0.75;
-  --shelf-idle-scale: 0.94;
+  --shelf-idle-opacity: 0.9;
+  /* Shop mobil: gewählte Flasche hebt sich */
+  --shelf-active-lift: 0.75rem;
   /* Mobil: Flasche geneigt am rechten Rand neben Text (SideBottle). Höhe, Neigung, Überstand über
      den Rand, Platz rechts für den Text daneben */
   --side-bottle-height: min(54svh, 24rem);
