@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { PriceBar } from "@/components/ui/PriceBar";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Section } from "@/components/ui/Section";
+import { TiltBottle } from "@/components/ui/TiltCard";
 import { figureClass } from "@/components/ui/Stat";
 import { packsLabel } from "@/content/bundles";
 import { pricing } from "@/content/pricing";
@@ -116,20 +117,23 @@ export function CartView() {
                     aria-hidden="true"
                     className="row-span-2 flex"
                   >
-                    {/* Paket: bis zu drei Flaschen leicht überlappend */}
-                    {[...new Set(line.slugs)].map((slug, j) => (
-                      <BottleStill
-                        key={slug}
-                        kind="front"
-                        slug={slug}
-                        alt=""
-                        sizes="16rem"
-                        className={cn(
-                          "h-[calc(var(--bottle-row-height)*1.4)]",
-                          j > 0 && "-ml-(--bundle-row-overlap)",
-                        )}
-                      />
-                    ))}
+                    {/* Paket: bis zu drei Flaschen leicht überlappend. Neigen sich minimal zur
+                        Maus (TiltBottle, wie auf den Unterseiten) */}
+                    <TiltBottle className="flex">
+                      {[...new Set(line.slugs)].map((slug, j) => (
+                        <BottleStill
+                          key={slug}
+                          kind="front"
+                          slug={slug}
+                          alt=""
+                          sizes="16rem"
+                          className={cn(
+                            "h-[calc(var(--bottle-row-height)*1.4)]",
+                            j > 0 && "-ml-(--bundle-row-overlap)",
+                          )}
+                        />
+                      ))}
+                    </TiltBottle>
                   </Link>
                   <div className="flex min-w-0 flex-col gap-1">
                     <Link
