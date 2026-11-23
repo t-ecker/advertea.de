@@ -46,13 +46,21 @@ export const shop = {
       free: (missing: number) =>
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, ${missing === 1 ? "die kostet" : "die kosten"} dich nichts`,
       legend: "Welche Sorte?",
-      take: (missing: number, name: string) => `${missing} × ${name} dazu`,
+      // Sorte steht schon neben der Auswahl, der Button bleibt kurz (eine Zeile)
+      take: (missing: number) => (missing === 1 ? "Flasche dazu" : `${missing} Flaschen dazu`),
+      // Für Screenreader mit Sorte
+      takeLabel: (missing: number, name: string) => `${missing} × ${name} dazu`,
     },
     // Einzelflaschen werden zum Probierpaket
     trial: {
       swap: (saving: string) => `Je eine Flasche jeder Sorte als Paket. Du sparst ${saving}`,
       upgrade: (name: string, extra: string) =>
         `Noch ${name} dazu, nur ${extra} mehr. Dann hast du alle drei Sorten als Paket`,
+      // Durch die fehlende Sorte fällt der Versand weg: am Ende günstiger oder gleich teuer
+      upgradeLess: (name: string, amount: string) =>
+        `Noch ${name} dazu, und du zahlst sogar ${amount} weniger, weil der Versand wegfällt. Dann hast du alle drei Sorten als Paket`,
+      upgradeFree: (name: string) =>
+        `Noch ${name} dazu, die kostet dich nichts. Dann hast du alle drei Sorten als Paket`,
       take: (name: string) => `${name} nehmen`,
     },
     taken: "Liegt im Warenkorb",
