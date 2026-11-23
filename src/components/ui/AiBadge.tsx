@@ -11,6 +11,7 @@ export function AiBadge({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
+      data-ai-badge=""
       className={cn(
         "group/ai absolute right-2 bottom-2 z-10 flex flex-col-reverse items-end gap-1",
         className,
