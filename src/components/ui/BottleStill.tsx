@@ -34,6 +34,11 @@ type BottleStillProps = {
   /** Breite des Bildes (nicht der Flasche): ca. das Dreifache der sichtbaren Flaschenbreite */
   sizes: string;
   priority?: boolean;
+  /**
+   * Sofort laden, ohne Preload im Head (Bild nur mobil sichtbar, z. B. Hero-Flasche mobil):
+   * vermeidet die LCP-Warnung, ohne dass Desktop das Bild vorab lädt
+   */
+  eager?: boolean;
   className?: string;
   /** Zweites Standbild, das einmal weich darüber einblendet (z. B. flavor über front) */
   overlayKind?: StillKind;
@@ -49,6 +54,7 @@ export function BottleStill({
   alt,
   sizes,
   priority,
+  eager,
   className,
   overlayKind,
 }: BottleStillProps) {
@@ -64,6 +70,8 @@ export function BottleStill({
         height={STILL.height}
         sizes={sizes}
         priority={priority}
+        loading={eager ? "eager" : undefined}
+        fetchPriority={eager ? "high" : undefined}
         className="absolute max-w-none select-none"
         style={imageStyle}
         draggable={false}

@@ -44,7 +44,7 @@ export function Hero() {
           <ArrowIcon />
         </Button>
       </div>
-      <CornerBottle kind="front" slug={flavors[0]?.slug ?? ""} placement="diagonal" />
+      <CornerBottle kind="front" slug={flavors[0]?.slug ?? ""} placement="diagonal" eager />
     </section>
   );
 }

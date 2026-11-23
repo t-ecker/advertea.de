@@ -10,6 +10,8 @@ type CornerBottleProps = {
    * diagonal-left: gespiegelt oben links, Deckel links oben außerhalb, Boden zur Mitte.
    */
   placement: "diagonal" | "diagonal-left";
+  /** Sofort laden (Hero: größtes Element beim Laden, LCP) */
+  eager?: boolean;
   className?: string;
 };
 
@@ -30,7 +32,7 @@ const placementSizes = { diagonal: "220vw", "diagonal-left": "240vw" } as const;
  * HomeScroll ab). Die Sektion braucht Platz für den Text. Steht still (keine Animation,
  * deshalb auch kein Reduced-Motion-Fall). Werte: --diagonal-bottle-*, --diagonal-left-*.
  */
-export function CornerBottle({ kind, slug, placement, className }: CornerBottleProps) {
+export function CornerBottle({ kind, slug, placement, eager, className }: CornerBottleProps) {
   return (
     <div
       aria-hidden="true"
@@ -41,6 +43,7 @@ export function CornerBottle({ kind, slug, placement, className }: CornerBottleP
         slug={slug}
         alt=""
         sizes={placementSizes[placement]}
+        eager={eager}
         className="h-full drop-shadow-md"
       />
     </div>
