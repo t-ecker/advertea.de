@@ -575,6 +575,10 @@
   --tilt-depth: 3;
   --tilt-glare-size: 70%;
   --tilt-glare-opacity: 0.35;
+  /* Flaschen (TiltBottle): Neigung und Mitdrehen in Grad, Folgen in Prozent der Größe */
+  --tilt-bottle-lean: 6;
+  --tilt-bottle-turn: 12;
+  --tilt-bottle-follow: 4;
   /* Flasche auf Unterseiten: Neigung (Grad) und Weg (Prozent der Höhe), an den Scroll gekoppelt.
      Bewusst klein, die großen Drehungen gehören der Startseite */
   --sub-bottle-tilt: 5;

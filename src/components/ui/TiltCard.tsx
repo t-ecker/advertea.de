@@ -128,3 +128,73 @@ export function TiltCard({ children, className, style, ...rest }: TiltCardProps)
     </TiltContext.Provider>
   );
 }
+
+/**
+ * Sammelkarten-Effekt für freigestellte Flaschen: Statt zu kippen (das würde das flache Render
+ * verraten) neigt sich die Flasche zur Maus hin, dreht sich leicht mit (rotateY), folgt ein paar
+ * Prozent und hebt sich. Kein Lichtfleck, die Flasche hat keinen Rahmen.
+ * Nur Desktop mit Maus, Touch und Reduced Motion: steht. Werte: --tilt-bottle-*.
+ */
+export function TiltBottle({ children, className }: { children: ReactNode; className?: string }) {
+  const fine = useMediaQuery(FINE_POINTER);
+  const reduced = useReducedMotion();
+  const enabled = fine && !reduced;
+  const [config] = useState(() => ({
+    ...readSprings(),
+    lean: readNumberToken("--tilt-bottle-lean", 6),
+    turn: readNumberToken("--tilt-bottle-turn", 10),
+    follow: readNumberToken("--tilt-bottle-follow", 4),
+    lift: readNumberToken("--tilt-lift", 1.02),
+    perspective: readNumberToken("--tilt-perspective", 900),
+  }));
+
+  const options = { visualDuration: config.ui, bounce: 0 };
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const active = useMotionValue(0);
+  const x = useSpring(px, options);
+  const y = useSpring(py, options);
+  const on = useSpring(active, options);
+
+  const rotate = useTransform(x, (v) => v * config.lean * 2);
+  const rotateY = useTransform(x, (v) => v * config.turn * 2);
+  const shiftX = useTransform(x, (v) => `${v * config.follow * 2}%`);
+  const shiftY = useTransform(y, (v) => `${v * config.follow}%`);
+  const scale = useTransform(on, (v) => 1 + (config.lift - 1) * v);
+
+  const move = (event: PointerEvent<HTMLDivElement>) => {
+    if (!enabled || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    px.set((event.clientX - rect.left) / rect.width - 0.5);
+    py.set((event.clientY - rect.top) / rect.height - 0.5);
+    active.set(1);
+  };
+  const leave = () => {
+    px.set(0);
+    py.set(0);
+    active.set(0);
+  };
+
+  return (
+    <motion.div
+      className={className}
+      onPointerMove={move}
+      onPointerLeave={leave}
+      style={
+        enabled
+          ? {
+              rotate,
+              rotateY,
+              x: shiftX,
+              y: shiftY,
+              scale,
+              transformPerspective: config.perspective,
+              transformOrigin: "50% 100%",
+            }
+          : undefined
+      }
+    >
+      {children}
+    </motion.div>
+  );
+}
