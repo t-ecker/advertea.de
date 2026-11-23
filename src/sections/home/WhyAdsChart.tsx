@@ -188,17 +188,18 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
           </p>
         ))}
 
-        {/* Mobil: Beschriftung der gelben Fläche, so unauffällig wie die anderen Labels */}
+        {/* Mobil: Beschriftung der gelben Fläche. Hebt sich leicht ab: dunkle Schrift, Zahl größer
+            und gelb unterstrichen wie die Fläche */}
         <p
           aria-hidden="true"
           style={{
             right: `${(((view.x + view.width - chart.ad.labelBox.x) / view.width) * 100).toFixed(3)}%`,
             top: py(chart.ad.labelBox.y),
           }}
-          className="absolute text-right text-small whitespace-nowrap text-text-muted md:hidden"
+          className="absolute text-right text-small font-medium whitespace-nowrap text-text md:hidden"
         >
           <span className="block">{copy.adLabel}</span>
-          <span className="block text-body font-bold text-text tabular-nums">
+          <span className="block text-h3 font-bold tabular-nums underline decoration-(--color-chart-ad) decoration-[0.2em] underline-offset-[0.12em]">
             {chart.ad.display}
             {chart.ad.unit}
           </span>
