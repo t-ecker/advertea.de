@@ -414,8 +414,9 @@
   );
   --community-collage-width: calc(var(--community-post-width) * 1.84);
   --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
-  /* Mobil: Collage mittig im Raum über dem reservierten Bereich */
-  --community-collage-lift: calc(var(--community-cta-reserve) / 2);
+  /* Mobil: Collage etwas unter der Mitte des Raums über dem reservierten Bereich, damit sie am
+     Ende die Headline dahinter ganz verdeckt */
+  --community-collage-lift: calc(var(--community-cta-reserve) / 2 - 2rem);
 
   /* Footer: Schriftzug über die volle Breite (8 Buchstaben), unten leicht angeschnitten */
   --text-footer-mark: calc((100vw - 2 * var(--spacing-gutter)) * 0.198);

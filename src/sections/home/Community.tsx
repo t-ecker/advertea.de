@@ -29,6 +29,7 @@ const COLLAGE = [
 /**
  * Community (zwischen Nachhaltigkeit und FAQ). Die Sektion hält an (sticky), groß in der Mitte
  * steht die Zeile, und beim Scrollen fahren die vier Posts nacheinander von unten darüber.
+ * Mobil blendet die Zeile aus, während der letzte Post ankommt (Collage dort schmaler als die Zeile).
  * Reduced Motion: kein Anhalten, Posts stehen als ruhiges Raster unter der Zeile.
  */
 export function Community() {
@@ -39,36 +40,49 @@ export function Community() {
     if (!section) return;
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const collage = section.querySelector<HTMLElement>("[data-collage]");
-      const posts = gsap.utils.toArray<HTMLElement>("[data-post]", section);
-      const overlap = readNumberToken("--community-post-overlap", 0.35);
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-      posts.forEach((post, i) => {
+    mm.add(
+      { motion: "(prefers-reduced-motion: no-preference)", mobile: "(max-width: 47.99rem)" },
+      (context) => {
+        if (!context.conditions?.motion) return;
+        const collage = section.querySelector<HTMLElement>("[data-collage]");
+        const posts = gsap.utils.toArray<HTMLElement>("[data-post]", section);
+        const overlap = readNumberToken("--community-post-overlap", 0.35);
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+        posts.forEach((post, i) => {
+          tl.fromTo(
+            post,
+            // Startet unter dem unteren Bildschirmrand, egal wo der Post in der Collage liegt
+            { y: () => window.innerHeight - (collage?.offsetTop ?? 0) - post.offsetTop },
+            { y: 0, ease: easeFromToken("--ease-out"), duration: 1 },
+            i * (1 - overlap),
+          );
+        });
+        // Mobil: Auf kurzen Handys ist die Collage schmaler als die Zeile. Die Zeile blendet aus,
+        // während der letzte Post ankommt, damit am Ende nur die Posts stehen
+        if (context.conditions?.mobile) {
+          tl.to(
+            "[data-community-headline]",
+            { opacity: 0, ease: "none", duration: 0.6 },
+            (posts.length - 1) * (1 - overlap) + 0.2,
+          );
+        }
+        // Button blendet nach dem letzten Post ein
         tl.fromTo(
-          post,
-          // Startet unter dem unteren Bildschirmrand, egal wo der Post in der Collage liegt
-          { y: () => window.innerHeight - (collage?.offsetTop ?? 0) - post.offsetTop },
-          { y: 0, ease: easeFromToken("--ease-out"), duration: 1 },
-          i * (1 - overlap),
+          "[data-community-cta]",
+          { opacity: 0, y: () => window.innerHeight * 0.05 },
+          { opacity: 1, y: 0, ease: easeFromToken("--ease-out"), duration: 0.5 },
+          ">-0.2",
         );
-      });
-      // Button blendet nach dem letzten Post ein
-      tl.fromTo(
-        "[data-community-cta]",
-        { opacity: 0, y: () => window.innerHeight * 0.05 },
-        { opacity: 1, y: 0, ease: easeFromToken("--ease-out"), duration: 0.5 },
-        ">-0.2",
-      );
-    });
+      },
+    );
 
     return () => mm.revert();
   }, []);
@@ -81,7 +95,10 @@ export function Community() {
       className="px-gutter py-section motion-safe:h-[calc((var(--community-scroll)+1)*100svh)] motion-safe:p-0"
     >
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
-        <h2 className="text-center font-display text-(length:--text-community) leading-(--text-community--line-height) font-bold tracking-(--text-display--letter-spacing) text-balance motion-safe:absolute motion-safe:inset-x-gutter motion-safe:top-1/2 motion-safe:-translate-y-1/2">
+        <h2
+          data-community-headline
+          className="text-center font-display text-(length:--text-community) leading-(--text-community--line-height) font-bold tracking-(--text-display--letter-spacing) text-balance motion-safe:absolute motion-safe:inset-x-gutter motion-safe:top-1/2 motion-safe:-translate-y-1/2"
+        >
           <span className="block">{community.headline[0]}</span>
           <span className="block">{community.headline[1]}</span>
         </h2>
