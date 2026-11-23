@@ -40,8 +40,9 @@ export function Reach() {
             {reach.lead}
           </p>
         </Reveal>
-        <Reveal>
-          <MarkedList items={reach.items} />
+        {/* Gehört zum Text darüber: nur Block-Abstand statt Sektions-Abstand */}
+        <Reveal className="-mt-[calc(var(--spacing-section)-var(--spacing-stack))]">
+          <MarkedList items={reach.items} grid />
         </Reveal>
 
         {/* Collage: groß links das Schreibtischbild, rechts und darunter weitere Momente */}
