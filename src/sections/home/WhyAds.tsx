@@ -100,7 +100,8 @@ export function WhyAds() {
 
           <WhyAdsChart origin={origin} figures={figures} />
 
-          <div className="-mt-[calc(var(--spacing-stack)*0.4)] flex flex-col items-start gap-6">
+          {/* Mobil: in der linken Spalte unter 0,99 €, rechts daneben steht die Werbeseite der Flasche */}
+          <div className="-mt-[calc(var(--spacing-stack)*0.4)] flex flex-col items-start gap-6 max-md:-mt-[calc(var(--spacing-stack)*0.75)] max-md:pr-(--why-ad-bottle-space)">
             <p className="text-lead text-text-muted">
               {text.lead}{" "}
               <Link

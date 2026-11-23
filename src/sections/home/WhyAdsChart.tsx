@@ -80,7 +80,8 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
 
   return (
     // Mobil: Donut über die volle Breite (Labels bleiben im Bild), darunter links 43 % und 0,99 €
-    // untereinander, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop). Ab md: Zahlen-Spalte rechts, Labels ragen links über die Textkante
+    // untereinander, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop).
+    // Sie ragt nach unten neben „Klingt zu gut?“ und den Button (WhyAds). Ab md: Zahlen-Spalte rechts, Labels ragen links über die Textkante
     <div ref={root} className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-5">
       <div
         className="relative mx-auto aspect-(--why-chart-ratio) w-(--why-chart-width-mobile) max-w-(--why-chart-width) shrink-0 md:mx-0 md:ml-[calc(var(--why-chart-width)*var(--why-chart-shift))] md:w-(--why-chart-width)"
@@ -203,7 +204,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
       <div
         ref={figures}
         aria-hidden="true"
-        className="relative flex min-h-(--why-ad-bottle-height) flex-col gap-6 pr-(--why-ad-bottle-space) md:block md:min-h-0 md:w-(--why-figure-width) md:shrink-0 md:pr-0"
+        className="relative flex flex-col gap-6 pr-(--why-ad-bottle-space) md:block md:w-(--why-figure-width) md:shrink-0 md:pr-0"
       >
         <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt) md:hidden">
           <BottleStill
