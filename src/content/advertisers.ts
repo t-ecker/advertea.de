@@ -9,6 +9,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
+import { site } from "./site";
 import { pricing } from "./pricing";
 import { storeStats } from "./stores";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -216,6 +217,8 @@ export const advertisers = {
     heading: ["Stell deine Kampagne", "zusammen"],
     photo: images.advertisersClosing,
     cta: { label: "Zum Buchungstool", href: "/werbekunden/buchen" },
+    // Kontakt für Marken, die erst sprechen wollen
+    contact: { text: "Lieber erst sprechen? Schreib uns an", email: site.email },
   },
 } as const;
 

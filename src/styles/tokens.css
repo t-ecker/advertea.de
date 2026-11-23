@@ -447,6 +447,8 @@
   --bottle-hero-height: min(58svh, 30rem);
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
+  /* KI-Badge auf Fotos: Breite des Satzes, der beim Hover darunter erscheint */
+  --ai-detail-width: 16rem;
   /* Warenkorb: Flaschen eines Pakets überlappen so weit */
   --bundle-row-overlap: 1.25rem;
   /* Shop, Kombi-Pakete: Breite eines Pakets in der Reihe, Flaschenhöhe, Überlappung, kleinere

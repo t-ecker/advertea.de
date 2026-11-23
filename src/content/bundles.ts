@@ -40,11 +40,18 @@ export const packs: readonly Pack[] = [
     name: "Sixpack",
     note: "Für die Woche mit Vorlesung um acht",
     size: 6,
-    price: 5.49,
+    price: 4.95,
   },
-  { id: "kiste", name: "Kiste", note: "Für die Prüfungsphase", size: 12, price: 10.49 },
-  { id: "kasten", name: "Großer Kasten", note: "Für die WG", size: 24, price: 19.99 },
+  { id: "kiste", name: "Kiste", note: "Für die Prüfungsphase", size: 12, price: 9.9 },
+  { id: "kasten", name: "Großer Kasten", note: "Für die WG", size: 24, price: 19.8 },
 ];
+
+/** Packs kosten genau so viel wie ein Sechstel weniger Einzelflaschen: 6 für 5, 12 für 10, 24 für 20.
+ *  So lässt sich dieselbe Ersparnis als Prozent (A) oder als Gratis-Flaschen (B) zeigen
+ *  (A/B-Test, docs/entscheidungen/2026-11-23-ab-test-pakete.md) */
+export const packFreeBottles = (pack: Pack) => Math.round(pack.size - pack.price / pricing.shelf);
+export const packPercentOff = (pack: Pack) =>
+  Math.round((1 - pack.price / (pack.size * pricing.shelf)) * 100);
 
 /** Sonderpakete mit festem Preis */
 export const bundles: readonly Bundle[] = [

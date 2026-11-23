@@ -9,6 +9,9 @@ export type ImageSlot = {
   brief: string;
   /** Seitenverhältnis Breite / Höhe */
   ratio: number;
+  /** Mit KI erzeugt: Photo zeigt das Badge „Kein Foto. KI.“ und setzt „KI-generiert:“ vor den
+   *  Alt-Text (EU AI Act Art. 50, docs/entscheidungen/2026-11-23-ki-kennzeichnung.md) */
+  ai?: "generated";
 };
 
 /**
@@ -32,6 +35,7 @@ export const videos = {
   },
 } as const satisfies Record<string, VideoSlot>;
 
+// Alle Fotos hier sind mit ChatGPT erzeugt (ai: "generated"). Das Video oben ist Stock, also echt
 export const images = {
   // Mini-Game unter dem Footer: Gegner (zu süß oder zu teuer), freigestellt. Ohne Foto zeichnet das
   // Spiel sie
@@ -40,6 +44,7 @@ export const images = {
     alt: "Limo in der PET-Flasche",
     brief:
       "Freigestellt (transparenter Hintergrund, PNG oder WebP mit Alpha), ca. 800 px hoch, frontal, Studiolicht von links. 0,5-l-PET-Flasche mit knallroter Limo und neutralem Etikett ohne Marke oder Logo.",
+    ai: "generated",
     ratio: 230 / 800,
   },
   gameEnergy: {
@@ -47,6 +52,7 @@ export const images = {
     alt: "Energy-Drink-Dose",
     brief:
       "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Schlanke 250-ml-Dose in Neongrün mit dunklem Blitz-Muster, ohne Marke oder Logo.",
+    ai: "generated",
     ratio: 299 / 800,
   },
   gameLatte: {
@@ -54,18 +60,21 @@ export const images = {
     alt: "Eis-Latte im Becher mit Sahnehaube",
     brief:
       "Freigestellt (transparenter Hintergrund), ca. 800 px hoch, frontal, Studiolicht von links. Durchsichtiger Kunststoffbecher mit Eis-Latte, hoher Sahnehaube und Strohhalm, ohne Marke oder Logo, wirkt teuer.",
+    ai: "generated",
     ratio: 379 / 800,
   },
   communityBike: {
     src: "/images/community/fahrrad-2.webp",
     alt: "Junge Frau auf dem Fahrrad an einer Ampel hält lachend eine Advertea-Flasche in die Kamera",
     brief: "Hochformat 4:5, Handy-Look. Junge Frau auf dem Fahrrad in der Stadt, Abendsonne.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   communityPicnic: {
     src: "/images/community/picknick-2.webp",
     alt: "Vier Freunde auf einer Picknickdecke im Park stoßen mit Advertea-Flaschen an",
     brief: "Hochformat 4:5, Handy-Look von oben. Picknickdecke im Park, vier Flaschen stoßen an.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   communityDesk: {
@@ -73,6 +82,7 @@ export const images = {
     alt: "Student lacht am Tisch in der Uni-Bibliothek, vor ihm eine offene Advertea-Flasche und eine Brezel",
     brief: "Querformat 4:3, Handy-Look. Lernplatz in der Uni-Bibliothek, Flasche im Vordergrund.",
     // Ganzes Bild (Bibliothek und Laptop sichtbar), daher als einziger Post im Querformat
+    ai: "generated",
     ratio: 4 / 3,
   },
   communityStop: {
@@ -80,6 +90,7 @@ export const images = {
     alt: "Gruppenselfie an der Straßenbahnhaltestelle bei Nacht: fünf Freunde lachen in die Kamera und halten Advertea-Flaschen hoch",
     brief:
       "Hochformat 4:5, Selfie mit Frontkamera und Blitz. Freundesgruppe nachts an der Haltestelle, alle schauen lachend in die Kamera und zeigen ihre Flasche.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   // ---------- Unterseiten ----------
@@ -89,6 +100,7 @@ export const images = {
     alt: "Studentin im Hörsaal, vor ihr auf dem Klapptisch eine Flasche Advertea Grüntee Zitrone",
     brief:
       "Querformat 4:3, Handy-Look. Früher Morgen im Hörsaal, Studentin mit Laptop, auf dem Klapptisch eine offene Flasche Grüntee Zitrone (gelbes Etikett), Licht durchs Fenster, leicht unscharfer Hintergrund.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   productKamille: {
@@ -96,6 +108,7 @@ export const images = {
     alt: "Junge Frau auf dem WG-Sofa mit Decke und Buch, daneben eine Flasche Advertea Kamille & Pfirsich",
     brief:
       "Querformat 4:3, Handy-Look. Abend im WG-Zimmer, warme Lampe, junge Frau mit Decke und Buch auf dem Sofa, auf dem Fensterbrett eine Flasche Kamille & Pfirsich (pfirsichfarbenes Etikett), eine Katze darf mit drauf.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   productMate: {
@@ -103,6 +116,7 @@ export const images = {
     alt: "Zwei Studierende nachts am Küchentisch mit Laptops und Karteikarten, dazwischen Flaschen Advertea Mate & Blutorange",
     brief:
       "Querformat 4:3, Handy-Look mit Blitz. Nachts am WG-Küchentisch, zwei Studierende mit Laptops, Karteikarten und Textmarkern, dazwischen zwei Flaschen Mate & Blutorange (orangerotes Etikett), eine davon halb leer.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Produktseite, zweites Foto im Slider: die andere Hälfte des Satzes daneben
@@ -111,6 +125,7 @@ export const images = {
     alt: "Junge Frau lacht nach dem Bouldern in der Kletterhalle, Kreide an den Händen, in der Hand eine offene Flasche Advertea Grüntee Zitrone",
     brief:
       "Querformat 4:3, Handy-Look. Boulderhalle am Nachmittag, junge Frau mit Kreide an den Händen sitzt auf der blauen Matte, lacht und trinkt aus einer Flasche Grüntee Zitrone.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   productKamilleSonntag: {
@@ -118,6 +133,7 @@ export const images = {
     alt: "Junge Frau sitzt am Sonntagvormittag im Pulli in der Sonne auf dem Balkon, auf dem Tisch eine Flasche Advertea Kamille & Pfirsich und ein angebissenes Croissant",
     brief:
       "Querformat 4:3, Handy-Look. Sonntagvormittag auf einem kleinen Stadtbalkon mit Kräutern, junge Frau im Klappstuhl mit geschlossenen Augen in der Sonne, auf dem Bistrotisch Kamille & Pfirsich, Croissant, Zeitung.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   productMateParty: {
@@ -125,6 +141,7 @@ export const images = {
     alt: "Vier Freunde feiern nachts in der WG die abgegebene Projektarbeit, eine springt jubelnd hoch, die anderen lachen und halten Advertea Mate & Blutorange in den Händen",
     brief:
       "Querformat 4:3, Handy-Look mit Blitz. Spontane WG-Party nach der Abgabe, Lichterkette, einer springt mit erhobenen Armen, mehrere Flaschen Mate & Blutorange.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Shop, „Auch im Laden“
@@ -132,6 +149,7 @@ export const images = {
     src: "/images/community/spaeti.webp",
     alt: "Fünf Freunde im Späti halten lachend Advertea-Flaschen hoch",
     brief: "Hochformat 4:5, Handy-Look mit Blitz. Freundesgruppe im Späti, alle mit Flasche.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   // Warum Werbung: der Moment, in dem der Preis zählt
@@ -140,6 +158,7 @@ export const images = {
     alt: "Hand legt an der Supermarktkasse eine Flasche Advertea aufs Band, daneben ein Kassenbon über 0,99 €",
     brief:
       "Hochformat 4:5, Handy-Look mit Blitz. Supermarktkasse von oben, eine Hand legt eine Flasche Grüntee Zitrone aufs Band, daneben ein zerknitterter Kassenbon, auf dem 0,99 € lesbar ist. Ein paar Münzen in der anderen Hand.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   // Werbekunden: die Rückseite im Alltag, Anzeige gut lesbar
@@ -148,6 +167,7 @@ export const images = {
     alt: "Advertea-Flasche mit der Werbefläche nach vorn auf einem Schreibtisch neben Laptop und Notizbuch",
     brief:
       "Querformat 4:3, Handy-Look. Schreibtisch im Co-Working oder in der Bibliothek, Flasche steht mit der Rückseite (zwei Anzeigen) zur Kamera neben Laptop und Notizbuch, eine Hand greift gerade danach. Die Anzeigen sind scharf und lesbar.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Werbekunden, „Jede Flasche ist ein Kontakt“: Collage, die Rückseite mit den Anzeigen ist
@@ -158,6 +178,7 @@ export const images = {
     alt: "Junger Mann am Fenster der Straßenbahn hält eine Flasche Advertea Mate & Blutorange, die Rückseite mit den Anzeigen zeigt zur Kamera",
     brief:
       "Querformat 4:3, Handy-Look. Straßenbahn, junger Mann trinkt Mate Blutorange, die Rückseite der Flasche (Anzeigen) zeigt zur Kamera, im Hintergrund unscharf Fahrgäste.",
+    ai: "generated",
     ratio: 1448 / 756,
   },
   adCollageQr: {
@@ -165,6 +186,7 @@ export const images = {
     alt: "Nahaufnahme: Hand hält eine Flasche Advertea Grüntee Zitrone, ein Handy scannt den QR-Code der Anzeige von Restlos auf der Rückseite",
     brief:
       "Querformat 4:3, Handy-Look. Nahaufnahme, eine Hand hält die Flasche mit der Rückseite zur Kamera, die andere scannt mit dem Handy den QR-Code einer Anzeige.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   adCollageCafe: {
@@ -172,6 +194,7 @@ export const images = {
     alt: "Zwei Flaschen Advertea Kamille Pfirsich auf einem Café-Tisch, die Anzeigen auf der Rückseite zur Kamera, dahinter zwei Freundinnen im Gespräch",
     brief:
       "Quadrat 1:1, Handy-Look. Café-Tisch, zwei Flaschen Kamille Pfirsich mit der Rückseite zur Kamera, dahinter unscharf zwei Freundinnen.",
+    ai: "generated",
     ratio: 1254 / 994,
   },
   adCollageFestival: {
@@ -179,6 +202,7 @@ export const images = {
     alt: "Freunde auf einem Open-Air-Konzert in der Abenddämmerung halten drei Flaschen Advertea hoch, die Anzeigen auf der Rückseite zeigen nach vorn",
     brief:
       "Querformat 16:9, Handy-Look. Open-Air-Konzert in der Abenddämmerung, Freundesgruppe von hinten-seitlich in der Menge, Flaschen aller drei Sorten erhoben, Rückseiten mit den Anzeigen zur Kamera, Bühnenlicht im Hintergrund.",
+    ai: "generated",
     ratio: 1672 / 941,
   },
   // Werben, Kopf: realistisch, aus Sicht der Marke (Jonas, docs/marke.md)
@@ -187,6 +211,7 @@ export const images = {
     alt: "Marketingleiter eines nachhaltigen Mode-Labels hält im Büro eine Flasche Advertea Mate & Blutorange hoch, auf der Rückseite die Anzeige seines Labels faden & co.",
     brief:
       "Querformat 4:3 (wird im Kopf auf die Höhe des Textes zugeschnitten, Hauptmotiv mittig), natürliches Tageslicht, realistisch, kein Studio-Look. Mann Mitte 30, Marketingleiter eines nachhaltigen Mode-Labels, im hellen Altbau-Büro mit Kleiderstange und Moodboard im Hintergrund. Er hält eine Flasche Advertea Mate Blutorange mit der Rückseite zur Kamera, oben die Anzeige seines Labels (erfundenes Logo, kurzer Claim), gut lesbar. Auf dem Tisch Laptop mit Kampagnen-Entwürfen. Leichtes Lächeln, Blick auf die Flasche, Hintergrund leicht unscharf.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke
@@ -195,6 +220,7 @@ export const images = {
     alt: "Kühlregal mit einer Reihe Advertea-Flaschen von hinten, jede mit einer anderen Anzeige, in der Mitte eine Lücke",
     brief:
       "Hochformat 4:5, realistisch, Handy-Look. Kühlregal in einem Bio-Supermarkt, leicht schräg fotografiert. Eine Reihe Advertea-Flaschen steht mit der Rückseite nach vorn, jede mit einer anderen Anzeige (erfundene Marken, farbige Motive, gut erkennbar). In der Mitte der Reihe fehlt eine Flasche: eine sichtbare Lücke. Kühles Licht des Regals, Rest der Regalreihe unscharf.",
+    ai: "generated",
     ratio: 4 / 5,
   },
   // Warum Werbung, „Nicht jede Marke darf mitzahlen“: Prüfung vor dem Druck
@@ -203,6 +229,7 @@ export const images = {
     alt: "Zwei Probedrucke des Etiketts auf einem Schreibtisch: Nordgrat und Leselaut sind abgehakt, eine Vodka-Anzeige ist durchgestrichen, daneben ein Haftzettel „Passt nicht zu uns“",
     brief:
       "Querformat 4:3, von schräg oben. Zwei gedruckte Probedrucke des Etiketts auf einem Holztisch, links freigegebene Anzeigen mit Haken, rechts eine Anzeige aus einer ausgeschlossenen Branche durchgestrichen, Haftzettel „Passt nicht zu uns“.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   aboutHeader: {
@@ -210,6 +237,7 @@ export const images = {
     alt: "Hand nimmt im Supermarkt eine Flasche Advertea Grüntee Zitrone für 0,99 € aus dem Regal, ein Fach darüber stehen Säfte für 3,49 € und 4,29 €",
     brief:
       "Querformat 4:3, Handy-Look. Getränkeregal im Supermarkt, eine Hand nimmt eine Flasche Grüntee Zitrone aus dem unteren Fach. Ein Fach darüber teure Bio-Säfte und Smoothies ohne lesbare Marken, Preisschilder gut sichtbar.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Über uns, „Warum wir das machen“: der Moment, in dem Geld entscheidet
@@ -218,6 +246,7 @@ export const images = {
     alt: "Studentin steht mit ein paar Münzen in der Hand vor dem Saftregal und überlegt",
     brief:
       "Querformat 4:3, Handy-Look. Studentin im Supermarkt vor dem Getränkeregal, offener Geldbeutel mit ein paar Münzen in der Hand, schaut nachdenklich auf die Preisschilder. Leuchtstoffröhrenlicht, keine lesbaren Marken.",
+    ai: "generated",
     ratio: 4 / 3,
   },
   // Über uns, „Aus Heilbronn“: der Firmensitz
@@ -226,6 +255,7 @@ export const images = {
     alt: "Firmensitz von Advertea: renovierte Backstein-Lagerhalle mit Gründach, großem Schriftzug über dem Eingang, Fahrrädern und Kisten mit Flaschen im Hof",
     brief:
       "Querformat 4:3, Handy-Look. Alte, modernisierte Lagerhalle aus Backstein mit Gründach und Efeu, Schriftzug ADVERTEA über dem Glaseingang, Hof mit Kies, Hochbeeten, Fahrrädern und Getränkekisten.",
+    ai: "generated",
     ratio: 4 / 3,
   },
 } as const satisfies Record<string, ImageSlot>;

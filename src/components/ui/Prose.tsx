@@ -3,6 +3,8 @@ import { Heading } from "./Heading";
 
 export type ProseBlock = {
   heading: string;
+  /** Anker, um direkt zu diesem Abschnitt zu springen (z. B. /impressum#ki) */
+  id?: string;
   /** Absätze. Einträge, die mit „TODO“ beginnen, sind markierte Platzhalter */
   paragraphs: readonly string[];
   list?: readonly string[];
@@ -13,7 +15,11 @@ export function Prose({ blocks }: { blocks: readonly ProseBlock[] }) {
   return (
     <div className="flex max-w-prose flex-col gap-stack">
       {blocks.map((block) => (
-        <section key={block.heading} className="flex flex-col gap-4 border-t border-border pt-6">
+        <section
+          key={block.heading}
+          id={block.id}
+          className="flex scroll-mt-8 flex-col gap-4 border-t border-border pt-6"
+        >
           <Heading level={2} size="h3">
             {block.heading}
           </Heading>

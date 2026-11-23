@@ -42,6 +42,9 @@ export const shop = {
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann zählen alle als ${packs}. Zusammen nur ${extra} mehr`,
       less: (missing: number, amount: string, freeShipping: boolean) =>
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt${freeShipping ? ", weil der Versand wegfällt" : ""}`,
+      // Die fehlende Flasche ist im Pack gratis (5 Flaschen kosten so viel wie ein 6er)
+      free: (missing: number) =>
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, ${missing === 1 ? "die kostet" : "die kosten"} dich nichts`,
       legend: "Welche Sorte?",
       take: (missing: number, name: string) => `${missing} × ${name} dazu`,
     },
@@ -79,8 +82,12 @@ export const shop = {
     // Bildfläche: Preis pro Flasche groß, darunter der Einzelpreis zum Vergleich
     perBottle: "pro Flasche",
     instead: "statt",
-    // Kleine Pille mit der Flaschenzahl auf den Flaschen
+    // Kleine Pille mit der Flaschenzahl auf den Flaschen (Probierpaket)
     sticker: (count: number) => `${count} Flaschen`,
+    // A/B-Test (/shop?v=b): Pille auf den Packs zeigt dieselbe Ersparnis verschieden
+    // (docs/entscheidungen/2026-11-23-ab-test-pakete.md)
+    stickerA: (percent: number) => `${percent} % Rabatt`,
+    stickerB: (free: number) => `${free === 1 ? "1 Flasche" : `${free} Flaschen`} gratis`,
     forBottles: (count: number) => `für ${count} Flaschen`,
     // Grundpreis pro Liter (Preisangabenverordnung). Pfand erst im Warenkorb
     meta: (perLiter: string) => `${perLiter}/l`,

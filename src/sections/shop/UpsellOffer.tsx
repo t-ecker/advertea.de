@@ -25,7 +25,9 @@ function describe(suggestion: Suggestion, slug: string) {
       text:
         delta > 0
           ? copy.fill.more(missing, packs, formatPrice(delta))
-          : copy.fill.less(missing, formatPrice(-delta), freeShipping),
+          : delta === 0
+            ? copy.fill.free(missing)
+            : copy.fill.less(missing, formatPrice(-delta), freeShipping),
       take: copy.fill.take(missing, nameOf(slug)),
     };
   }

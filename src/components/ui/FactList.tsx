@@ -2,7 +2,8 @@ import { cn } from "@/lib/cn";
 import { Rule } from "./Rule";
 
 type FactListProps = {
-  items: readonly { title: string; text: string }[];
+  /** href: Text wird zum Link (z. B. mailto: für den Kontakt) */
+  items: readonly { title: string; text: string; href?: string }[];
   /** Spalten ab sm (Standard 2, wie Nachhaltigkeit auf der Startseite; 1 für schmale Spalten) */
   columns?: 1 | 2 | 3;
   /** Linie über jedem Punkt (Standard). false: nur Typografie und Abstand */
@@ -29,7 +30,18 @@ export function FactList({ items, columns = 2, rules = true, className }: FactLi
         >
           {rules && <Rule />}
           <dt className="text-body font-bold">{item.title}</dt>
-          <dd className="max-w-prose text-small text-text-muted">{item.text}</dd>
+          <dd className="max-w-prose text-small text-text-muted">
+            {item.href ? (
+              <a
+                href={item.href}
+                className="font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70"
+              >
+                {item.text}
+              </a>
+            ) : (
+              item.text
+            )}
+          </dd>
         </div>
       ))}
     </dl>

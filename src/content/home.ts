@@ -5,6 +5,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images, videos } from "./images";
+import { site } from "./site";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
 
@@ -81,8 +82,8 @@ export const home = {
     // Aktion unter der Collage (Demo: kein echter Gutschein)
     offer:
       "Poste unsere Flasche auf Instagram, verlink uns und hol dir 25 % auf deine nächste Bestellung.",
-    // TODO: echten Instagram-Account eintragen
-    cta: { label: "Folg uns auf Instagram", href: "https://www.instagram.com/advertea" },
+    // Adresse aus site.ts (TODO dort: echten Account eintragen)
+    cta: { label: "Folg uns auf Instagram", href: site.social[0].href },
   },
   faq: {
     id: "faq",

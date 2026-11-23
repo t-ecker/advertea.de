@@ -80,13 +80,6 @@ export const pages = {
     heading: "Design-Leitfaden",
     intro: "TODO: Anleitung für Werbemotive (optional)",
   },
-  references: {
-    path: "/werbekunden/referenzen",
-    title: "Referenzen",
-    description: "TODO: Beschreibung Referenzen",
-    heading: "Referenzen",
-    intro: "TODO: Bisherige Kampagnen und Partner (optional)",
-  },
   about: {
     path: "/ueber-uns",
     title: "Über uns",
@@ -109,5 +102,12 @@ export const pages = {
       "Welche Daten diese Website verarbeitet: Hosting bei Vercel, keine Cookies, kein Tracking, Warenkorb nur in deinem Browser.",
     heading: "Datenschutz",
     intro: "TODO: Datenschutzerklärung",
+  },
+  terms: {
+    path: "/agb",
+    title: "AGB",
+    description: "Allgemeine Geschäftsbedingungen des Hochschulprojekts Advertea, fiktiv.",
+    heading: "AGB",
+    intro: "Fiktive AGB: Bestellung, Pfand, Versand, Widerruf",
   },
 } as const satisfies Record<string, PageContent>;

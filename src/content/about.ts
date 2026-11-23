@@ -3,6 +3,7 @@
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
+import { site } from "./site";
 import { storeStats } from "./stores";
 
 export const about = {
@@ -62,6 +63,7 @@ export const about = {
       facts: [
         { title: "Sitz", text: "Weipertstraße 47, 74076 Heilbronn (Bildungscampus)" },
         { title: "Gegründet", text: "2023, neu ausgerichtet im Oktober 2026" },
+        { title: "Kontakt", text: site.email, href: `mailto:${site.email}` },
         {
           title: "Erhältlich",
           text: `In über ${storeStats.cities} Städten und mehr als ${storeStats.stores} Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke`,
