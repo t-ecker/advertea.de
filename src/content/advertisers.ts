@@ -102,7 +102,7 @@ export const advertisers = {
           text: "Ein Rabattcode oder ein Gratis-Test gibt einen Grund, jetzt zu scannen statt irgendwann",
         },
         {
-          title: "Eine Botschaft",
+          title: "Kurz und klar",
           text: "Deine Anzeige wird nebenbei gesehen, beim Trinken. Ein klarer Satz und ein Bild wirken mehr als viel Text",
         },
       ],
