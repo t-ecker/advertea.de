@@ -51,7 +51,7 @@ export const imprint = {
       id: "ki",
       heading: "Unsere Ideen, mit KI umgesetzt",
       paragraphs: [
-        "Die Ideen sind von uns: Marke, Produkt, Bildideen, Texte und Design hat unser Team entwickelt. Umgesetzt haben wir viele davon mit KI",
+        "Die Ideen sind von uns: Marke, Produkt, Bildideen und Design hat unser Team entwickelt. Umgesetzt haben wir viele davon mit KI",
         "Die Fotos hat ChatGPT von OpenAI nach unseren Vorgaben erzeugt. Jedes trägt unten rechts den Hinweis „KI-Bild“, die Bildbeschreibung für Screenreader beginnt mit „KI-generiert“",
         "Die Flaschen-Renderings und das Etikett hat Claude von Anthropic erzeugt",
         "Code und Texte sind mit Claude entstanden. Wir haben alles geprüft und verantworten es",
