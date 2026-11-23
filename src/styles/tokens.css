@@ -264,15 +264,18 @@
      Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben). Der Schriftzug
      ADVERTEA muss ganz im Bild bleiben, der Deckel darf rechts angeschnitten sein */
   --diagonal-bottle-x: 67%;
-  --diagonal-bottle-y: 71%;
+  --diagonal-bottle-y: 60%;
   --diagonal-bottle-height: min(95svh, 44rem);
   --diagonal-bottle-tilt: 60deg;
-  /* Mobil, Nachhaltigkeit: Rückseite stark vergrößert, Fokus auf den Siegeln (unten auf dem
-     Etikett, ca. 85 % der Flaschenhöhe). Breite der Flasche, Neigung. Der Ausschnitt ist so hoch,
-     dass die Siegel und der Flaschenboden darin stehen, oben blendet die Flasche weich aus */
-  --sustain-closeup-width: min(135vw, 34rem);
-  --sustain-closeup-tilt: -8deg;
-  --sustain-closeup-height: calc(var(--sustain-closeup-width) * 0.45 + 11rem);
+  /* Mobil, Nachhaltigkeit: wie der Hero gespiegelt (CornerBottle "diagonal-left"). Rückseite
+     schräg oben links, Deckel links oben außerhalb, Boden mit den Siegeln zur Mitte. Mitte der
+     Flasche (top ab Sektionsoberkante), Länge, Drehung gegen den Uhrzeigersinn. Die Headline
+     steht rechts daneben, --sustain-bottle-space hält darunter Platz frei */
+  --diagonal-left-x: 20%;
+  --diagonal-left-top: calc(var(--spacing-section) + 38svh);
+  --diagonal-left-height: min(102svh, 48rem);
+  --diagonal-left-tilt: -52deg;
+  --sustain-bottle-space: 66svh;
   /* Sorten-Slider mobil: Höhe der stehenden Flasche (die Form dahinter richtet sich danach) */
   --flavor-slide-bottle: min(36svh, 19rem);
 
