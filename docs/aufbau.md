@@ -155,7 +155,7 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 
 - [ ] Liste der Sorten (bisher bekannt: Grüntee Zitrone). Die Unterseiten nutzen die drei Sorten aus `src/content/flavors.ts` (wie die Startseite)
 - [x] Desktop-Navigation → siehe „Navigation“ oben
-- [ ] Hero mobil: liegende Flasche ist im Hochformat zu klein. Variante A (diagonal, an den Ecken angeschnitten) oder B (waagerecht, größer, Deckel und Boden seitlich angeschnitten, Ausrichtung am Schriftzug bleibt; Empfehlung). Bis zur Entscheidung zeigt Mobil die verkleinerte Desktop-Variante.
+- [x] Hero mobil: entschieden am 23.11.2026, Variante A (diagonal, groß, angeschnitten, dreht sich beim Scrollen ein Stück), siehe „Mobil (neu entschieden)“ oben
 - [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [x] Pro Sorte die drei wichtigsten Nährwerte zeigen: kcal, Zucker, Koffein pro Flasche in Sektion 3 über „Zur Sorte“. Grüntee Zitrone laut Etikett: 46 kcal, 12 g Zucker, 50 mg Koffein. Sorte 2 und 3 fehlen.
 - [x] Wortlaut des Disclaimers aus Folie 139 (`src/content/legal.ts`)
