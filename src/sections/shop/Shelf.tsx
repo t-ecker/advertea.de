@@ -99,6 +99,7 @@ export function Shelf() {
         <div
           aria-live="polite"
           className="flex flex-col items-center gap-4 pt-6 text-center md:hidden"
+          style={{ "--flavor": `var(${chosen.colorToken})` } as CSSProperties}
         >
           <div className="flex flex-col gap-1">
             <p className="text-h3 font-bold">{chosen.name}</p>
@@ -106,6 +107,7 @@ export function Shelf() {
           </div>
           <Button
             href={`/shop/${chosen.slug}`}
+            variant="flavor"
             aria-label={shelf.detailsLabel(chosen.name)}
             className="whitespace-nowrap"
           >
@@ -122,6 +124,7 @@ export function Shelf() {
               key={flavor.slug}
               data-reveal
               className="flex flex-col gap-4 py-6 md:items-center md:text-center"
+              style={{ "--flavor": `var(${flavor.colorToken})` } as CSSProperties}
             >
               {/* Preis steht groß über dem Regal, hier nur Name und Geschmack */}
               <div className="flex flex-col gap-1 md:items-center">
@@ -136,6 +139,7 @@ export function Shelf() {
               <div>
                 <Button
                   href={`/shop/${flavor.slug}`}
+                  variant="flavor"
                   aria-label={shelf.detailsLabel(flavor.name)}
                   className="group whitespace-nowrap"
                 >
