@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Lines } from "@/components/ui/Heading";
 import { ArrowIcon, InstagramIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { ui } from "@/content/ui";
 import { FooterMark } from "./FooterMark";
 
@@ -11,6 +12,9 @@ const { footer } = ui;
 const socialIcon = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon } as const;
 
 // Mobil kompakter (kleinere Schrift, 40 px hohe Zeilen), ab md wie bisher
+// Kontakt mobil nur als Icon: 40 × 40 px Tippfläche
+const iconOnly = "max-md:min-w-10 max-md:justify-center";
+
 const listLink =
   "inline-flex min-h-10 items-center gap-2 text-small underline-offset-6 hover:underline md:min-h-11 md:text-body";
 
@@ -20,8 +24,8 @@ const listLink =
  * gleich gebaute Wege (Shop und Werben): zweizeilige Zeile mit festem Umbruch, Button darunter.
  * Ganz unten Projekt- und KI-Hinweis.
  * Linie oben und unten, Linien statt Kästen zwischen den Teilen.
- * Mobil kompakt: Linkgruppen in zwei Spalten, Kontakt in einer Zeile (Instagram und LinkedIn
- * nur als Icon), die zwei Wege als Zeile mit Titel links und rundem Pfeil-Button rechts.
+ * Mobil kompakt: Linkgruppen in zwei Spalten, Kontakt nur als Icons (E-Mail, Instagram,
+ * LinkedIn) neben Rechtliches, die zwei Wege als Zeile mit Titel links und rundem Pfeil-Button rechts.
  * Platz unten für die Navigations-Pille.
  */
 export function SiteFooter() {
@@ -48,13 +52,13 @@ export function SiteFooter() {
             ))}
           </nav>
 
-          <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
+          <div className="flex flex-col gap-2">
             <p className="text-small font-medium text-text-muted">{footer.contact.title}</p>
-            <ul className="flex flex-wrap items-center gap-x-5 md:flex-col md:items-start md:gap-x-0">
+            <ul className="flex items-center gap-x-1 max-md:-ml-2.5 md:flex-col md:items-start md:gap-x-0">
               <li>
-                <a href={`mailto:${site.email}`} className={listLink}>
+                <a href={`mailto:${site.email}`} className={cn(listLink, iconOnly)}>
                   <MailIcon />
-                  {site.email}
+                  <span className="max-md:sr-only">{site.email}</span>
                 </a>
               </li>
               {site.social.map((item) => {
@@ -66,7 +70,7 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={footer.contact.socialLabel(item.label)}
-                      className={listLink}
+                      className={cn(listLink, iconOnly)}
                     >
                       <Icon />
                       <span className="max-md:sr-only">{item.label}</span>
