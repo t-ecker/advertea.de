@@ -132,7 +132,7 @@ export function PriceStory() {
                 key={item.key}
                 data-story-step={item.key}
                 className={cn(
-                  "relative col-span-2 grid grid-cols-subgrid items-baseline border-t border-border py-3 md:col-span-1 md:flex md:flex-col md:gap-2 md:py-5",
+                  "relative col-span-2 grid grid-cols-subgrid items-center border-t border-border py-3 md:col-span-1 md:flex md:flex-col md:gap-2 md:py-5",
                 )}
               >
                 {item.key === "shelf" && (
