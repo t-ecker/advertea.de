@@ -77,9 +77,11 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
   const dim = (key: PriceSegment["key"]) => active !== null && active !== key;
 
   return (
-    <div ref={root} className="flex items-stretch gap-5">
+    // Mobil: Donut über die volle Breite (Labels bleiben im Bild), 43 % und 0,99 € nebeneinander
+    // darunter. Ab md: Zahlen-Spalte rechts, Labels ragen links über die Textkante
+    <div ref={root} className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-5">
       <div
-        className="relative ml-[calc(var(--why-chart-width)*var(--why-chart-shift))] aspect-(--why-chart-ratio) w-(--why-chart-width) shrink-0"
+        className="relative mx-auto aspect-(--why-chart-ratio) w-(--why-chart-width-mobile) max-w-(--why-chart-width) shrink-0 md:mx-0 md:ml-[calc(var(--why-chart-width)*var(--why-chart-shift))] md:w-(--why-chart-width)"
         style={
           {
             "--why-chart-ratio": `${view.width} / ${view.height}`,
@@ -196,11 +198,15 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         />
       </div>
 
-      <div ref={figures} aria-hidden="true" className="relative w-(--why-figure-width) shrink-0">
+      <div
+        ref={figures}
+        aria-hidden="true"
+        className="relative grid grid-cols-2 gap-gutter md:block md:w-(--why-figure-width) md:shrink-0"
+      >
         <div
           data-ad-text
           style={{ bottom: `calc(${100 - Number.parseFloat(py(cy))}% + var(--spacing) * 3)` }}
-          className="absolute inset-x-0"
+          className="md:absolute md:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             <span data-count>{chart.ad.display}</span>
@@ -211,7 +217,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         <div
           data-you
           style={{ top: `calc(${py(cy)} + var(--spacing) * 5.5)` }}
-          className="absolute inset-x-0"
+          className="md:absolute md:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             {chart.price}

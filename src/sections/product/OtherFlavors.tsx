@@ -35,7 +35,7 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                 href={`/shop/${other.slug}`}
                 onPointerEnter={() => setCursorColor(other.colorToken)}
                 onPointerLeave={() => setCursorColor(flavor.colorToken)}
-                className="group relative inline-flex h-(--other-pill-height) items-center rounded-pill bg-(--other) pr-(--other-pill-pad) pl-(--other-pill-inset) whitespace-nowrap text-on-flavor"
+                className="group relative inline-flex h-(--other-pill-height) items-center rounded-pill bg-(--other) pr-(--other-pill-pad) pl-(--other-pill-inset) whitespace-nowrap text-on-flavor before:absolute before:inset-x-0 before:-inset-y-(--tap-extend)"
                 style={{ "--other": `var(${other.colorToken})` } as CSSProperties}
               >
                 <span

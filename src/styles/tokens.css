@@ -216,6 +216,8 @@
   /* Press-Feedback */
   --press-scale: 0.97;
   /* Abstand der mobilen Navigations-Pille zum unteren Rand, über dem Home-Indicator */
+  /* Unsichtbare Vergrößerung der Tippfläche kleiner Bedienelemente auf 44 px */
+  --tap-extend: 0.375rem;
   --nav-pill-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
   /* Hover auf Buttons: Deckkraft des hellen Schleiers über dem Button */
   --hover-veil: 0.15;
@@ -320,6 +322,8 @@
   --why-fade-out-end: 70;
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
   --why-chart-width: 27.5rem;
+  /* Mobil: schmaler als die Spalte, damit die außen stehenden Labels nicht abgeschnitten werden */
+  --why-chart-width-mobile: 86%;
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */
@@ -362,15 +366,19 @@
   /* Community-Collage: Endstand komplett im Bild, kein Post angeschnitten. Die Lage der Posts
      steht in Community.tsx als Vielfaches der Postbreite W. Ein Post ist 1,25 W + 1,75rem hoch.
      Mobil 2 × 2 versetzt: 1,84 W breit, 2,71 W + 1,75rem hoch. W ist so groß wie möglich,
-     begrenzt durch Breite und Höhe (Reserve für Navigation und Drehung). */
+     begrenzt durch Breite und Höhe. Unten reserviert: Aktionstext (bis 3 Zeilen) und Button
+     (--community-cta-reserve) über der Navigation; oben und dazwischen je 1rem Luft.
+     Auf kurzen Handys (iPhone SE) werden die Posts dadurch kleiner, auf langen bleibt die Breite
+     die Grenze. */
+  --community-cta-reserve: 16rem;
   --community-post-width: min(
     calc((100vw - 2 * var(--spacing-gutter)) / 1.95),
-    calc((100svh - 11.75rem) / 2.71)
+    calc((100svh - var(--community-cta-reserve) - 2rem - 1.75rem) / 2.71)
   );
   --community-collage-width: calc(var(--community-post-width) * 1.84);
   --community-collage-height: calc(var(--community-post-width) * 2.71 + 1.75rem);
-  /* Mobil: Collage nach oben versetzt, damit Aktionstext und Button darunter Platz haben */
-  --community-collage-lift: 5rem;
+  /* Mobil: Collage mittig im Raum über dem reservierten Bereich */
+  --community-collage-lift: calc(var(--community-cta-reserve) / 2);
 
   /* Footer: Schriftzug über die volle Breite (8 Buchstaben), unten leicht angeschnitten */
   --text-footer-mark: calc((100vw - 2 * var(--spacing-gutter)) * 0.198);

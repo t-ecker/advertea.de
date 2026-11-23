@@ -322,11 +322,12 @@ export function Bundles({ variant = "a" }: { variant?: BundleVariant }) {
 
         {/* Wischen mit waagrechtem Anteil scrollt die Reihe nativ (wheel-Listener oben), rein
             senkrechtes Scrollen übernimmt Lenis. overscroll-x-contain: am Ende der Reihe nicht an
-            die Seite oder die Browser-Zurück-Geste weitergeben */}
+            die Seite oder die Browser-Zurück-Geste weitergeben. relative: auch absolut gesetzte
+            Inhalte (sr-only) bleiben in der Reihe, sonst wird die Seite mobil breiter */}
         <ul
           ref={track}
           data-reveal
-          className="-mx-gutter flex scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory [&::-webkit-scrollbar]:hidden"
+          className="relative -mx-gutter flex scroll-px-gutter [scrollbar-width:none] gap-gutter overflow-x-auto overscroll-x-contain px-gutter pb-2 pointer-coarse:snap-x pointer-coarse:snap-mandatory [&::-webkit-scrollbar]:hidden"
         >
           {bundles.map((bundle) => (
             <li key={bundle.id} className="w-(--bundle-card-width) shrink-0 snap-start">
