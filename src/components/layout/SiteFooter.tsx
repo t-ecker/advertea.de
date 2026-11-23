@@ -37,7 +37,7 @@ export function SiteFooter() {
       </Link>
 
       <div className="flex flex-col gap-10 px-gutter pt-10 pb-10 md:gap-16 md:pt-16">
-        <div className="grid grid-cols-2 gap-x-gutter gap-y-6 md:grid-cols-4 md:gap-y-10">
+        <div className="grid grid-cols-2 gap-x-gutter gap-y-6 md:gap-y-10 lg:grid-cols-4">
           <nav aria-label={footer.label} className="contents">
             {footer.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-2">

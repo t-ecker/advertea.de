@@ -357,7 +357,13 @@
      also kurz bevor die nächste Sektion da ist. Kleiner = später */
   --why-fade-out-end: 70;
   /* Diagramm: Breite (bei 1440 px wie im Mockup), Spalte mit 43 % und 0,99 €, Zahlengröße */
-  --why-chart-width: 27.5rem;
+  /* Tablet: Diagramm und Zahlen-Spalte teilen sich die halbe Breite neben der Bühne, deshalb
+     schrumpft das Diagramm unter ca. 1400 px Fensterbreite mit */
+  --why-chart-width: clamp(
+    14rem,
+    calc(50vw - 2 * var(--spacing-gutter) - var(--why-figure-width) - 2rem),
+    27.5rem
+  );
   /* Mobil: schmaler als die Spalte, damit die außen stehenden Labels nicht abgeschnitten werden */
   --why-chart-width-mobile: 83%;
   /* Mobil: Werbeseite der Flasche rechts neben 43 % und 0,99 €. Höhe, Neigung (Deckel nach
@@ -379,7 +385,7 @@
   --scroll-stop-gap: 200ms;
   /* Längster Halt: danach scrollt auch ein noch laufender Trackpad-Schwung weiter */
   --scroll-stop-max: 900ms;
-  --why-figure-width: 12.5rem;
+  --why-figure-width: clamp(8.5rem, 4rem + 6vw, 12.5rem);
   --text-figure: clamp(2.25rem, 1.5rem + 1.6vw, 2.75rem);
   --text-figure--line-height: 1;
   --text-figure--letter-spacing: -0.04em;
@@ -538,6 +544,12 @@
   --dialog-enter-scale: 0.96;
   /* Mobil: Flasche neben Text (Werbekunden, Warum Werbung) kleiner als auf der Produktseite */
   --bottle-aside-scale: 0.72;
+  /* Flasche in einer schmalen Spalte (Desktop, 4 von 12 Spalten): nie breiter als die Spalte,
+     auf Tablets also kleiner als --bottle-hero-height */
+  --bottle-aside-height: min(
+    var(--bottle-hero-height),
+    calc((100vw - 2 * var(--spacing-gutter)) * 0.75)
+  );
   /* Shop: So weit ragen die Flaschen im Regal in die Preis-Zeile darüber (Anteil der Schrift) */
   --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */

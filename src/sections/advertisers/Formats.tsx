@@ -28,7 +28,7 @@ export function Formats() {
     <Section id={formats.id} className="scroll-mt-8">
       <div className="grid gap-stack md:grid-cols-12 md:gap-x-gutter">
         <div className="hidden md:col-span-4 md:block">
-          <div className="md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)]">
+          <div className="md:sticky md:top-[calc((100svh-var(--bottle-aside-height))/2)]">
             <FormatBottle
               slug={AD_SLUG}
               alt={formats.bottleAlt}
@@ -78,7 +78,7 @@ export function Formats() {
               {formats.tips.heading}
             </Heading>
             {/* Titel als Pille in Sortenfarbe, Erklärung darunter. Mobil untereinander, ab md nebeneinander */}
-            <ul className="grid grid-cols-1 gap-y-6 md:grid-cols-3 md:gap-x-gutter">
+            <ul className="grid grid-cols-1 gap-y-6 lg:grid-cols-3 lg:gap-x-gutter">
               {formats.tips.items.map((item, i) => (
                 <li key={item.title} data-reveal className="flex flex-col items-start gap-3">
                   <h4

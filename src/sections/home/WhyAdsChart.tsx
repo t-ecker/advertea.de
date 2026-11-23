@@ -82,10 +82,10 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
   return (
     // Mobil: Donut über die volle Breite (Labels bleiben im Bild), die gelbe Fläche ist im
     // Diagramm beschriftet (43 %). Darunter links groß nur 0,99 €, rechts daneben schräg die Werbeseite der Flasche (wie die Klammer auf Desktop).
-    // Sie ragt nach unten neben „Klingt zu gut?“ und den Button (WhyAds). Ab md: Zahlen-Spalte rechts, Labels ragen links über die Textkante
-    <div ref={root} className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-5">
+    // Sie ragt nach unten neben „Klingt zu gut?“ und den Button (WhyAds). Tablet (md): Donut oben, 43 % und 0,99 € nebeneinander darunter. Ab lg: Zahlen-Spalte rechts, Labels ragen links über die Textkante
+    <div ref={root} className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-5">
       <div
-        className="relative mx-auto aspect-(--why-chart-ratio) w-(--why-chart-width-mobile) max-w-(--why-chart-width) shrink-0 md:mx-0 md:ml-[calc(var(--why-chart-width)*var(--why-chart-shift))] md:w-(--why-chart-width)"
+        className="relative mx-auto aspect-(--why-chart-ratio) w-(--why-chart-width-mobile) max-w-(--why-chart-width) shrink-0 lg:mx-0 lg:ml-10 lg:w-(--why-chart-width) min-[90rem]:ml-[calc(var(--why-chart-width)*var(--why-chart-shift))]"
         style={
           {
             "--why-chart-ratio": `${view.width} / ${view.height}`,
@@ -230,7 +230,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
       <div
         ref={figures}
         aria-hidden="true"
-        className="relative flex flex-col gap-6 pt-(--why-ad-text-offset) pr-(--why-ad-bottle-space) md:block md:w-(--why-figure-width) md:shrink-0 md:pt-0 md:pr-0"
+        className="relative flex flex-col gap-6 pt-(--why-ad-text-offset) pr-(--why-ad-bottle-space) md:grid md:grid-cols-2 md:gap-x-gutter md:pt-0 md:pr-0 lg:block lg:w-(--why-figure-width) lg:shrink-0"
       >
         <ScrollDrift side={1} className="pointer-events-none absolute inset-0 md:hidden">
           <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt)">
@@ -252,7 +252,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         <div
           data-ad-text
           style={{ bottom: `calc(${100 - Number.parseFloat(py(cy))}% + var(--spacing) * 3)` }}
-          className="max-md:hidden md:absolute md:inset-x-0"
+          className="max-md:hidden lg:absolute lg:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             <span data-count>{chart.ad.display}</span>
@@ -263,7 +263,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         <div
           data-you
           style={{ top: `calc(${py(cy)} + var(--spacing) * 5.5)` }}
-          className="md:absolute md:inset-x-0"
+          className="lg:absolute lg:inset-x-0"
         >
           <p className="text-(length:--text-figure) leading-(--text-figure--line-height) font-bold tracking-(--text-figure--letter-spacing) tabular-nums">
             {chart.price}

@@ -37,14 +37,14 @@ export function BackSide() {
           </Reveal>
         </div>
         <div className="hidden md:col-span-4 md:col-start-9 md:block">
-          <div className="md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)]">
+          <div className="md:sticky md:top-[calc((100svh-var(--bottle-aside-height))/2)]">
             <FloatingBottle trigger="section" className="md:mx-auto md:w-fit">
               <BottleStill
                 kind="ad"
                 slug={AD_SLUG}
                 alt={back.bottleAlt}
                 sizes="(min-width: 48rem) 48rem, 34rem"
-                className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:h-(--bottle-hero-height)"
+                className="h-[calc(var(--bottle-hero-height)*var(--bottle-aside-scale))] md:h-(--bottle-aside-height)"
               />
             </FloatingBottle>
           </div>

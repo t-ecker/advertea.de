@@ -9,7 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Step = { title: string; text: string };
 
-const DESKTOP = "(min-width: 48rem)";
+// Waagerecht erst ab lg (64rem), auf Tablets senkrecht wie mobil
+const DESKTOP = "(min-width: 64rem)";
 
 /**
  * Schritte des Ablaufs als Zeitleiste: Jede Nummer steht in einem Kreis, eine Linie verbindet die
@@ -53,7 +54,7 @@ export function ProcessSteps({ steps }: { steps: readonly Step[] }) {
   return (
     <ol
       ref={root}
-      className="flex flex-col gap-12 md:grid md:grid-cols-4 md:gap-x-(--step-gap) md:gap-y-0"
+      className="flex flex-col gap-12 lg:grid lg:grid-cols-4 lg:gap-x-(--step-gap) lg:gap-y-0"
     >
       {steps.map((step, i) => {
         const number = String(i + 1).padStart(2, "0");
@@ -62,14 +63,14 @@ export function ProcessSteps({ steps }: { steps: readonly Step[] }) {
           <li
             key={step.title}
             data-reveal
-            className="relative grid grid-cols-[var(--step-dot-size)_1fr] gap-x-5 md:flex md:flex-col md:gap-6"
+            className="relative grid grid-cols-[var(--step-dot-size)_1fr] gap-x-5 lg:flex lg:flex-col lg:gap-6"
           >
             {/* Mobil: Linie nach unten zum nächsten Kreis */}
             {!last && (
               <span
                 aria-hidden="true"
                 data-step-line-y
-                className="absolute top-(--step-dot-size) -bottom-12 left-[calc(var(--step-dot-size)/2)] w-(--rule-width) origin-top -translate-x-1/2 bg-text md:hidden"
+                className="absolute top-(--step-dot-size) -bottom-12 left-[calc(var(--step-dot-size)/2)] w-(--rule-width) origin-top -translate-x-1/2 bg-text lg:hidden"
               />
             )}
             {/* Desktop: Linie nach rechts bis zum nächsten Kreis (über den Spaltenabstand) */}
@@ -77,7 +78,7 @@ export function ProcessSteps({ steps }: { steps: readonly Step[] }) {
               <span
                 aria-hidden="true"
                 data-step-line-x
-                className="absolute top-[calc(var(--step-dot-size)/2)] -right-(--step-gap) left-(--step-dot-size) hidden h-(--rule-width) origin-left -translate-y-1/2 bg-text md:block"
+                className="absolute top-[calc(var(--step-dot-size)/2)] -right-(--step-gap) left-(--step-dot-size) hidden h-(--rule-width) origin-left -translate-y-1/2 bg-text lg:block"
               />
             )}
             <span
@@ -92,7 +93,7 @@ export function ProcessSteps({ steps }: { steps: readonly Step[] }) {
                 {number}
               </span>
             </span>
-            <div className="flex flex-col gap-3 pt-2 md:pt-0">
+            <div className="flex flex-col gap-3 pt-2 lg:pt-0">
               <h3 className="text-h3 font-bold text-balance">{step.title}</h3>
               <p className="max-w-prose text-body text-text-muted">{step.text}</p>
             </div>
