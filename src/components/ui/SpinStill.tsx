@@ -23,8 +23,10 @@ export type SpinStillProps = {
   sizes: string;
   eager?: boolean;
   className?: string;
-  /** Sequenz, deren letztes Frame dem Standbild entspricht (docs/flasche.md) */
+  /** Sequenz, deren letztes (oder erstes, siehe anchor) Frame dem Standbild entspricht */
   sequence: SequenceId;
+  /** Welches Ende der Sequenz das Standbild ist: end (Standard) oder start (z. B. ad-* in turn-front) */
+  anchor?: "end" | "start";
   /** Anteil der Sequenz, der beim Scrollen rückwärts läuft (kleine Drehung, z. B. 0,25) */
   range: number;
   /**
@@ -38,8 +40,8 @@ export type SpinStillProps = {
 };
 
 /**
- * Nur mobil: Flaschen-Standbild, das sich beim Scrollen auf der Stelle ein Stück dreht. Spielt das
- * Ende einer gerenderten Sequenz rückwärts (letztes Frame = Standbild), direkt am Scroll (scrub).
+ * Nur mobil: Flaschen-Standbild, das sich beim Scrollen auf der Stelle ein Stück dreht. Spielt ein
+ * Ende einer gerenderten Sequenz ab (dieses Frame = Standbild), direkt am Scroll (scrub).
  * Bis die Frames geladen sind und bei Reduced Motion oder ab md: das Standbild.
  * Zuschnitt wie BottleStill. Zeichnen ins Canvas ist die Ausnahme von „nur transform/opacity“
  * (wie die Bühne, docs/entscheidungen/2026-11-11-sorten-form-canvas.md).
@@ -53,6 +55,7 @@ export function SpinStill({
   sequence,
   range,
   direction = "out",
+  anchor = "end",
   start = "top bottom",
   end = "bottom top",
 }: SpinStillProps) {
@@ -78,7 +81,9 @@ export function SpinStill({
   useEffect(() => {
     const el = box.current;
     if (!el || !enabled || !frames.ready) return;
-    const at = (p: number) => (direction === "out" ? 1 - p * range : 1 - range + p * range);
+    // Abstand vom Standbild (0 = Standbild, range = weiteste Drehung), dann aufs richtige Ende
+    const away = (p: number) => (direction === "out" ? p * range : (1 - p) * range);
+    const at = (p: number) => (anchor === "end" ? 1 - away(p) : away(p));
     const st = ScrollTrigger.create({
       trigger: el,
       start,
@@ -88,7 +93,7 @@ export function SpinStill({
     });
     canvas.current?.setProgress(at(st.progress));
     return () => st.kill();
-  }, [enabled, frames.ready, range, direction, start, end]);
+  }, [enabled, frames.ready, range, direction, anchor, start, end]);
 
   const spinning = enabled && frames.ready;
 

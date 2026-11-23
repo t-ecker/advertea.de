@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { BottleStill } from "@/components/ui/BottleStill";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
+import { SpinStill } from "@/components/ui/SpinStill";
 import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
 import { priceChart as chart, type PriceSegment } from "@/content/priceChart";
@@ -234,12 +234,18 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
       >
         <ScrollDrift side={1} className="pointer-events-none absolute inset-0 md:hidden">
           <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt)">
-            <BottleStill
+            <SpinStill
               kind="ad"
               slug={flavors[0]?.slug ?? ""}
-              alt=""
               sizes="120vw"
               className="h-full drop-shadow-md"
+              // Dreht sich beim Hereinscrollen zur Werbefläche hin (Anfang von turn-front)
+              sequence="turn-front"
+              anchor="start"
+              range={0.2}
+              direction="in"
+              start="top bottom"
+              end="center center"
             />
           </div>
         </ScrollDrift>
