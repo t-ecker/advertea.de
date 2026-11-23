@@ -81,7 +81,7 @@ spacing:
   unit: "0.25rem"
   gutter: "clamp(1rem, 0.5rem + 2.5vw, 3rem)"
   stack: "clamp(1.5rem, 1rem + 2vw, 3rem)"
-  section: "clamp(5rem, 3rem + 8vw, 11rem)"
+  section: "clamp(4rem, 2rem + 9vw, 11rem)"
   prose: "40rem"
   content: "80rem"
 components:
@@ -207,7 +207,7 @@ Warmes Papier und Tinte, dazu drei Etikettfarben als einzige Sättigung.
 
 ## Layout
 
-Seitenrand `gutter` (1–3rem fließend), Inhalt maximal 80rem breit und zentriert. Sektionen haben `section` (5–11rem) Abstand nach oben und unten, Blöcke innerhalb einer Sektion `stack` (1,5–3rem). Auf Desktop ein 12-Spalten-Raster: Text links, Bild, Grafik oder Flasche rechts ist das Grundmuster. Fließtext nie breiter als 40rem.
+Seitenrand `gutter` (1–3rem fließend), Inhalt maximal 80rem breit und zentriert. Sektionen haben `section` (4–11rem) Abstand nach oben und unten, Blöcke innerhalb einer Sektion `stack` (1,5–3rem). Auf Desktop ein 12-Spalten-Raster: Text links, Bild, Grafik oder Flasche rechts ist das Grundmuster. Fließtext nie breiter als 40rem.
 
 Startseiten-Sektionen halten beim Scrollen an (sticky), während sich etwas aufbaut, und sind dafür höher als der Bildschirm. Unterseiten nutzen das sparsam.
 

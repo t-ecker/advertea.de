@@ -73,7 +73,8 @@
   /* Abstände: Basis-Skala (p-4 = 1rem) plus Sektions- und Rand-Abstände */
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
+  /* Mobil etwas enger (375 px: ca. 66 px statt 78 px), ab ca. 1200 px wie vorher */
+  --spacing-section: clamp(4rem, 2rem + 9vw, 11rem);
   --spacing-stack: clamp(1.5rem, 1rem + 2vw, 3rem);
   /* Unterseiten: Abstand über dem Seitenkopf (Platz für Logo und Navigation) */
   --spacing-page-top: clamp(7rem, 5.5rem + 6vw, 12rem);
