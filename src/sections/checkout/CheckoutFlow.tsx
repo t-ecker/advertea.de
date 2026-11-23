@@ -77,25 +77,18 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
   return (
     <section aria-label={checkout.stepLabel(index + 1, STEP_KEYS.length)} className="relative py-6">
       {/* Fortschritt: Haarlinie immer, Tinten-Linie zeichnet sich, sobald der Schritt dran ist */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />
+      {/* Keine Linie über dem ersten Schritt: der Seitenkopf trennt schon */}
+      {index > 0 && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />}
       <span
         aria-hidden="true"
         className={cn(
           "absolute inset-x-0 top-0 h-px origin-left bg-text transition-transform duration-(--dur-rule) ease-out motion-reduce:transition-none",
+          index === 0 && "hidden",
           isOpen || isDone ? "scale-x-100" : "scale-x-0",
           isDone && "bg-text-muted",
         )}
       />
       <div className="flex items-baseline gap-4">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "w-8 shrink-0 text-h3 font-bold tabular-nums",
-            !isOpen && "text-text-muted",
-          )}
-        >
-          {index + 1}
-        </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Heading
             ref={heading}
@@ -117,11 +110,17 @@ function Step({ index, current, title, done, onEdit, onSubmit, submitLabel, chil
             {checkout.edit}
           </button>
         )}
+        {/* Klein und gedämpft wie im Buchungstool, nur solange der Schritt nicht erledigt ist */}
+        {!isDone && (
+          <span aria-hidden="true" className="shrink-0 text-small text-text-muted tabular-nums">
+            {index + 1}/{STEP_KEYS.length}
+          </span>
+        )}
       </div>
       {isOpen && (
         <form
           onSubmit={submit}
-          className="flex flex-col items-start gap-stack pt-6 pl-0 motion-safe:animate-rise sm:pl-12"
+          className="flex flex-col items-start gap-stack pt-6 motion-safe:animate-rise"
         >
           {children}
           <Button type="submit">
