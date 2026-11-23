@@ -28,6 +28,15 @@
     overflow-x: clip;
   }
 
+  /* Große Bildschirme (ab 1920 px): Alles wächst gleichmäßig mit (Tokens sind in rem), damit
+     der Inhalt auf WQHD und 4K nicht klein in der Mitte steht. Bis 1920 px unverändert,
+     gedeckelt bei 1,5-fach */
+  @media (min-width: 120rem) {
+    html {
+      font-size: min(calc(100vw / 120), 1.5rem);
+    }
+  }
+
   body {
     min-height: 100dvh;
     font-size: var(--text-body);
