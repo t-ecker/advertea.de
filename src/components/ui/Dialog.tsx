@@ -103,7 +103,7 @@ export function Dialog({ open, onClose, labelledBy, closeLabel, children }: Dial
                 visualDuration: spring.ui * 1.5,
                 bounce: spring.bounce,
               }}
-              className="relative flex max-h-[calc(100dvh-var(--spacing-gutter)*2)] w-full max-w-(--dialog-width) flex-col gap-6 overflow-y-auto rounded-lg bg-surface p-6 shadow-md outline-none md:p-8"
+              className="relative flex max-h-[calc(100dvh-var(--spacing-gutter)*2)] w-full max-w-(--dialog-width) flex-col gap-6 overflow-y-auto overscroll-contain rounded-lg bg-surface p-6 shadow-md outline-none md:p-8"
             >
               <button
                 type="button"

@@ -94,7 +94,7 @@ export function SiteNav() {
       <nav
         aria-label={nav.label}
         className={cn(
-          "fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-pill border border-border bg-surface p-1.5 pl-3",
+          "fixed bottom-(--nav-pill-bottom) left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-pill border border-border bg-surface p-1.5 pl-3",
           "md:absolute md:top-6 md:right-gutter md:bottom-auto md:left-auto md:translate-x-0 md:gap-8 md:border-0 md:bg-transparent md:p-0",
         )}
       >

@@ -111,7 +111,10 @@ export function SiteFooter() {
         </div>
       </div>
       {/* Mobil: Platz für die Navigations-Pille */}
-      <div aria-hidden="true" className="h-16 md:hidden" />
+      <div
+        aria-hidden="true"
+        className="h-[calc(var(--spacing)*16+env(safe-area-inset-bottom,0px))] md:hidden"
+      />
     </footer>
   );
 }

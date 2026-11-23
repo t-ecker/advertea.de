@@ -215,6 +215,8 @@
 
   /* Press-Feedback */
   --press-scale: 0.97;
+  /* Abstand der mobilen Navigations-Pille zum unteren Rand, über dem Home-Indicator */
+  --nav-pill-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
   /* Hover auf Buttons: Deckkraft des hellen Schleiers über dem Button */
   --hover-veil: 0.15;
 
