@@ -20,7 +20,8 @@ const AD_SLUG = flavors[0]?.slug ?? "";
  */
 export function BackSide() {
   return (
-    <Section id={back.id} className="scroll-mt-8">
+    // overflow-x-clip: Die schwebende, geneigte Flasche ragt auf Tablets sonst minimal rechts hinaus
+    <Section id={back.id} className="scroll-mt-8 overflow-x-clip">
       <div className="grid gap-stack md:grid-cols-12 md:gap-x-gutter">
         <div className="flex flex-col gap-stack md:col-span-7">
           <Reveal className="flex flex-col gap-stack">
