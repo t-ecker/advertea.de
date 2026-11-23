@@ -74,7 +74,7 @@ export const ui = {
       title: "Kontakt",
       socialLabel: (name: string) => `Advertea auf ${name}`,
     },
-    note: "Hochschulprojekt der HHN. Shop und Buchung sind Demos.",
+    note: "Hochschulprojekt der HHN.",
     // Allgemeiner KI-Hinweis, Details im Impressum
     ai: {
       text: "Unsere Ideen, mit KI umgesetzt: Fotos, Flaschen und Etiketten sind KI-generiert.",
