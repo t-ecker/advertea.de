@@ -64,6 +64,7 @@ public/bottle/         Bildsequenzen (Format: docs/flasche.md)
   - `PRODUCT.md` (von `/impeccable init`) fasst `docs/marke.md` zusammen. Bei Widersprüchen gilt `docs/marke.md`.
   - Das eigene Prüfen per Screenshot aus impeccable nur auf Aufforderung (Token-Regel oben).
 - **apple-design**: alles, was man anfasst: Bottom-Sheet-Menü, horizontaler Sorten-Wisch auf Mobil, Buttons, Cards, Formulare im Checkout und Buchungstool.
+- **mobile-native** (Emil Kowalski, MIT): die Plattform-Ebene auf dem Handy: Antipp-Feedback, Eingabefelder ohne Zoom, Safe Areas (Notch, Home-Indicator), Statusleisten-Farbe, `touch-action`. Gilt bei allem, was mobil angefasst wird. Lenis bleibt für das Scrollen zuständig; bei Konflikten gilt `docs/design.md`. Echte Geräte prüft der Nutzer.
 - **Scroll-Inszenierung** (Startseite, Flaschen-Sequenzen): GSAP + ScrollTrigger nach `docs/design.md`. Hier gilt die Zurückhaltung aus apple-design nicht.
 
 **Konflikte zwischen Skills – so entscheiden:**
