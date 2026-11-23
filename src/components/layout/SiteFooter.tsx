@@ -45,7 +45,7 @@ export function SiteFooter() {
             ))}
           </nav>
 
-          <div className="flex flex-col gap-2">
+          <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
             <p className="text-small font-medium text-text-muted">{footer.contact.title}</p>
             <ul className="flex flex-col">
               <li>
