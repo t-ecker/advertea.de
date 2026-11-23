@@ -117,23 +117,19 @@ export function CartView() {
                     aria-hidden="true"
                     className="row-span-2 flex"
                   >
-                    {/* Paket: bis zu drei Flaschen leicht überlappend. Neigen sich minimal zur
-                        Maus (TiltBottle, wie auf den Unterseiten) */}
-                    <TiltBottle className="flex">
-                      {[...new Set(line.slugs)].map((slug, j) => (
+                    {/* Paket: bis zu drei Flaschen leicht überlappend. Jede neigt sich
+                        einzeln minimal zur Maus (TiltBottle, wie auf den Unterseiten) */}
+                    {[...new Set(line.slugs)].map((slug, j) => (
+                      <TiltBottle key={slug} className={cn(j > 0 && "-ml-(--bundle-row-overlap)")}>
                         <BottleStill
-                          key={slug}
                           kind="front"
                           slug={slug}
                           alt=""
                           sizes="16rem"
-                          className={cn(
-                            "h-[calc(var(--bottle-row-height)*1.4)]",
-                            j > 0 && "-ml-(--bundle-row-overlap)",
-                          )}
+                          className="h-[calc(var(--bottle-row-height)*1.4)]"
                         />
-                      ))}
-                    </TiltBottle>
+                      </TiltBottle>
+                    ))}
                   </Link>
                   <div className="flex min-w-0 flex-col gap-1">
                     <Link
