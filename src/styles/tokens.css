@@ -542,8 +542,6 @@
   --shelf-overlap: 0.34;
   /* Flasche hebt sich beim Hover im Regal (Anteil der eigenen Höhe) */
   --bottle-lift: -3%;
-  /* Produktseite: Foto der Sorte im Alltag, Breite mobil (ab md über das Raster) */
-  --moment-photo-width: 80%;
   /* Produktseite, andere Sorten als Pillen im Satz: Pillenhöhe, Flaschenhöhe (ragt oben und unten
      heraus), Platz links für die Flasche, Neigung der Flasche (Grad) in Ruhe und beim Hover */
   --other-pill-height: 1.55em;
@@ -559,6 +557,8 @@
   --other-pill-pad: 0.75em;
   --other-gap-x: 0.4em;
   --other-gap-y: 0.9em;
+  /* Mobil: Zeilen stehen untereinander, mehr Luft dazwischen */
+  --other-gap-y-mobile: 1.4em;
 
   /* Kauf-Card (Produktseite): größte Breite */
   --buy-card-width: 26rem;

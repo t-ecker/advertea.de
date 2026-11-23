@@ -21,11 +21,11 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
   const { intro, joiner } = product.others;
 
   return (
-    <Section flush className="pt-section pb-section">
+    <Section flush className="pt-section pb-section max-md:pt-0">
       <Reveal>
         <h2
           data-reveal
-          className="flex flex-wrap items-center justify-center gap-x-(--other-gap-x) gap-y-(--other-gap-y) text-center text-h3 font-bold text-text-muted md:text-h2"
+          className="flex flex-wrap items-center justify-center gap-x-(--other-gap-x) gap-y-(--other-gap-y) text-center text-h2 font-bold text-text-muted max-md:gap-y-(--other-gap-y-mobile)"
         >
           <span>{intro}</span>
           {others.map((other, i) => (

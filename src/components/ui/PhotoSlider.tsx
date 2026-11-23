@@ -66,7 +66,9 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <TiltCard className="relative overflow-hidden rounded-lg bg-photo-placeholder">
+      {/* clip-path zusätzlich zu overflow-hidden: Beim Überblenden bekommt das Foto eine eigene
+          Ebene, dann ignorieren manche Browser die Rundung, und das Foto wäre eckig */}
+      <TiltCard className="relative overflow-hidden rounded-lg bg-photo-placeholder [clip-path:inset(0_round_var(--radius-lg))]">
         <button
           type="button"
           onClick={() => go(active + 1)}
