@@ -14,9 +14,10 @@ const listLink =
   "inline-flex min-h-11 items-center gap-2 text-body underline-offset-6 hover:underline";
 
 /**
- * Footer auf allen Seiten. Oben der Schriftzug „ADVERTEA“ über die volle Breite. Darunter zwei
- * gleich gebaute Wege (Shop und Werben): zweizeilige Zeile mit festem Umbruch, Button darunter, dann vier Spalten: Entdecken, Für Marken, Rechtliches und
- * Kontakt (E-Mail, Instagram, LinkedIn). Ganz unten Projekt- und KI-Hinweis.
+ * Footer auf allen Seiten. Oben der Schriftzug „ADVERTEA“ über die volle Breite. Darunter vier
+ * Spalten: Entdecken, Für Marken, Rechtliches und Kontakt (E-Mail, Instagram, LinkedIn). Dann zwei
+ * gleich gebaute Wege (Shop und Werben): zweizeilige Zeile mit festem Umbruch, Button darunter.
+ * Ganz unten Projekt- und KI-Hinweis.
  * Linie oben und unten, Linien statt Kästen zwischen den Teilen.
  * Mobil: untereinander bzw. zwei Spalten, Platz unten für die Navigations-Pille.
  */
@@ -26,28 +27,6 @@ export function SiteFooter() {
       <FooterMark text={site.logo} className="mt-16 md:mt-24" />
 
       <div className="flex flex-col gap-12 px-gutter pt-12 pb-10 md:gap-16 md:pt-16">
-        {/* Zwei Wege: Kaufen und Werben, gleich groß */}
-        <div className="grid gap-8 md:grid-cols-2 md:gap-x-gutter">
-          {footer.paths.map((path, i) => (
-            <div
-              key={path.cta.href}
-              className="flex flex-col items-start gap-6 border-t border-text pt-6"
-            >
-              <p className="text-h2 font-bold">
-                <Lines lines={path.lines} />
-              </p>
-              <Button
-                href={path.cta.href}
-                variant={i === 0 ? "primary" : "secondary"}
-                className="whitespace-nowrap"
-              >
-                {path.cta.label}
-                <ArrowIcon />
-              </Button>
-            </div>
-          ))}
-        </div>
-
         <div className="grid grid-cols-2 gap-x-gutter gap-y-10 md:grid-cols-4">
           <nav aria-label={footer.label} className="contents">
             {footer.groups.map((group) => (
@@ -94,6 +73,28 @@ export function SiteFooter() {
               })}
             </ul>
           </div>
+        </div>
+
+        {/* Zwei Wege: Kaufen und Werben, gleich groß */}
+        <div className="grid gap-8 md:grid-cols-2 md:gap-x-gutter">
+          {footer.paths.map((path, i) => (
+            <div
+              key={path.cta.href}
+              className="flex flex-col items-start gap-6 border-t border-text pt-6"
+            >
+              <p className="text-h2 font-bold">
+                <Lines lines={path.lines} />
+              </p>
+              <Button
+                href={path.cta.href}
+                variant={i === 0 ? "primary" : "secondary"}
+                className="whitespace-nowrap"
+              >
+                {path.cta.label}
+                <ArrowIcon />
+              </Button>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-col gap-2 border-t border-border pt-6 text-small text-text-muted md:flex-row md:justify-between md:gap-gutter">
