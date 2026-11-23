@@ -6,7 +6,7 @@ export const site = {
   locale: "de_DE",
   // Kontakt für alle (Footer, Über uns, Werbekunden, Impressum)
   email: "kontakt@advertea.de",
-  // TODO: echte Accounts anlegen und Adressen prüfen (docs/abgabe-selbst-machen.md)
+  // TODO: echte Accounts anlegen und Adressen eintragen
   social: [
     { label: "Instagram", href: "https://www.instagram.com/advertea" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/advertea" },

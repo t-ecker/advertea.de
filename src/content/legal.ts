@@ -1,6 +1,6 @@
 // Impressum, Datenschutz und AGB. Kein geprüfter Rechtstext (Stand 23.11.2026).
-// Name im Impressum ist ein Muster (Max Mustermann), bis das Team einen echten Namen einträgt
-// (docs/abgabe-selbst-machen.md). Der Disclaimer steht im Wortlaut von Folie 139.
+// Name im Impressum ist ein Muster (Max Mustermann).
+// Der Disclaimer steht im Wortlaut von Folie 139.
 // Die Datenschutzerklärung beschreibt nur, was die Seite wirklich tut: Hosting bei Vercel,
 // Schrift lokal über next/font, localStorage, keine Cookies, keine Analytics, kein Backend.
 

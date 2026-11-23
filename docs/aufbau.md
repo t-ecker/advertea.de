@@ -7,21 +7,25 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 ## Seiten
 
-| Route                     | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
-| ------------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
-| `/`                       | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
-| `/shop`                   | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
-| `/shop/[sorte]`           | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
-| `/warenkorb`              | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
-| `/checkout`               | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
-| `/warum-werbung`          | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
-| `/werbekunden`            | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
-| `/werbekunden/buchen`     | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
-| `/werbekunden/leitfaden`  | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
-| `/werbekunden/referenzen` | Referenzen         | Werbekunden | Bisherige Kampagnen und Partner                    | optional  | –       | offen     |
-| `/ueber-uns`              | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
-| `/impressum`              | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
-| `/datenschutz`            | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
+| Route                    | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
+| ------------------------ | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
+| `/`                      | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
+| `/shop`                  | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
+| `/shop/[sorte]`          | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
+| `/warenkorb`             | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
+| `/checkout`              | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
+| `/warum-werbung`         | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
+| `/werbekunden`           | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
+| `/werbekunden/buchen`    | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
+| `/werbekunden/leitfaden` | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
+| `/ueber-uns`             | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
+| `/impressum`             | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
+| `/datenschutz`           | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
+| `/agb`                   | AGB                | –           | Fiktive AGB: Bestellung, Pfand, Versand, Widerruf  | fest      | t-ecker | Review    |
+
+Kein Blog und keine Referenzen-Seite (bewusst weggelassen, siehe `docs/entscheidungen/2026-11-23-footer-kontakt-seiten.md`). Referenzkunden stehen als Ticker auf `/werbekunden`.
+
+**Landing Pages** (Customer Journey, siehe `docs/entscheidungen/2026-11-23-landing-pages.md`): Social Ads für Endkunden → `/`, Werbekunden-Akquise (LinkedIn, E-Mail) → `/werbekunden`, QR-Code auf der Flasche → `/warum-werbung`, Produkt-Ads → `/shop/[sorte]`.
 
 **Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
 
@@ -45,11 +49,11 @@ Eine Navigation für alle Seiten (`src/components/layout/SiteNav.tsx`), Texte in
 - **Warenkorb:** runder Icon-Button mit Anzahl-Badge rechts neben „Shop“, nur ab 1 Artikel im DOM. Blendet kurz ein (Reduced Motion: nur Opacity).
 - **Logo:** kleiner Schriftzug „ADVERTEA“ oben links als Link zur Startseite, auf allen Seiten außer der Startseite. Dort übernimmt die Flasche diese Rolle.
 - **Aktive Seite:** `aria-current="page"` und Unterstrich, außer bei „Shop“.
-- Seiten ohne Navigationspunkt (Warum Werbung, Impressum, Datenschutz) sind über den Footer erreichbar.
+- Seiten ohne Navigationspunkt (Warum Werbung, Kampagne buchen, Impressum, Datenschutz, AGB) sind über den Footer erreichbar.
 
 ### Footer
 
-Auf allen Seiten gleich (`src/components/layout/SiteFooter.tsx`). Oben der Schriftzug „ADVERTEA“ über die volle Breite (`FooterMark`, unten leicht angeschnitten): Die Buchstaben steigen beim Hereinkommen einmal nacheinander auf, mit Maus hebt sich ein Buchstabe und nimmt eine Sortenfarbe an (Reduced Motion: steht fertig). Darunter kompakt: „Deine Marke auf unserer Flasche?“ mit Button „Als Marke werben“ → `/werbekunden`, zwei Link-Gruppen Entdecken (Shop, Warum Werbung, Über uns) und Rechtliches (Impressum, Datenschutz), der Hinweis auf das Hochschulprojekt. Linie oben und unten, auf der Startseite folgt mit Abstand das Mini-Game. Social Media folgt, sobald es Accounts gibt.
+Auf allen Seiten gleich (`src/components/layout/SiteFooter.tsx`). Oben der Schriftzug „ADVERTEA“ über die volle Breite (`FooterMark`, unten leicht angeschnitten): Die Buchstaben steigen beim Hereinkommen einmal nacheinander auf, mit Maus hebt sich ein Buchstabe und nimmt eine Sortenfarbe an (Reduced Motion: steht fertig). Darunter zwei gleich starke Wege: „Bio-Tee unter 1 €“ → „Zum Shop“ (primär) und „Deine Marke auf unserer Flasche?“ → „Als Marke werben“ (sekundär), je mit Linie darüber. Dann vier Spalten: Entdecken (Shop, Warum Werbung, Über uns), Für Marken (Werben, Kampagne buchen), Rechtliches (Impressum, Datenschutz, AGB), Kontakt (kontakt@advertea.de, Instagram, LinkedIn; Adressen in `src/content/site.ts`). Ganz unten Projekt-Hinweis und allgemeiner KI-Hinweis mit Link auf `/impressum#ki`. Linie oben und unten, auf der Startseite folgt mit Abstand das Mini-Game.
 
 ### Cursor
 
@@ -86,7 +90,7 @@ Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Te
 ## Shop (`/shop`)
 
 - Übersicht aller Geschmacksrichtungen. Jede Sorte führt zur Produktseite.
-- **Pakete** unter den Sorten: horizontale Reihe mit Pfeilen. Probierpaket (fester Preis, eigener Posten im Warenkorb) und Sixpack, Kiste, Großer Kasten (6, 12, 24 Flaschen) mit Sortenwahl inkl. „Gemischt“. Die Packs legen Einzelflaschen in den Warenkorb; der Preis kommt über den **Mengenrabatt**: die Einzelflaschen (Sorten egal) werden zu vollen 24ern, 12ern und 6ern zusammengefasst, nur volle Packs sind günstiger, der Rest kostet 0,99 € (7 Flaschen = 6er + 1 einzeln). Im Warenkorb steht der Rabatt als Abzug unter der Zwischensumme. Versand kostenlos ab 6 Flaschen (inkl. Sonderpakete), darunter 3,90 €; Abholen im Laden immer kostenlos. Über der Summe zeigt ein Fortschrittsbalken, wie viele Flaschen bis zum kostenlosen Versand bzw. bis zum nächsten vollen Pack fehlen (`src/sections/cart/CartProgress.tsx`). Vor der Kasse schlägt ein Dialog vor, bis zum nächsten vollen Pack aufzufüllen (höchstens 2 Flaschen fehlen) oder Einzelflaschen zum Probierpaket zu machen (`src/content/bundles.ts`, `src/lib/upsell.ts`).
+- **Pakete** unter den Sorten: horizontale Reihe mit Pfeilen. Probierpaket (fester Preis, eigener Posten im Warenkorb) und Sixpack, Kiste, Großer Kasten (6, 12, 24 Flaschen) mit Sortenwahl inkl. „Gemischt“. Die Packs legen Einzelflaschen in den Warenkorb; der Preis kommt über den **Mengenrabatt**: die Einzelflaschen (Sorten egal) werden zu vollen 24ern, 12ern und 6ern zusammengefasst, nur volle Packs sind günstiger, der Rest kostet 0,99 € (7 Flaschen = 6er + 1 einzeln). Preise seit 23.11.2026: 6 für 5 (4,95 €), 12 für 10 (9,90 €), 24 für 20 (19,80 €). **A/B-Test:** Die Pille auf den Packs zeigt „17 % Rabatt“ (A, Standard) oder „1/2/4 Flaschen gratis“ (B, `/shop?v=b`), siehe `docs/entscheidungen/2026-11-23-ab-test-pakete.md`. Im Warenkorb steht der Rabatt als Abzug unter der Zwischensumme. Versand kostenlos ab 6 Flaschen (inkl. Sonderpakete), darunter 3,90 €; Abholen im Laden immer kostenlos. Über der Summe zeigt ein Fortschrittsbalken, wie viele Flaschen bis zum kostenlosen Versand bzw. bis zum nächsten vollen Pack fehlen (`src/sections/cart/CartProgress.tsx`). Vor der Kasse schlägt ein Dialog vor, bis zum nächsten vollen Pack aufzufüllen (höchstens 2 Flaschen fehlen) oder Einzelflaschen zum Probierpaket zu machen (`src/content/bundles.ts`, `src/lib/upsell.ts`).
 - Pro Sorte: Standbild der Flasche, Name, Preis, Schnell-„In den Warenkorb“.
 - **Partner-Store-Finder:** Bereich „Auch im Laden“ mit Liste der Verkaufsstellen (Name, Stadt, Adresse) und Suche nach Stadt oder PLZ. Daten in `src/content/stores.ts`. Karte optional.
 
@@ -135,17 +139,15 @@ Ein hochgeladenes Motiv bleibt im Browser (Object-URL). Es wird nie hochgeladen 
 
 Anleitung für Werbemotive, die gut auf die Flasche passen.
 
-### Referenzen (optional)
-
-Bisherige Kampagnen und Partner.
-
 ## Über uns / Mission (`/ueber-uns`)
 
 Mission und Werte aus Lab #1 (siehe `docs/marke.md`). Keine Team-Sektion (siehe `docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md`).
 
 ## Impressum und Datenschutz
 
-Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut**. Datenschutzerklärung muss zu dem passen, was die Seite tatsächlich tut (Vercel-Hosting, Schriften lokal über `next/font`, localStorage, keine Analytics, keine Datenbank).
+Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut** (eingesetzt 23.11.2026), Muster-Name mit Anschrift c/o HHN, Kontakt kontakt@advertea.de und den Abschnitt „Mit KI erstellt“ (`#ki`). AGB unter `/agb`, Texte in `src/content/legal.ts`.
+
+**KI-Kennzeichnung:** Jedes KI-Foto trägt oben links das Badge „Kein Foto. KI.“ (Hover: Tool), Alt-Text beginnt mit „KI-generiert:“ (`src/components/ui/AiBadge.tsx`, Feld `ai` in `src/content/images.ts`). Flaschen-Renders: allgemeiner Hinweis im Footer, Details im Impressum (`docs/entscheidungen/2026-11-23-ki-kennzeichnung.md`). Datenschutzerklärung muss zu dem passen, was die Seite tatsächlich tut (Vercel-Hosting, Schriften lokal über `next/font`, localStorage, keine Analytics, keine Datenbank).
 
 ## Offene Punkte
 
@@ -156,7 +158,7 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [ ] Hero mobil: liegende Flasche ist im Hochformat zu klein. Variante A (diagonal, an den Ecken angeschnitten) oder B (waagerecht, größer, Deckel und Boden seitlich angeschnitten, Ausrichtung am Schriftzug bleibt; Empfehlung). Bis zur Entscheidung zeigt Mobil die verkleinerte Desktop-Variante.
 - [x] Mobiles Layout der Startseite bestätigen → siehe „Mobil (entschieden)“ oben
 - [x] Pro Sorte die drei wichtigsten Nährwerte zeigen: kcal, Zucker, Koffein pro Flasche in Sektion 3 über „Zur Sorte“. Grüntee Zitrone laut Etikett: 46 kcal, 12 g Zucker, 50 mg Koffein. Sorte 2 und 3 fehlen.
-- [ ] Wortlaut des Disclaimers aus Folie 139. Im Impressum steht ein markierter Platzhalter (`src/content/legal.ts`)
+- [x] Wortlaut des Disclaimers aus Folie 139 (`src/content/legal.ts`)
 - [ ] Werbeformate, Reichweite, Preise. Annahme: zwei Formate (halbe Fläche 60 × 55 mm, ganze Fläche 60 × 115 mm, mind. 710 × 650 bzw. 710 × 1360 px), Preise pro Flasche aus der Preisrechnung (`src/content/advertisers.ts`). Echte Etikettmaße fehlen noch
 - [x] Zahlen für „Warum Werbung“: Werbung übernimmt 43,1 % des Preises ohne Werbung, 0,99 € an der Kasse (`src/content/priceChart.ts`). Das Etikett im Render („1,20 € weniger“) ist ein Platzhalter und muss beim neuen Render angepasst werden
 - [x] Ablauf des Buchungstools und Motiv-Vorschau → siehe „Kampagne buchen“ oben: Motiv als zweiter Schritt, Vorschau auf dem Render der Rückseite (Zitrone), gebogen um die Flasche
