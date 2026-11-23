@@ -200,7 +200,7 @@ export const cart = {
     // nächsten vollen Pack. Ehrlich: nur Hinweis, kein Countdown
     progress: {
       shipping: (missing: number, alsoPack: boolean) =>
-        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} bis zum kostenlosen Versand${alsoPack ? " und zum 6er-Preis" : ""}`,
+        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} bis zum kostenlosen Versand${alsoPack ? " und zum Mengenrabatt" : ""}`,
       pack: (missing: number, packs: string) =>
         `Versand kostenlos. Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`}, dann zählen alle als ${packs}`,
       done: "Versand kostenlos, alle Flaschen zum Pack-Preis",
