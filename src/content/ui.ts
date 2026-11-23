@@ -17,6 +17,13 @@ export const ui = {
   },
   videoPlaceholder: "Video folgt (Schwarz-Weiß, Hintergrund):",
   loader: "Flasche kommt",
+  // Fehlerseiten (app/error.tsx, app/global-error.tsx)
+  error: {
+    title: "Fehler",
+    heading: "Da ist was verschüttet",
+    intro: "Beim Laden dieser Seite ist etwas schiefgegangen. Versuch es einfach noch mal",
+    retry: "Nochmal versuchen",
+  },
   notFound: {
     title: "Seite nicht gefunden",
     heading: "Hier ist nichts",

@@ -152,7 +152,9 @@ export function BookingTool() {
 
   const onCrop = async () => {
     if (!motif || !format) return;
-    const result = await cropToFormat(motif.url, format);
+    // Sehr große Dateien kann der Browser manchmal nicht zuschneiden: Hinweis statt Absturz
+    const result = await cropToFormat(motif.url, format).catch(() => null);
+    if (!result) return setFileError(steps.motif.unreadable);
     setCropped({ ...result, format: format.id });
     showPreview();
   };
