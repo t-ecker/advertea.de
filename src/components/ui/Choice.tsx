@@ -34,7 +34,8 @@ export function Choice({
   return (
     <label
       className={cn(
-        "group flex min-h-14 cursor-pointer items-start gap-4 border-t border-border py-4 transition-opacity duration-(--dur-fast) has-checked:border-text",
+        // Linie nur zwischen den Optionen, nicht über der ersten; die Auswahl zeigt das Kästchen
+        "group flex min-h-14 cursor-pointer items-start gap-4 border-t border-border py-4 transition-opacity duration-(--dur-fast) first-of-type:border-t-0",
         className,
       )}
     >
