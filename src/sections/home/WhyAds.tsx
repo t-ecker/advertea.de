@@ -22,7 +22,7 @@ const { text, cta } = whyAds;
  * Werbefläche (Ende von hero-rise, danach Standbild ad-*). Desktop: Die Sektion hält an, Linie und Klammer
  * (WhyAdsBracket) verbinden die Werbefläche im Diagramm mit dem Werbeblock der Flasche, beides
  * steht ohne Animation fertig da. Satz und Button sind sofort da.
- * Mobil: Text läuft über die Flasche (data-overlap), ohne Klammer.
+ * Mobil: ohne Flasche und ohne Klammer, Donut gestapelt (WhyAdsChart).
  */
 export function WhyAds() {
   const section = useRef<HTMLElement>(null);
@@ -91,7 +91,6 @@ export function WhyAds() {
       >
         <div
           ref={content}
-          data-overlap
           className="pointer-events-auto flex w-fit flex-col gap-[calc(var(--spacing-stack)*1.75)]"
         >
           <Heading level={2} className="text-hero">

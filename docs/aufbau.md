@@ -83,9 +83,9 @@ Sieben Sektionen, jede ungefähr eine Bildschirmhöhe (Sortiment: ein Bildschirm
 
 Nach Sektion 4 scrollt die Flasche mit der Seite weg. Wie genau (wegfahren, ausblenden, kleiner werden), entscheidet die Designphase.
 
-### Mobil (entschieden, 10.11.2026)
+### Mobil (neu entschieden, 23.11.2026)
 
-Vorbild: Slight Twist mobil. Die Flasche klebt oben (ca. 45 % der Höhe), der Text scrollt beim Scrollen darüber. Sobald Text die Flasche überlappt, tritt die Flasche zurück (kleiner, blasser), damit der Text lesbar bleibt. Sektion 3 scrollt horizontal per Wisch.
+Keine Bühne und keine Bildsequenzen. Jede Sektion zeigt ihre Flasche als Standbild, schräg und angeschnitten auf der Seite, wo auf Desktop die Bühne steht; sie darf in die Nachbarsektion ragen (`CornerBottle`). Hero: „Bio / unter 1 €“ groß oben links, „Möglich dank Werbung.“ darunter, Button „Zum Shop“, Flasche groß diagonal (Boden unten links, Deckel oben rechts). Sektion 2 ohne Flasche, Donut gestapelt. Sektion 3: Slider (`FlavorSlider`) mit stehender Flasche vor einem Kreis in Sortenfarbe oben und Infos unten, Wischen oder Pfeile wechseln beides, Punkte springen. Sektion 4: Rückseite hängt oben rechts neben der Headline, Punkte im 2×2-Raster ohne Linien. Vorher (10.11.2026): klebende Flasche oben, die zurücktritt; verworfen, weil die Flasche hinter dem Text störte. Siehe `docs/entscheidungen/2026-11-23-mobil.md`.
 
 ## Shop (`/shop`)
 

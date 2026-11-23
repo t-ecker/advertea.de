@@ -40,6 +40,14 @@ export const home = {
     linkLabel: "Zur Sorte",
     // Nährwerte pro Flasche, über dem Button
     nutrition: { kcal: "kcal", sugar: "Zucker", caffeine: "Koffein" },
+    // Mobil: Slider durch die Sorten
+    slider: {
+      label: "Sorten",
+      slide: (index: number, total: number) => `${index} von ${total}`,
+      prev: "Vorherige Sorte",
+      next: "Nächste Sorte",
+      goTo: (name: string) => `Zu ${name}`,
+    },
   },
   sustainability: {
     id: "nachhaltigkeit",

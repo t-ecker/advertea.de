@@ -47,6 +47,8 @@
   --text-hero: clamp(2.5rem, 0.6rem + 3.5vw, 4.5rem);
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.035em;
+  /* Mobil: Hero-Zeile 1 so groß, dass „unter 1 €“ die Breite füllt */
+  --text-hero-mobile: 19vw;
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.035em;
@@ -258,9 +260,21 @@
   --spring-bounce: 0;
   --spring-ui-duration: 0.3;
 
-  /* Flaschen-Bühne mobil: Flasche tritt zurück, wenn Text darüber scrollt */
-  --stage-recede-scale: 0.86;
-  --stage-recede-opacity: 0.28;
+  /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als
+     Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben) */
+  --diagonal-bottle-x: 55%;
+  --diagonal-bottle-y: 82%;
+  --diagonal-bottle-height: min(74svh, 34rem);
+  --diagonal-bottle-tilt: 50deg;
+  /* Mobil, neben einer Headline (CornerBottle "top-right"): Höhe, Neigung, wie weit sie über den
+     Rand hinausragt (Anteil ihrer Breite/Höhe) */
+  --corner-bottle-height: min(46svh, 22rem);
+  --corner-bottle-tilt: 14deg;
+  --corner-bottle-out-x: 24%;
+  --corner-bottle-out-y: 30%;
+  /* Sorten-Slider mobil: Höhe der stehenden Flasche, Kreis in Sortenfarbe dahinter */
+  --flavor-slide-bottle: min(38svh, 20rem);
+  --flavor-slide-disc: min(34svh, 17rem);
 
   /* Flasche im Hero: Neigung nach links, mobil nach rechts versetzt (Anteil der Bühnenbreite) */
   --stage-hero-tilt: -9;
@@ -647,7 +661,6 @@
     --stagger: 0ms;
     --press-scale: 1;
     --cursor-press-scale: 1;
-    --stage-recede-scale: 1;
     --stage-hero-tilt: 0;
     --stage-lean-max: 0;
     --stage-float-y: 0;

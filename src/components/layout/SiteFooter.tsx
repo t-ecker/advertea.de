@@ -10,8 +10,9 @@ const { footer } = ui;
 
 const socialIcon = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon } as const;
 
+// Mobil kompakter (kleinere Schrift, 40 px hohe Zeilen), ab md wie bisher
 const listLink =
-  "inline-flex min-h-11 items-center gap-2 text-body underline-offset-6 hover:underline";
+  "inline-flex min-h-10 items-center gap-2 text-small underline-offset-6 hover:underline md:min-h-11 md:text-body";
 
 /**
  * Footer auf allen Seiten. Oben der Schriftzug „ADVERTEA“ über die volle Breite. Darunter vier
@@ -19,15 +20,17 @@ const listLink =
  * gleich gebaute Wege (Shop und Werben): zweizeilige Zeile mit festem Umbruch, Button darunter.
  * Ganz unten Projekt- und KI-Hinweis.
  * Linie oben und unten, Linien statt Kästen zwischen den Teilen.
- * Mobil: untereinander bzw. zwei Spalten, Platz unten für die Navigations-Pille.
+ * Mobil kompakt: Linkgruppen in zwei Spalten, Kontakt in einer Zeile (Instagram und LinkedIn
+ * nur als Icon), die zwei Wege als Zeile mit Titel links und rundem Pfeil-Button rechts.
+ * Platz unten für die Navigations-Pille.
  */
 export function SiteFooter() {
   return (
     <footer className="overflow-hidden border-y border-border">
       <FooterMark text={site.logo} className="mt-16 md:mt-24" />
 
-      <div className="flex flex-col gap-12 px-gutter pt-12 pb-10 md:gap-16 md:pt-16">
-        <div className="grid grid-cols-2 gap-x-gutter gap-y-10 md:grid-cols-4">
+      <div className="flex flex-col gap-10 px-gutter pt-10 pb-10 md:gap-16 md:pt-16">
+        <div className="grid grid-cols-2 gap-x-gutter gap-y-6 md:grid-cols-4 md:gap-y-10">
           <nav aria-label={footer.label} className="contents">
             {footer.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-2">
@@ -47,7 +50,7 @@ export function SiteFooter() {
 
           <div className="col-span-2 flex flex-col gap-2 md:col-span-1">
             <p className="text-small font-medium text-text-muted">{footer.contact.title}</p>
-            <ul className="flex flex-col">
+            <ul className="flex flex-wrap items-center gap-x-5 md:flex-col md:items-start md:gap-x-0">
               <li>
                 <a href={`mailto:${site.email}`} className={listLink}>
                   <MailIcon />
@@ -66,7 +69,7 @@ export function SiteFooter() {
                       className={listLink}
                     >
                       <Icon />
-                      {item.label}
+                      <span className="max-md:sr-only">{item.label}</span>
                     </a>
                   </li>
                 );
@@ -76,21 +79,22 @@ export function SiteFooter() {
         </div>
 
         {/* Zwei Wege: Kaufen und Werben, gleich groß */}
-        <div className="grid gap-8 md:grid-cols-2 md:gap-x-gutter">
+        <div className="grid md:grid-cols-2 md:gap-8 md:gap-x-gutter">
           {footer.paths.map((path, i) => (
             <div
               key={path.cta.href}
-              className="flex flex-col items-start gap-6 border-t border-text pt-6"
+              className="flex items-center justify-between gap-4 border-t border-text py-4 md:flex-col md:items-start md:justify-start md:gap-6 md:pt-6 md:pb-0"
             >
-              <p className="text-h2 font-bold">
+              <p className="text-h3 font-bold md:text-h2">
                 <Lines lines={path.lines} />
               </p>
               <Button
                 href={path.cta.href}
                 variant={i === 0 ? "primary" : "secondary"}
-                className="whitespace-nowrap"
+                aria-label={path.cta.label}
+                className="shrink-0 whitespace-nowrap max-md:size-12 max-md:px-0"
               >
-                {path.cta.label}
+                <span className="max-md:hidden">{path.cta.label}</span>
                 <ArrowIcon />
               </Button>
             </div>
