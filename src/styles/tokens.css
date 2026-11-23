@@ -263,8 +263,10 @@
   /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als
      Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben). Der Schriftzug
      ADVERTEA muss ganz im Bild bleiben, der Deckel darf rechts angeschnitten sein */
+  /* Höhe des Hero mobil: endet kurz unter dem sichtbaren Flaschenende, Sektion 2 folgt direkt */
+  --hero-height-mobile: 85svh;
   --diagonal-bottle-x: 67%;
-  --diagonal-bottle-y: 60%;
+  --diagonal-bottle-y: 70%;
   --diagonal-bottle-height: min(95svh, 44rem);
   --diagonal-bottle-tilt: 60deg;
   /* Mobil, Nachhaltigkeit: wie der Hero gespiegelt (CornerBottle "diagonal-left"). Rückseite
@@ -272,10 +274,10 @@
      Flasche (top ab Sektionsoberkante), Länge, Drehung gegen den Uhrzeigersinn. Die Headline
      steht rechts daneben, --sustain-bottle-space hält darunter Platz frei */
   --diagonal-left-x: 20%;
-  --diagonal-left-top: calc(var(--spacing-section) + 38svh);
+  --diagonal-left-top: calc(var(--spacing-section) + 29svh);
   --diagonal-left-height: min(102svh, 48rem);
   --diagonal-left-tilt: -52deg;
-  --sustain-bottle-space: 66svh;
+  --sustain-bottle-space: 57svh;
   /* Sorten-Slider mobil: Höhe der stehenden Flasche (die Form dahinter richtet sich danach) */
   --flavor-slide-bottle: min(36svh, 19rem);
 

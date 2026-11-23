@@ -23,7 +23,7 @@ export function Hero() {
   return (
     <section
       data-scene="hero"
-      className="relative z-0 flex min-h-dvh flex-col justify-center py-24 max-md:mb-(--spacing-section) max-md:min-h-svh max-md:justify-start max-md:pt-12"
+      className="relative z-0 flex min-h-dvh flex-col justify-center py-24 max-md:min-h-(--hero-height-mobile) max-md:justify-start max-md:pt-12"
     >
       <div className="@container relative z-10 mr-gutter ml-auto w-(--hero-bottle-span) max-md:ml-gutter max-md:w-auto">
         <h1 className="font-display text-(length:--hero-type) leading-(--text-hero--line-height) font-bold tracking-(--text-hero--letter-spacing) max-md:text-(length:--text-hero-mobile)">
