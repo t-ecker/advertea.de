@@ -20,7 +20,7 @@ export function Faq() {
     <Section id={faq.id} data-scene="faq">
       <div className="grid gap-stack md:grid-cols-[1fr_2fr]">
         <Heading level={2}>{faq.heading}</Heading>
-        <div className="flex flex-col border-b border-border">
+        <div className="flex flex-col">
           {faq.items.map((item) => (
             <details key={item.question} name="faq" className="group border-t border-border">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 py-5 text-h3 font-medium [&::-webkit-details-marker]:hidden">
