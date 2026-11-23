@@ -31,7 +31,10 @@ const listLink =
 export function SiteFooter() {
   return (
     <footer className="overflow-hidden border-y border-border">
-      <FooterMark text={site.logo} className="mt-16 md:mt-24" />
+      {/* Schriftzug führt zur Startseite */}
+      <Link href="/" aria-label={ui.nav.logoLabel} className="block">
+        <FooterMark text={site.logo} className="mt-16 md:mt-24" />
+      </Link>
 
       <div className="flex flex-col gap-10 px-gutter pt-10 pb-10 md:gap-16 md:pt-16">
         <div className="grid grid-cols-2 gap-x-gutter gap-y-6 md:grid-cols-4 md:gap-y-10">
