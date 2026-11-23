@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { cn } from "@/lib/cn";
 import { readNumberToken } from "@/lib/tokens";
 import { AiBadge } from "./AiBadge";
+import { TiltCard, TiltDepth } from "./TiltCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,7 @@ type ParallaxProps = {
  * beim Durchscrollen von oben nach unten durch (an den Scroll gekoppelt, nur transform).
  * Der Rahmen schneidet ab, Radius und Seitenverhältnis setzt die Seite über className.
  * Reduced Motion und ohne JS: Inhalt steht, ohne Vergrößerung.
+ * Dazu Sammelkarten-Effekt mit der Maus (TiltCard): Rahmen kippt, Foto gleitet gegenläufig.
  * KI-Badge: Der Inhalt ist größer als der Rahmen, ein Badge im Foto würde abgeschnitten. Hat der
  * Inhalt eins, blendet Parallax es aus und zeigt es fest im Rahmen. Ohne JS bleibt es im Foto.
  */
@@ -57,14 +59,16 @@ export function Parallax({ children, speed = 1, className, style }: ParallaxProp
   }, [speed]);
 
   return (
-    <div ref={frame} className={cn("relative overflow-hidden", className)} style={style}>
-      <div
-        ref={inner}
-        className={cn("size-full will-change-transform", aiBadge && "[&_[data-ai-badge]]:hidden")}
-      >
-        {children}
-      </div>
+    <TiltCard ref={frame} className={cn("relative overflow-hidden", className)} style={style}>
+      <TiltDepth className="size-full">
+        <div
+          ref={inner}
+          className={cn("size-full will-change-transform", aiBadge && "[&_[data-ai-badge]]:hidden")}
+        >
+          {children}
+        </div>
+      </TiltDepth>
       {aiBadge && <AiBadge />}
-    </div>
+    </TiltCard>
   );
 }

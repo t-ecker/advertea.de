@@ -1,4 +1,5 @@
 import { BottleStill } from "@/components/ui/BottleStill";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Photo } from "@/components/ui/Photo";
 import { FactList } from "@/components/ui/FactList";
 import { FloatingBottle } from "@/components/ui/FloatingBottle";
@@ -65,11 +66,9 @@ export function Excluded() {
           </p>
           {/* Die Prüfung vor dem Druck: freigegeben links, abgelehnt rechts */}
           <div data-reveal className="pt-stack">
-            <Photo
-              image={excluded.photo}
-              sizes="(min-width: 48rem) 40vw, 100vw"
-              className="overflow-hidden rounded-lg"
-            />
+            <TiltCard className="relative overflow-hidden rounded-lg">
+              <Photo image={excluded.photo} sizes="(min-width: 48rem) 40vw, 100vw" />
+            </TiltCard>
           </div>
         </Reveal>
         <div className="md:col-span-6 md:col-start-7">

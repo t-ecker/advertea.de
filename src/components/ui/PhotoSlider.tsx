@@ -6,6 +6,7 @@ import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { TiltCard } from "./TiltCard";
 import { Photo } from "./Photo";
 
 type PhotoSliderProps = {
@@ -65,7 +66,7 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="overflow-hidden rounded-lg bg-photo-placeholder">
+      <TiltCard className="relative overflow-hidden rounded-lg bg-photo-placeholder">
         <button
           type="button"
           onClick={() => go(active + 1)}
@@ -88,7 +89,7 @@ export function PhotoSlider({ images, sizes, className }: PhotoSliderProps) {
             </div>
           ))}
         </button>
-      </div>
+      </TiltCard>
       {total > 1 && (
         /* Punkte unter dem Foto, ohne Platz zu nehmen: Text daneben richtet sich am Foto aus */
         <div className="absolute inset-x-0 top-full flex justify-center gap-1 pt-2">

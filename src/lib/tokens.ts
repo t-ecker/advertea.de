@@ -1,5 +1,6 @@
-/** Liest einen Token aus tokens.css zur Laufzeit (nur im Browser). */
+/** Liest einen Token aus tokens.css zur Laufzeit. Auf dem Server leer, dann gilt der Fallback. */
 export function readToken(name: `--${string}`): string {
+  if (typeof document === "undefined") return "";
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 

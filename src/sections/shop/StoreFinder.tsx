@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Heading, Lines } from "@/components/ui/Heading";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -61,11 +62,11 @@ export function StoreFinder() {
         </Reveal>
 
         <div className="mx-auto w-5/6 max-w-(--buy-card-width) md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1 md:w-full md:max-w-none md:self-center md:pl-gutter">
-          <Photo
-            image={images.shopSupermarket}
-            sizes="(min-width: 48rem) 45vw, 85vw"
-            className="rotate-[calc(var(--store-photo-tilt)*1deg)] overflow-hidden rounded-lg"
-          />
+          <div className="rotate-[calc(var(--store-photo-tilt)*1deg)]">
+            <TiltCard className="relative overflow-hidden rounded-lg">
+              <Photo image={images.shopSupermarket} sizes="(min-width: 48rem) 45vw, 85vw" />
+            </TiltCard>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 md:col-span-6 md:row-start-2">

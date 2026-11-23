@@ -1,5 +1,6 @@
 import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -43,16 +44,17 @@ export function Reach() {
         {/* Collage: groß links das Schreibtischbild, rechts und darunter weitere Momente */}
         <Reveal className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-gutter">
           {reach.collage.map((image, i) => (
-            <div
-              key={image.alt}
-              data-reveal
-              className={cn("relative overflow-hidden rounded-lg bg-photo-placeholder", tiles[i])}
-            >
-              <Photo
-                image={image}
-                fill
-                sizes={i === 0 ? "(min-width: 48rem) 58vw, 100vw" : "(min-width: 48rem) 42vw, 50vw"}
-              />
+            <div key={image.alt} data-reveal className={cn("relative", tiles[i])}>
+              {/* Eigenes Element für den Sammelkarten-Effekt: data-reveal bewegt das äußere */}
+              <TiltCard className="absolute inset-0 overflow-hidden rounded-lg bg-photo-placeholder">
+                <Photo
+                  image={image}
+                  fill
+                  sizes={
+                    i === 0 ? "(min-width: 48rem) 58vw, 100vw" : "(min-width: 48rem) 42vw, 50vw"
+                  }
+                />
+              </TiltCard>
             </div>
           ))}
         </Reveal>
