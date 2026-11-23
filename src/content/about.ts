@@ -64,7 +64,7 @@ export const about = {
       story: [
         { text: "Seit " },
         { mark: "2023" },
-        { text: " am Bildungscampus, heute in " },
+        { text: " in Heilbronn, heute in " },
         { mark: `${storeStats.cities}+ Städten` },
         { text: " und " },
         { mark: `${storeStats.stores}+ Läden` },
