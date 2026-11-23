@@ -351,6 +351,12 @@
   --why-ad-bottle-tilt: 12deg;
   --why-ad-bottle-right: calc(var(--spacing-gutter) * -1 - 1rem);
   --why-ad-bottle-space: 34%;
+  /* Linke Spalte (0,99 €, Satz, Button, zusammen ca. --why-ad-text-height) mittig zur Flasche */
+  --why-ad-text-height: 13rem;
+  --why-ad-text-offset: max(
+    0px,
+    calc((var(--why-ad-bottle-height) - var(--why-ad-text-height)) / 2)
+  );
   /* Weicher Halt bei Sektion 2: so lange bremst ein langer Scroll dort ab */
   --dur-scroll-stop: 600ms;
   /* Pause zwischen Eingaben, ab der eine neue Scroll-Geste beginnt (danach geht es weiter) */

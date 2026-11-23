@@ -229,7 +229,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
       <div
         ref={figures}
         aria-hidden="true"
-        className="relative flex flex-col gap-6 pr-(--why-ad-bottle-space) md:block md:w-(--why-figure-width) md:shrink-0 md:pr-0"
+        className="relative flex flex-col gap-6 pt-(--why-ad-text-offset) pr-(--why-ad-bottle-space) md:block md:w-(--why-figure-width) md:shrink-0 md:pt-0 md:pr-0"
       >
         <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt) md:hidden">
           <BottleStill
