@@ -198,7 +198,7 @@ export const advertisers = {
   // im Impressum, wie bei den Partner-Läden).
   // mark: kleines Zeichen vor dem Namen, look: Schriftbild der Wortmarke (References.tsx)
   references: {
-    heading: ["Diese Marken", "zahlen schon mit"],
+    heading: ["Diese Marken", "werben schon"],
     brands: [
       { name: "faden & co", mark: "none", look: "lower" },
       { name: "Nordgrat", mark: "peak", look: "caps" },
