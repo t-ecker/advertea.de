@@ -231,7 +231,7 @@ export function CheckoutFlow() {
       <PageHeader heading={checkout.heading} lead={checkout.lead} />
       <Section flush className="pb-section">
         <div className="grid gap-section md:grid-cols-12 md:gap-x-gutter">
-          <div className="flex flex-col border-b border-border md:col-span-7">
+          <div className="flex flex-col md:col-span-7">
             <Step
               index={0}
               current={step}
@@ -260,7 +260,7 @@ export function CheckoutFlow() {
               onSubmit={() => setStep(2)}
               submitLabel={checkout.next}
             >
-              <fieldset className="flex w-full flex-col border-b border-border">
+              <fieldset className="flex w-full flex-col">
                 <legend className="sr-only">{steps.shipping.title}</legend>
                 {steps.shipping.options.map((option) => (
                   <Choice
@@ -293,7 +293,7 @@ export function CheckoutFlow() {
               onSubmit={() => setStopped(true)}
               submitLabel={steps.payment.submit}
             >
-              <fieldset className="flex w-full flex-col border-b border-border">
+              <fieldset className="flex w-full flex-col">
                 <legend className="sr-only">{steps.payment.title}</legend>
                 {steps.payment.options.map((option) => (
                   <Choice
@@ -319,10 +319,7 @@ export function CheckoutFlow() {
             </Heading>
             <ul className="flex flex-col">
               {lines.map((line) => (
-                <li
-                  key={line.key}
-                  className="flex items-baseline justify-between gap-4 border-t border-border py-3"
-                >
+                <li key={line.key} className="flex items-baseline justify-between gap-4 py-2">
                   <span className="text-body">
                     <span className="font-bold tabular-nums">{line.quantity} ×</span> {line.name}
                   </span>
@@ -330,20 +327,20 @@ export function CheckoutFlow() {
                 </li>
               ))}
               {discount > 0 && (
-                <li className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+                <li className="flex items-baseline justify-between gap-4 py-2">
                   <span className="text-body">{cart.summary.discount(packsLabel(packsUsed))}</span>
                   <span className="text-body tabular-nums">
                     {cart.summary.discountValue(formatPrice(discount))}
                   </span>
                 </li>
               )}
-              <li className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <li className="flex items-baseline justify-between gap-4 py-2">
                 <span className="text-body">{cart.summary.shipping}</span>
                 <span className="text-body tabular-nums">
                   {shippingCost > 0 ? formatPrice(shippingCost) : cart.summary.shippingFree}
                 </span>
               </li>
-              <li className="flex items-baseline justify-between gap-4 border-t border-text py-4">
+              <li className="mt-2 flex items-baseline justify-between gap-4 border-t border-text pt-4">
                 <span className="text-body font-bold">{summary.total}</span>
                 <span className={figureClass}>{formatPrice(total)}</span>
               </li>
