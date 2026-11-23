@@ -147,7 +147,7 @@ Mission und Werte aus Lab #1 (siehe `docs/marke.md`). Keine Team-Sektion (siehe 
 
 Impressum enthält den Disclaimer aus Folie 139 **im Wortlaut** (eingesetzt 23.11.2026), Muster-Name mit Anschrift c/o HHN, Kontakt kontakt@advertea.de und den Abschnitt „Mit KI erstellt“ (`#ki`). AGB unter `/agb`, Texte in `src/content/legal.ts`.
 
-**KI-Kennzeichnung:** Jedes KI-Foto trägt oben links das Badge „Kein Foto. KI.“ (Hover: Tool), Alt-Text beginnt mit „KI-generiert:“ (`src/components/ui/AiBadge.tsx`, Feld `ai` in `src/content/images.ts`). Flaschen-Renders: allgemeiner Hinweis im Footer, Details im Impressum (`docs/entscheidungen/2026-11-23-ki-kennzeichnung.md`). Datenschutzerklärung muss zu dem passen, was die Seite tatsächlich tut (Vercel-Hosting, Schriften lokal über `next/font`, localStorage, keine Analytics, keine Datenbank).
+**KI-Kennzeichnung:** Jedes KI-Foto trägt unten rechts den Chip „KI-Bild“ (Hover: „Unsere Idee, mit KI umgesetzt“), Alt-Text beginnt mit „KI-generiert:“ (`src/components/ui/AiBadge.tsx`, Feld `ai` in `src/content/images.ts`). Flaschen-Renders: allgemeiner Hinweis im Footer, Details im Impressum (`docs/entscheidungen/2026-11-23-ki-kennzeichnung.md`). Datenschutzerklärung muss zu dem passen, was die Seite tatsächlich tut (Vercel-Hosting, Schriften lokal über `next/font`, localStorage, keine Analytics, keine Datenbank).
 
 ## Offene Punkte
 

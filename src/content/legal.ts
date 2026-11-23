@@ -49,13 +49,13 @@ export const imprint = {
     {
       // Kennzeichnung nach EU AI Act Art. 50. Im Footer steht der allgemeine Hinweis, hier die Details
       id: "ki",
-      heading: "Mit KI erstellt",
+      heading: "Unsere Ideen, mit KI umgesetzt",
       paragraphs: [
-        "Fast alle Bilder auf dieser Seite sind mit künstlicher Intelligenz entstanden. Wir kennzeichnen sie, damit niemand sie für echte Aufnahmen hält",
-        "Fotos von Menschen, Orten und Situationen (zum Beispiel Café, Straßenbahn, Supermarkt, Firmensitz, die Instagram-Beiträge und die Gegner im Mini-Game) hat ChatGPT von OpenAI erzeugt. Jedes dieser Fotos trägt oben links den Hinweis „Kein Foto. KI.“, die Bildbeschreibung für Screenreader beginnt mit „KI-generiert“",
-        "Die Flaschen sind 3D-Renderings. Claude von Anthropic hat sie über eine Render-Software erzeugt. Das Etikett der Flasche hat ebenfalls eine KI gestaltet",
+        "Die Ideen sind von uns: Marke, Produkt, Bildideen, Texte und Design hat unser Team entwickelt. Umgesetzt haben wir viele davon mit KI",
+        "Die Fotos hat ChatGPT von OpenAI nach unseren Vorgaben erzeugt. Jedes trägt unten rechts den Hinweis „KI-Bild“, die Bildbeschreibung für Screenreader beginnt mit „KI-generiert“",
+        "Die Flaschen-Renderings und das Etikett hat Claude von Anthropic erzeugt",
+        "Code und Texte sind mit Claude entstanden. Wir haben alles geprüft und verantworten es",
         "Das Video im Abschnitt Nachhaltigkeit auf der Startseite ist eine echte Aufnahme aus einer Stock-Datenbank",
-        "Auch der Code und viele Texte der Seite sind mit Hilfe von Claude entstanden. Das Team hat sie geprüft und verantwortet sie",
       ],
     },
     {

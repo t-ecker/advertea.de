@@ -5,8 +5,8 @@ export const ui = {
   photoPlaceholder: "Foto folgt:",
   // KI-Kennzeichnung an Fotos (AiBadge). Erste Ebene immer sichtbar, zweite beim Hover
   ai: {
-    badge: "Kein Foto. KI.",
-    detail: "Dieses Bild hat eine KI erzeugt (ChatGPT)",
+    badge: "KI-Bild",
+    detail: "Unsere Idee, mit KI umgesetzt (ChatGPT)",
     altPrefix: "KI-generiert:",
   },
   // Foto-Slider (PhotoSlider)
@@ -77,7 +77,7 @@ export const ui = {
     note: "Hochschulprojekt der HHN. Shop und Buchung sind Demos.",
     // Allgemeiner KI-Hinweis, Details im Impressum
     ai: {
-      text: "Fast nichts hier ist fotografiert: Fotos, Flaschen und Etiketten sind mit KI entstanden.",
+      text: "Unsere Ideen, mit KI umgesetzt: Fotos, Flaschen und Etiketten sind KI-generiert.",
       link: { label: "Wie genau", href: "/impressum#ki" },
     },
   },

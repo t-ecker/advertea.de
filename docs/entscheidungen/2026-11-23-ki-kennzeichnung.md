@@ -6,11 +6,12 @@
 
 ## Entscheidung
 
-- **Fotos** (alle mit ChatGPT erzeugt): Feld `ai: "generated"` in `images.ts`. `Photo` zeigt dann oben links das Badge „Kein Foto. KI.“. Es ist eine dunkle, halbtransparente Pille, beim Hover erscheint darunter „Dieses Bild hat eine KI erzeugt (ChatGPT)“. Das sind die zwei Ebenen aus dem Code of Practice. Der Alt-Text beginnt mit „KI-generiert:“. Weil `InstaPost` und `PhotoSlider` `Photo` nutzen, sind die Instagram-Posts und Slider mit drin.
-- **Flaschen-Renders und Etikett** (Claude per MCP in einer Render-Software, Etikett per KI): kein Badge an der Flasche. Im Footer jeder Seite steht ein allgemeiner Hinweis („Fast nichts hier ist fotografiert …“) mit Link auf `/impressum#ki`. Dort steht genau, was womit entstanden ist.
+- **Fotos** (alle mit ChatGPT erzeugt): Feld `ai: "generated"` in `images.ts`. `Photo` zeigt dann unten rechts einen kleinen Chip „KI-Bild“ (`text-micro`, dunkel, halbtransparent), beim Hover erscheint darüber „Unsere Idee, mit KI umgesetzt (ChatGPT)“. Das sind die zwei Ebenen aus dem Code of Practice. Der Alt-Text beginnt mit „KI-generiert:“. Weil `InstaPost` und `PhotoSlider` `Photo` nutzen, sind die Instagram-Posts und Slider mit drin.
+- **Flaschen-Renders und Etikett** (Claude per MCP in einer Render-Software, Etikett per KI): kein Badge an der Flasche. Im Footer jeder Seite steht ein allgemeiner Hinweis („Unsere Ideen, mit KI umgesetzt …“) mit Link auf `/impressum#ki`. Dort steht genau, was womit entstanden ist.
 - **Video Nachhaltigkeit**: echtes Stock-Video, keine Kennzeichnung.
 - Gegner im Mini-Game: Sie sind als `ai` markiert, haben aber kein Badge, weil das Spiel sie im Canvas zeichnet. Sie fallen unter den Footer-Hinweis und das Impressum.
-- Ton: verspielt, aber eindeutig. „KI“ steht immer im Badge. „Mit Hilfe von KI“ wäre zu schwach, weil die Bilder vollständig erzeugt sind.
+- Ton: sachlich und klein. „KI“ steht immer im Chip. Hover, Footer und Impressum zeigen, dass die Ideen vom Team kommen und die KI sie umgesetzt hat. Token `--text-micro` nur für Kennzeichnungen auf Bildern.
+- Erste Fassung („Kein Foto. KI.“, oben links, `text-small`) war auf kleinen Bildern zu groß.
 
 ## Grund
 

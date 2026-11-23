@@ -65,6 +65,10 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.45;
   --text-small--letter-spacing: 0.005em;
+  /* Kleinste Stufe, nur für Kennzeichnungen auf Bildern (KI-Badge) */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--letter-spacing: 0.01em;
 
   /* Abstände: Basis-Skala (p-4 = 1rem) plus Sektions- und Rand-Abstände */
   --spacing: 0.25rem;
@@ -448,7 +452,7 @@
   --bottle-shelf-height: clamp(15rem, 8rem + 26vw, 30rem);
   --bottle-row-height: 5.5rem;
   /* KI-Badge auf Fotos: Breite des Satzes, der beim Hover darunter erscheint */
-  --ai-detail-width: 16rem;
+  --ai-detail-width: 13rem;
   /* Warenkorb: Flaschen eines Pakets überlappen so weit */
   --bundle-row-overlap: 1.25rem;
   /* Shop, Kombi-Pakete: Breite eines Pakets in der Reihe, Flaschenhöhe, Überlappung, kleinere

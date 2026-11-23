@@ -9,7 +9,7 @@ export type ImageSlot = {
   brief: string;
   /** Seitenverhältnis Breite / Höhe */
   ratio: number;
-  /** Mit KI erzeugt: Photo zeigt das Badge „Kein Foto. KI.“ und setzt „KI-generiert:“ vor den
+  /** Mit KI erzeugt: Photo zeigt den Chip „KI-Bild“ und setzt „KI-generiert:“ vor den
    *  Alt-Text (EU AI Act Art. 50, docs/entscheidungen/2026-11-23-ki-kennzeichnung.md) */
   ai?: "generated";
 };
