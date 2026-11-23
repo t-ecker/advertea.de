@@ -262,6 +262,12 @@
   --spring-bounce: 0;
   --spring-ui-duration: 0.3;
 
+  /* Mobil: Flasche geneigt am rechten Rand neben Text (SideBottle). Höhe, Neigung, Überstand über
+     den Rand, Platz rechts für den Text daneben */
+  --side-bottle-height: min(54svh, 24rem);
+  --side-bottle-tilt: 12deg;
+  --side-bottle-right: -1rem;
+  --side-bottle-space: 36%;
   /* Mobil: Flaschen schweben beim Scrollen so weit (px) von ihrer Seite herein und hinaus */
   --bottle-drift: 36;
   /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als

@@ -4,6 +4,7 @@ import { Heading, Lines } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
+import { SideBottle } from "@/components/ui/SideBottle";
 import { figureClass } from "@/components/ui/Stat";
 import { adFormats, advertisers } from "@/content/advertisers";
 import { flavors } from "@/content/flavors";
@@ -19,12 +20,14 @@ const AD_SLUG = flavors[0]?.slug ?? "";
  * auf Desktop stehen, während rechts die Formate durchlaufen. Eine Klammer neben der Werbefläche
  * zeigt, wie viel Fläche das Format in der Bildmitte belegt (FormatBottle). Preise zählen hoch.
  * Formate und Preise sind Beispielwerte und so gekennzeichnet (docs/aufbau.md → Offene Punkte).
+ * Mobil: ohne Klammer und ohne Linien, die Werbeseite steht geneigt rechts neben den Formaten
+ * (SideBottle).
  */
 export function Formats() {
   return (
     <Section id={formats.id} className="scroll-mt-8">
       <div className="grid gap-stack md:grid-cols-12 md:gap-x-gutter">
-        <div className="flex justify-center md:col-span-4 md:block">
+        <div className="hidden md:col-span-4 md:block">
           <div className="md:sticky md:top-[calc((100svh-var(--bottle-hero-height))/2)]">
             <FormatBottle
               slug={AD_SLUG}
@@ -43,28 +46,31 @@ export function Formats() {
             <p data-reveal className="max-w-prose text-lead text-text-muted">
               {formats.lead}
             </p>
-            <ul className="flex flex-col border-b border-text">
-              {adFormats.map((format) => (
-                <li
-                  key={format.id}
-                  data-reveal
-                  data-format
-                  className="relative grid gap-x-gutter gap-y-3 py-6 sm:grid-cols-[1fr_auto] sm:items-end"
-                >
-                  <Rule />
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-h3 font-medium">{format.title}</h3>
-                    <p className="max-w-prose text-body text-text-muted">{format.text}</p>
-                  </div>
-                  <p className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-1">
-                    <span className={figureClass}>
-                      <CountUp value={formatPrice(format.price)} />
-                    </span>
-                    <span className="text-small text-text-muted">{formats.priceUnit}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="relative max-md:flex max-md:min-h-(--side-bottle-height) max-md:flex-col max-md:justify-center max-md:pr-(--side-bottle-space)">
+              <ul className="flex flex-col md:border-b md:border-text">
+                {adFormats.map((format) => (
+                  <li
+                    key={format.id}
+                    data-reveal
+                    data-format
+                    className="relative grid gap-x-gutter gap-y-3 py-4 md:grid-cols-[1fr_auto] md:items-end md:py-6"
+                  >
+                    <Rule className="max-md:hidden" />
+                    <div className="flex flex-col gap-2">
+                      <h3 className="text-h3 font-medium">{format.title}</h3>
+                      <p className="max-w-prose text-body text-text-muted">{format.text}</p>
+                    </div>
+                    <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-1">
+                      <span className={figureClass}>
+                        <CountUp value={formatPrice(format.price)} />
+                      </span>
+                      <span className="text-small text-text-muted">{formats.priceUnit}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <SideBottle kind="ad" slug={AD_SLUG} alt="" />
+            </div>
           </Reveal>
 
           <Reveal className="flex flex-col gap-6">
