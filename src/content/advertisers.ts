@@ -103,7 +103,7 @@ export const advertisers = {
         },
         {
           title: "Eine Botschaft",
-          text: "Die Fläche ist klein und wird nebenbei gelesen. Ein Satz, ein Bild, gut lesbar auf Armlänge",
+          text: "Deine Anzeige wird nebenbei gesehen, beim Trinken. Ein klarer Satz und ein Bild wirken mehr als viel Text",
         },
       ],
     },
