@@ -36,18 +36,25 @@ type Motif = { url: string; name: string; width: number; height: number };
 /** Zugeschnittene Fassung, gilt nur für das Format, für das sie geschnitten wurde */
 type Cropped = { url: string; width: number; height: number; format: string };
 
+/** Anzahl der Schritte im Buchungstool (Anzeige „1/4“) */
+const STEP_COUNT = 4;
+
+/**
+ * Ein Schritt: Titel links, klein und gedämpft rechts daneben „1/4“ zur Orientierung.
+ * Getrennt durch eine Linie oben, ohne große Nummer.
+ */
 function Step({ index, title, children }: { index: number; title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-4 gap-y-6 border-t border-text py-8 sm:grid-cols-[auto_1fr]">
-      <span aria-hidden="true" className="w-8 text-h3 font-bold tabular-nums">
-        {index}
-      </span>
-      <div className="flex min-w-0 flex-col gap-6">
+    <section className="flex flex-col gap-6 border-t border-text py-8">
+      <div className="flex items-baseline justify-between gap-4">
         <Heading level={2} size="h3">
           {title}
         </Heading>
-        {children}
+        <span aria-hidden="true" className="text-small text-text-muted tabular-nums">
+          {index}/{STEP_COUNT}
+        </span>
       </div>
+      {children}
     </section>
   );
 }
@@ -212,7 +219,7 @@ export function BookingTool() {
           <div className="flex flex-col md:col-span-6">
             <div className="flex flex-col border-b border-text">
               <Step index={1} title={steps.format.title}>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="sr-only">{steps.format.title}</legend>
                   {adFormats.map((item) => (
                     <Choice
@@ -342,7 +349,7 @@ export function BookingTool() {
                 </div>
               </Step>
               <Step index={3} title={steps.flavors.title}>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="pb-3 text-small text-text-muted">
                     {steps.flavors.flavorsLegend}
                   </legend>
@@ -407,7 +414,7 @@ export function BookingTool() {
                     ))}
                   </select>
                 </label>
-                <fieldset className="flex flex-col border-b border-border">
+                <fieldset className="flex flex-col">
                   <legend className="pb-3 text-small text-text-muted">
                     {steps.period.durationLegend}
                   </legend>
