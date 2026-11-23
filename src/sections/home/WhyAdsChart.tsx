@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { flavors } from "@/content/flavors";
 import { home } from "@/content/home";
 import { priceChart as chart, type PriceSegment } from "@/content/priceChart";
@@ -231,15 +232,17 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         aria-hidden="true"
         className="relative flex flex-col gap-6 pt-(--why-ad-text-offset) pr-(--why-ad-bottle-space) md:block md:w-(--why-figure-width) md:shrink-0 md:pt-0 md:pr-0"
       >
-        <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt) md:hidden">
-          <BottleStill
-            kind="ad"
-            slug={flavors[0]?.slug ?? ""}
-            alt=""
-            sizes="120vw"
-            className="h-full drop-shadow-md"
-          />
-        </div>
+        <ScrollDrift side={1} className="pointer-events-none absolute inset-0 md:hidden">
+          <div className="absolute top-0 right-(--why-ad-bottle-right) h-(--why-ad-bottle-height) rotate-(--why-ad-bottle-tilt)">
+            <BottleStill
+              kind="ad"
+              slug={flavors[0]?.slug ?? ""}
+              alt=""
+              sizes="120vw"
+              className="h-full drop-shadow-md"
+            />
+          </div>
+        </ScrollDrift>
         <div
           data-ad-text
           style={{ bottom: `calc(${100 - Number.parseFloat(py(cy))}% + var(--spacing) * 3)` }}

@@ -262,6 +262,8 @@
   --spring-bounce: 0;
   --spring-ui-duration: 0.3;
 
+  /* Mobil: Flaschen schweben beim Scrollen so weit (px) von ihrer Seite herein und hinaus */
+  --bottle-drift: 36;
   /* Mobil, Hero: Flasche groß und diagonal (CornerBottle "diagonal"). Mitte der Flasche als
      Anteil der Sektion, Länge, Drehung im Uhrzeigersinn (Deckel nach rechts oben). Der Schriftzug
      ADVERTEA muss ganz im Bild bleiben, der Deckel darf rechts angeschnitten sein */

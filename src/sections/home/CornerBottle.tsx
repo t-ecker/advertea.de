@@ -1,5 +1,6 @@
 import type { StillKind } from "@/components/bottle/sequences";
 import { BottleStill } from "@/components/ui/BottleStill";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { cn } from "@/lib/cn";
 
 type CornerBottleProps = {
@@ -29,23 +30,26 @@ const placementSizes = { diagonal: "220vw", "diagonal-left": "240vw" } as const;
  * Nur mobil: die Flasche als Standbild, schräg und an den Rändern angeschnitten. Sie ersetzt
  * dort die Bühne von Desktop (HomeScroll) und steht auf der Seite, wo auf Desktop die Bühne ist.
  * Sie darf in die Nachbarsektionen hineinragen (kein Clipping an der Sektion, seitlich schneidet
- * HomeScroll ab). Die Sektion braucht Platz für den Text. Steht still (keine Animation,
- * deshalb auch kein Reduced-Motion-Fall). Werte: --diagonal-bottle-*, --diagonal-left-*.
+ * HomeScroll ab). Die Sektion braucht Platz für den Text. Schwebt beim Scrollen leicht von
+ * ihrer Seite herein und hinaus (ScrollDrift, Reduced Motion: steht).
+ * Werte: --diagonal-bottle-*, --diagonal-left-*.
  */
 export function CornerBottle({ kind, slug, placement, eager, className }: CornerBottleProps) {
   return (
-    <div
-      aria-hidden="true"
-      className={cn("pointer-events-none absolute md:hidden", placementClass[placement], className)}
+    <ScrollDrift
+      side={placement === "diagonal-left" ? -1 : 1}
+      className="pointer-events-none absolute inset-0 md:hidden"
     >
-      <BottleStill
-        kind={kind}
-        slug={slug}
-        alt=""
-        sizes={placementSizes[placement]}
-        eager={eager}
-        className="h-full drop-shadow-md"
-      />
-    </div>
+      <div aria-hidden="true" className={cn("absolute", placementClass[placement], className)}>
+        <BottleStill
+          kind={kind}
+          slug={slug}
+          alt=""
+          sizes={placementSizes[placement]}
+          eager={eager}
+          className="h-full drop-shadow-md"
+        />
+      </div>
+    </ScrollDrift>
   );
 }
