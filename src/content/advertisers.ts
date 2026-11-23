@@ -90,16 +90,12 @@ export const advertisers = {
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
     included: {
-      heading: "In jedem Format",
+      heading: "Bei jedem Format inklusive",
       // TODO: Leistungen bestätigen (QR-Code steht im Render, Auswertung ist Annahme)
       items: [
         {
           title: "QR-Code",
           text: "Jede Anzeige trägt einen eigenen Code. So wird Offline messbar",
-        },
-        {
-          title: "Werte-Check",
-          text: "Wir prüfen jede Marke und jedes Motiv, bevor es auf die Flasche kommt",
         },
         {
           title: "Preis-Hinweis",

@@ -77,8 +77,8 @@ export function Formats() {
             <Heading level={3} data-reveal>
               {formats.included.heading}
             </Heading>
-            {/* Titel als Pille in Sortenfarbe, Erklärung darunter. zwei Spalten */}
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-gutter md:gap-y-10">
+            {/* Titel als Pille in Sortenfarbe, Erklärung darunter. Mobil untereinander, ab md nebeneinander */}
+            <ul className="grid grid-cols-1 gap-y-6 md:grid-cols-3 md:gap-x-gutter">
               {formats.included.items.map((item, i) => (
                 <li key={item.title} data-reveal className="flex flex-col items-start gap-3">
                   <h4
