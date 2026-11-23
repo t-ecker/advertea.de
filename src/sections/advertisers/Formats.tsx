@@ -1,6 +1,6 @@
 import { CountUp } from "@/components/ui/CountUp";
-import { FactList } from "@/components/ui/FactList";
 import { Heading, Lines } from "@/components/ui/Heading";
+import { markerColor } from "@/components/ui/MarkedList";
 import { Reveal } from "@/components/ui/Reveal";
 import { Rule } from "@/components/ui/Rule";
 import { Section } from "@/components/ui/Section";
@@ -77,7 +77,19 @@ export function Formats() {
             <Heading level={3} data-reveal>
               {formats.included.heading}
             </Heading>
-            <FactList items={formats.included.items} />
+            {/* Pillen in Sortenfarben statt Aufzählung */}
+            <ul className="flex flex-wrap gap-2">
+              {formats.included.pills.map((pill, i) => (
+                <li
+                  key={pill}
+                  data-reveal
+                  className="rounded-pill bg-(--marker) px-4 py-2 text-body font-medium text-on-flavor"
+                  style={markerColor(i)}
+                >
+                  {pill}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </div>

@@ -91,6 +91,13 @@ export const advertisers = {
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
     included: {
       heading: "In jedem Format",
+      // Kurz als Pillen (Werben-Seite)
+      pills: [
+        "Eigener QR-Code, offline messbar",
+        "Werte-Check vor dem Druck",
+        "Preis-Hinweis unter der Anzeige",
+        "Online, Supermarkt, Bio-Markt, Café",
+      ],
       // TODO: Leistungen bestätigen (QR-Code steht im Render, Auswertung ist Annahme)
       items: [
         {
