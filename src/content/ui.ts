@@ -37,11 +37,11 @@ export const ui = {
     // Zwei gleich starke Wege: Kaufen und Werben
     paths: [
       {
-        text: "Bio-Tee unter 1 €",
+        lines: ["Bio-Tee", "unter 1 €"],
         cta: { label: "Zum Shop", href: "/shop" },
       },
       {
-        text: "Deine Marke auf unserer Flasche?",
+        lines: ["Deine Marke auf", "unserer Flasche?"],
         cta: { label: "Als Marke werben", href: "/werbekunden" },
       },
     ],
