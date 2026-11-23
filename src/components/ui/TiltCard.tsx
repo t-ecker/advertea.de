@@ -135,16 +135,28 @@ export function TiltCard({ children, className, style, ...rest }: TiltCardProps)
  * Prozent und hebt sich. Kein Lichtfleck, die Flasche hat keinen Rahmen.
  * Nur Desktop mit Maus, Touch und Reduced Motion: steht. Werte: --tilt-bottle-*.
  */
-export function TiltBottle({ children, className }: { children: ReactNode; className?: string }) {
+export function TiltBottle({
+  children,
+  className,
+  origin = "50% 100%",
+  strength = 1,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Drehpunkt: stehende Flasche am Boden (Standard), liegende in der Mitte */
+  origin?: string;
+  /** Faktor auf alle Werte, z. B. 0,5 für die große Flasche im Hero */
+  strength?: number;
+}) {
   const fine = useMediaQuery(FINE_POINTER);
   const reduced = useReducedMotion();
   const enabled = fine && !reduced;
   const [config] = useState(() => ({
     ...readSprings(),
-    lean: readNumberToken("--tilt-bottle-lean", 6),
-    turn: readNumberToken("--tilt-bottle-turn", 10),
-    follow: readNumberToken("--tilt-bottle-follow", 4),
-    lift: readNumberToken("--tilt-lift", 1.02),
+    lean: readNumberToken("--tilt-bottle-lean", 2) * strength,
+    turn: readNumberToken("--tilt-bottle-turn", 4) * strength,
+    follow: readNumberToken("--tilt-bottle-follow", 1) * strength,
+    lift: 1 + (readNumberToken("--tilt-bottle-lift", 1.01) - 1) * strength,
     perspective: readNumberToken("--tilt-perspective", 900),
   }));
 
@@ -189,7 +201,7 @@ export function TiltBottle({ children, className }: { children: ReactNode; class
               y: shiftY,
               scale,
               transformPerspective: config.perspective,
-              transformOrigin: "50% 100%",
+              transformOrigin: origin,
             }
           : undefined
       }
