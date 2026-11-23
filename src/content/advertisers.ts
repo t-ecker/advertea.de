@@ -119,7 +119,7 @@ export const advertisers = {
   reach: {
     id: "reichweite",
     heading: ["Jede Flasche", "ist ein Kontakt"],
-    lead: "Kein Feed, kein Überspringen, kein Adblocker. Die Anzeige steht so lange auf dem Schreibtisch, bis die Flasche leer ist",
+    lead: "Kein Feed, kein Überspringen, kein Adblocker. Die Anzeige steht so lange auf dem Schreibtisch, bis die Flasche leer ist, und ist überall sichtbar, wo getrunken wird",
     items: [
       {
         title: "Zielgruppe",
