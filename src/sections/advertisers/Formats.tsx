@@ -77,16 +77,17 @@ export function Formats() {
             <Heading level={3} data-reveal>
               {formats.included.heading}
             </Heading>
-            {/* Pillen in Sortenfarben statt Aufzählung */}
-            <ul className="flex flex-wrap gap-2">
-              {formats.included.pills.map((pill, i) => (
-                <li
-                  key={pill}
-                  data-reveal
-                  className="rounded-pill bg-(--marker) px-4 py-2 text-body font-medium text-on-flavor"
-                  style={markerColor(i)}
-                >
-                  {pill}
+            {/* Titel als Pille in Sortenfarbe, Erklärung darunter. zwei Spalten */}
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-gutter md:gap-y-10">
+              {formats.included.items.map((item, i) => (
+                <li key={item.title} data-reveal className="flex flex-col items-start gap-3">
+                  <h4
+                    className="rounded-pill bg-(--marker) px-4 py-1.5 text-body font-bold text-on-flavor"
+                    style={markerColor(i)}
+                  >
+                    {item.title}
+                  </h4>
+                  <p className="text-small text-text-muted">{item.text}</p>
                 </li>
               ))}
             </ul>
