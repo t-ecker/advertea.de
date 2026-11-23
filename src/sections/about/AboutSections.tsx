@@ -6,12 +6,15 @@ import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Stat } from "@/components/ui/Stat";
 import { Statement } from "@/components/ui/Statement";
 import { about } from "@/content/about";
 import { flavors } from "@/content/flavors";
 
 const { statement, mission, values, company } = about;
+
+// Marker: Farbstreifen in --marker hinter der unteren Hälfte der Zeile (Werte, Heilbronn)
+const marker =
+  "-mx-1 box-decoration-clone bg-[linear-gradient(transparent_55%,var(--marker)_55%,var(--marker)_90%,transparent_90%)] px-1";
 
 const textLink =
   "font-medium text-text underline decoration-1 underline-offset-4 transition-opacity duration-(--dur-fast) hover:opacity-70";
@@ -92,9 +95,7 @@ export function Values() {
               >
                 <h3 className="text-h2 font-bold text-balance">
                   {/* Marker: Farbstreifen hinter der unteren Hälfte der Zeile */}
-                  <span className="-mx-1 bg-[linear-gradient(transparent_55%,var(--marker)_55%,var(--marker)_90%,transparent_90%)] box-decoration-clone px-1">
-                    {item.title}
-                  </span>
+                  <span className={marker}>{item.title}</span>
                 </h3>
                 <p className="max-w-prose text-lead text-text-muted max-md:max-w-[30ch]">
                   {item.text}
@@ -109,8 +110,8 @@ export function Values() {
 }
 
 /**
- * Firmeninfos: der Firmensitz groß, daneben die Headline, drei Kennzahlen groß nebeneinander
- * und darunter Sitz und Kontakt in zwei Spalten. Keine Namen, keine Porträts.
+ * Firmeninfos: der Firmensitz groß, daneben die Headline und ein Satz, in dem Jahr, Städte und
+ * Läden einen Marker in Sortenfarbe tragen (wie die Werte), darunter Sitz und Kontakt. Keine Namen, keine Porträts.
  */
 export function Company() {
   const { location } = company;
@@ -126,11 +127,25 @@ export function Company() {
           <Heading level={2} data-reveal>
             <Lines lines={company.heading} />
           </Heading>
-          <dl className="grid grid-cols-3 gap-x-4">
-            {location.stats.map((stat) => (
-              <Stat key={stat.value} value={stat.value} label={stat.label} />
-            ))}
-          </dl>
+          <p data-reveal className="text-h3 font-bold text-balance">
+            {location.story.map((part, k) =>
+              "mark" in part ? (
+                <span
+                  key={k}
+                  className={marker}
+                  style={
+                    {
+                      "--marker": `var(${flavors[Math.floor(k / 2) % flavors.length]?.colorToken ?? "--color-accent"})`,
+                    } as CSSProperties
+                  }
+                >
+                  {part.mark}
+                </span>
+              ) : (
+                <span key={k}>{part.text}</span>
+              ),
+            )}
+          </p>
           <FactList items={location.facts} rules={false} />
         </Reveal>
       </div>

@@ -60,11 +60,15 @@ export const about = {
     heading: ["Gemacht in", "Heilbronn"],
     location: {
       photo: images.aboutHeadquarters,
-      // Kennzahlen groß nebeneinander
-      stats: [
-        { value: "2023", label: "gegründet" },
-        { value: `${storeStats.cities}+`, label: "Städte" },
-        { value: `${storeStats.stores}+`, label: "Partnerläden" },
+      // Ein Satz, die markierten Teile tragen einen Marker in Sortenfarbe
+      story: [
+        { text: "Seit " },
+        { mark: "2023" },
+        { text: " am Bildungscampus, heute in " },
+        { mark: `${storeStats.cities}+ Städten` },
+        { text: " und " },
+        { mark: `${storeStats.stores}+ Läden` },
+        { text: "." },
       ],
       facts: [
         { title: "Sitz", text: "Weipertstraße 47, 74076 Heilbronn (Bildungscampus)" },
