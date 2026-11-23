@@ -60,14 +60,15 @@ export const about = {
     heading: ["Gemacht in", "Heilbronn"],
     location: {
       photo: images.aboutHeadquarters,
+      // Kennzahlen groß nebeneinander
+      stats: [
+        { value: "2023", label: "gegründet" },
+        { value: `${storeStats.cities}+`, label: "Städte" },
+        { value: `${storeStats.stores}+`, label: "Partnerläden" },
+      ],
       facts: [
         { title: "Sitz", text: "Weipertstraße 47, 74076 Heilbronn (Bildungscampus)" },
-        { title: "Gegründet", text: "2023, neu ausgerichtet im Oktober 2026" },
         { title: "Kontakt", text: site.email, href: `mailto:${site.email}` },
-        {
-          title: "Erhältlich",
-          text: `In über ${storeStats.cities} Städten und mehr als ${storeStats.stores} Partnerläden: vom Supermarkt über den Bio-Markt bis zum Kiosk und Café um die Ecke`,
-        },
       ],
     },
   },

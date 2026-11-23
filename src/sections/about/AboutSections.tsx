@@ -6,8 +6,10 @@ import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { Stat } from "@/components/ui/Stat";
 import { Statement } from "@/components/ui/Statement";
 import { about } from "@/content/about";
+import { flavors } from "@/content/flavors";
 
 const { statement, mission, values, company } = about;
 
@@ -63,7 +65,8 @@ export function Mission() {
 
 /**
  * Werte aus docs/marke.md: links die Headline (Desktop: bleibt stehen), rechts die fünf Werte
- * als große Titel mit Text darunter. Keine Linien, keine Nummern, nur Typografie und Luft.
+ * als große Titel mit Text darunter. Jeder Titel trägt einen Marker in einer Sortenfarbe (der
+ * Reihe nach), mobil stehen die Werte abwechselnd links und rechts. Keine Linien, keine Nummern.
  */
 export function Values() {
   return (
@@ -76,10 +79,26 @@ export function Values() {
         </Reveal>
         <Reveal className="md:col-span-7">
           <ul className="flex flex-col gap-12 md:gap-16">
-            {values.items.map((item) => (
-              <li key={item.title} data-reveal className="flex flex-col gap-3">
-                <h3 className="text-h2 font-bold text-balance">{item.title}</h3>
-                <p className="max-w-prose text-lead text-text-muted">{item.text}</p>
+            {values.items.map((item, i) => (
+              <li
+                key={item.title}
+                data-reveal
+                className="flex flex-col gap-3 max-md:even:items-end max-md:even:text-right"
+                style={
+                  {
+                    "--marker": `var(${flavors[i % flavors.length]?.colorToken ?? "--color-accent"})`,
+                  } as CSSProperties
+                }
+              >
+                <h3 className="text-h2 font-bold text-balance">
+                  {/* Marker: Farbstreifen hinter der unteren Hälfte der Zeile */}
+                  <span className="-mx-1 bg-[linear-gradient(transparent_55%,var(--marker)_55%,var(--marker)_90%,transparent_90%)] box-decoration-clone px-1">
+                    {item.title}
+                  </span>
+                </h3>
+                <p className="max-w-prose text-lead text-text-muted max-md:max-w-[30ch]">
+                  {item.text}
+                </p>
               </li>
             ))}
           </ul>
@@ -90,8 +109,8 @@ export function Values() {
 }
 
 /**
- * Firmeninfos: der Firmensitz groß mit den Fakten daneben. Keine Namen, keine Porträts.
- * Mobil untereinander.
+ * Firmeninfos: der Firmensitz groß, daneben die Headline, drei Kennzahlen groß nebeneinander
+ * und darunter Sitz und Kontakt in zwei Spalten. Keine Namen, keine Porträts.
  */
 export function Company() {
   const { location } = company;
@@ -107,7 +126,12 @@ export function Company() {
           <Heading level={2} data-reveal>
             <Lines lines={company.heading} />
           </Heading>
-          <FactList items={location.facts} columns={1} rules={false} />
+          <dl className="grid grid-cols-3 gap-x-4">
+            {location.stats.map((stat) => (
+              <Stat key={stat.value} value={stat.value} label={stat.label} />
+            ))}
+          </dl>
+          <FactList items={location.facts} rules={false} />
         </Reveal>
       </div>
     </Section>
