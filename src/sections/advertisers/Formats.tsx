@@ -75,11 +75,11 @@ export function Formats() {
 
           <Reveal className="flex flex-col gap-6">
             <Heading level={3} data-reveal>
-              {formats.included.heading}
+              {formats.tips.heading}
             </Heading>
             {/* Titel als Pille in Sortenfarbe, Erklärung darunter. Mobil untereinander, ab md nebeneinander */}
             <ul className="grid grid-cols-1 gap-y-6 md:grid-cols-3 md:gap-x-gutter">
-              {formats.included.items.map((item, i) => (
+              {formats.tips.items.map((item, i) => (
                 <li key={item.title} data-reveal className="flex flex-col items-start gap-3">
                   <h4
                     className="rounded-pill bg-(--marker) px-4 py-1.5 text-body font-bold text-on-flavor"

@@ -89,19 +89,22 @@ export const advertisers = {
     priceUnit: "pro Flasche",
     bottleAlt:
       "Rückseite der Advertea-Flasche mit zwei Anzeigen übereinander, darunter der Hinweis, dass die Werbung den Preis senkt",
-    included: {
-      heading: "Bei jedem Format inklusive",
-      // TODO: Leistungen bestätigen (QR-Code steht im Render, Auswertung ist Annahme)
+    // Tipps für gute Anzeigen (Empfehlungen, keine Pflicht)
+    tips: {
+      heading: "Tipps für deine Anzeige",
       items: [
         {
           title: "QR-Code",
-          text: "Jede Anzeige trägt einen eigenen Code. So wird Offline messbar",
+          text: "Mit einem eigenen Code siehst du, wie oft deine Anzeige gescannt wird. So wird Offline messbar",
         },
         {
-          title: "Preis-Hinweis",
-          text: "Unter den Anzeigen steht, dass die Werbung den Preis senkt",
+          title: "Ein Anreiz",
+          text: "Ein Rabattcode oder ein Gratis-Test gibt einen Grund, jetzt zu scannen statt irgendwann",
         },
-        { title: "Alle Kanäle", text: "Online-Shop, Supermarkt, Bio-Markt und Café" },
+        {
+          title: "Eine Botschaft",
+          text: "Die Fläche ist klein und wird nebenbei gelesen. Ein Satz, ein Bild, gut lesbar auf Armlänge",
+        },
       ],
     },
   },
