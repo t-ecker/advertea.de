@@ -287,7 +287,7 @@ export function Bundles({ variant = "a" }: { variant?: BundleVariant }) {
     "grid size-11 place-items-center rounded-full border border-text transition-[opacity,scale] duration-(--dur-fast) ease-out active:scale-(--press-scale) disabled:pointer-events-none disabled:opacity-30 md:size-12";
 
   return (
-    <Section id={copy.id} flush className="scroll-mt-8 pb-section">
+    <Section id={copy.id} flush className="scroll-mt-8 pb-section max-md:pt-section">
       <Reveal className="flex flex-col gap-stack">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Heading level={2} data-reveal>

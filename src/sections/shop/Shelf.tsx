@@ -23,8 +23,8 @@ const DEFAULT_CURSOR = "--color-flavor-zitrone";
  * Danach schweben sie leicht versetzt und neigen sich beim Scrollen gegeneinander (FloatingBottle).
  * Mit Maus hebt sich die Flasche unter dem Zeiger, der Cursor-Kreis nimmt ihre Etikettfarbe an.
  * Darunter pro Sorte: Name, Geschmack und der Weg zur Sorte (Menge wählt man dort).
- * Mobil: Die Flaschen sind eine Auswahl (Knöpfe). Die gewählte steht voll da, mit einem Strich in
- * ihrer Etikettfarbe darunter, die anderen treten zurück (blasser, kleiner). Darunter steht knapp
+ * Mobil: Die Flaschen sind eine Auswahl (Knöpfe). Die gewählte bekommt einen Rahmen, die anderen
+ * treten nur leicht zurück (die Farben bleiben kräftig). Darunter steht knapp
  * nur die gewählte Sorte mit dem Weg zur Sorte. Antippen einer anderen Flasche wechselt.
  * Reduced Motion: steht sofort, Wechsel ohne Übergang.
  */
@@ -43,12 +43,12 @@ export function Shelf() {
         <span className="sr-only">{shelf.priceLabel(shelf.price)}</span>
       </p>
 
-      <ul className="relative -mt-[calc(var(--text-giant)*var(--shelf-overlap))] grid grid-cols-3 overflow-hidden pt-6">
+      <ul className="relative -mt-[calc(var(--text-giant)*var(--shelf-overlap))] grid grid-cols-3 overflow-hidden pt-6 max-md:pb-3">
         {flavors.map((flavor, i) => (
           <li
             key={flavor.slug}
             data-active={active === i ? "" : undefined}
-            className="group/pick flex flex-col items-center"
+            className="group/pick relative flex flex-col items-center"
             style={{ "--flavor": `var(${flavor.colorToken})` } as CSSProperties}
           >
             <Link
@@ -84,10 +84,10 @@ export function Shelf() {
                 />
               </FloatingBottle>
             </Link>
-            {/* Mobil: Strich in der Etikettfarbe unter der gewählten Flasche */}
+            {/* Mobil: Rahmen um die gewählte Flasche */}
             <span
               aria-hidden="true"
-              className="mt-3 h-1 w-8 origin-center scale-x-0 rounded-pill bg-(--flavor) transition-transform duration-(--dur-base) ease-out group-data-active/pick:scale-x-100 md:hidden"
+              className="pointer-events-none absolute inset-x-0 -top-2 -bottom-2 scale-95 rounded-pill border-2 border-text opacity-0 transition-[opacity,scale] duration-(--dur-base) ease-out group-data-active/pick:scale-100 group-data-active/pick:opacity-100 md:hidden"
             />
           </li>
         ))}
