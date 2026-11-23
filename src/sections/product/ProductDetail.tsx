@@ -79,17 +79,16 @@ export function ProductDetail({ flavor }: { flavor: Flavor }) {
       {photos && photos.length > 0 && (
         // Abstand oben, damit die Sortenform hinter der großen Flasche frei ausläuft
         <Section flush className="pt-section pb-section">
-          <Reveal className="grid items-end gap-stack md:grid-cols-12 md:gap-x-gutter">
-            {/* Foto rechts, Satz rechtsbündig direkt links daneben (mobil: Foto oben über die volle
-                Breite, Satz linksbündig darüber, Abstand für die Punkte) */}
-            <PhotoSlider
-              images={photos}
-              sizes="(min-width: 48rem) 40vw, 80vw"
-              className="mb-10 w-full max-md:order-2 md:col-span-5 md:col-start-8 md:row-start-1 md:mb-0 md:w-auto md:justify-self-stretch"
-            />
-            <p className="text-h2 font-bold text-balance md:col-span-6 md:col-start-2 md:row-start-1 md:text-right">
+          {/* Satz klein über dem Foto, Foto rechts (mobil volle Breite), Abstand für die Punkte */}
+          <Reveal className="grid gap-6 md:grid-cols-12 md:gap-x-gutter">
+            <p className="text-lead font-medium text-balance text-text-muted md:col-span-6 md:col-start-4">
               {product.moments[flavor.slug]}
             </p>
+            <PhotoSlider
+              images={photos}
+              sizes="(min-width: 48rem) 50vw, 100vw"
+              className="mb-10 w-full md:col-span-6 md:col-start-4"
+            />
           </Reveal>
         </Section>
       )}
