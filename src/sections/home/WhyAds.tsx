@@ -111,7 +111,10 @@ export function WhyAds() {
                 {text.link.label}
               </Link>
             </p>
-            <Button href={cta.href}>
+            <Button
+              href={cta.href}
+              className="max-md:min-h-10 max-md:gap-1.5 max-md:px-4 max-md:text-small"
+            >
               {cta.label}
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none">
                 <path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" />
