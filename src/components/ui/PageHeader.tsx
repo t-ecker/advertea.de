@@ -39,7 +39,7 @@ export function MaskedLines({ lines, start = 0 }: { lines: readonly string[]; st
         className="block motion-safe:animate-line motion-safe:[animation-delay:calc(var(--stagger)*2*var(--i,0))]"
         style={riseIndex(start + i)}
       >
-        {line}
+        {line}{" "}
       </span>
     </span>
   ));

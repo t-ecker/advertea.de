@@ -28,7 +28,7 @@ export function Hero() {
       <div className="@container relative z-10 mr-gutter ml-auto w-(--hero-bottle-span) max-md:ml-gutter max-md:w-auto">
         <h1 className="font-display text-(length:--hero-type) leading-(--text-hero--line-height) font-bold tracking-(--text-hero--letter-spacing) max-md:text-(length:--text-hero-mobile)">
           <span className="block pl-(--hero-line1-start) max-md:pl-0">
-            <span className="max-md:block">{firstWord}</span> {restWords.join(" ")}
+            <span className="max-md:block">{firstWord}</span> {restWords.join(" ")}{" "}
           </span>
           <span
             aria-hidden="true"

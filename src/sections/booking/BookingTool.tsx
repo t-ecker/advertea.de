@@ -117,7 +117,17 @@ export function BookingTool() {
     }));
   }, [ready]);
 
-  if (!ready) return <div aria-hidden="true" className="min-h-dvh" />;
+  // Überschrift und Lead stehen schon im Server-HTML (H1 für Suchmaschinen und KI-Crawler, die kein
+  // JavaScript ausführen). Nur das Formular wartet auf die gespeicherte Auswahl. Gleiche Position
+  // im Baum wie unten, damit React den Kopf beim Umschalten behält und nicht neu animiert
+  if (!ready) {
+    return (
+      <>
+        <PageHeader heading={booking.header.heading} lead={booking.header.lead} />
+        <div aria-hidden="true" className="min-h-dvh" />
+      </>
+    );
+  }
 
   const format = adFormats.find((item) => item.id === state.format) ?? adFormats[0];
   const chosen = flavors.filter((flavor) => state.flavors.includes(flavor.slug));

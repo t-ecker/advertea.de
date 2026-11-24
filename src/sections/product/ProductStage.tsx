@@ -71,7 +71,7 @@ export function ProductStage({ flavor, className }: { flavor: Flavor; className?
       >
         {lines.map((line, i) => (
           <span key={line} data-line className={cn("block", i % 2 === 1 && "text-right")}>
-            {line}
+            {line}{" "}
           </span>
         ))}
       </p>

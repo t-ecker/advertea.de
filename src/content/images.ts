@@ -24,18 +24,30 @@ export type VideoSlot = {
   src?: string;
   poster?: string;
   brief: string;
+  /** Angaben für Suchmaschinen (VideoObject im JSON-LD), auf der Seite unsichtbar */
+  seo?: { name: string; description: string; uploadDate: string; durationSeconds: number };
 };
 
 export const videos = {
   homeSustainability: {
     src: "/videos/nachhaltigkeit.mp4",
     poster: "/videos/nachhaltigkeit.webp",
+    // Drei Stock-Clips von Pexels (Pexels-Lizenz, frei nutzbar ohne Namensnennung), geschnitten am
+    // 24.11.2026, je ca. 4 s, weich überblendet: Gras im Gegenlicht (Pexels 4625769),
+    // Teepflückerin (16862755), Wald von oben (13674418)
     brief:
-      "Querformat 16:9, Loop ca. 10 s. Landwirt geht durch ein grünes Feld, Kamera auf Höhe der Pflanzen, Morgenlicht.",
+      "Querformat 16:9, Loop ca. 12 s. Gras im Gegenlicht, Teeernte von Hand, Wald von oben, weich überblendet.",
+    seo: {
+      name: "Advertea: Teeernte und Natur",
+      description:
+        "Gras im Gegenlicht, Teeernte von Hand und Wald von oben: das Video hinter dem Abschnitt Nachhaltigkeit auf der Advertea-Startseite.",
+      uploadDate: "2026-11-24T00:00:00+01:00",
+      durationSeconds: 12,
+    },
   },
 } as const satisfies Record<string, VideoSlot>;
 
-// Alle Fotos hier sind mit ChatGPT erzeugt (ai: "generated"). Das Video oben ist Stock, also echt
+// Alle Fotos hier sind mit ChatGPT erzeugt (ai: "generated"). Das Video oben ist Stock von Pexels, also echt
 export const images = {
   // Mini-Game unter dem Footer: Gegner (zu süß oder zu teuer), freigestellt. Ohne Foto zeichnet das
   // Spiel sie

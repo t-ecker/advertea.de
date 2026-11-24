@@ -214,7 +214,7 @@ export function WhyAdsChart({ origin, figures }: WhyAdsChartProps) {
         >
           {copy.center.map((line) => (
             <span key={line} className="block">
-              {line}
+              {line}{" "}
             </span>
           ))}
         </p>

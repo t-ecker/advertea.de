@@ -1,10 +1,11 @@
 // Strukturierte Daten (schema.org) als JSON-LD, docs/seo-geo-plan.md 2.3.
 // Nur Angaben, die auch sichtbar auf der Seite stehen. Keine Bewertungen (Community-Posts sind
-// erfunden), keine Adresse (Firma ist fiktiv), kein sameAs (Social-Accounts gibt es noch nicht).
+// erfunden), keine Adresse (Firma ist fiktiv). sameAs nur für Social-Accounts, die es gibt.
 
 import { shippingRule } from "@/content/bundles";
 import type { Flavor } from "@/content/flavors";
 import { flavors } from "@/content/flavors";
+import type { VideoSlot } from "@/content/images";
 import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 
@@ -19,7 +20,9 @@ export const organizationJsonLd = {
   name: site.name,
   url: site.url,
   description: site.defaultDescription,
+  logo: `${site.url}/apple-icon.png`,
   email: site.email,
+  sameAs: site.social.filter((item) => item.live).map((item) => item.href),
   contactPoint: { "@type": "ContactPoint", email: site.email, contactType: "customer service" },
 };
 
@@ -39,6 +42,17 @@ const shippingDetails = [
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "DE" },
   },
 ];
+
+// Widerruf laut AGB (content/legal.ts, Punkt 5): 14 Tage ab Erhalt, Lieferung nur in Deutschland.
+// Rücksendekosten stehen nicht in den AGB, deshalb keine Angabe dazu
+const RETURN_DAYS = 14;
+const returnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "DE",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: RETURN_DAYS,
+  merchantReturnLink: absolute(pages.terms.path),
+};
 
 export function productJsonLd(flavor: Flavor) {
   const { kcal, sugar, caffeine } = flavor.nutrition;
@@ -66,6 +80,7 @@ export function productJsonLd(flavor: Flavor) {
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": orgId },
       shippingDetails,
+      hasMerchantReturnPolicy: returnPolicy,
     },
   };
 }
@@ -103,6 +118,23 @@ export function faqJsonLd(items: readonly { question: string; answer: string }[]
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
+  };
+}
+
+/** Video als VideoObject. Nur mit Datei und SEO-Angaben, sonst null */
+export function videoJsonLd(video: VideoSlot, pagePath: string) {
+  if (!video.src || !video.seo) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.seo.name,
+    description: video.seo.description,
+    thumbnailUrl: video.poster ? absolute(video.poster) : undefined,
+    contentUrl: absolute(video.src),
+    uploadDate: video.seo.uploadDate,
+    duration: `PT${video.seo.durationSeconds}S`,
+    url: absolute(pagePath),
+    publisher: { "@id": orgId },
   };
 }
 

@@ -21,10 +21,10 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: pages.home.title, template: `%s – ${site.name}` },
+  title: { default: pages.home.title, template: `%s | ${site.name}` },
   description: site.defaultDescription,
-  twitter: { card: "summary" },
-  openGraph: { siteName: site.name, locale: site.locale, type: "website" },
+  twitter: { card: "summary_large_image", images: [site.ogImage] },
+  openGraph: { siteName: site.name, locale: site.locale, type: "website", images: [site.ogImage] },
 };
 
 export const viewport: Viewport = {

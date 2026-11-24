@@ -36,10 +36,12 @@ export function Heading({ level = 2, size, className, ...rest }: HeadingProps) {
 }
 
 /** Feste Umbrüche: eine Zeile pro Eintrag (Text als Array in src/content). */
+/** Zeilen als Blöcke. Das Leerzeichen am Zeilenende ist unsichtbar, trennt aber die Wörter im
+ *  reinen Text (Crawler, Kopieren, Vorlesen), sonst stünde dort „manin der Hand“ */
 export function Lines({ lines }: { lines: readonly string[] }) {
   return lines.map((line) => (
     <span key={line} className="block">
-      {line}
+      {line}{" "}
     </span>
   ));
 }
