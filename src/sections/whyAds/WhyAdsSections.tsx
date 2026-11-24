@@ -34,7 +34,7 @@ export function BackSide() {
           </Reveal>
           <Reveal className="relative max-md:flex max-md:min-h-(--side-bottle-height) max-md:flex-col max-md:justify-center max-md:pr-(--side-bottle-space)">
             <FactList items={back.items} />
-            <SideBottle kind="ad" slug={AD_SLUG} alt="" />
+            <SideBottle kind="ad" slug={AD_SLUG} alt={back.bottleAlt} />
           </Reveal>
         </div>
         <div className="hidden md:col-span-4 md:col-start-9 md:block">

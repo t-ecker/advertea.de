@@ -69,7 +69,7 @@ export function Formats() {
                   </li>
                 ))}
               </ul>
-              <SideBottle kind="ad" slug={AD_SLUG} alt="" />
+              <SideBottle kind="ad" slug={AD_SLUG} alt={formats.bottleAlt} />
             </div>
           </Reveal>
 

@@ -59,7 +59,6 @@ export function TryClosing() {
               <BottleStill
                 kind="flavor"
                 slug={flavor.slug}
-                alt=""
                 sizes="(min-width: 48rem) 24rem, 40vw"
                 className="h-(--bottle-shelf-height) motion-safe:animate-rise"
               />

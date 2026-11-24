@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { BottleStill } from "@/components/ui/BottleStill";
 import type { AdFormat } from "@/content/advertisers";
 import { cn } from "@/lib/cn";
+import { bottleAlt } from "@/content/images";
 
 /**
  * Werbefläche im Render ad-* (2160 × 2880), gemessen in Prozent des zugeschnittenen Rahmens von
@@ -72,7 +73,7 @@ export function MotifBottle({ format, motifUrl, alt, emptyLabel, className }: Mo
       <BottleStill
         kind="ad"
         slug="gruentee-zitrone"
-        alt=""
+        alt={bottleAlt.motif}
         sizes="(min-width: 48rem) 40rem, 90vw"
         // Desktop: größtes Element beim Laden (LCP), deshalb sofort laden
         eager
