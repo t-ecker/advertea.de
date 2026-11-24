@@ -5,6 +5,7 @@
 import { shippingRule } from "@/content/bundles";
 import type { Flavor } from "@/content/flavors";
 import { flavors } from "@/content/flavors";
+import type { VideoSlot } from "@/content/images";
 import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 
@@ -105,6 +106,23 @@ export function faqJsonLd(items: readonly { question: string; answer: string }[]
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
+  };
+}
+
+/** Video als VideoObject. Nur mit Datei und SEO-Angaben, sonst null */
+export function videoJsonLd(video: VideoSlot, pagePath: string) {
+  if (!video.src || !video.seo) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.seo.name,
+    description: video.seo.description,
+    thumbnailUrl: video.poster ? absolute(video.poster) : undefined,
+    contentUrl: absolute(video.src),
+    uploadDate: video.seo.uploadDate,
+    duration: `PT${video.seo.durationSeconds}S`,
+    url: absolute(pagePath),
+    publisher: { "@id": orgId },
   };
 }
 

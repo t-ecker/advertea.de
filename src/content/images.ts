@@ -24,6 +24,8 @@ export type VideoSlot = {
   src?: string;
   poster?: string;
   brief: string;
+  /** Angaben für Suchmaschinen (VideoObject im JSON-LD), auf der Seite unsichtbar */
+  seo?: { name: string; description: string; uploadDate: string; durationSeconds: number };
 };
 
 export const videos = {
@@ -35,6 +37,13 @@ export const videos = {
     // Teepflückerin (16862755), Wald von oben (13674418)
     brief:
       "Querformat 16:9, Loop ca. 12 s. Gras im Gegenlicht, Teeernte von Hand, Wald von oben, weich überblendet.",
+    seo: {
+      name: "Advertea: Teeernte und Natur",
+      description:
+        "Gras im Gegenlicht, Teeernte von Hand und Wald von oben: das Video hinter dem Abschnitt Nachhaltigkeit auf der Advertea-Startseite.",
+      uploadDate: "2026-11-24T00:00:00+01:00",
+      durationSeconds: 12,
+    },
   },
 } as const satisfies Record<string, VideoSlot>;
 
