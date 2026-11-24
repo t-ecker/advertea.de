@@ -13,8 +13,8 @@ export default function BookingPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: site.name, path: pages.home.path },
-          { name: pages.advertisers.title, path: pages.advertisers.path },
-          { name: pages.booking.title, path: pages.booking.path },
+          { name: pages.advertisers.heading, path: pages.advertisers.path },
+          { name: pages.booking.heading, path: pages.booking.path },
         ])}
       />
       <BookingTool />

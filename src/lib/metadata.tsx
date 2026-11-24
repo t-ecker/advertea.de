@@ -17,7 +17,7 @@ export function toMetadata(
   page: Pick<PageContent, "path" | "title" | "description">,
   { noindex = false, absoluteTitle = false }: MetadataOptions = {},
 ): Metadata {
-  const fullTitle = absoluteTitle ? page.title : `${page.title} – ${site.name}`;
+  const fullTitle = absoluteTitle ? page.title : `${page.title} | ${site.name}`;
   // Startseite: Next.js streicht den Schrägstrich ("https://advertea.de"), aufgerufen wird aber
   // "https://advertea.de/". Den Canonical setzt dort deshalb HomeCanonical selbst.
   const isHome = page.path === "/";

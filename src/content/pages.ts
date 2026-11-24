@@ -1,4 +1,5 @@
-// title/description sind die SEO-Angaben pro Route. heading und intro nutzen nur noch die
+// title/description sind die SEO-Angaben pro Route (Suchergebnis und Browser-Tab). Titel ohne
+// „ | Advertea“, das hängt das Layout an. heading und intro nutzen nur noch die
 // optionalen Platzhalter-Seiten (Leitfaden, Referenzen); die Texte der gebauten Seiten stehen in
 // shop.ts, advertisers.ts, whyAds.ts, about.ts und legal.ts.
 
@@ -13,17 +14,17 @@ export type PageContent = {
 export const pages = {
   home: {
     path: "/",
-    title: "Advertea – Werbung zahlt mit. Du trinkst.",
+    title: "Advertea: Bio-Cold-Brew-Tee für 0,99 €. Möglich durch Werbung.",
     description:
-      "Bio-Cold-Brew-Tee in der Glasflasche für unter 1 €. Möglich machen das Marken, die auf der Flasche werben.",
+      "Bio-Cold-Brew-Tee in der Glasflasche für 0,99 €. Möglich machen Marken, die auf der Rückseite werben. Drei Sorten, Bio und Fairtrade.",
     heading: "Werbung zahlt mit. Du trinkst.",
     intro: "TODO: Nutzenversprechen",
   },
   shop: {
     path: "/shop",
-    title: "Shop",
+    title: "Bio-Eistee in der Glasflasche: 3 Sorten für 0,99 €",
     description:
-      "Drei Sorten Bio-Cold-Brew-Tee im Mehrweg-Glas, jede für 0,99 €. Online bestellen oder im Laden in deiner Nähe finden.",
+      "Drei Sorten Bio-Cold-Brew-Tee im Mehrweg-Glas, jede für 0,99 €. Ab 6 Flaschen versandkostenfrei, mit Probierpaket und Mengenrabatt.",
     heading: "Shop",
     intro: "TODO: Alle Sorten und Partner-Stores",
   },
@@ -51,25 +52,25 @@ export const pages = {
   },
   whyAds: {
     path: "/warum-werbung",
-    title: "Warum Werbung",
+    title: "Warum Bio-Tee nur 0,99 € kostet: Werbung zahlt mit",
     description:
-      "Warum eine Bio-Flasche bei Advertea 0,99 € kostet: Marken werben auf der Rückseite, dadurch ist sie 43 % günstiger.",
+      "Warum eine Bio-Flasche bei Advertea 0,99 € kostet: Marken werben auf der Rückseite und senken den Preis um 43 %. Die Rechnung im Detail.",
     heading: "Warum Werbung",
     intro: "TODO: Wie die Werbung den Preis senkt",
   },
   advertisers: {
     path: "/werbekunden",
-    title: "Für Werbekunden",
+    title: "Werbung auf Getränke-Flaschen für nachhaltige Marken",
     description:
-      "Werbung, die man in der Hand hält: Formate, Reichweite und Preise für Marken auf der Advertea-Flasche.",
+      "Werbung, die niemand überspringt: auf der Rückseite der Advertea-Flasche, bei einer jungen, nachhaltigen Zielgruppe. Zwei Formate zur Wahl.",
     heading: "Für Werbekunden",
     intro: "TODO: Werbeformate, Reichweite, Preise",
   },
   booking: {
     path: "/werbekunden/buchen",
-    title: "Kampagne buchen",
+    title: "Flaschenwerbung buchen: Kampagne zusammenstellen",
     description:
-      "Kampagne auf der Advertea-Flasche zusammenstellen: Format, Sorten, Auflage, Zeitraum und Motiv.",
+      "Stell deine Kampagne auf der Advertea-Flasche zusammen: Format, Sorten, Auflage, Zeitraum und dein Motiv. Für Marken mit nachhaltigen Werten.",
     heading: "Kampagne buchen",
     intro: "TODO: Buchungstool als Demo",
   },
@@ -82,9 +83,9 @@ export const pages = {
   },
   about: {
     path: "/ueber-uns",
-    title: "Über uns",
+    title: "Über uns: Bio-Getränke für jeden Geldbeutel",
     description:
-      "Wer hinter Advertea steckt und warum wir wollen, dass niemand zwischen Preis und Nachhaltigkeit wählen muss.",
+      "Wer hinter Advertea steckt und warum niemand zwischen Preis und Nachhaltigkeit wählen soll: Bio-Cold-Brew-Tee für 0,99 €, finanziert durch Werbung.",
     heading: "Über uns",
     intro: "TODO: Team, Mission, Werte",
   },
@@ -111,3 +112,10 @@ export const pages = {
     intro: "Fiktive AGB: Bestellung, Pfand, Versand, Widerruf",
   },
 } as const satisfies Record<string, PageContent>;
+
+/** SEO-Angaben der Sortenseiten (/shop/[sorte]), aus Name, Geschmack, Füllmenge und Preis */
+export const productMeta = {
+  title: (name: string, price: string) => `${name}: Bio-Cold-Brew-Tee für ${price}`,
+  description: (name: string, taste: string, volume: number, price: string) =>
+    `${name}, ${taste.toLowerCase()}: Bio-Cold-Brew-Tee in der ${volume}-ml-Glasflasche für ${price}, weil Marken auf der Rückseite werben.`,
+};

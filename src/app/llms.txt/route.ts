@@ -24,7 +24,7 @@ export function GET() {
       (page) => link(page.title, page.path, page.description),
     ),
     "",
-    `## ${pages.shop.title}`,
+    `## ${pages.shop.heading}`,
     "",
     ...flavors.map((flavor) =>
       link(flavor.name, `${pages.shop.path}/${flavor.slug}`, flavor.description),
