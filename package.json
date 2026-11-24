@@ -13,7 +13,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "frames:placeholder": "node scripts/render/placeholder-frames.mjs",
-    "frames:convert": "node scripts/render/convert.mjs"
+    "frames:convert": "node scripts/render/convert.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
