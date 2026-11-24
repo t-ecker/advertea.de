@@ -43,6 +43,17 @@ const shippingDetails = [
   },
 ];
 
+// Widerruf laut AGB (content/legal.ts, Punkt 5): 14 Tage ab Erhalt, Lieferung nur in Deutschland.
+// Rücksendekosten stehen nicht in den AGB, deshalb keine Angabe dazu
+const RETURN_DAYS = 14;
+const returnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "DE",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: RETURN_DAYS,
+  merchantReturnLink: absolute(pages.terms.path),
+};
+
 export function productJsonLd(flavor: Flavor) {
   const { kcal, sugar, caffeine } = flavor.nutrition;
   return {
@@ -69,6 +80,7 @@ export function productJsonLd(flavor: Flavor) {
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": orgId },
       shippingDetails,
+      hasMerchantReturnPolicy: returnPolicy,
     },
   };
 }
