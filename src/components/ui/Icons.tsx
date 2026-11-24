@@ -80,6 +80,23 @@ export function LinkedInIcon({ className }: IconProps) {
   );
 }
 
+/** TikTok (Note im abgerundeten Quadrat, als Umriss passend zu Instagram) */
+export function TikTokIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={cn(base, className)}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <path d="M13 7v6.75a2.25 2.25 0 1 1-2.25-2.25M13 7c.35 1.5 1.5 2.5 3 2.6" />
+    </svg>
+  );
+}
+
 /** Briefumschlag für die Kontakt-Adresse */
 export function MailIcon({ className }: IconProps) {
   return (

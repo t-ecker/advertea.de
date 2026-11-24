@@ -1,6 +1,6 @@
 // Strukturierte Daten (schema.org) als JSON-LD, docs/seo-geo-plan.md 2.3.
 // Nur Angaben, die auch sichtbar auf der Seite stehen. Keine Bewertungen (Community-Posts sind
-// erfunden), keine Adresse (Firma ist fiktiv), kein sameAs (Social-Accounts gibt es noch nicht).
+// erfunden), keine Adresse (Firma ist fiktiv). sameAs nur für Social-Accounts, die es gibt.
 
 import { shippingRule } from "@/content/bundles";
 import type { Flavor } from "@/content/flavors";
@@ -19,7 +19,9 @@ export const organizationJsonLd = {
   name: site.name,
   url: site.url,
   description: site.defaultDescription,
+  logo: `${site.url}/apple-icon.png`,
   email: site.email,
+  sameAs: site.social.filter((item) => item.live).map((item) => item.href),
   contactPoint: { "@type": "ContactPoint", email: site.email, contactType: "customer service" },
 };
 
