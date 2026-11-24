@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { pages } from "@/content/pages";
 import { websiteJsonLd } from "@/lib/jsonLd";
-import { toMetadata } from "@/lib/metadata";
+import { HomeCanonical, toMetadata } from "@/lib/metadata";
 import { Community } from "@/sections/home/Community";
 import { Faq } from "@/sections/home/Faq";
 import { Flavors } from "@/sections/home/Flavors";
@@ -15,6 +15,7 @@ export const metadata = toMetadata(pages.home, { absoluteTitle: true });
 export default function HomePage() {
   return (
     <>
+      <HomeCanonical />
       <JsonLd data={websiteJsonLd} />
       <HomeScroll>
         <Hero />

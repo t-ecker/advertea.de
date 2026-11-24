@@ -18,19 +18,28 @@ export function toMetadata(
   { noindex = false, absoluteTitle = false }: MetadataOptions = {},
 ): Metadata {
   const fullTitle = absoluteTitle ? page.title : `${page.title} – ${site.name}`;
+  // Startseite: Next.js streicht den Schrägstrich ("https://advertea.de"), aufgerufen wird aber
+  // "https://advertea.de/". Den Canonical setzt dort deshalb HomeCanonical selbst.
+  const isHome = page.path === "/";
+  const url = isHome ? `${site.url}/` : page.path;
   return {
     title: absoluteTitle ? { absolute: page.title } : page.title,
     description: page.description,
-    alternates: { canonical: page.path },
+    ...(!isHome && { alternates: { canonical: url } }),
     openGraph: {
       siteName: site.name,
       locale: site.locale,
       type: "website",
-      url: page.path,
+      url,
       title: fullTitle,
       description: page.description,
     },
     twitter: { card: "summary", title: fullTitle, description: page.description },
     ...(noindex && { robots: { index: false, follow: true } }),
   };
+}
+
+/** Canonical der Startseite mit Schrägstrich. React 19 hebt <link> in den <head>. */
+export function HomeCanonical() {
+  return <link rel="canonical" href={`${site.url}/`} />;
 }
