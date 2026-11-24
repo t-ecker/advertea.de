@@ -259,3 +259,15 @@ export const images = {
     ratio: 4 / 3,
   },
 } as const satisfies Record<string, ImageSlot>;
+
+/** Alt-Texte der Flaschen-Standbilder (BottleStill), wenn die Stelle keinen eigenen setzt */
+export const bottleAlt = {
+  front: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
+  flavor: (name: string) => `Flasche Advertea ${name}, Etikett von vorne`,
+  back: (name: string) => `Flasche Advertea ${name}, Rückseite`,
+  ad: (name: string) => `Flasche Advertea ${name}, Rückseite mit Werbeanzeigen`,
+  /** Hero der Startseite: liegende Flasche (hero-liegend.png) */
+  heroLying: "Liegende Flasche Advertea Grüntee Zitrone",
+  /** Buchungstool: Vorschau mit dem hochgeladenen Motiv */
+  motif: "Vorschau: Rückseite der Advertea-Flasche mit deinem Motiv auf der Werbefläche",
+} as const;

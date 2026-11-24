@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { stillUrl, type StillKind } from "@/components/bottle/sequences";
+import { getFlavor } from "@/content/flavors";
+import { bottleAlt } from "@/content/images";
 import { cn } from "@/lib/cn";
 
 /**
@@ -31,7 +33,8 @@ export const imageStyle: CSSProperties = {
 type BottleStillProps = {
   kind: StillKind;
   slug: string;
-  alt: string;
+  /** Fehlt er, gilt der Standard-Alt-Text aus content/images.ts (Sorte und Ansicht) */
+  alt?: string;
   /** Breite des Bildes (nicht der Flasche): ca. das Dreifache der sichtbaren Flaschenbreite */
   sizes: string;
   priority?: boolean;
@@ -59,6 +62,7 @@ export function BottleStill({
   className,
   overlayKind,
 }: BottleStillProps) {
+  const name = getFlavor(slug)?.name ?? slug;
   return (
     <div
       className={cn("relative overflow-hidden", className)}
@@ -66,7 +70,7 @@ export function BottleStill({
     >
       <Image
         src={stillUrl(kind, slug)}
-        alt={alt}
+        alt={alt ?? bottleAlt[kind](name)}
         width={STILL.width}
         height={STILL.height}
         sizes={sizes}

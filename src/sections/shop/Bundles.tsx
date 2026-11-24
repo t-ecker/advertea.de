@@ -105,7 +105,6 @@ function BundleCard({
                 key={`${slug}-${i}`}
                 kind="front"
                 slug={slug}
-                alt=""
                 sizes="12rem"
                 className={cn(
                   "h-(--bundle-bottle-height) origin-bottom",

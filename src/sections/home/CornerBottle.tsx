@@ -57,7 +57,6 @@ export function CornerBottle({ kind, slug, placement, eager, spin, className }: 
           <BottleStill
             kind={kind}
             slug={slug}
-            alt=""
             sizes={placementSizes[placement]}
             eager={eager}
             className="h-full drop-shadow-md"

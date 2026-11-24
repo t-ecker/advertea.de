@@ -77,7 +77,6 @@ export function UpsellOffer({
             key={s}
             kind="front"
             slug={s}
-            alt=""
             sizes="10rem"
             className={cn("h-(--bottle-row-height)", i > 0 && "-ml-(--bundle-row-overlap)")}
           />

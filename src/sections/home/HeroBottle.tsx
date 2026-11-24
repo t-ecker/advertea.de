@@ -9,6 +9,7 @@ import { home } from "@/content/home";
 import { readSprings } from "@/lib/springs";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { bottleAlt } from "@/content/images";
 import bottle from "../../../public/bottle/stills/hero-liegend.png";
 
 const { hero } = home;
@@ -85,7 +86,7 @@ export function HeroBottle({ className }: { className?: string }) {
           <Image
             data-hero-image
             src={bottle}
-            alt=""
+            alt={bottleAlt.heroLying}
             preload
             fetchPriority="high"
             sizes="88vw"

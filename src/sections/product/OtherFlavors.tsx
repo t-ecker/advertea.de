@@ -45,7 +45,6 @@ export function OtherFlavors({ flavor }: { flavor: Flavor }) {
                   <BottleStill
                     kind="front"
                     slug={other.slug}
-                    alt=""
                     sizes="8rem"
                     className="h-(--other-pill-bottle) drop-shadow-md"
                   />

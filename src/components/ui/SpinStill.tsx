@@ -102,7 +102,6 @@ export function SpinStill({
       <BottleStill
         kind={kind}
         slug={slug}
-        alt=""
         sizes={sizes}
         eager={eager}
         className={cn("h-full", spinning && "invisible")}

@@ -109,7 +109,6 @@ export function FlavorSlider({ className }: { className?: string }) {
                 <BottleStill
                   kind={flavor.stageStill === "flavor" ? "flavor" : "front"}
                   slug={flavor.slug}
-                  alt=""
                   sizes="40vw"
                   className="relative h-full drop-shadow-md"
                 />

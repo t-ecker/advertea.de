@@ -124,7 +124,6 @@ export function CartView() {
                         <BottleStill
                           kind="front"
                           slug={slug}
-                          alt=""
                           sizes="16rem"
                           className="h-[calc(var(--bottle-row-height)*1.4)]"
                         />

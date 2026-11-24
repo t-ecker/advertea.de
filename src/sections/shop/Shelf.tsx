@@ -78,7 +78,6 @@ export function Shelf() {
                 <BottleStill
                   kind="flavor"
                   slug={flavor.slug}
-                  alt=""
                   sizes="(min-width: 48rem) 30rem, 60vw"
                   priority
                   className="h-(--bottle-shelf-height) transition-transform duration-(--dur-base) ease-out motion-safe:group-hover:translate-y-(--bottle-lift)"
