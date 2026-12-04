@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { bundleKey, bundles } from "@/content/bundles";
+import { bundleKey, bundles, isFreeShippingCode } from "@/content/bundles";
 import { flavors } from "@/content/flavors";
 
 /** Gültige Schlüssel: Sorten und Sonderpakete. Alte Pakete aus früheren Versionen fallen raus */
@@ -23,6 +23,9 @@ type CartState = {
   setQuantity: (slug: string, quantity: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
+  /** Eingelöster Rabattcode (nur gültige Codes landen hier, siehe content/bundles.ts) */
+  promoCode: string | null;
+  setPromoCode: (code: string | null) => void;
 };
 
 const without = (items: Record<string, number>, slug: string) => {
@@ -44,15 +47,20 @@ export const useCart = create<CartState>()(
         })),
       remove: (slug) => set((state) => ({ items: without(state.items, slug) })),
       clear: () => set({ items: {} }),
+      promoCode: null,
+      setPromoCode: (code) => set({ promoCode: code }),
     }),
     // Erst nach dem Hydrieren lesen (rehydrate im Client), sonst weicht das Server-HTML ab
     {
       name: "advertea-cart",
       skipHydration: true,
       merge: (persisted, current) => {
-        const items = (persisted as Partial<CartState> | undefined)?.items ?? {};
+        const saved = persisted as Partial<CartState> | undefined;
+        const items = saved?.items ?? {};
         return {
           ...current,
+          // Alter oder geänderter Code gilt nicht mehr
+          promoCode: isFreeShippingCode(saved?.promoCode) ? (saved?.promoCode ?? null) : null,
           items: Object.fromEntries(
             Object.entries(items).filter(([key, quantity]) => validKeys.has(key) && quantity > 0),
           ),

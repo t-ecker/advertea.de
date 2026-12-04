@@ -12,8 +12,9 @@ const { progress: copy } = cart.summary;
 const step = packs[0]?.size ?? 6;
 
 /** Ziel, Stand und Satz des Fortschritts */
-function goalFor(count: number, loose: number) {
-  if (count < shippingRule.freeFrom) {
+function goalFor(count: number, loose: number, freeShipping: boolean) {
+  // Mit Rabattcode ist der Versand schon kostenlos: dann nur noch bis zum nächsten vollen Pack
+  if (!freeShipping && count < shippingRule.freeFrom) {
     const missing = shippingRule.freeFrom - count;
     return {
       value: count,
@@ -37,12 +38,21 @@ function goalFor(count: number, loose: number) {
  * Fortschritt über der Summe im Warenkorb: erst bis zum kostenlosen Versand (ab 6 Flaschen),
  * danach bis zum nächsten vollen Pack (content/bundles.ts). Nutzt den Effekt, dass man etwas
  * fast Fertiges gern fertig macht, ohne Druck: kein Countdown, keine Knappheit.
+ * Mit Rabattcode (freeShipping) entfällt der Schritt bis zum kostenlosen Versand.
  * Der Balken wächst per scaleX mit der UI-Feder. Reduced Motion: springt ohne Bewegung.
  */
-export function CartProgress({ count, loose }: { count: number; loose: number }) {
+export function CartProgress({
+  count,
+  loose,
+  freeShipping,
+}: {
+  count: number;
+  loose: number;
+  freeShipping: boolean;
+}) {
   const reduced = useReducedMotion();
   const [spring] = useState(readSprings);
-  const { value, goal, text } = goalFor(count, loose);
+  const { value, goal, text } = goalFor(count, loose, freeShipping);
 
   return (
     <div className="flex flex-col gap-3">

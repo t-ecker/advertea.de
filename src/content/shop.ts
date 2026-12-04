@@ -204,6 +204,16 @@ export const cart = {
     deposit: (count: number) => `Pfand (${count} × ${formatPrice(pricing.deposit)})`,
     shipping: "Versand",
     shippingFree: "kostenlos",
+    // Rabattcode unter der Summe (Demo, Code und Regel: content/bundles.ts)
+    promo: {
+      label: "Rabattcode",
+      placeholder: "Code eingeben",
+      apply: "Einlösen",
+      invalid: "Den Code kennen wir leider nicht",
+      // Eingelöst: steht statt des Felds unter der Summe
+      applied: (code: string) => `${code}: Versand geht auf uns`,
+      remove: "Code entfernen",
+    },
     // Fortschritt über der Summe (CartProgress): erst bis zum kostenlosen Versand, dann bis zum
     // nächsten vollen Pack. Ehrlich: nur Hinweis, kein Countdown
     progress: {

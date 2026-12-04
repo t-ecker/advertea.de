@@ -119,12 +119,20 @@ export const cartPrice = (items: Record<string, number>) =>
  * Abholen im Laden ist immer kostenlos.
  */
 export const shippingRule = { freeFrom: 6, cost: 3.9 } as const;
-export const shippingFor = (bottles: number) =>
-  bottles === 0 || bottles >= shippingRule.freeFrom ? 0 : shippingRule.cost;
+export const shippingFor = (bottles: number, freeShipping = false) =>
+  freeShipping || bottles === 0 || bottles >= shippingRule.freeFrom ? 0 : shippingRule.cost;
 
-/** Preis der Bestellung ohne Pfand: Warenkorb + Versand (Standard) */
-export const orderPrice = (items: Record<string, number>) =>
-  round(cartPrice(items) + shippingFor(cartBottles(items)));
+/**
+ * Rabattcode (Demo): Wer genau diesen Code eingibt, zahlt keinen Versand. Groß-/Kleinschreibung
+ * und Leerzeichen am Rand zählen nicht.
+ */
+export const FREE_SHIPPING_CODE = "TEEPOST";
+export const isFreeShippingCode = (input: string | null | undefined) =>
+  input?.trim().toUpperCase() === FREE_SHIPPING_CODE;
+
+/** Preis der Bestellung ohne Pfand: Warenkorb + Versand (Standard; mit Rabattcode ohne Versand) */
+export const orderPrice = (items: Record<string, number>, freeShipping = false) =>
+  round(cartPrice(items) + shippingFor(cartBottles(items), freeShipping));
 
 /** Flaschen im ganzen Warenkorb */
 export const cartBottles = (items: Record<string, number>) =>
