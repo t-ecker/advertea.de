@@ -107,6 +107,7 @@ Keine Bühne und keine Bildsequenzen. Jede Sektion zeigt ihre Flasche als Standb
 - **Pfand** (0,15 € pro Flasche) steht nur hier, nirgends sonst auf der Website (Shop, Produktseite und Pakete erwähnen kein Pfand). Ausnahme: Die FAQ der Startseite erklärt, dass an der Kasse mit Pfand mehr als 0,99 € anfallen und man das Pfand zurückbekommt. Der Literpreis steht nur dort, wo man in den Warenkorb legt (Produktseite, Pakete).
 
 - Warenkorb im Zustand-Store, persistiert im localStorage. Badge in der Navigation zeigt die Anzahl.
+- **Rabattcode** unter der Summe: `NULLVERSAND` (über Instagram verteilt) macht den Versand kostenlos, auch im Checkout. Nur dieser Code gilt. Mit Code entfällt im Fortschrittsbalken und im Upsell-Dialog jedes Versand-Argument (siehe `docs/entscheidungen/2026-12-04-rabattcode-versand.md`).
 - Der Bestellablauf läuft bis zur Zahlungsauswahl. Danach bricht er mit einem Hinweis ab, dass es sich um ein Hochschulprojekt handelt.
 - Keine Bestellbestätigung, keine Zahlung, keine Daten werden gesendet oder gespeichert.
 
