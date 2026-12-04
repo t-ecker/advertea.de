@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Lines } from "@/components/ui/Heading";
-import {
-  ArrowIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  MailIcon,
-  TikTokIcon,
-} from "@/components/ui/Icons";
+import { ArrowIcon, InstagramIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { ui } from "@/content/ui";
@@ -18,7 +12,6 @@ const { footer } = ui;
 const socialIcon = {
   Instagram: InstagramIcon,
   LinkedIn: LinkedInIcon,
-  TikTok: TikTokIcon,
 } as const;
 
 // Mobil kompakter (kleinere Schrift, 40 px hohe Zeilen), ab md wie bisher
