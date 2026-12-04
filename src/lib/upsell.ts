@@ -5,7 +5,6 @@ import {
   looseBottles,
   orderPrice,
   packsFor,
-  packsLabel,
   shippingFor,
   type Bundle,
 } from "@/content/bundles";
@@ -31,8 +30,6 @@ export type Suggestion =
       id: string;
       /** Einzelflaschen danach, alle in vollen Packs */
       bottles: number;
-      /** Die vollen Packs danach als Text, z. B. „12er + 6er“ */
-      packs: string;
       /** Damit erreicht der Warenkorb die Versandgrenze */
       freeShipping: boolean;
       /** Fehlende Flaschen bis zur Stufe */
@@ -80,7 +77,6 @@ function fill(items: Record<string, number>, freeShipping: boolean): Suggestion 
     .sort((a, b) => (items[b.slug] ?? 0) - (items[a.slug] ?? 0))
     .map((flavor) => flavor.slug);
   if (slugs.length === 0) return null;
-  const packs = packsLabel(packsFor(bottles).used);
   const all = cartBottles(items);
   const reachesFreeShipping =
     shippingFor(all, freeShipping) > 0 && shippingFor(all + missing, freeShipping) === 0;
@@ -88,7 +84,6 @@ function fill(items: Record<string, number>, freeShipping: boolean): Suggestion 
     kind: "fill",
     id: `fill-${bottles}`,
     bottles,
-    packs,
     freeShipping: reachesFreeShipping,
     missing,
     slugs,

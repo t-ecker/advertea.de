@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-import { packs, packsFor, packsLabel, shippingRule } from "@/content/bundles";
+import { packs, packsFor, shippingRule } from "@/content/bundles";
 import { cart } from "@/content/shop";
 import { readSprings } from "@/lib/springs";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -28,7 +28,7 @@ function goalFor(count: number, loose: number, freeShipping: boolean) {
     return {
       value: rest,
       goal: step,
-      text: copy.pack(missing, packsLabel(packsFor(loose + missing).used)),
+      text: copy.pack(missing, loose + missing),
     };
   }
   return { value: 1, goal: 1, text: loose >= step ? copy.done : copy.doneShipping };

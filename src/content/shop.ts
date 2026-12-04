@@ -12,6 +12,16 @@ export const MAX_QUANTITY = 24;
 /** Höchstens so viele gleiche Pakete im Warenkorb */
 export const MAX_BUNDLES = 10;
 
+/** „sechste“, „zwölfte“ …: die Flasche, die im vollen Pack gratis ist. Über 24 als Zahl („30.“) */
+const ORDINALS: Record<number, string> = {
+  6: "sechste",
+  12: "zwölfte",
+  18: "achtzehnte",
+  24: "vierundzwanzigste",
+};
+const freeBottle = (bottles: number) => ORDINALS[bottles] ?? `${bottles}.`;
+const bottlesText = (missing: number) => (missing === 1 ? "eine Flasche" : `${missing} Flaschen`);
+
 export const shop = {
   header: {
     // Kleine Zeile über dem Riesenpreis (h1): Der Preis ist die eigentliche Überschrift
@@ -37,9 +47,9 @@ export const shop = {
     // Bis zum nächsten vollen Pack fehlen 1–2 Flaschen
     fill: {
       title: (bottles: number, freeShipping: boolean) =>
-        freeShipping ? "Versand kostenlos" : `Alle ${bottles} Flaschen zum Pack-Preis`,
-      more: (missing: number, packs: string, extra: string) =>
-        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, dann zählen alle als ${packs}. Zusammen nur ${extra} mehr`,
+        freeShipping ? "Versand kostenlos" : `Die ${freeBottle(bottles)} Flasche gratis`,
+      more: (missing: number, bottles: number, extra: string) =>
+        `Noch ${bottlesText(missing)} dazu, dann ist die ${freeBottle(bottles)} gratis. Zusammen nur ${extra} mehr`,
       less: (missing: number, amount: string, freeShipping: boolean) =>
         `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} dazu, und du zahlst sogar ${amount} weniger als jetzt${freeShipping ? ", weil der Versand wegfällt" : ""}`,
       // Die fehlende Flasche ist im Pack gratis (5 Flaschen kosten so viel wie ein 6er)
@@ -219,10 +229,10 @@ export const cart = {
     // nächsten vollen Pack. Ehrlich: nur Hinweis, kein Countdown
     progress: {
       shipping: (missing: number, alsoPack: boolean) =>
-        `Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`} bis zum kostenlosen Versand${alsoPack ? " und zum Mengenrabatt" : ""}`,
-      pack: (missing: number, packs: string) =>
-        `Versand kostenlos. Noch ${missing === 1 ? "eine Flasche" : `${missing} Flaschen`}, dann zählen alle als ${packs}`,
-      done: "Versand kostenlos, alle Flaschen zum Pack-Preis",
+        `Noch ${bottlesText(missing)}, dann ist der Versand kostenlos${alsoPack ? ` und die ${freeBottle(6)} gratis` : ""}`,
+      pack: (missing: number, bottles: number) =>
+        `Versand kostenlos. Noch ${bottlesText(missing)}, dann ist die ${freeBottle(bottles)} gratis`,
+      done: "Versand kostenlos, jede sechste Flasche gratis",
       doneShipping: "Versand kostenlos",
       label: (count: number, goal: number) => `${count} von ${goal} Flaschen`,
     },

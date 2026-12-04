@@ -19,12 +19,12 @@ const colorOf = (slug: string) => `var(${getFlavor(slug)?.colorToken ?? "--color
 /** Titel, Satz und Button-Text zum Vorschlag */
 function describe(suggestion: Suggestion, slug: string) {
   if (suggestion.kind === "fill") {
-    const { bottles, packs, freeShipping, missing, delta } = suggestion;
+    const { bottles, freeShipping, missing, delta } = suggestion;
     return {
       title: copy.fill.title(bottles, freeShipping),
       text:
         delta > 0
-          ? copy.fill.more(missing, packs, formatPrice(delta))
+          ? copy.fill.more(missing, bottles, formatPrice(delta))
           : delta === 0
             ? copy.fill.free(missing)
             : copy.fill.less(missing, formatPrice(-delta), freeShipping),
