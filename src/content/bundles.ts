@@ -124,9 +124,9 @@ export const shippingFor = (bottles: number, freeShipping = false) =>
 
 /**
  * Rabattcode (Demo): Wer genau diesen Code eingibt, zahlt keinen Versand. Groß-/Kleinschreibung
- * und Leerzeichen am Rand zählen nicht. Den Code gibt es über Instagram (Weihnachtsaktion).
+ * und Leerzeichen am Rand zählen nicht. Den Code gibt es über Instagram.
  */
-export const FREE_SHIPPING_CODE = "TEEBAUM";
+export const FREE_SHIPPING_CODE = "TEEPOST";
 export const isFreeShippingCode = (input: string | null | undefined) =>
   input?.trim().toUpperCase() === FREE_SHIPPING_CODE;
 

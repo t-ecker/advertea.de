@@ -205,14 +205,14 @@ export const cart = {
     shipping: "Versand",
     shippingFree: "kostenlos",
     // Rabattcode unter der Summe (Demo, Code und Regel: content/bundles.ts). Den Code gibt es
-    // zu Weihnachten auf unserem Instagram
+    // auf unserem Instagram
     promo: {
       label: "Rabattcode",
       placeholder: "Code von Instagram",
       apply: "Einlösen",
       invalid: "Den Code kennen wir nicht. Den richtigen findest du auf unserem Instagram",
       // Eingelöst: steht statt des Felds unter der Summe
-      applied: (code: string) => `${code}: Versand geht auf uns. Frohe Weihnachten!`,
+      applied: (code: string) => `${code}: Versand geht auf uns`,
       remove: "Code entfernen",
     },
     // Fortschritt über der Summe (CartProgress): erst bis zum kostenlosen Versand, dann bis zum
