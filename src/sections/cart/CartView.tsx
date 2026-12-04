@@ -24,6 +24,7 @@ import { readDurationToken, readNumberToken } from "@/lib/tokens";
 import { useCartLines } from "@/lib/useCartLines";
 import { CartProgress } from "./CartProgress";
 import { CheckoutUpsell } from "./CheckoutUpsell";
+import { PromoCode } from "./PromoCode";
 
 const { line: lineCopy, summary } = cart;
 
@@ -48,6 +49,7 @@ export function CartView() {
     packsUsed,
     deposit,
     shipping,
+    freeShipping,
     loose,
     total,
     saved,
@@ -175,7 +177,7 @@ export function CartView() {
               {summary.heading}
             </Heading>
 
-            <CartProgress count={count} loose={loose} />
+            <CartProgress count={count} loose={loose} freeShipping={freeShipping} />
 
             <div className="flex flex-col gap-4">
               <PriceBar
@@ -223,6 +225,8 @@ export function CartView() {
                 </dd>
               </div>
             </dl>
+
+            <PromoCode />
 
             <div className="flex flex-col items-start gap-4">
               {/* Fragt vor der Kasse nach einem Paket, wenn es sich lohnt */}

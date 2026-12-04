@@ -5,7 +5,6 @@ import {
   looseBottles,
   orderPrice,
   packsFor,
-  packsLabel,
   shippingFor,
   type Bundle,
 } from "@/content/bundles";
@@ -22,7 +21,8 @@ import { useCart } from "./cart";
  * - trial: Einzelflaschen werden zum Probierpaket, entweder direkt günstiger (alle drei Sorten
  *   liegen drin) oder mit einer fehlenden Sorte für weniger als den Einzelpreis.
  * Jede zusätzliche Flasche muss weniger kosten als einzeln (0,99 €). Gerechnet wird mit Versand:
- * Wer dadurch die Versandgrenze erreicht (content/bundles.ts), spart den Versand mit.
+ * Wer dadurch die Versandgrenze erreicht (content/bundles.ts), spart den Versand mit. Mit
+ * Rabattcode (freeShipping) zählt der Versand nicht: Dann argumentiert kein Vorschlag damit.
  */
 export type Suggestion =
   | {
@@ -30,8 +30,6 @@ export type Suggestion =
       id: string;
       /** Einzelflaschen danach, alle in vollen Packs */
       bottles: number;
-      /** Die vollen Packs danach als Text, z. B. „12er + 6er“ */
-      packs: string;
       /** Damit erreicht der Warenkorb die Versandgrenze */
       freeShipping: boolean;
       /** Fehlende Flaschen bis zur Stufe */
@@ -57,7 +55,7 @@ const MAX_FILL = 2;
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
-function fill(items: Record<string, number>): Suggestion | null {
+function fill(items: Record<string, number>, freeShipping: boolean): Suggestion | null {
   const loose = looseBottles(items);
   if (loose === 0) return null;
   // Kleinste Menge darüber, bei der keine Flasche einzeln übrig bleibt
@@ -69,7 +67,8 @@ function fill(items: Record<string, number>): Suggestion | null {
   const slug = flavors[0]?.slug ?? "";
   // Mit Versand: Wer dadurch die Versandgrenze erreicht, spart auch den Versand
   const delta = round(
-    orderPrice({ ...items, [slug]: (items[slug] ?? 0) + missing }) - orderPrice(items),
+    orderPrice({ ...items, [slug]: (items[slug] ?? 0) + missing }, freeShipping) -
+      orderPrice(items, freeShipping),
   );
   if (delta / missing >= pricing.shelf) return null;
   // Vorauswahl: die Sorte, die schon am meisten im Warenkorb liegt
@@ -78,22 +77,25 @@ function fill(items: Record<string, number>): Suggestion | null {
     .sort((a, b) => (items[b.slug] ?? 0) - (items[a.slug] ?? 0))
     .map((flavor) => flavor.slug);
   if (slugs.length === 0) return null;
-  const packs = packsLabel(packsFor(bottles).used);
   const all = cartBottles(items);
-  const freeShipping = shippingFor(all) > 0 && shippingFor(all + missing) === 0;
+  const reachesFreeShipping =
+    shippingFor(all, freeShipping) > 0 && shippingFor(all + missing, freeShipping) === 0;
   return {
     kind: "fill",
     id: `fill-${bottles}`,
     bottles,
-    packs,
-    freeShipping,
+    freeShipping: reachesFreeShipping,
     missing,
     slugs,
     delta,
   };
 }
 
-function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null {
+function trial(
+  items: Record<string, number>,
+  bundle: Bundle,
+  freeShipping: boolean,
+): Suggestion | null {
   const key = bundleKey(bundle.id);
   if ((items[key] ?? 0) >= MAX_BUNDLES) return null;
   const slugs = bundle.contents.map((item) => item.slug);
@@ -103,7 +105,7 @@ function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null
 
   const next = { ...items, [key]: (items[key] ?? 0) + 1 };
   for (const slug of replaces) next[slug] = (next[slug] ?? 0) - 1;
-  const delta = round(orderPrice(next) - orderPrice(items));
+  const delta = round(orderPrice(next, freeShipping) - orderPrice(items, freeShipping));
   const valid = missing.length === 0 ? delta < 0 : delta < pricing.shelf;
   return valid
     ? { kind: "trial", id: `trial-${bundle.id}`, bundle, replaces, missing, delta }
@@ -111,8 +113,12 @@ function trial(items: Record<string, number>, bundle: Bundle): Suggestion | null
 }
 
 /** Beste Vorschläge zuerst: was direkt spart, dann der kleinste Aufpreis pro neuer Flasche */
-export function suggestBundles(items: Record<string, number>, limit = 2): Suggestion[] {
-  return [fill(items), ...bundles.map((bundle) => trial(items, bundle))]
+export function suggestBundles(
+  items: Record<string, number>,
+  freeShipping = false,
+  limit = 2,
+): Suggestion[] {
+  return [fill(items, freeShipping), ...bundles.map((bundle) => trial(items, bundle, freeShipping))]
     .filter((s): s is Suggestion => s !== null)
     .sort((a, b) => score(a) - score(b))
     .slice(0, limit);

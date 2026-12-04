@@ -4,6 +4,7 @@ import {
   bundleKey,
   bundles,
   bottlesIn,
+  isFreeShippingCode,
   looseTotal,
   packsFor,
   shippingFor,
@@ -39,6 +40,9 @@ const round = (value: number) => Math.round(value * 100) / 100;
  */
 export function useCartLines() {
   const items = useCart((state) => state.items);
+  const promoCode = useCart((state) => state.promoCode);
+  /** Rabattcode eingelöst: kein Versand */
+  const freeShipping = isFreeShippingCode(promoCode);
 
   const flavorLines: CartLine[] = flavors.map((flavor) => ({
     key: flavor.slug,
@@ -84,7 +88,7 @@ export function useCartLines() {
   const subtotal = round(itemsTotal - discount);
   const deposit = round(count * pricing.deposit);
   /** Versand Standard (Abholen im Laden ist kostenlos, das rechnet der Checkout ab) */
-  const shipping = shippingFor(count);
+  const shipping = shippingFor(count, freeShipping);
   const withoutAds = round(count * pricing.withoutAds);
 
   return {
@@ -96,6 +100,7 @@ export function useCartLines() {
     packsUsed,
     deposit,
     shipping,
+    freeShipping,
     /** Einzelflaschen (für den Fortschritt zum nächsten vollen Pack) */
     loose,
     total: round(subtotal + deposit + shipping),

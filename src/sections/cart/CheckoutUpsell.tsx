@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { Dialog } from "@/components/ui/Dialog";
+import { isFreeShippingCode } from "@/content/bundles";
 import { shop } from "@/content/shop";
 import { useCart } from "@/lib/cart";
 import { suggestBundles, type Suggestion } from "@/lib/upsell";
@@ -26,7 +27,8 @@ export function CheckoutUpsell({ href, label }: { href: string; label: string })
   const [taken, setTaken] = useState<string | null>(null);
 
   const onCheckout = () => {
-    const suggestions = suggestBundles(useCart.getState().items);
+    const { items, promoCode } = useCart.getState();
+    const suggestions = suggestBundles(items, isFreeShippingCode(promoCode));
     if (suggestions.length === 0) router.push(href);
     else {
       setTaken(null);
