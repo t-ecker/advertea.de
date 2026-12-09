@@ -92,7 +92,7 @@ export const home = {
     // Aktion unter der Collage (Demo: kein echter Gutschein)
     offer:
       "Poste unsere Flasche auf Instagram, verlink uns und hol dir 25 % auf deine nächste Bestellung.",
-    // Adresse aus site.ts (TODO dort: echten Account eintragen)
+    // Adresse aus site.ts
     cta: { label: "Folg uns auf Instagram", href: site.social[0].href },
   },
   faq: {
@@ -102,7 +102,7 @@ export const home = {
       {
         question: "Warum ist Advertea so günstig?",
         answer:
-          "Weil Marken auf der Flasche werben. Ihr Geld deckt den Unterschied zwischen einem fairen Preis für Bio-Tee und dem, was du an der Kasse zahlst. So kostet die Flasche unter 1 €.",
+          "Weil Marken auf der Flasche werben. Ihr Geld deckt den Unterschied zwischen einem fairen Preis für Bio-Cold-Brew-Tee und dem, was du an der Kasse zahlst. So kostet die Flasche unter 1 €.",
       },
       {
         question: "Wer darf auf der Flasche werben?",
@@ -115,7 +115,8 @@ export const home = {
       },
       {
         question: "Ist Advertea wirklich bio?",
-        answer: "Ja. Tee und Zitronen sind bio, der Grüntee ist zusätzlich Fairtrade.",
+        answer:
+          "Ja. Advertea ist Cold-Brew-Tee: kalt aufgegossen, aus Bio-Zutaten. Tee und Zitronen sind bio, der Grüntee ist zusätzlich Fairtrade.",
       },
       {
         question: "Was mache ich mit der leeren Flasche?",

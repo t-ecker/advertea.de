@@ -7,23 +7,22 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 ## Seiten
 
-| Route                    | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
-| ------------------------ | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
-| `/`                      | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
-| `/shop`                  | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
-| `/shop/[sorte]`          | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
-| `/warenkorb`             | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
-| `/checkout`              | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
-| `/warum-werbung`         | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
-| `/werbekunden`           | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
-| `/werbekunden/buchen`    | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
-| `/werbekunden/leitfaden` | Design-Leitfaden   | Werbekunden | Anleitung für gute, passende Werbemotive           | optional  | –       | offen     |
-| `/ueber-uns`             | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
-| `/impressum`             | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
-| `/datenschutz`           | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
-| `/agb`                   | AGB                | –           | Fiktive AGB: Bestellung, Pfand, Versand, Widerruf  | fest      | t-ecker | Review    |
+| Route                 | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
+| --------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
+| `/`                   | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
+| `/shop`               | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
+| `/shop/[sorte]`       | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
+| `/warenkorb`          | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
+| `/checkout`           | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
+| `/warum-werbung`      | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
+| `/werbekunden`        | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
+| `/werbekunden/buchen` | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
+| `/ueber-uns`          | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
+| `/impressum`          | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
+| `/datenschutz`        | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
+| `/agb`                | AGB                | –           | Fiktive AGB: Bestellung, Pfand, Versand, Widerruf  | fest      | t-ecker | Review    |
 
-Kein Blog und keine Referenzen-Seite (bewusst weggelassen, siehe `docs/entscheidungen/2026-11-23-footer-kontakt-seiten.md`). Referenzkunden stehen als Ticker auf `/werbekunden`.
+Kein Blog, keine Referenzen-Seite und kein Design-Leitfaden (bewusst weggelassen, siehe `docs/entscheidungen/2026-11-23-footer-kontakt-seiten.md`). Referenzkunden stehen als Ticker auf `/werbekunden`.
 
 **Landing Pages** (Customer Journey, siehe `docs/entscheidungen/2026-11-23-landing-pages.md`): Social Ads für Endkunden → `/`, Werbekunden-Akquise (LinkedIn, E-Mail) → `/werbekunden`, QR-Code auf der Flasche → `/warum-werbung`, Produkt-Ads → `/shop/[sorte]`.
 
@@ -31,7 +30,7 @@ Kein Blog und keine Referenzen-Seite (bewusst weggelassen, siehe `docs/entscheid
 
 Optionale Funktion: **Kampagnen-Check** auf `/werbekunden` (siehe unten).
 
-Unterseiten: gebaut in der Nachtschicht vom 15.11.2026 (Branch `feat/unterseiten-nacht`), Überblick, Annahmen und benötigte Fotos in `docs/nachtschicht.md`.
+Unterseiten: gebaut in der Nachtschicht vom 15.11.2026 (Branch `feat/unterseiten-nacht`).
 
 Reihenfolge beim Bauen: Grundgerüst → Startseite → Design festgelegt (Phase 3, siehe `docs/design.md`, 13.11.2026) → Produktseite → Shop → Warenkorb/Checkout → Werbekunden → Rest. Optionale Seiten und Funktionen erst, wenn alle festen fertig sind.
 
@@ -135,10 +134,6 @@ Anfrage als Demo. Wie der Checkout endet sie ohne Abschluss, mit Hinweis auf das
 6. „Anfrage senden“ → Hinweis Hochschulprojekt
 
 Ein hochgeladenes Motiv bleibt im Browser (Object-URL). Es wird nie hochgeladen oder gespeichert.
-
-### Design-Leitfaden (optional)
-
-Anleitung für Werbemotive, die gut auf die Flasche passen.
 
 ## Über uns / Mission (`/ueber-uns`)
 

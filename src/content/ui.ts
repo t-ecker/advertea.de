@@ -1,6 +1,4 @@
-// TODO: UI-Texte final abstimmen
 export const ui = {
-  placeholderNote: "TODO: Diese Seite ist noch ein Platzhalter.",
   backHome: "Zur Startseite",
   photoPlaceholder: "Foto folgt:",
   // KI-Kennzeichnung an Fotos (AiBadge). Erste Ebene immer sichtbar, zweite beim Hover

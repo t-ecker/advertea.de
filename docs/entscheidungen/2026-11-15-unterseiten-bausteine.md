@@ -16,4 +16,4 @@
 
 ## Grund
 
-Acht Seiten in einer Nacht brauchen dieselben Teile. Die Startseiten-Dateien blieben unangetastet; was sich später zusammenführen ließe, steht in `docs/nachtschicht.md`.
+Acht Seiten in einer Nacht brauchen dieselben Teile. Die Startseiten-Dateien blieben unangetastet.

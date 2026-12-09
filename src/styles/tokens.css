@@ -607,7 +607,7 @@
   --field-height: 3.25rem;
 
   /* Buchungstool: Seitenverhältnis der Motiv-Vorschau. Halbe Fläche = eine von zwei Anzeigen,
-     ganze Fläche = beide. Am Render ad-* gemessen, TODO: echte Maße der Werbefläche */
+     ganze Fläche = beide. Am Render ad-* gemessen */
   /* Buchungstool: Höhe der Flasche in der Vorschau, Ecken der Werbefläche, Licht und Schatten
      über dem Motiv (Rundung der Flasche: Ränder dunkler, Glanzstreifen links der Mitte) */
   --booking-bottle-height: min(clamp(26rem, 18rem + 30vw, 46rem), 80svh);

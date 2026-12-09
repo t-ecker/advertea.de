@@ -10,7 +10,7 @@
 - **Kontakt:** kontakt@advertea.de steht in `site.email`. Sichtbar im Footer, in den Firmeninfos auf `/ueber-uns` (`FactList` kann jetzt `href`), unter dem Abschluss-Button auf `/werbekunden` und im Impressum. Nur `mailto:`, kein Formular.
 - **Social:** nur Instagram und LinkedIn (`site.social`). Die Adressen sind Platzhalter, bis die Accounts existieren.
 - **AGB:** `/agb`, als fiktiv gekennzeichnet. Bestellung, Pfand, Versand und Widerruf mit den Werten aus `pricing`/`shippingRule`.
-- **Kein Blog**, **keine Referenzen-Seite** (Route entfernt). Referenzkunden bleiben als Ticker auf `/werbekunden`. Sie dürfen für das Projekt erfunden sein. Der Leitfaden (`/werbekunden/leitfaden`) bleibt vorerst offen.
+- **Kein Blog**, **keine Referenzen-Seite** (Route entfernt). Referenzkunden bleiben als Ticker auf `/werbekunden`. Sie dürfen für das Projekt erfunden sein. Der Leitfaden (`/werbekunden/leitfaden`) ist seit 09.12.2026 ebenfalls entfernt.
 - `Prose`-Blöcke können eine `id` als Anker haben (`/impressum#ki`).
 
 ## Grund

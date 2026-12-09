@@ -4,9 +4,9 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
-import { advertisers } from "@/content/advertisers";
+import { adFormats, advertisers } from "@/content/advertisers";
 import { pages } from "@/content/pages";
-import { faqJsonLd } from "@/lib/jsonLd";
+import { adServiceJsonLd, faqJsonLd } from "@/lib/jsonLd";
 import { toMetadata } from "@/lib/metadata";
 import { Formats } from "@/sections/advertisers/Formats";
 import { Model } from "@/sections/advertisers/Model";
@@ -21,6 +21,7 @@ const { header } = advertisers;
 export default function AdvertisersPage() {
   return (
     <>
+      <JsonLd data={adServiceJsonLd(adFormats)} />
       <JsonLd data={faqJsonLd(advertisers.faq.items)} />
       <PageHeader
         heading={header.heading}

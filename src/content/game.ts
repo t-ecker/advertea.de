@@ -1,4 +1,4 @@
-// Mini-Game unter dem Footer (nur Startseite, nur Desktop). TODO: Texte final abstimmen
+// Mini-Game unter dem Footer (nur Startseite, nur Desktop).
 export const game = {
   id: "spiel",
   // Große Überschrift, spricht direkt an
@@ -13,7 +13,7 @@ export const game = {
   score: (count: number) => (count === 1 ? "1 Flasche" : `${count} Flaschen`),
   best: (count: number) => `Rekord ${count}`,
   newBest: "Neuer Rekord!",
-  // Seitenhieb auf andere Getränke, ohne Marken. TODO: Zahlen final abstimmen
+  // Seitenhieb auf andere Getränke, ohne Marken.
   gameOver: {
     soda: "Zuckerwasser erwischt.",
     energy: "Energy-Drink erwischt. 27 g Zucker pro Dose.",
