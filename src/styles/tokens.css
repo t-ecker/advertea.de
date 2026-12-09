@@ -532,6 +532,10 @@
   --bundle-price-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
   --bundle-price-overlap: calc(var(--bundle-price-size) * 0.35);
   --bundle-sticker-bottom: calc(var(--bundle-bottle-height) * 0.12);
+  /* A/B-Test, Variante B: runder Stempel mit den Gratis-Flaschen oben rechts am Flaschenbild */
+  --bundle-stamp-size: clamp(5.5rem, 4.75rem + 2.5vw, 7rem);
+  --bundle-stamp-tilt: 12deg;
+  --bundle-stamp-value-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
   /* Dialog (Paket-Vorschlag vor der Kasse): größte Breite */
   --dialog-width: 30rem;
   /* Foto-Slider: Wisch ab dieser Strecke (px) */
