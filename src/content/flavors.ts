@@ -33,7 +33,7 @@ export const flavors: readonly Flavor[] = [
   {
     slug: "gruentee-zitrone",
     name: "Grüntee Zitrone",
-    price: 0.99, // TODO: Preis bestätigen
+    price: 0.99,
     volume: 330,
     description:
       "Kalt gezogener Grüntee trifft auf spritzigen Zitronensaft. Ein Hauch Agave nimmt der Säure die Spitze",
@@ -48,7 +48,7 @@ export const flavors: readonly Flavor[] = [
   {
     slug: "kamille-pfirsich",
     name: "Kamille & Pfirsich",
-    price: 0.99, // TODO: Preis bestätigen
+    price: 0.99,
     volume: 330,
     description:
       "Sanfte Kamillenblüten und saftiger Pfirsich, kalt aufgegossen. Weich, blumig und ganz ohne Koffein",
@@ -64,7 +64,7 @@ export const flavors: readonly Flavor[] = [
   {
     slug: "mate-blutorange",
     name: "Mate & Blutorange",
-    price: 0.99, // TODO: Preis bestätigen
+    price: 0.99,
     volume: 330,
     description:
       "Herber Mate macht wach, Blutorange bringt die Frucht und ein Spritzer Zitrone das Prickeln im Kopf",

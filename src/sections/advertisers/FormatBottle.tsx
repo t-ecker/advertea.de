@@ -12,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Werbefläche im Standbild ad-* (Prozent der Bildhöhe, gemessen wie in WhyAdsBracket der
  * Startseite). Zwei Anzeigen übereinander: „Halbe Fläche“ ist die obere.
- * TODO: echte Maße der Werbefläche (docs/aufbau.md → Offene Punkte)
  */
 const AD = { top: boxY(37.56), bottom: boxY(75.76) };
 const AD_HEIGHT = AD.bottom - AD.top;

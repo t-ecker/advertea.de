@@ -3,9 +3,8 @@
 //
 // Was belegt ist: Werbeanteil und Preise aus priceChart.ts/pricing.ts, Ausschlüsse und
 // Verkaufsorte aus docs/marke.md, zwei Anzeigen pro Flasche und QR-Codes aus dem Render ad-*.
-// Was NICHT belegt ist und deshalb als Beispiel gekennzeichnet bleibt (TODO, siehe
-// docs/aufbau.md → Offene Punkte „Werbeformate, Reichweite, Preise“): Namen der Formate,
-// Preise pro Flasche, Mindestauflage, Laufzeiten, Auswertung per QR-Code.
+// Beispielwerte (fiktive Firma, nicht durch echte Daten belegt): Namen der Formate, Preise pro
+// Flasche, Mindestauflage, Laufzeiten, Auswertung per QR-Code.
 
 import { excludedExamplesText } from "./excluded";
 import { images } from "./images";
@@ -18,7 +17,7 @@ export type AdFormat = {
   id: "half" | "full";
   title: string;
   text: string;
-  /** TODO: Beispielpreis pro Flasche in Euro */
+  /** Beispielpreis pro Flasche in Euro */
   price: number;
   /** Druckmaß der Fläche (Annahme, Etikettmaße offen) */
   mm: string;
@@ -29,7 +28,6 @@ export type AdFormat = {
 // Preise aus der Rückwärtsrechnung (docs/preisrechnung.md): Die ganze Fläche deckt die Lücke
 // zwischen Herstellkosten und dem, was vom Kassenpreis ankommt (pricing.adCost, 0,41 €). Die halbe
 // Fläche kostet die Hälfte, aufgerundet. Im Werbekunden-Bereich nie die Ersparnis (0,75 €) nennen.
-// TODO: Formate mit dem Team bestätigen
 export const adFormats: readonly AdFormat[] = [
   {
     id: "half",
@@ -49,10 +47,10 @@ export const adFormats: readonly AdFormat[] = [
   },
 ];
 
-// TODO: Beispielwerte für die Auflage (Flaschen)
+// Beispielwerte für die Auflage (Flaschen)
 export const circulation = { min: 5000, max: 100000, step: 1000, initial: 10000 } as const;
 
-// TODO: Beispielwerte für die Laufzeit in Wochen
+// Beispielwerte für die Laufzeit in Wochen
 export const durations = [4, 8, 12] as const;
 
 export const advertisers = {

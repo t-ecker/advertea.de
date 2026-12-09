@@ -1,11 +1,10 @@
-import { cn } from "@/lib/cn";
 import { Heading } from "./Heading";
 
 export type ProseBlock = {
   heading: string;
   /** Anker, um direkt zu diesem Abschnitt zu springen (z. B. /impressum#ki) */
   id?: string;
-  /** Absätze. Einträge, die mit „TODO“ beginnen, sind markierte Platzhalter */
+  /** Absätze */
   paragraphs: readonly string[];
   list?: readonly string[];
 };
@@ -24,14 +23,7 @@ export function Prose({ blocks }: { blocks: readonly ProseBlock[] }) {
             {block.heading}
           </Heading>
           {block.paragraphs.map((paragraph) => (
-            <p
-              key={paragraph}
-              className={cn(
-                "text-body",
-                // Markierte Platzhalter fallen auf, damit sie niemand für fertigen Text hält
-                paragraph.startsWith("TODO") ? "font-medium text-text" : "text-text-muted",
-              )}
-            >
+            <p key={paragraph} className="text-body text-text-muted">
               {paragraph}
             </p>
           ))}

@@ -1,4 +1,3 @@
-// TODO: Texte final abstimmen (siehe docs/aufbau.md → Offene Punkte)
 export const site = {
   name: "Advertea",
   logo: "ADVERTEA",

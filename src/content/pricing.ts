@@ -19,7 +19,6 @@ const round = (value: number) => Math.round(value * 100) / 100;
 const share = (key: "make" | "trade" | "tax") =>
   (priceChart.segments.find((segment) => segment.key === key)?.share ?? 0) / 100;
 
-// TODO: Preis bestätigen (wie in flavors.ts)
 const shelf = 0.99;
 /** Preis an der Kasse ohne Werbung (exakt) */
 const withoutAdsExact = shelf / (1 - priceChart.ad.share / 100);
