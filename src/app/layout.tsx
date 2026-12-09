@@ -33,9 +33,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // Android: Tastatur verkleinert den sichtbaren Bereich, Formulare bleiben erreichbar
   interactiveWidget: "resizes-content",
-  // Statusleiste in der Farbe des Seitenhintergrunds (= --color-bg in Hex, Meta-Tags lesen kein CSS).
-  // Die Seite hat nur ein helles Schema.
-  themeColor: "#f2f0ec",
+  // Statusleiste in der Farbe des Seitenhintergrunds
+  themeColor: site.themeColor,
   colorScheme: "light",
 };
 

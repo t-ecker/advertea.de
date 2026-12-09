@@ -2,6 +2,7 @@
 // Nur Angaben, die auch sichtbar auf der Seite stehen. Keine Bewertungen (Community-Posts sind
 // erfunden), keine Adresse (Firma ist fiktiv). sameAs nur für Social-Accounts, die es gibt.
 
+import type { AdFormat } from "@/content/advertisers";
 import { shippingRule } from "@/content/bundles";
 import type { Flavor } from "@/content/flavors";
 import { flavors } from "@/content/flavors";
@@ -117,6 +118,32 @@ export function faqJsonLd(items: readonly { question: string; answer: string }[]
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** Werbung auf der Flasche als Service, ein Offer pro Format. Preis gilt pro Flasche der Auflage */
+export function adServiceJsonLd(formats: readonly AdFormat[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: pages.advertisers.title,
+    description: pages.advertisers.description,
+    serviceType: "Werbung auf Getränkeflaschen",
+    url: absolute(pages.advertisers.path),
+    provider: { "@id": orgId },
+    areaServed: { "@type": "Country", name: "DE" },
+    offers: formats.map((format) => ({
+      "@type": "Offer",
+      name: format.title,
+      description: `${format.text} (${format.mm})`,
+      url: absolute(pages.booking.path),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: format.price,
+        priceCurrency: "EUR",
+        unitText: "Flasche",
+      },
     })),
   };
 }

@@ -1,14 +1,12 @@
 // title/description sind die SEO-Angaben pro Route (Suchergebnis und Browser-Tab). Titel ohne
-// „ | Advertea“, das hängt das Layout an. heading und intro nutzen nur noch die
-// optionalen Platzhalter-Seiten (Leitfaden, Referenzen); die Texte der gebauten Seiten stehen in
-// shop.ts, advertisers.ts, whyAds.ts, about.ts und legal.ts.
+// „ | Advertea“, das hängt das Layout an. heading dient als Name in Breadcrumbs und llms.txt;
+// die Texte der Seiten stehen in shop.ts, advertisers.ts, whyAds.ts, about.ts und legal.ts.
 
 export type PageContent = {
   path: string;
   title: string;
   description: string;
   heading: string;
-  intro: string;
 };
 
 export const pages = {
@@ -18,7 +16,6 @@ export const pages = {
     description:
       "Bio-Cold-Brew-Tee in der Glasflasche für 0,99 €. Möglich machen Marken, die auf der Rückseite werben. Drei Sorten, Bio und Fairtrade.",
     heading: "Werbung zahlt mit. Du trinkst.",
-    intro: "TODO: Nutzenversprechen",
   },
   shop: {
     path: "/shop",
@@ -26,7 +23,6 @@ export const pages = {
     description:
       "Drei Sorten Bio-Cold-Brew-Tee im Mehrweg-Glas, jede für 0,99 €. Ab 6 Flaschen versandkostenfrei, mit Probierpaket und Mengenrabatt.",
     heading: "Shop",
-    intro: "TODO: Alle Sorten und Partner-Stores",
   },
   product: {
     path: "/shop/[sorte]",
@@ -34,21 +30,18 @@ export const pages = {
     description:
       "Bio-Cold-Brew-Tee im Mehrweg-Glas für 0,99 €. Die Werbung auf der Flasche zahlt mit.",
     heading: "Produkt",
-    intro: "TODO: Kauf-Card und Partner-Stores",
   },
   cart: {
     path: "/warenkorb",
     title: "Warenkorb",
     description: "Dein Warenkorb bei Advertea: Sorten prüfen, Menge ändern, zur Kasse.",
     heading: "Warenkorb",
-    intro: "TODO: Inhalt prüfen, Menge ändern",
   },
   checkout: {
     path: "/checkout",
     title: "Kasse",
     description: "In drei Schritten zu deinem Bio-Tee: Adresse, Versand, Zahlung.",
     heading: "Checkout",
-    intro: "TODO: Bestellablauf als Demo",
   },
   whyAds: {
     path: "/warum-werbung",
@@ -56,7 +49,6 @@ export const pages = {
     description:
       "Warum eine Bio-Flasche bei Advertea 0,99 € kostet: Marken werben auf der Rückseite und senken den Preis um 43 %. Die Rechnung im Detail.",
     heading: "Warum Werbung",
-    intro: "TODO: Wie die Werbung den Preis senkt",
   },
   advertisers: {
     path: "/werbekunden",
@@ -64,7 +56,6 @@ export const pages = {
     description:
       "Werbung, die niemand überspringt: auf der Rückseite der Advertea-Flasche, bei einer jungen, nachhaltigen Zielgruppe. Zwei Formate zur Wahl.",
     heading: "Für Werbekunden",
-    intro: "TODO: Werbeformate, Reichweite, Preise",
   },
   booking: {
     path: "/werbekunden/buchen",
@@ -72,14 +63,6 @@ export const pages = {
     description:
       "Stell deine Kampagne auf der Advertea-Flasche zusammen: Format, Sorten, Auflage, Zeitraum und dein Motiv. Für Marken mit nachhaltigen Werten.",
     heading: "Kampagne buchen",
-    intro: "TODO: Buchungstool als Demo",
-  },
-  guide: {
-    path: "/werbekunden/leitfaden",
-    title: "Design-Leitfaden",
-    description: "TODO: Beschreibung Design-Leitfaden",
-    heading: "Design-Leitfaden",
-    intro: "TODO: Anleitung für Werbemotive (optional)",
   },
   about: {
     path: "/ueber-uns",
@@ -87,14 +70,12 @@ export const pages = {
     description:
       "Wer hinter Advertea steckt und warum niemand zwischen Preis und Nachhaltigkeit wählen soll: Bio-Cold-Brew-Tee für 0,99 €, finanziert durch Werbung.",
     heading: "Über uns",
-    intro: "TODO: Team, Mission, Werte",
   },
   imprint: {
     path: "/impressum",
     title: "Impressum",
     description: "Impressum und Hinweise zum Hochschulprojekt Advertea.",
     heading: "Impressum",
-    intro: "TODO: Pflichtangaben und Disclaimer aus Folie 139 im Wortlaut",
   },
   privacy: {
     path: "/datenschutz",
@@ -102,14 +83,12 @@ export const pages = {
     description:
       "Welche Daten diese Website verarbeitet: Hosting bei Vercel, keine Cookies, kein Tracking, Warenkorb nur in deinem Browser.",
     heading: "Datenschutz",
-    intro: "TODO: Datenschutzerklärung",
   },
   terms: {
     path: "/agb",
     title: "AGB",
     description: "Allgemeine Geschäftsbedingungen des Hochschulprojekts Advertea, fiktiv.",
     heading: "AGB",
-    intro: "Fiktive AGB: Bestellung, Pfand, Versand, Widerruf",
   },
 } as const satisfies Record<string, PageContent>;
 
