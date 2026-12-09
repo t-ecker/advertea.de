@@ -74,6 +74,7 @@ function BundleCard({
   price,
   perBottle,
   sticker,
+  stamp,
   children,
 }: {
   name: string;
@@ -82,6 +83,8 @@ function BundleCard({
   perBottle: number;
   /** Text der Pille auf den Flaschen, sonst die Flaschenzahl */
   sticker?: string;
+  /** Variante B: Stempel mit den Gratis-Flaschen statt der Pille */
+  stamp?: { size: number; paid: number; free: number };
   children: ReactNode;
 }) {
   const bottles = contents.reduce((sum, item) => sum + item.quantity, 0);
@@ -114,9 +117,30 @@ function BundleCard({
                 )}
               />
             ))}
-            <span className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 translate-x-1/3 rounded-pill bg-(--sticker) px-3 py-1 text-small font-bold whitespace-nowrap text-on-flavor tabular-nums">
-              {sticker ?? copy.sticker(bottles)}
-            </span>
+            {stamp ? (
+              <span
+                role="img"
+                aria-label={copy.stampB.aria(stamp.size, stamp.paid, stamp.free)}
+                className="absolute top-0 right-0 z-20 grid size-(--bundle-stamp-size) translate-x-1/3 rotate-(--bundle-stamp-tilt) place-content-center rounded-full bg-(--sticker) text-center leading-none text-on-flavor tabular-nums ring-2 ring-(--sticker) ring-offset-2 ring-offset-surface"
+              >
+                <span aria-hidden className="text-micro font-bold whitespace-nowrap">
+                  {copy.stampB.deal(stamp.size, stamp.paid)}
+                </span>
+                <span
+                  aria-hidden
+                  className="font-display text-(length:--bundle-stamp-value-size) font-bold"
+                >
+                  {copy.stampB.free(stamp.free)}
+                </span>
+                <span aria-hidden className="text-small font-bold">
+                  {copy.stampB.label}
+                </span>
+              </span>
+            ) : (
+              <span className="absolute right-0 bottom-(--bundle-sticker-bottom) z-20 translate-x-1/3 rounded-pill bg-(--sticker) px-3 py-1 text-small font-bold whitespace-nowrap text-on-flavor tabular-nums">
+                {sticker ?? copy.sticker(bottles)}
+              </span>
+            )}
           </div>
         </div>
         <p className="text-small tabular-nums">
@@ -197,8 +221,15 @@ function PackCard({ pack, variant }: { pack: Pack; variant: BundleVariant }) {
       contents={contents}
       price={pack.price}
       perBottle={packPerBottle(pack)}
-      sticker={
-        variant === "b" ? copy.stickerB(packFreeBottles(pack)) : copy.stickerA(packPercentOff(pack))
+      sticker={variant === "a" ? copy.stickerA(packPercentOff(pack)) : undefined}
+      stamp={
+        variant === "b"
+          ? {
+              size: pack.size,
+              paid: pack.size - packFreeBottles(pack),
+              free: packFreeBottles(pack),
+            }
+          : undefined
       }
     >
       <FlavorPicker
@@ -228,8 +259,8 @@ function PackCard({ pack, variant }: { pack: Pack; variant: BundleVariant }) {
  * kurze Wischer zurück auf dieselbe Karte. Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
  * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab und wird
  * danach zu „Warenkorb ansehen“.
- * A/B-Test: Die Pille auf den Packs zeigt die Ersparnis als Prozent (A, Standard) oder als
- * Gratis-Flaschen (B, /shop?v=b). Preise sind in beiden Varianten gleich.
+ * A/B-Test: Die Ersparnis auf den Packs steht als kleine Pille mit Prozent (A, Standard) oder als
+ * großer, gedrehter Stempel mit Gratis-Flaschen (B, /shop?v=b). Preise sind in beiden gleich.
  * Reduced Motion: Reihe springt statt zu gleiten, Hover ohne Bewegung.
  */
 export function Bundles({ variant = "a" }: { variant?: BundleVariant }) {

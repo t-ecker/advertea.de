@@ -102,10 +102,16 @@ export const shop = {
     instead: "statt",
     // Kleine Pille mit der Flaschenzahl auf den Flaschen (Probierpaket)
     sticker: (count: number) => `${count} Flaschen`,
-    // A/B-Test (/shop?v=b): Pille auf den Packs zeigt dieselbe Ersparnis verschieden
-    // (docs/entscheidungen/2026-11-23-ab-test-pakete.md)
+    // A/B-Test (/shop?v=b): Dieselbe Ersparnis als Pille mit Prozent (A) oder als großer Stempel
+    // mit Gratis-Flaschen (B) (docs/entscheidungen/2026-11-23-ab-test-pakete.md)
     stickerA: (percent: number) => `${percent} % Rabatt`,
-    stickerB: (free: number) => `${free === 1 ? "1 Flasche" : `${free} Flaschen`} gratis`,
+    stampB: {
+      deal: (size: number, paid: number) => `${size} für ${paid}`,
+      free: (free: number) => `+${free}`,
+      label: "gratis",
+      aria: (size: number, paid: number, free: number) =>
+        `${size} für ${paid}: ${free === 1 ? "1 Flasche" : `${free} Flaschen`} gratis`,
+    },
     forBottles: (count: number) => `für ${count} Flaschen`,
     // Grundpreis pro Liter (Preisangabenverordnung). Pfand erst im Warenkorb
     meta: (perLiter: string) => `${perLiter}/l`,

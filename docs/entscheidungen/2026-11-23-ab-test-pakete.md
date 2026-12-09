@@ -17,4 +17,8 @@
 
 Das Folienbeispiel Rabatt vs. Coupon (Folie 130) überträgt sich direkt auf unser Produkt. Nur eine Komponente ändert sich, und der Wert bleibt gleich. So kann ein Unterschied in der Aufmerksamkeit nur von der Darstellung kommen.
 
+## Nachtrag 09.12.2026: B deutlicher abgesetzt
+
+A und B sahen fast gleich aus, nur der Text in der Pille war anders. B zeigt die Ersparnis jetzt als großen, gedrehten runden Stempel oben rechts am Flaschenbild: „6 für 5“, groß „+1“, darunter „gratis“ (Farbe wie die Pille). A bleibt die kleine Pille unten mit „17 % Rabatt“. Weiterhin ändert sich nur die eine Komponente (Anzeige der Ersparnis); Preise, Bild und Texte sonst sind gleich. Tokens: `--bundle-stamp-*` in `tokens.css`.
+
 Nach dem Test: Die Gewinner-Variante zum Standard machen und `?v=b` entfernen (oder bewusst behalten und hier begründen).
