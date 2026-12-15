@@ -11,10 +11,10 @@ import { cn } from "@/lib/cn";
 const { model } = advertisers;
 
 /**
- * „Dein Budget landet im Preis“: der Balken zeigt die Herstellkosten einer Flasche, gestreift den
+ * „Werbung, für die man dankbar ist“: der Balken zeigt die Herstellkosten einer Flasche, gestreift den
  * Teil, den die Werbefläche trägt. Darunter die Rechnung in drei Zeilen, die letzte ist der
- * Preis der Werbefläche (docs/preisrechnung.md). Die Ersparnis der Kundschaft (0,75 €) steht
- * hier bewusst nicht. Ruhig: kein Anhalten, kein Scrub.
+ * Preis der Werbefläche (docs/preisrechnung.md). Im Text stehen die beiden Kassenpreise
+ * (0,99 € statt 1,74 €), die Ersparnis als Betrag (0,75 €) bewusst nicht. Ruhig: kein Anhalten, kein Scrub.
  */
 export function Model() {
   return (

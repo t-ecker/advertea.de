@@ -46,7 +46,7 @@ export const about = {
       },
       {
         title: "Glaubwürdige Werbung",
-        text: `Nur Marken, die zu uns passen. Was unseren Werten widerspricht, bleibt draußen, zum Beispiel ${excludedExamplesText}`,
+        text: `Nur Marken, hinter denen wir stehen. Was unseren Werten widerspricht, bleibt draußen, zum Beispiel ${excludedExamplesText}`,
       },
       {
         title: "Chancengleichheit",

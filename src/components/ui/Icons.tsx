@@ -45,6 +45,15 @@ export function CloseIcon({ className }: IconProps) {
   );
 }
 
+export function InfoIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn(base, className)} aria-hidden="true" fill="none">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M12 11v5.5M12 7.25v1.75" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
+  );
+}
+
 /** Instagram (Umriss, wie im Insta-Post) */
 export function InstagramIcon({ className }: IconProps) {
   return (

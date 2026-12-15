@@ -4,10 +4,16 @@
 // Das Team überarbeitet die Texte hier, nicht im JSX.
 
 import { excludedExamplesText } from "./excluded";
+import { flavors } from "./flavors";
 import { images, videos } from "./images";
 import { site } from "./site";
 import { pricing } from "./pricing";
 import { formatPrice } from "@/lib/format";
+
+/** „50 mg bei Grüntee Zitrone, 0 mg bei …“ */
+const caffeineText = flavors
+  .map((flavor) => `${flavor.nutrition.caffeine} mg bei ${flavor.name}`)
+  .join(", ");
 
 export const home = {
   hero: {
@@ -57,7 +63,7 @@ export const home = {
     points: [
       { title: "Bio", text: "Alle Zutaten aus kontrolliert biologischem Anbau" },
       { title: "Fairtrade", text: "Fair gehandelter Tee" },
-      { title: "Mehrweg-Glas", text: "Zurück in den Laden, wir füllen sie neu" },
+      { title: "Mehrweg-Glas", text: "Eine Flasche, viele Runden" },
       { title: "Klimaneutral bis 2030", text: "Unser Ziel, offen dokumentiert" },
     ],
     video: videos.homeSustainability,
@@ -89,9 +95,9 @@ export const home = {
     ],
     likesLabel: "Likes",
     platform: "Instagram",
-    // Aktion unter der Collage (Demo: kein echter Gutschein)
+    // Aktion unter der Collage (Demo). Wie auf Instagram: Code NULLVERSAND per DM
     offer:
-      "Poste unsere Flasche auf Instagram, verlink uns und hol dir 25 % auf deine nächste Bestellung.",
+      "Poste deine Flasche auf Instagram, verlink uns und hol dir gratis Versand für deine nächste Bestellung.",
     // Adresse aus site.ts
     cta: { label: "Folg uns auf Instagram", href: site.social[0].href },
   },
@@ -106,7 +112,7 @@ export const home = {
       },
       {
         question: "Wer darf auf der Flasche werben?",
-        answer: `Nur Marken, die zu uns passen. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist klar als Anzeige markiert.`,
+        answer: `Nur Marken, hinter denen wir stehen. Ausgeschlossen ist zum Beispiel Werbung für ${excludedExamplesText}. Jede Anzeige ist klar als Anzeige markiert.`,
       },
       {
         question: "Schmeckt man die Werbung?",
@@ -119,13 +125,18 @@ export const home = {
           "Ja. Advertea ist Cold-Brew-Tee: kalt aufgegossen, aus Bio-Zutaten. Tee und Zitronen sind bio, der Grüntee ist zusätzlich Fairtrade.",
       },
       {
+        question: "Warum Glas und nicht Plastik?",
+        answer:
+          "Weil Plastik nicht zu uns passt. Billiger wäre es, das stimmt. Aber nachhaltig heißt für uns: eine Flasche, viele Runden. Unser Mehrweg-Glas wird gespült und neu befüllt.",
+      },
+      {
         question: "Was mache ich mit der leeren Flasche?",
         answer: `Zurückbringen. Die Glasflasche ist Mehrweg: Gib sie im Laden beim Leergut ab, wir füllen sie neu. Beim Kauf kommen ${formatPrice(pricing.deposit)} Pfand dazu, an der Kasse zahlst du also ${formatPrice(pricing.shelf + pricing.deposit)}. Das Pfand bekommst du beim Zurückgeben wieder, der Tee selbst kostet ${formatPrice(pricing.shelf)}.`,
       },
       {
         question: "Wie viel Koffein steckt drin?",
-        answer:
-          "50 mg pro Flasche, alles aus dem Grüntee. Das ist etwas weniger als in einem Espresso.",
+        // Werte pro Sorte aus flavors.ts
+        answer: `Das hängt von der Sorte ab. Pro Flasche sind es ${caffeineText}.`,
       },
       {
         question: "Wo bekomme ich Advertea?",

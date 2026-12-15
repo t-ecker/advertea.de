@@ -33,7 +33,7 @@ Werbung zahlt den Preisunterschied zwischen Bio und billig. Niemand muss zwische
 - Routen und Inhalte: `docs/aufbau.md`.
 - Shop, Checkout, Buchungstool und Kampagnen-Check sind Demos. Sie enden vor dem Abschluss mit einem Hinweis auf das Hochschulprojekt. Nichts wird gesendet oder gespeichert außer im localStorage des Besuchers. Kein Backend, kein Tracking, keine Analytics.
 - Die Flasche besteht aus vorgerenderten Bildern (`docs/flasche.md`), kein Echtzeit-3D, keine 360°-Drehung per Drag.
-- UI-Sprache Deutsch. Ansprache Du, im Werbekunden-Bereich noch offen.
+- UI-Sprache Deutsch. Ansprache Du, im Werbekunden-Bereich „ihr“.
 - Offen (siehe `docs/aufbau.md` → Offene Punkte): Sortenliste, Preise mit und ohne Werbung, Werbeformate und Preise, Partner-Stores, Disclaimer-Wortlaut, Texte.
 
 ## Brand Commitments

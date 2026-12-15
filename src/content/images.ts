@@ -226,6 +226,15 @@ export const images = {
     ai: "generated",
     ratio: 4 / 3,
   },
+  // Werben, Case nochmal.: aus der LinkedIn-Kampagne
+  advertisersExample: {
+    src: "/images/advertisers/nochmal-scan.webp",
+    alt: "Hand hält eine Flasche Advertea Grüntee Zitrone, ein Handy scannt den QR-Code der Anzeige von nochmal. auf der Rückseite",
+    brief:
+      "Querformat 4:3, Handy-Look. Küchentisch, eine Hand hält die Flasche mit der Rückseite zur Kamera, ein Handy scannt den QR-Code der Anzeige von nochmal.",
+    ai: "generated",
+    ratio: 4 / 3,
+  },
   // Werben, Abschluss: die Lücke im Regal ist der Platz für die eigene Marke
   advertisersClosing: {
     src: "/images/advertisers/regal.webp",

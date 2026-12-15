@@ -31,6 +31,14 @@ export const pages = {
       "Bio-Cold-Brew-Tee im Mehrweg-Glas für 0,99 €. Die Werbung auf der Flasche zahlt mit.",
     heading: "Produkt",
   },
+  // Landing Page der Instagram-Kampagne (Link in Bio, DM und Stories), nicht im Suchindex
+  trial: {
+    path: "/probieren",
+    title: "Probierpaket: alle 3 Sorten, Versand gratis",
+    description:
+      "Alle drei Sorten Advertea Bio-Cold-Brew-Tee einmal probieren: Grüntee Zitrone, Kamille & Pfirsich und Mate & Blutorange. Der Versand ist gratis.",
+    heading: "Probierpaket",
+  },
   cart: {
     path: "/warenkorb",
     title: "Warenkorb",
@@ -54,14 +62,14 @@ export const pages = {
     path: "/werbekunden",
     title: "Werbung auf Getränke-Flaschen für nachhaltige Marken",
     description:
-      "Werbung, die niemand überspringt: auf der Rückseite der Advertea-Flasche, bei einer jungen, nachhaltigen Zielgruppe. Zwei Formate zur Wahl.",
+      "Die Alternative zu Plakat und Flyer: eure Anzeige auf der Rückseite der Advertea-Flasche, bei einer jungen, nachhaltigen Zielgruppe.",
     heading: "Für Werbekunden",
   },
   booking: {
     path: "/werbekunden/buchen",
     title: "Flaschenwerbung buchen: Kampagne zusammenstellen",
     description:
-      "Stell deine Kampagne auf der Advertea-Flasche zusammen: Format, Sorten, Auflage, Zeitraum und dein Motiv. Für Marken mit nachhaltigen Werten.",
+      "Stellt eure Kampagne auf der Advertea-Flasche zusammen: Format, Sorten, Auflage, Zeitraum und euer Motiv. Für Marken mit nachhaltigen Werten.",
     heading: "Kampagne buchen",
   },
   about: {

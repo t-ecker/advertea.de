@@ -8,6 +8,7 @@ import { adFormats, advertisers } from "@/content/advertisers";
 import { pages } from "@/content/pages";
 import { adServiceJsonLd, faqJsonLd } from "@/lib/jsonLd";
 import { toMetadata } from "@/lib/metadata";
+import { Comparison } from "@/sections/advertisers/Comparison";
 import { Formats } from "@/sections/advertisers/Formats";
 import { Model } from "@/sections/advertisers/Model";
 import { AdvertisersFaq, Closing, Process } from "@/sections/advertisers/Process";
@@ -45,9 +46,11 @@ export default function AdvertisersPage() {
       <Reach />
       <Model />
       <Formats />
+      <Comparison />
+      {/* Der Beleg (Marken, Case nochmal.) folgt direkt auf den Preis */}
+      <References />
       <Process />
       <AdvertisersFaq />
-      <References />
       <Closing />
     </>
   );

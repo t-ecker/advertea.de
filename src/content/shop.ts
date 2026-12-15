@@ -146,6 +146,16 @@ export const shop = {
   },
 } as const;
 
+// Landing Page /probieren (Instagram-Kampagne): Paket aus bundles.ts, der Klick legt es in den
+// Warenkorb und löst den Versand-Code gleich mit ein. Wortlaut wie im Reel „Probierpaket“
+export const trial = {
+  heading: ["Alle 3 Sorten", "einmal probieren"],
+  lead: "Je eine Flasche Grüntee Zitrone, Kamille & Pfirsich und Mate & Blutorange. Der Versand ist gratis, gesponsert von nochmal.",
+  meta: (bottles: number, perLiter: string) => `für ${bottles} Flaschen · ${perLiter}/l`,
+  cta: "Probierpaket bestellen",
+  code: "Den Code für den Versand lösen wir für dich ein",
+} as const;
+
 export const product = {
   // Zusatz pro Sorte: wofür sie gemacht ist (Text, kein Fakt)
   moments: {
@@ -228,7 +238,7 @@ export const cart = {
       apply: "Einlösen",
       invalid: "Den Code kennen wir nicht. Den richtigen findest du auf unserem Instagram",
       // Eingelöst: steht statt des Felds unter der Summe
-      applied: (code: string) => `${code}: Versand geht auf uns`,
+      applied: (code: string) => `${code}: Versand gratis`,
       remove: "Code entfernen",
     },
     // Fortschritt über der Summe (CartProgress): erst bis zum kostenlosen Versand, dann bis zum
