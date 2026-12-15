@@ -50,9 +50,9 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 }
 
 /**
- * Beispielrechnung unter dem Laufband: was eine Kampagne bringen könnte (nochmal., wie der Case
- * auf LinkedIn). Links das Foto vom Scan, rechts Rechnung und Kennzahlen. Die Zahlen sind
- * erfunden, deshalb steht „Beispielrechnung“ sichtbar darüber.
+ * Case unter dem Laufband: was die Kampagne von nochmal. gebracht hat (wie auf LinkedIn). Links
+ * das Foto vom Scan, rechts Geschichte und Kennzahlen. Der Case ist erfunden, deshalb steht der
+ * Hinweis (note) sichtbar darunter.
  */
 function Example() {
   const { example } = references;
@@ -80,6 +80,9 @@ function Example() {
             <Stat key={stat.label} value={stat.value} label={stat.label} />
           ))}
         </dl>
+        <p data-reveal className="text-small text-text-muted">
+          {example.note}
+        </p>
       </Reveal>
     </div>
   );
@@ -91,7 +94,7 @@ function Example() {
  * erfundenen Marken, zwischen zwei feinen Linien wie ein Ticker.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
- * Reduced Motion: Band steht still. Darunter die Beispielrechnung (Example).
+ * Reduced Motion: Band steht still. Darunter der Case nochmal. (Example).
  */
 export function References() {
   return (

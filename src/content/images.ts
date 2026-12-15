@@ -226,7 +226,7 @@ export const images = {
     ai: "generated",
     ratio: 4 / 3,
   },
-  // Werben, Beispielrechnung: aus der LinkedIn-Kampagne (Case nochmal.)
+  // Werben, Case nochmal.: aus der LinkedIn-Kampagne
   advertisersExample: {
     src: "/images/advertisers/nochmal-scan.webp",
     alt: "Hand hält eine Flasche Advertea Grüntee Zitrone, ein Handy scannt den QR-Code der Anzeige von nochmal. auf der Rückseite",

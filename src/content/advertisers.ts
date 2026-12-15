@@ -67,7 +67,7 @@ const FLYER_PRICE = 0.15;
 const POSTER_PRICE_PER_DAY = 35;
 const POSTER_DAYS = 10;
 
-// Beispielrechnung nochmal.: erfunden, auf der Seite so gekennzeichnet. Nur die Auflage, Scans,
+// Case nochmal.: erfunden, auf der Seite so gekennzeichnet (example.note). Nur die Auflage, Scans,
 // Bestellungen und der Warenkorb sind gesetzt, der Rest rechnet sich daraus.
 const example = { bottles: 8000, scans: 320, orders: 20, basket: 280 } as const;
 const exampleBudget = Math.round(example.bottles * halfPrice);
@@ -281,11 +281,12 @@ export const advertisers = {
       { name: "Laufwerk", mark: "none", look: "italic" },
       { name: "anders mobil", mark: "peak", look: "bold" },
     ],
-    // Case aus der LinkedIn-Kampagne. Erfunden, deshalb sichtbar als Beispielrechnung und ohne Zitat
+    // Case aus der LinkedIn-Kampagne. Erfunden, deshalb mit sichtbarem Hinweis (note) und ohne Zitat
     example: {
-      label: "Beispielrechnung",
-      heading: `Aus 1 € Werbung werden ${formatPrice(Math.floor(exampleReturn * 10) / 10)} Umsatz`,
-      text: `So könnte sich eine Kampagne für nochmal. rechnen, einen Shop für generalüberholte Technik: halbe Fläche, dazu QR-Code und Rabattcode. Angenommen sind ${example.orders} Bestellungen zu je ${euro(example.basket)}`,
+      label: "Case: nochmal.",
+      heading: `Aus 1 € Werbung wurden ${formatPrice(Math.floor(exampleReturn * 10) / 10)} Umsatz`,
+      text: `nochmal. verkauft generalüberholte Technik und wollte Studierende erreichen. Dafür hat die Marke die halbe Rückseite einer Abfüllung gebucht, mit QR-Code und Rabattcode. Am Ende standen ${example.orders} Bestellungen zu je ${euro(example.basket)}`,
+      note: "Fiktiver Case im Rahmen eines Hochschulprojekts",
       photo: images.advertisersExample,
       stats: [
         { value: formatNumber(example.bottles), label: "Flaschen im Umlauf" },
