@@ -44,11 +44,11 @@ Kurzfassung aus Lab #1 (Ziele, Zielgruppen, Personas). Lesen bei Texten, Inhalte
 
 ## Ton
 
-|           | Käufer-Bereich                                        | Werbekunden-Bereich                        |
-| --------- | ----------------------------------------------------- | ------------------------------------------ |
-| Ansprache | Du                                                    | Du (wie im Mockup) – im Zweifel nachfragen |
-| Ton       | locker, mit Humor, frech, nie belehrend               | sachlich, knapp, selbstbewusst             |
-| Vermeiden | Öko-Kitsch, Verzichts-Rhetorik, Greenwashing-Floskeln | Buzzwords, Schlagworte statt Zahlen        |
+|           | Käufer-Bereich                                        | Werbekunden-Bereich                 |
+| --------- | ----------------------------------------------------- | ----------------------------------- |
+| Ansprache | Du                                                    | Ihr (wie auf LinkedIn)              |
+| Ton       | locker, mit Humor, frech, nie belehrend               | sachlich, knapp, selbstbewusst      |
+| Vermeiden | Öko-Kitsch, Verzichts-Rhetorik, Greenwashing-Floskeln | Buzzwords, Schlagworte statt Zahlen |
 
 Für beide gilt: Werbung ist bei Advertea etwas Positives. Nie entschuldigend darüber schreiben.
 

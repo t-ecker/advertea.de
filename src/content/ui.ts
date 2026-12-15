@@ -46,7 +46,7 @@ export const ui = {
         cta: { label: "Zum Shop", href: "/shop" },
       },
       {
-        lines: ["Deine Marke auf", "unserer Flasche?"],
+        lines: ["Eure Marke auf", "unserer Flasche?"],
         cta: { label: "Als Marke werben", href: "/werbekunden" },
       },
     ],

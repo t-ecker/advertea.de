@@ -7,24 +7,25 @@ Quelle: Teamnotizen „Website“, Stand 10.11.2026. Hintergrund zu Marke und Zi
 
 ## Seiten
 
-| Route                 | Seite              | Zielgruppe  | Zweck                                              | Priorität | Owner   | Status    |
-| --------------------- | ------------------ | ----------- | -------------------------------------------------- | --------- | ------- | --------- |
-| `/`                   | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen | fest      | t-ecker | in Arbeit |
-| `/shop`               | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores             | fest      | t-ecker | Review    |
-| `/shop/[sorte]`       | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte         | fest      | t-ecker | Review    |
-| `/warenkorb`          | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                        | fest      | t-ecker | Review    |
-| `/checkout`           | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung      | fest      | t-ecker | Review    |
-| `/warum-werbung`      | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt               | fest      | t-ecker | Review    |
-| `/werbekunden`        | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                   | fest      | t-ecker | Review    |
-| `/werbekunden/buchen` | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss              | fest      | t-ecker | Review    |
-| `/ueber-uns`          | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)       | fest      | t-ecker | Review    |
-| `/impressum`          | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139        | fest      | t-ecker | Review    |
-| `/datenschutz`        | Datenschutz        | –           | Datenschutzerklärung                               | fest      | t-ecker | Review    |
-| `/agb`                | AGB                | –           | Fiktive AGB: Bestellung, Pfand, Versand, Widerruf  | fest      | t-ecker | Review    |
+| Route                 | Seite              | Zielgruppe  | Zweck                                               | Priorität | Owner   | Status    |
+| --------------------- | ------------------ | ----------- | --------------------------------------------------- | --------- | ------- | --------- |
+| `/`                   | Startseite         | beide       | Erster Eindruck, Konzept erklären, zum Shop führen  | fest      | t-ecker | in Arbeit |
+| `/shop`               | Shop               | Käufer      | Übersicht aller Sorten, Partner-Stores              | fest      | t-ecker | Review    |
+| `/shop/[sorte]`       | Produktseite       | Käufer      | Eine Sorte im Detail, Kauf-Card, Nährwerte          | fest      | t-ecker | Review    |
+| `/warenkorb`          | Warenkorb          | Käufer      | Inhalt prüfen, Menge ändern                         | fest      | t-ecker | Review    |
+| `/checkout`           | Checkout           | Käufer      | Bestellablauf als Demo, endet vor der Zahlung       | fest      | t-ecker | Review    |
+| `/warum-werbung`      | Warum Werbung      | Käufer      | Erklärt, wie Werbung den Preis senkt                | fest      | t-ecker | Review    |
+| `/probieren`          | Probierpaket       | Käufer      | Landing Page der Instagram-Kampagne, ohne Suchindex | fest      | t-ecker | Review    |
+| `/werbekunden`        | Werbekunden: Infos | Werbekunden | Werbeformate, Reichweite, Preise                    | fest      | t-ecker | Review    |
+| `/werbekunden/buchen` | Kampagne buchen    | Werbekunden | Buchungstool als Demo, ohne Abschluss               | fest      | t-ecker | Review    |
+| `/ueber-uns`          | Über uns / Mission | beide       | Mission, Werte, Firmeninfos (Sitz, Gründung)        | fest      | t-ecker | Review    |
+| `/impressum`          | Impressum          | –           | Pflichtangaben und Disclaimer aus Folie 139         | fest      | t-ecker | Review    |
+| `/datenschutz`        | Datenschutz        | –           | Datenschutzerklärung                                | fest      | t-ecker | Review    |
+| `/agb`                | AGB                | –           | Fiktive AGB: Bestellung, Pfand, Versand, Widerruf   | fest      | t-ecker | Review    |
 
 Kein Blog, keine Referenzen-Seite und kein Design-Leitfaden (bewusst weggelassen, siehe `docs/entscheidungen/2026-11-23-footer-kontakt-seiten.md`). Referenzkunden stehen als Ticker auf `/werbekunden`.
 
-**Landing Pages** (Customer Journey, siehe `docs/entscheidungen/2026-11-23-landing-pages.md`): Social Ads für Endkunden → `/`, Werbekunden-Akquise (LinkedIn, E-Mail) → `/werbekunden`, QR-Code auf der Flasche → `/warum-werbung`, Produkt-Ads → `/shop/[sorte]`.
+**Landing Pages** (Customer Journey, siehe `docs/entscheidungen/2026-11-23-landing-pages.md`): Social Ads für Endkunden → `/`, Werbekunden-Akquise (LinkedIn, E-Mail) → `/werbekunden`, QR-Code auf der Flasche → `/warum-werbung`, Produkt-Ads → `/shop/[sorte]`, Instagram-Kampagne Probierpaket → `/probieren`.
 
 **Grundgerüst** (Next.js, Tokens, Routen, Flaschen-Player, CI): Review
 
@@ -118,7 +119,7 @@ Erklärt ausführlich, wie die Werbung auf der Flasche den Preis senkt. Ziel des
 
 ### Infos (`/werbekunden`)
 
-Reihenfolge: Kopf mit Foto (Marketingleiter eines Mode-Labels mit seiner Anzeige, leicht schräg) → Reichweite (Fakten, u. a. „Bundesweit, nicht um die Ecke“: digitale und überregionale Marken passen am besten; Collage der Rückseite im Alltag) → Modell (Preisbalken, hier zum ersten Mal Gelb) → Werbeformate mit Preis pro Flasche → Ablauf als Zeitleiste wie das Buchungstool: zusammenstellen, Prüfung und Angebot, Druck und Abfüllung, im Regal und online (Desktop waagerecht, mobil senkrecht; Linie zeichnet sich beim Scrollen, Kreise füllen sich schwarz) → FAQ (Headline links, Akkordeon rechts) → Referenzkunden (erfunden, Hinweis im Impressum): Headline mittig („Diese Marken werben schon“), große Wortmarken als Ticker zwischen zwei feinen Linien → Abschluss: links groß die Aufforderung mit CTA zum Buchungstool, rechts Foto (Kühlregal mit Anzeigen und einer Lücke). Die Sektionen unterscheiden sich bewusst im Aufbau. Flasche hier sparsam einsetzen. Keine Gesamtpreise für Kampagnen und keine Kennzahlen-Leiste (siehe `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
+Reihenfolge: Kopf mit Foto (Marketingleiter eines Mode-Labels mit seiner Anzeige, leicht schräg) → Reichweite (Fakten, u. a. „Bundesweit, nicht um die Ecke“: digitale und überregionale Marken passen am besten; Collage der Rückseite im Alltag) → Modell (Preisbalken, hier zum ersten Mal Gelb) → Werbeformate mit Preis pro Flasche → Preisvergleich („Was ihr für 1.050 € bekommt“: Flyer, Plakat, Flasche, mit Quellen) → Ablauf als Zeitleiste wie das Buchungstool: zusammenstellen, Prüfung und Angebot, Druck und Abfüllung, im Regal und online (Desktop waagerecht, mobil senkrecht; Linie zeichnet sich beim Scrollen, Kreise füllen sich schwarz) → FAQ (Headline links, Akkordeon rechts) → Referenzkunden (erfunden, Hinweis im Impressum): Headline mittig („Diese Marken werben schon“), große Wortmarken als Ticker zwischen zwei feinen Linien, darunter die Beispielrechnung nochmal. (erfunden, so gekennzeichnet, ohne Zitat) → Abschluss: links groß die Aufforderung mit CTA zum Buchungstool, rechts Foto (Kühlregal mit Anzeigen und einer Lücke). Die Sektionen unterscheiden sich bewusst im Aufbau. Flasche hier sparsam einsetzen. Gesamtpreis nur für die kleinste Kampagne (Vergleich, FAQ, Beispielrechnung), das Buchungstool zeigt den Preis pro Flasche. Ansprache „ihr“, verglichen wird mit analoger Werbung, nicht mit Social Ads (siehe `docs/entscheidungen/2026-12-15-kampagnen-sprache.md`, früher `docs/entscheidungen/2026-11-16-werben-ohne-trenner.md`, `2026-11-16-werben-collage.md`).
 
 **Optional – Kampagnen-Check:** nur, wenn am Ende noch Zeit ist. Kurzes Formular (max. 5 Felder, z. B. Branche, Region, Zeitraum, Budgetrahmen, Kampagnenziel), das sofort eine Schätzung anzeigt (Flaschen, Kontakte). Demo, nichts wird gesendet.
 
@@ -160,6 +161,6 @@ Claude Code: Bei Aufgaben, die einen dieser Punkte berühren, nachfragen statt a
 - [x] Ablauf des Buchungstools und Motiv-Vorschau → siehe „Kampagne buchen“ oben: Motiv als zweiter Schritt, Vorschau auf dem Render der Rückseite (Zitrone), gebogen um die Flasche
 - [x] Partner-Stores: fiktiv, aber glaubwürdig benannt und ohne Kennzeichnung auf der Seite. Der Hinweis steht nur im Impressum (`src/content/stores.ts`, `docs/entscheidungen/2026-11-16-wirkt-wie-echte-firma.md`)
 - [ ] Position und Maße der Werbefläche auf der Flasche
-- [ ] Ansprache im Werbekunden-Bereich: Du oder Sie (Mockup nutzt Du). Gebaut mit Du
+- [x] Ansprache im Werbekunden-Bereich: „ihr“, wie auf LinkedIn (15.12.2026)
 - [ ] Texte für alle Sektionen: Claude Code schreibt Entwürfe im Ton aus `docs/marke.md` (keine leeren Platzhalter, keine erfundenen Zahlen). Das Team überarbeitet sie später in `src/content/`.
 - [ ] Render-Modell: Dateiformat und Programm (siehe `docs/flasche.md`)

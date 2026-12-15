@@ -51,7 +51,7 @@ export const whyAdsPage = {
       },
       {
         title: "Bio bleibt bio",
-        text: "Die Werbung senkt den Preis, nicht den Anspruch: Bio, Fairtrade, Mehrweg-Glas",
+        text: "Gespart wird nicht am Tee: gleiche Bio-Qualität, gleiches Mehrweg-Glas",
       },
     ],
   },

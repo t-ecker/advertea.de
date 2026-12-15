@@ -5,7 +5,7 @@ export const tryClosing = {
   cta: { label: "Zu den Sorten", href: "/shop" },
   bottlesAlt: (names: readonly string[]) => `Die drei Sorten von Advertea: ${names.join(", ")}`,
   brands: {
-    text: "Du vertrittst eine Marke?",
+    text: "Ihr vertretet eine Marke?",
     link: { label: "Infos für Werbekunden", href: "/werbekunden" },
   },
 } as const;

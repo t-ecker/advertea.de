@@ -1,6 +1,9 @@
 import { Heading, Lines } from "@/components/ui/Heading";
+import { Parallax } from "@/components/ui/Parallax";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { Stat } from "@/components/ui/Stat";
 import { advertisers } from "@/content/advertisers";
 import { cn } from "@/lib/cn";
 
@@ -47,12 +50,48 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 }
 
 /**
+ * Beispielrechnung unter dem Laufband: was eine Kampagne bringen könnte (nochmal., wie der Case
+ * auf LinkedIn). Links das Foto vom Scan, rechts Rechnung und Kennzahlen. Die Zahlen sind
+ * erfunden, deshalb steht „Beispielrechnung“ sichtbar darüber.
+ */
+function Example() {
+  const { example } = references;
+  return (
+    <div className="mx-auto grid w-full max-w-content items-center gap-stack pt-stack md:grid-cols-12 md:gap-x-gutter">
+      <div className="md:col-span-5">
+        <Parallax className="rounded-lg bg-photo-placeholder">
+          <Photo image={example.photo} sizes="(min-width: 48rem) 40vw, 100vw" />
+        </Parallax>
+      </div>
+      <Reveal className="flex flex-col gap-stack md:col-span-6 md:col-start-7">
+        <div className="flex flex-col gap-4">
+          <p data-reveal className="text-body font-bold">
+            {example.label}
+          </p>
+          <Heading level={3} size="h2" data-reveal>
+            {example.heading}
+          </Heading>
+          <p data-reveal className="max-w-prose text-body text-text-muted">
+            {example.text}
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-gutter">
+          {example.stats.map((stat) => (
+            <Stat key={stat.label} value={stat.value} label={stat.label} />
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+  );
+}
+
+/**
  * Referenzkunden über dem Abschluss (CTA zum Buchungstool), der große Social Proof der Seite:
  * Headline mittig, darunter über die volle Breite ein Laufband mit großen Wortmarken der
  * erfundenen Marken, zwischen zwei feinen Linien wie ein Ticker.
  * Mit Maus darüber hält das Band an, damit man lesen kann.
  * Der Inhalt liegt doppelt für die nahtlose Schleife, die Kopie ist für Screenreader versteckt.
- * Reduced Motion: Band steht still.
+ * Reduced Motion: Band steht still. Darunter die Beispielrechnung (Example).
  */
 export function References() {
   return (
@@ -89,6 +128,7 @@ export function References() {
             </div>
           </div>
         </div>
+        <Example />
       </div>
     </Section>
   );

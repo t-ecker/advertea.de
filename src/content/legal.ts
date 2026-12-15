@@ -61,7 +61,7 @@ export const imprint = {
     {
       heading: "Erfundene Beispiele",
       paragraphs: [
-        "Die gezeigten Instagram-Beiträge, Partner-Läden, Referenzkunden, Preise für Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
+        "Die gezeigten Instagram-Beiträge, Partner-Läden, Referenzkunden, die Beispielrechnung zur Kampagne von nochmal., Preise für unsere Werbeflächen und die Anzeigen auf der Flasche sind erfundene Beispiele",
         "Im Shop steht das Pfand erst im Warenkorb. In einem echten Shop müsste es nach der Preisangabenverordnung direkt neben dem Preis stehen. Für die Demo haben wir das bewusst vereinfacht",
       ],
     },

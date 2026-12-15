@@ -41,7 +41,7 @@ Die 0,41 € der Werbekunden wirken an der Kasse fast doppelt (Faktor ≈ 1,83),
 | Käufer (Shop, Produkt, Warenkorb, Warum Werbung) | 1,74 € ohne Werbung, **du sparst 0,75 €**                     | `withoutAds`, `saving`             |
 | Werbekunden (Infos, Buchung)                     | 0,95 € Kosten, 0,54 € aus dem Verkauf, **0,41 € pro Flasche** | `production`, `fromSale`, `adCost` |
 
-Im Werbekunden-Bereich steht die Ersparnis von 0,75 € nicht. Auf Käufer-Seiten heißt es „du sparst“, nicht „die Werbung übernimmt 0,75 €“, denn die Marken zahlen 0,41 €.
+Im Werbekunden-Bereich steht die Ersparnis von 0,75 € nicht. Die beiden Kassenpreise (0,99 € statt 1,74 €) dürfen dort stehen, wie auf LinkedIn. Auf Käufer-Seiten heißt es „du sparst“, nicht „die Werbung übernimmt 0,75 €“, denn die Marken zahlen 0,41 €.
 
 ## Offen
 
