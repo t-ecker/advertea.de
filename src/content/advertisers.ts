@@ -281,12 +281,15 @@ export const advertisers = {
       { name: "Laufwerk", mark: "none", look: "italic" },
       { name: "anders mobil", mark: "peak", look: "bold" },
     ],
-    // Case aus der LinkedIn-Kampagne. Erfunden, deshalb mit sichtbarem Hinweis (note) und ohne Zitat
+    // Case aus der LinkedIn-Kampagne. Erfunden, deshalb mit Hinweis am Info-Icon (note) und ohne Zitat
     example: {
       label: "Case: nochmal.",
       heading: `Aus 1 € Werbung wurden ${formatPrice(Math.floor(exampleReturn * 10) / 10)} Umsatz`,
       text: `nochmal. verkauft generalüberholte Technik und wollte Studierende erreichen. Dafür hat die Marke die halbe Rückseite einer Abfüllung gebucht, mit QR-Code und Rabattcode. Am Ende standen ${example.orders} Bestellungen zu je ${euro(example.basket)}`,
-      note: "Fiktiver Case im Rahmen eines Hochschulprojekts",
+      note: {
+        label: "Hinweis zum Case",
+        text: "Fiktiver Case im Rahmen eines Hochschulprojekts",
+      },
       photo: images.advertisersExample,
       stats: [
         { value: formatNumber(example.bottles), label: "Flaschen im Umlauf" },

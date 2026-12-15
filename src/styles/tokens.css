@@ -519,6 +519,8 @@
   --bottle-row-height: 5.5rem;
   /* KI-Badge auf Fotos: Breite des Satzes, der beim Hover darunter erscheint */
   --ai-detail-width: 13rem;
+  /* Hinweis am Info-Icon (InfoTip): passt bei 375 px rechts neben eine kurze Zeile */
+  --info-tip-width: 12rem;
   /* Warenkorb: Flaschen eines Pakets überlappen so weit */
   --bundle-row-overlap: 1.25rem;
   /* Shop, Kombi-Pakete: Breite eines Pakets in der Reihe, Flaschenhöhe, Überlappung, kleinere

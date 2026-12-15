@@ -1,4 +1,5 @@
 import { Heading, Lines } from "@/components/ui/Heading";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { Parallax } from "@/components/ui/Parallax";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -51,8 +52,8 @@ function Mark({ kind }: { kind: Brand["mark"] }) {
 
 /**
  * Case unter dem Laufband: was die Kampagne von nochmal. gebracht hat (wie auf LinkedIn). Links
- * das Foto vom Scan, rechts Geschichte und Kennzahlen. Der Case ist erfunden, deshalb steht der
- * Hinweis (note) sichtbar darunter.
+ * das Foto vom Scan, rechts Geschichte und Kennzahlen. Der Case ist erfunden, der
+ * Hinweis darauf (note) steht am Info-Icon neben der Zeile „Case: nochmal.“.
  */
 function Example() {
   const { example } = references;
@@ -65,9 +66,10 @@ function Example() {
       </div>
       <Reveal className="flex flex-col gap-stack md:col-span-6 md:col-start-7">
         <div className="flex flex-col gap-4">
-          <p data-reveal className="text-body font-bold">
-            {example.label}
-          </p>
+          <div data-reveal className="flex items-center gap-2 text-body font-bold">
+            <p>{example.label}</p>
+            <InfoTip label={example.note.label} text={example.note.text} />
+          </div>
           <Heading level={3} size="h2" data-reveal>
             {example.heading}
           </Heading>
@@ -80,9 +82,6 @@ function Example() {
             <Stat key={stat.label} value={stat.value} label={stat.label} />
           ))}
         </dl>
-        <p data-reveal className="text-small text-text-muted">
-          {example.note}
-        </p>
       </Reveal>
     </div>
   );
