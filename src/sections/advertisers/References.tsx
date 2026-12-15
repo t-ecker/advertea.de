@@ -88,7 +88,7 @@ function Example() {
 }
 
 /**
- * Referenzkunden über dem Abschluss (CTA zum Buchungstool), der große Social Proof der Seite:
+ * Referenzkunden direkt nach dem Preisvergleich, der große Social Proof der Seite:
  * Headline mittig, darunter über die volle Breite ein Laufband mit großen Wortmarken der
  * erfundenen Marken, zwischen zwei feinen Linien wie ein Ticker.
  * Mit Maus darüber hält das Band an, damit man lesen kann.

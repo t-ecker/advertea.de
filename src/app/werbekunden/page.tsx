@@ -47,9 +47,10 @@ export default function AdvertisersPage() {
       <Model />
       <Formats />
       <Comparison />
+      {/* Der Beleg (Marken, Case nochmal.) folgt direkt auf den Preis */}
+      <References />
       <Process />
       <AdvertisersFaq />
-      <References />
       <Closing />
     </>
   );
