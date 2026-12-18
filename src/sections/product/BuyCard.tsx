@@ -39,6 +39,7 @@ export function BuyCard({ flavor }: { flavor: Flavor }) {
         <Heading level={1} size="h2">
           {flavor.name}
         </Heading>
+        <p className="text-body font-medium">{card.kind}</p>
         <p className="flex items-center gap-2 text-body text-text-muted">
           <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-(--flavor)" />
           {flavor.taste}

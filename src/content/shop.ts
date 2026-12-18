@@ -25,7 +25,7 @@ const bottlesText = (missing: number) => (missing === 1 ? "eine Flasche" : `${mi
 export const shop = {
   header: {
     // Kleine Zeile über dem Riesenpreis (h1): Der Preis ist die eigentliche Überschrift
-    heading: "Drei Sorten, ein Preis",
+    heading: "Drei Sorten Bio-Eistee, ein Preis",
   },
   shelf: {
     id: "sorten",
@@ -164,6 +164,8 @@ export const product = {
     "mate-blutorange": "Für die Lernnacht vor der Abgabe und die Party danach",
   } as Record<string, string>,
   card: {
+    // Produktart unter dem Sortennamen
+    kind: "Bio-Cold-Brew-Tee",
     price: {
       // „statt 1,74 € ohne Werbung“
       instead: "statt",
