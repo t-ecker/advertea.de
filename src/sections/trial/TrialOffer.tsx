@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { BottleTrio } from "@/components/ui/BottleTrio";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
@@ -8,15 +7,9 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { MaskedLines, rise, riseIndex } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { figureClass } from "@/components/ui/Stat";
-import { bottlesIn, bundleKey, bundles, FREE_SHIPPING_CODE } from "@/content/bundles";
-import { getFlavor } from "@/content/flavors";
-import { pages } from "@/content/pages";
 import { trial } from "@/content/shop";
-import { useCart, useCartReady } from "@/lib/cart";
 import { cn } from "@/lib/cn";
-import { formatPrice } from "@/lib/format";
-
-const bundle = bundles.find((item) => item.id === "probierpaket");
+import { useTrialOffer } from "./useTrialOffer";
 
 /**
  * Probierpaket aus der Instagram-Kampagne: ein Angebot, eine Aktion. Der Klick legt das Paket in
@@ -24,24 +17,8 @@ const bundle = bundles.find((item) => item.id === "probierpaket");
  * Der Button wartet, bis der Warenkorb aus dem localStorage gelesen ist.
  */
 export function TrialOffer() {
-  const router = useRouter();
-  const ready = useCartReady();
-  if (!bundle) return null;
-
-  const key = bundleKey(bundle.id);
-  const bottles = bottlesIn(bundle);
-  const liters =
-    bundle.contents.reduce(
-      (sum, item) => sum + item.quantity * (getFlavor(item.slug)?.volume ?? 0),
-      0,
-    ) / 1000;
-
-  const order = () => {
-    const cart = useCart.getState();
-    if (!cart.items[key]) cart.add(key);
-    cart.setPromoCode(FREE_SHIPPING_CODE);
-    router.push(pages.cart.path);
-  };
+  const offer = useTrialOffer();
+  if (!offer) return null;
 
   return (
     // overflow-x-clip: Die schwebenden, geneigten Flaschen ragen mobil sonst minimal hinaus
@@ -55,13 +32,11 @@ export function TrialOffer() {
             {trial.lead}
           </p>
           <p className={cn("flex flex-col gap-1", rise)} style={riseIndex(5)}>
-            <span className={figureClass}>{formatPrice(bundle.price)}</span>
-            <span className="text-small text-text-muted">
-              {trial.meta(bottles, formatPrice(bundle.price / liters))}
-            </span>
+            <span className={figureClass}>{offer.price}</span>
+            <span className="text-small text-text-muted">{offer.meta}</span>
           </p>
           <div className={cn("flex flex-col items-start gap-3", rise)} style={riseIndex(6)}>
-            <Button onClick={order} disabled={!ready}>
+            <Button onClick={offer.order} disabled={!offer.ready}>
               {trial.cta}
               <ArrowIcon />
             </Button>
