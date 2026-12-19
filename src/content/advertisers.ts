@@ -80,7 +80,7 @@ export const advertisers = {
   header: {
     photo: images.advertisersHeader,
     heading: ["Werbung, die man", "in der Hand hält"],
-    lead: `Eure Marke steht auf der Rückseite der Flasche und trägt ${pricing.adShare} % ihrer Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
+    lead: `Werbung auf Getränkeflaschen heißt bei uns: Eure Marke steht auf der Rückseite und trägt ${pricing.adShare} % der Kosten. Dafür trinkt eine junge, nachhaltige Zielgruppe Bio-Tee für ${formatPrice(pricing.shelf)} und weiß, wem sie das verdankt`,
     cta: { label: "Kampagne zusammenstellen", href: "/werbekunden/buchen" },
   },
   model: {
@@ -314,7 +314,7 @@ export const advertisers = {
 export const booking = {
   header: {
     heading: ["Kampagne", "zusammenstellen"],
-    lead: "Fünf Angaben, dann ist eure Anfrage fertig. Den Preis für eure Kampagne schicken wir euch als Angebot",
+    lead: "Fünf Angaben, dann ist eure Anfrage für die Flaschenwerbung fertig. Den Preis für eure Kampagne schicken wir euch als Angebot",
   },
   steps: {
     format: {

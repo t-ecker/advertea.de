@@ -60,7 +60,7 @@ export const pages = {
   },
   advertisers: {
     path: "/werbekunden",
-    title: "Werbung auf Getränke-Flaschen für nachhaltige Marken",
+    title: "Werbung auf Getränkeflaschen für nachhaltige Marken",
     description:
       "Die Alternative zu Plakat und Flyer: eure Anzeige auf der Rückseite der Advertea-Flasche, bei einer jungen, nachhaltigen Zielgruppe.",
     heading: "Für Werbekunden",
