@@ -12,10 +12,10 @@ export const metadata = toMetadata(pages.shop);
 
 type ShopPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-/** ?v=b zeigt Variante B der Pakete (A/B-Test, kein Tracking: nur die Anzeige ändert sich) */
+/** Variante B der Pakete ist final (A/B-Test beendet). ?v=a zeigt noch die alte Variante A. */
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const { v } = await searchParams;
-  const variant: BundleVariant = v === "b" ? "b" : "a";
+  const variant: BundleVariant = v === "a" ? "a" : "b";
   return (
     <>
       <JsonLd data={shopItemListJsonLd} />

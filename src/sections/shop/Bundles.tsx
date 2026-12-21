@@ -259,11 +259,11 @@ function PackCard({ pack, variant }: { pack: Pack; variant: BundleVariant }) {
  * kurze Wischer zurück auf dieselbe Karte. Jedes Paket: Flaschengruppe vor der Flaschenzahl, Preis mit
  * Einzelpreis zum Vergleich, „In den Warenkorb“ legt das Paket als eigenen Posten ab und wird
  * danach zu „Warenkorb ansehen“.
- * A/B-Test: Die Ersparnis auf den Packs steht als kleine Pille mit Prozent (A, Standard) oder als
- * großer, gedrehter Stempel mit Gratis-Flaschen (B, /shop?v=b). Preise sind in beiden gleich.
+ * A/B-Test: Die Ersparnis auf den Packs steht als kleine Pille mit Prozent (A, /shop?v=a) oder als
+ * großer, gedrehter Stempel mit Gratis-Flaschen (B, Standard, final). Preise sind in beiden gleich.
  * Reduced Motion: Reihe springt statt zu gleiten, Hover ohne Bewegung.
  */
-export function Bundles({ variant = "a" }: { variant?: BundleVariant }) {
+export function Bundles({ variant = "b" }: { variant?: BundleVariant }) {
   const track = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
   const [edges, setEdges] = useState({ start: true, end: false });
